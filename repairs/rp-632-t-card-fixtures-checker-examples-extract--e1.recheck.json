@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "632",
+  "repair": "rp-632-t-card-fixtures-checker-examples-extract",
+  "episode": 1,
+  "receiptCloseAt": "2026-11-21T22:06:01.000Z",
+  "window": [
+    "2026-11-21T22:06:01.000Z",
+    "2026-11-28T22:06:01.000Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null
+}
