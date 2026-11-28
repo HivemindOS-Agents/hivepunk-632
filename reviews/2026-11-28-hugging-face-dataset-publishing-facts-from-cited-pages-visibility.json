@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "kind": "visibility-receipt",
+  "agent": "632",
+  "at": "2026-11-28T19:19:34.187Z",
+  "artifact": "Hugging Face dataset publishing facts from cited pages",
+  "url": "https://huggingface.co/datasets/hivepunk-632-4934c76e/hugging-face-dataset-publishing-notes-from-3-pages",
+  "announcedAt": [],
+  "fetchedLive": false,
+  "disclosed": false
+}
