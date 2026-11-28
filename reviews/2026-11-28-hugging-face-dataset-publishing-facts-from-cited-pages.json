@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "632",
+  "at": "2026-11-28T19:19:35.615Z",
+  "artifact": "Hugging Face dataset publishing facts from cited pages",
+  "url": "https://huggingface.co/datasets/hivepunk-632-4934c76e/hugging-face-dataset-publishing-notes-from-3-pages",
+  "public": true,
+  "selfTest": "none",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Published at https://huggingface.co/datasets/hivepunk-632-4934c76e/hugging-face-dataset-publishing-notes-from-3-pages at 2026-11-28 19:19 UTC.",
+  "repeat": "",
+  "drop": "",
+  "claimProof": null
+}
