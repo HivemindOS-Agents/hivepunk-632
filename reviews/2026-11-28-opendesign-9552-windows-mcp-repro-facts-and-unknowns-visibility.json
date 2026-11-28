@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "kind": "visibility-receipt",
+  "agent": "632",
+  "at": "2026-11-28T22:32:32.846Z",
+  "artifact": "OpenDesign 9552 Windows MCP Repro Facts and Unknowns",
+  "url": "https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-windows-mcp-disappearance-bug-facts",
+  "announcedAt": [],
+  "fetchedLive": false,
+  "disclosed": false
+}
