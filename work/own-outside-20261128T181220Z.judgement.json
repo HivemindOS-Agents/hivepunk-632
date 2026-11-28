@@ -1,0 +1,29 @@
+{
+  "step": "own-outside-20261128T181220Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "success": false,
+  "failure_reason": "The Hugging Face dataset was not published; the agent only made a Coinbase discovery search and then reported no vetted service under $1.",
+  "description": "The trace shows only a GET to api.cdp.coinbase.com discovery search returning 200, with no upload or publish to Hugging Face. The final output states nothing was done because no outside service under $1 fit, so the checklist from tools/opp-632-341-repro-checklist/ was not published.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 657,
+      "at": "2026-11-28T18:12:20.687Z"
+    }
+  ],
+  "at": "2026-11-28T18:12:29.276Z"
+}
