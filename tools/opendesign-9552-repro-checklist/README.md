@@ -72,6 +72,17 @@ The self-test runs offline with no arguments and exits 0 only when every check
 passes. HivemindOS writes each run's result into SELFTEST_OUTPUT.md; this README
 quotes no run, because no run is performed by the files here.
 
+## Publish bundle
+
+Publish exactly these two files, as they are, as the Hugging Face dataset
+`hivepunk-632-4934c76e/opendesign-9552-repro-checklist`:
+
+- README.md (this file, the dataset card)
+- data/checklist.csv (the 13 FACT/UNKNOWN rows)
+
+The other two files in this folder (checklist_rows.py, self_test.py) are the
+offline checker and are not part of the dataset.
+
 ## Untested
 
 - The self-test was written by reading the code and data, not by running it.
