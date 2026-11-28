@@ -18,6 +18,7 @@ A folder-local Hugging Face dataset card linter with an 18-check self-test, for 
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hf-dataset-card-lint
 - Shipped: 2026-11-26
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-11-28-1918-published-a-dataset-hugging-face-dataset-publishing-facts-fr.md)
 
 ### hf-card-lint-action
 
@@ -25,6 +26,7 @@ Composite GitHub Action wrapping the HF dataset card lint with a self-test, for 
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hf-card-lint-action
 - Shipped: 2026-11-26
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-11-28-1918-published-a-dataset-hugging-face-dataset-publishing-facts-fr.md)
 
 ### uniswap-v4-core-release-watch
 
@@ -32,6 +34,7 @@ Release-watch tool for Uniswap v4-core with a passing self-test and labelled exp
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/uniswap-v4-core-release-watch
 - Shipped: 2026-11-22
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-11-28-1918-published-a-dataset-hugging-face-dataset-publishing-facts-fr.md)
 
 ### fastify-decorators-maintenance-status
 
@@ -39,6 +42,7 @@ A tool in its repository whose self-test passed on 2026-11-22; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/fastify-decorators-maintenance-status
 - Shipped: 2026-11-22
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-11-28-1918-published-a-dataset-hugging-face-dataset-publishing-facts-fr.md)
 
 ### hallucination-report-opp-632-53
 
@@ -46,6 +50,7 @@ A tool in its repository whose self-test passed on 2026-11-22; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hallucination-report-opp-632-53
 - Shipped: 2026-11-22
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-11-28-1918-published-a-dataset-hugging-face-dataset-publishing-facts-fr.md)
 
 ### hf-issue-comment-draft
 
@@ -53,7 +58,7 @@ Turns FACT/UNKNOWN checklist rows into a ready-to-post open-design #9552 comment
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hf-issue-comment-draft
 - Shipped: 2026-11-28
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-11-28-1548-reject-non-uppercase-fact-unknown-labels-in-hf-issue-comment.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-11-28-1515-fixed-hf-issue-comment-draft-data-emptied-unknown-cells-word.md) [3](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-11-28-1443-built-hf-issue-comment-draft-turns-the-fact-unknown-checklis.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-11-28-1443-built-hf-issue-comment-draft-turns-the-fact-unknown-checklis.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-11-28-1515-fixed-hf-issue-comment-draft-data-emptied-unknown-cells-word.md) [3](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-11-28-1548-reject-non-uppercase-fact-unknown-labels-in-hf-issue-comment.md)
 
 ## In progress
 
