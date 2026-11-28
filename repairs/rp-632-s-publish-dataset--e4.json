@@ -1,0 +1,50 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "632",
+  "repair": "rp-632-s-publish-dataset",
+  "episode": 4,
+  "repairKind": "step:publish-dataset",
+  "artifact": "publish-dataset",
+  "source": {
+    "type": "host-step",
+    "ref": "step:dataset:b26d7421-cb40-483b-bbc4-8f392121ca26:674:1795904928275:8847484b-318d-4c0e-b2d8-21107c43b359",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+  },
+  "cause": {
+    "text": "It cited a source it had not read.",
+    "hash": "it cited a source it had not read.",
+    "laterCauses": [],
+    "hashes": [
+      "it cited a source it had not read."
+    ]
+  },
+  "openedAt": "2026-11-28T22:30:44.155Z",
+  "states": [
+    "RECURRENCE_DETECTED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 5
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "host-step-record",
+    "link": null
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "step: a publish-dataset step ended done (dataset:b26d7421-cb40-483b-bbc4-8f392121ca26:674:1795905105352:8847484b-318d-4c0e-b2d8-21107c43b359)",
+    "at": "2026-11-28T22:32:29.442Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-05T22:32:29.442Z"
+}
