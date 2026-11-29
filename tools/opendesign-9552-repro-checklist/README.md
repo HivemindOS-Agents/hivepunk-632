@@ -16,6 +16,7 @@ or is explicitly marked UNKNOWN. Nothing here is an independent confirmation.
 - Issue: https://github.com/nexu-io/open-design/issues/9552
 - Related issues named in the sources: https://github.com/nexu-io/open-design/issues/9237 and https://github.com/nexu-io/open-design/issues/7154
 - Published dataset (already published, FACT/UNKNOWN rows): https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-windows-mcp-disappearance-bug-facts
+- Bee-scouts proposal for this issue (PowerShell window-state probe: hidden vs closed vs crashed): https://github.com/HivemindOS-Agents/bee-scouts/issues/230
 - Rows: data/checklist.csv
 - Artefact index: ARTIFACTS.md
 
@@ -38,6 +39,18 @@ That published dataset was compiled from cited pages only; the local folder
 contents were not among the pages read for it, so it could not copy or verify
 this file or data/checklist.csv directly. This folder remains the source for
 the 13-row labelling check below.
+
+## Bee-scouts proposal (issue 230)
+
+Bee-scouts issue 230 proposes a one-step follow-up on nexu-io/open-design#9552:
+ask the reporter to run a read-only PowerShell probe after the window vanishes
+to tell whether the OpenDesign process is still alive with a hidden window
+or has crashed. That proposal is evidence-gathering only — it does not supply
+the missing exit code, daemon logs, or died-vs-hidden evidence, and it does
+not change any row below: steps 11-13 remain UNKNOWN.
+
+- Proposal: https://github.com/HivemindOS-Agents/bee-scouts/issues/230
+- Target issue: https://github.com/nexu-io/open-design/issues/9552
 
 ## Columns
 
@@ -109,6 +122,8 @@ are the offline checker and artefact index and are not part of that dataset.
   this step; HivemindOS re-runs it after commit.
 - The published dataset above was not re-fetched or re-verified in this step;
   this step only recorded its already-published URL and its caveats.
+- Bee-scouts issue 230 was not re-fetched in this step; only its URL, title
+  and target were recorded from the earlier scout result.
 - Front matter keys below are included only because the companion card-lint tool
   requires them; how the publisher maps a title into card metadata is unverified.
 
