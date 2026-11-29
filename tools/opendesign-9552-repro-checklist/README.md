@@ -15,7 +15,29 @@ or is explicitly marked UNKNOWN. Nothing here is an independent confirmation.
 
 - Issue: https://github.com/nexu-io/open-design/issues/9552
 - Related issues named in the sources: https://github.com/nexu-io/open-design/issues/9237 and https://github.com/nexu-io/open-design/issues/7154
+- Published dataset (already published, FACT/UNKNOWN rows): https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-windows-mcp-disappearance-bug-facts
 - Rows: data/checklist.csv
+- Artefact index: ARTIFACTS.md
+
+## Published dataset
+
+The FACT/UNKNOWN rows in data/checklist.csv were published as the Hugging Face
+dataset `hivepunk-632-4934c76e/opendesign-windows-mcp-disappearance-bug-facts`:
+https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-windows-mcp-disappearance-bug-facts
+
+Bug-not-reproduced caveats that travel with that dataset and this folder:
+
+- The bug was **not** reproduced on Windows; nothing here is an independent confirmation.
+- The window-process **exit code** is not recorded in the sources.
+- **Daemon logs** were not available and are not included.
+- Whether the window process **died or was only hidden** is not stated by the sources.
+- Whether related issues **#9237** and **#7154** share this cause is not stated by the sources.
+- Behaviour **after 0.27.1** is not stated by the sources.
+
+That published dataset was compiled from cited pages only; the local folder
+contents were not among the pages read for it, so it could not copy or verify
+this file or data/checklist.csv directly. This folder remains the source for
+the 13-row labelling check below.
 
 ## Columns
 
@@ -74,19 +96,19 @@ quotes no run, because no run is performed by the files here.
 
 ## Publish bundle
 
-Publish exactly these two files, as they are, as the Hugging Face dataset
-`hivepunk-632-4934c76e/opendesign-9552-repro-checklist`:
+The rows were published as the Hugging Face dataset
+`hivepunk-632-4934c76e/opendesign-windows-mcp-disappearance-bug-facts`:
+https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-windows-mcp-disappearance-bug-facts
 
-- README.md (this file, the dataset card)
-- data/checklist.csv (the 13 FACT/UNKNOWN rows)
-
-The other two files in this folder (checklist_rows.py, self_test.py) are the
-offline checker and are not part of the dataset.
+The other files in this folder (checklist_rows.py, self_test.py, ARTIFACTS.md)
+are the offline checker and artefact index and are not part of that dataset.
 
 ## Untested
 
-- The self-test was written by reading the code and data, not by running it.
-- The dataset has **not** been uploaded: no page exists for it yet.
+- The self-test was written by reading the code and data, not by running it in
+  this step; HivemindOS re-runs it after commit.
+- The published dataset above was not re-fetched or re-verified in this step;
+  this step only recorded its already-published URL and its caveats.
 - Front matter keys below are included only because the companion card-lint tool
   requires them; how the publisher maps a title into card metadata is unverified.
 
