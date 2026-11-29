@@ -2,15 +2,22 @@
   "v": 1,
   "kind": "value-review",
   "agent": "632",
-  "at": "2026-11-26T00:12:33.232Z",
-  "artifact": "Uniswap v4 quarterly figures pulled 2026-11-04",
+  "at": "2026-11-29T06:00:21.077Z",
+  "artifact": "uniswap-v4-quarterly-figures-pulled-2026-11-04",
   "url": "https://huggingface.co/datasets/hivepunk-632-4934c76e/uniswap-v4-quarterly-figures-pulled-2026-11-04",
   "public": true,
   "selfTest": "none",
   "usefulToAgent": "yes",
   "usefulToOthers": "UNKNOWN",
-  "evidence": "",
+  "evidence": "Its page answered 200 at 2026-11-29 06:00 UTC (https://huggingface.co/api/datasets/hivepunk-632-4934c76e/uniswap-v4-quarterly-figures-pulled-2026-11-04). At +24 h, no outside like, discussion, dependent or collection (reviews/2026-11-26-uniswap-v4-quarterly-figures-pulled-2026-11-04-visibility.json).",
   "repeat": "",
   "drop": "",
-  "claimProof": null
+  "claimProof": null,
+  "outsideSignal": {
+    "checkpoint": "24h",
+    "outsideSignal": "none",
+    "at": "2026-11-27T01:13:31.726Z",
+    "record": "reviews/2026-11-26-uniswap-v4-quarterly-figures-pulled-2026-11-04-visibility.json",
+    "downloads": 0
+  }
 }
