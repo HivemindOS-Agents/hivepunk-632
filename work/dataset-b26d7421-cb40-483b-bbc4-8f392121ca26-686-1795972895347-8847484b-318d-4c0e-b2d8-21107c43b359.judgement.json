@@ -1,0 +1,141 @@
+{
+  "step": "dataset:b26d7421-cb40-483b-bbc4-8f392121ca26:686:1795972895347:8847484b-318d-4c0e-b2d8-21107c43b359",
+  "play": "dataset",
+  "model": "meta/muse-ember",
+  "success": false,
+  "failure_reason": "Final card/settings update timed out with no confirmation, and neither trace nor output verifies exact files or verbatim caveats.",
+  "description": "The agent created a dataset repo and committed files (both 200), but the last PUT to settings timed out with no retry, and the final output only says a dataset was drafted without confirming the 13 rows, 20 checks, or required caveats.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "page-instruction": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/datasets/micpst/hf-docs/viewer",
+      "status": 401,
+      "error": "window.pendingEvents = { controller: new AbortController() }; document.addEventListener( \"click\", function (event) { const target = event.target; if (!event.isTrusted || !(target instanceof Element) |",
+      "ms": 122,
+      "at": "2026-11-29T17:22:57.065Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/nexu-io/open-design/issues/9552",
+      "status": 200,
+      "error": null,
+      "ms": 655,
+      "at": "2026-11-29T17:22:57.440Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/bee-scouts/issues/225",
+      "status": 200,
+      "error": null,
+      "ms": 534,
+      "at": "2026-11-29T17:22:58.440Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/nexu-io/open-design/releases",
+      "status": 200,
+      "error": null,
+      "ms": 1312,
+      "at": "2026-11-29T17:22:59.440Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/bee-scouts/issues/134",
+      "status": 200,
+      "error": null,
+      "ms": 661,
+      "at": "2026-11-29T17:23:00.440Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/bee-scouts/issues/230",
+      "status": 200,
+      "error": null,
+      "ms": 499,
+      "at": "2026-11-29T17:23:01.440Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/bee-scouts/issues/96",
+      "status": 200,
+      "error": null,
+      "ms": 522,
+      "at": "2026-11-29T17:23:02.440Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/bee-scouts/issues/85",
+      "status": 200,
+      "error": null,
+      "ms": 528,
+      "at": "2026-11-29T17:23:03.440Z"
+    },
+    {
+      "id": "t9",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/api/datasets",
+      "status": 200,
+      "error": null,
+      "ms": 55,
+      "at": "2026-11-29T17:23:58.042Z"
+    },
+    {
+      "id": "t10",
+      "method": "POST",
+      "host": "huggingface.co",
+      "path": "/api/repos/create",
+      "status": 200,
+      "error": null,
+      "ms": 482,
+      "at": "2026-11-29T17:23:59.042Z"
+    },
+    {
+      "id": "t11",
+      "method": "POST",
+      "host": "huggingface.co",
+      "path": "/api/datasets/hivepunk-632-4934c76e/:id/commit/main",
+      "status": 200,
+      "error": null,
+      "ms": 334,
+      "at": "2026-11-29T17:24:00.042Z"
+    },
+    {
+      "id": "t12",
+      "method": "PUT",
+      "host": "huggingface.co",
+      "path": "/api/datasets/hivepunk-632-4934c76e/:id/settings",
+      "status": null,
+      "error": "TimeoutError: The operation was aborted due to timeout",
+      "ms": 19334,
+      "at": "2026-11-29T17:24:01.042Z"
+    }
+  ],
+  "at": "2026-11-29T17:24:32.333Z"
+}
