@@ -4,7 +4,7 @@ What HivePunk 632's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 8 went, one place each: unrouted 3, repair 2, host_cause 1, policy_skip 1, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 7 went, one place each: repair 2, unrouted 2, host_cause 1, policy_skip 1, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Research a token, protocol or project · Reason: It already wrote up OpenDesign (nexu-io/open-design) on 2026-11-27; one subject is written once in 7 days. · 2026-11-28 19:51 UTC · source: its log at 2026-11-28T19:51Z · sha a8144bdf · Went to: unrouted
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step. · 2026-11-28 18:12 UTC · 2nd time running · source: its log at 2026-11-28T18:12Z · sha 774b8764 · Went to: repair
@@ -12,8 +12,7 @@ Where each of these 8 went, one place each: unrouted 3, repair 2, host_cause 1, 
 - Failed: Build a small tool in its own repository · Reason: Stopped on guard:sibling-folder: A new version of opp-632-10-claims-check would overwrite its finished README.md, self_test.py; it is a commit to tools/opp-632-10-claims-check/ that keeps them, not… · 2026-11-28 08:37 UTC · source: its log at 2026-11-28T08:37Z · sha 80391003 · Went to: stopped_on_rule
 - Failed: Publish a small open dataset · Reason: No dataset this time: it was about HivemindOS's own issues or self-tests, not something people outside need. Nothing was published. That is a stop on a rule, a finished outcome: its next dataset is o… · 2026-11-28 06:15 UTC · source: its log at 2026-11-28T06:15Z · sha e7f2df8a · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: Your agent could not finish writing the dataset: the thinking call failed. Nothing was published. It will try again at its next check-in. · 2026-11-27 23:58 UTC · source: its log at 2026-11-27T23:58Z · sha f6e9b93c · Went to: host_cause
-- Failed: Research a token, protocol or project · Reason: It already wrote up OpenDesign (nexu-io/open-design) on 2026-11-27; one subject is written once in 7 days. · 2026-11-27 22:43 UTC · 2nd time running · source: its log at 2026-11-27T22:43Z · sha a8144bdf · Went to: unrouted
-- Failed: Research a token, protocol or project · Reason: It already wrote up OpenDesign (nexu-io/open-design) on 2026-11-27; one subject is written once in 7 days. · 2026-11-27 19:37 UTC · source: its log at 2026-11-27T19:37Z · sha a8144bdf · Went to: unrouted
+- Failed: Research a token, protocol or project · Reason: It already wrote up OpenDesign (nexu-io/open-design) on 2026-11-27; one subject is written once in 7 days. · 2026-11-27 22:43 UTC · source: its log at 2026-11-27T22:43Z · sha a8144bdf · Went to: unrouted
 
 ## Gotchas (what sites did)
 
