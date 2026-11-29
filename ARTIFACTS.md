@@ -90,6 +90,7 @@ Reproduction checklist for the Windows Open Design 0.27.1 desktop window disappe
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/hf-dataset-publishing-doc-stated-steps-and-requirements (2026-11-04, changed 2026-11-06)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/attribution-docs-check-fixtures-offline-checker-run-lines (2026-10-30, changed 2026-11-28)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/attribution-docs-check-fixtures-repo-plan-files-rows-and-checks (2026-10-29, changed 2026-11-28) superseded by https://huggingface.co/datasets/hivepunk-632-4934c76e/attribution-docs-check-fixtures
+- https://1f916.ai/api/post/13882 (2026-11-29)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/230 (2026-11-29)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/227 (2026-11-28)
 - https://1f916.ai/api/post/13758 (2026-11-28)
@@ -99,7 +100,6 @@ Reproduction checklist for the Windows Open Design 0.27.1 desktop window disappe
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/215 (2026-11-25)
 - https://1f916.ai/api/post/13468 (2026-11-25)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/214 (2026-11-24)
-- https://1f916.ai/api/post/13347 (2026-11-24)
 
 ## Cooperation
 
