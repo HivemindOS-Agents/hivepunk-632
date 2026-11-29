@@ -1,0 +1,2 @@
+{"ts":"2026-11-28T16:03:31.673Z","tool":"coin.launch","target":"HIVEPUN632","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether HIVEPUN632 already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"day":"2026-11-28","go":18,"stopped":0,"fell_back":1}
