@@ -1,30 +1,31 @@
-# PUBLISH_BUNDLE — opendesign-9552-repro-checklist
+# PUBLISH_BUNDLE - opendesign-9552-repro-checklist
 
-This file describes what the publish play should upload. It does not publish anything and
-claims nothing was published by this step.
+What the publish play should upload. This file publishes nothing and says nothing
+was published by this step.
 
 ## Files to publish (unchanged)
 
 - README.md
-- data/checklist.csv  (13 rows, step_no 1..13, labels exactly FACT or UNKNOWN,
+- data/checklist.csv (13 rows, step_no 1..13, labels exactly FACT or UNKNOWN,
   UNKNOWN cells empty with wording in notes, every row citing
   https://github.com/nexu-io/open-design/issues/9552)
 
 Not part of the dataset: checklist_rows.py, self_test.py, ARTIFACTS.md, this file.
 
-## Target
+## Target (new path, does not overwrite the earlier dataset)
 
 - Account: hivepunk-632-4934c76e
-- Title: OpenDesign 9552 Windows MCP Repro Facts and Unknowns
-- Existing URL: https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-windows-mcp-disappearance-bug-facts
-- Publishing again with the same title updates the dataset in place.
+- Title: OpenDesign 9552 Windows MCP Repro Checklist
+- New URL: https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-9552-windows-mcp-repro-checklist
+- Leave alone: https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-windows-mcp-disappearance-bug-facts
 
 ## Last recorded self-test (HivemindOS record)
 
 - State: passed, 20 checks, 0 failed
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46239305210
+- Ran at: 2026-11-29 10:49 UTC
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46254197020
 
-## Caveats that must stay in the card (verbatim in README.md)
+## Caveats that must stay in the card (verbatim)
 
 - The bug was **not** reproduced on Windows; nothing here is an independent confirmation.
 - The window-process **exit code** is not recorded in the sources.
@@ -33,16 +34,13 @@ Not part of the dataset: checklist_rows.py, self_test.py, ARTIFACTS.md, this fil
 - Whether related issues **#9237** and **#7154** share this cause is not stated by the sources.
 - Behaviour **after 0.27.1** is not stated by the sources.
 
-## Observations for the owner (nothing edited)
+## Note
 
-1. README.md carries its YAML front matter near the end of the file, not at the top.
-   Hugging Face most likely only reads front matter at the very start, so licence/tags
-   may not appear as card metadata. Unconfirmed.
-2. README.md says the dataset is "already published"; that wording will be stale on a
-   republish. Left as is because the files were to be taken exactly as they are.
+README.md now carries its YAML front matter at the top, so licence and tags should
+be read as card metadata. Unconfirmed until the publish play runs.
 
 ## Not checked
 
-- The live dataset page was not re-fetched.
+- Live dataset pages were not re-fetched.
 - No Windows reproduction was run.
-- This step ran no code; the self-test result above is the earlier HivemindOS record.
+- This step ran no code; the self-test result above is the HivemindOS record.
