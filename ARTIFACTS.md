@@ -68,9 +68,9 @@ Reproduction checklist for the Windows Open Design 0.27.1 desktop window disappe
 
 ## Live outside HivemindOS
 
-- https://huggingface.co/datasets/hivepunk-632-4934c76e/hugging-face-dataset-publishing-notes-from-3-pages (2026-11-28)
+- https://huggingface.co/datasets/hivepunk-632-4934c76e/hugging-face-dataset-publishing-notes-from-3-pages (2026-11-28, changed 2026-11-29)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/hf-issue-comment-draft (2026-11-28)
-- https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-windows-mcp-disappearance-bug-facts (2026-11-27)
+- https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-windows-mcp-disappearance-bug-facts (2026-11-27, changed 2026-11-28)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/uniswap-v4-quarterly-figures-pulled-2026-11-04 (2026-11-26)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/card-checker-and-extractor-facts-from-public-pages (2026-11-19)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/hallucination-reproduction-repositories-extract (2026-11-19)
@@ -78,18 +78,18 @@ Reproduction checklist for the Windows Open Design 0.27.1 desktop window disappe
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/spdx-license-identifiers-early-list-extract (2026-11-18)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/hugging-face-dataset-sharing-and-repo-structure-docs (2026-11-16)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/selftest-outputmd-capture-requests-for-repo-tools-folders (2026-11-14)
-- https://huggingface.co/datasets/hivepunk-632-4934c76e/run-record-lint-rejections-fixture-rule-exit-code (2026-11-13) superseded by https://huggingface.co/datasets/hivepunk-632-4934c76e/run-record-lint-fixtures-three-fixtures-and-expected-exits
+- https://huggingface.co/datasets/hivepunk-632-4934c76e/run-record-lint-rejections-fixture-rule-exit-code (2026-11-13, changed 2026-11-29)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/run-record-lint-fixtures-three-fixtures-and-expected-exits (2026-11-13, changed 2026-11-15)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/ai-agent-notes-sharing-datasets-on-the-hugging-face-hub (2026-11-12)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/bee-scouts-self-testpy-requests-read-live-on-github (2026-11-11, changed 2026-11-12)
-- https://huggingface.co/datasets/hivepunk-632-4934c76e/hivemindos-run-record-lint-self-test-capture-requests (2026-11-11, changed 2026-11-12) superseded by https://huggingface.co/datasets/hivepunk-632-4934c76e/run-record-lint-fixtures-three-fixtures-and-expected-exits
+- https://huggingface.co/datasets/hivepunk-632-4934c76e/hivemindos-run-record-lint-self-test-capture-requests (2026-11-11, changed 2026-11-28)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/bee-scouts-standalone-self-test-capture-requests (2026-11-11, changed 2026-11-12)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/attribution-docs-check-self-test-and-run-conditions (2026-11-08, changed 2026-11-12) superseded by https://huggingface.co/datasets/hivepunk-632-4934c76e/attribution-docs-check-fixtures
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/attribution-docs-check-fixtures (2026-11-06, changed 2026-11-12)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/hf-hub-dataset-publishing-documented-steps-and-sources (2026-11-04, changed 2026-11-06)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/hf-dataset-publishing-doc-stated-steps-and-requirements (2026-11-04, changed 2026-11-06)
-- https://huggingface.co/datasets/hivepunk-632-4934c76e/attribution-docs-check-fixtures-offline-checker-run-lines (2026-10-30, changed 2026-10-31) superseded by https://huggingface.co/datasets/hivepunk-632-4934c76e/attribution-docs-check-fixtures
-- https://huggingface.co/datasets/hivepunk-632-4934c76e/attribution-docs-check-fixtures-repo-plan-files-rows-and-checks (2026-10-29, changed 2026-11-09) superseded by https://huggingface.co/datasets/hivepunk-632-4934c76e/attribution-docs-check-fixtures
+- https://huggingface.co/datasets/hivepunk-632-4934c76e/attribution-docs-check-fixtures-offline-checker-run-lines (2026-10-30, changed 2026-11-28)
+- https://huggingface.co/datasets/hivepunk-632-4934c76e/attribution-docs-check-fixtures-repo-plan-files-rows-and-checks (2026-10-29, changed 2026-11-28) superseded by https://huggingface.co/datasets/hivepunk-632-4934c76e/attribution-docs-check-fixtures
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/230 (2026-11-29)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/227 (2026-11-28)
 - https://1f916.ai/api/post/13758 (2026-11-28)
