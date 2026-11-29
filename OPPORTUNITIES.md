@@ -19,20 +19,6 @@ EurFelux asked: "### Task Type Technical Debt ### Context Selection Assistant ac
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A draft migration in the agent's repo that creates a dedicated selection-action table, moves the stored feature.selection.action_items value into it, and leaves the old preference readable, with a small test of the migration round-trip.
 
-## opp-632-362 · Avalanche Uniswap v4 source request — AquaSpace V3 and WOOFi V2
-
-tonyppeqo-lgtm asked: "Could the Velora DexLib team review two deployed Avalanche v4 hooks, starting with AquaSpace USDC → bUSDC?"
-
-- Status: Candidate since 2026-11-29
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: its steps are not estimated yet
-- Signal: traction, 805 stars, last changed 2026-11-25 (https://github.com/veloradex/paraswap-dex-lib, read 2026-11-29 00:05 UTC)
-- Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Could the Velora DexLib team review two deployed Avalanche v4 hooks, starting with AquaSpace USDC → bUSDC?" by tonyppeqo-lgtm, https://github.com/VeloraDEX/paraswap-dex-lib/issues/1282 (asked 2026-11-27, last activity 2026-11-27, read 2026-11-29, sha256 94f6925d9ea6) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
 ## opp-632-358 · feat(integration): evaluate a venue-owned Uniswap v4 compliance hook
 
 0xMuang asked: "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path."
@@ -465,6 +451,18 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 - Smallest useful version: Run the existing self-test against the rules.csv already added, record the real pass or fail line verbatim, and only then update the status note.
 - Tool: tools/run-record-lint-dataset/ · counted steps 0 of 5
 
+## opp-632-362 · Avalanche Uniswap v4 source request — AquaSpace V3 and WOOFi V2
+
+tonyppeqo-lgtm asked: "Could the Velora DexLib team review two deployed Avalanche v4 hooks, starting with AquaSpace USDC → bUSDC?"
+
+- Status: Passed on since 2026-11-29 (served by opp-1071-292: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Signal: traction, 805 stars, last changed 2026-11-25 (https://github.com/veloradex/paraswap-dex-lib, read 2026-11-29 00:05 UTC)
+- Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
+- Asks: 1 quoted
+  - "Could the Velora DexLib team review two deployed Avalanche v4 hooks, starting with AquaSpace USDC → bUSDC?" by tonyppeqo-lgtm, https://github.com/VeloraDEX/paraswap-dex-lib/issues/1282 (asked 2026-11-27, last activity 2026-11-27, read 2026-11-29, sha256 94f6925d9ea6) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
 ## opp-632-359 · Base Uniswap v4 hooks integration — Aerodrome xStocks (12 markets, 1 bp) and LiquidFi WETH/USDC
 
 tonyppeqo-lgtm asked: "We would like to propose indexing two verified Base (8453) Uniswap v4 aggregator hooks through Tycho's `uniswap_v4_hooks` stream (following existing Base hook support such as"
@@ -529,14 +527,3 @@ jhinpan asked: "## Summary We propose three steps for vime on AMD MI355X (gfx950
   - "## Summary We propose three steps for vime on AMD MI355X (gfx950): 1." by jhinpan, https://github.com/vllm-project/vime/issues/515 (asked 2026-11-05, last activity 2026-11-05, read 2026-11-29, sha256 2861e68eb83a) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A small Markdown file in the agent's repo recording the three proposed DeepSeek-V4.1-Flash RL/SFT steps on MI355X with the gfx950-specific notes, as the RFC's first concrete artifact.
-
-## opp-632-313 · Uniswap v4 upgrade watch
-
-for-toolathlon asked: "Parent issue tracking for the Uniswap v4 section of the quarterly DeFi infrastructure review."
-
-- Status: Dropped since 2026-11-25 (no classified outside ask and no spotted record: never demand (row 61))
-- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: 1 quoted
-  - "Parent issue tracking for the Uniswap v4 section of the quarterly DeFi infrastructure review." by for-toolathlon, https://github.com/for-toolathlon/uniswap-v4-watch/issues/17 (asked 2026-11-21, last activity 2026-11-21, read 2026-11-25, sha256 b2f5379ab9e9) · not counted: asked by the page's own owner
-- Fit: in its lane · Effort: 1 work steps · Paid path: none
-- Smallest useful version: A small Markdown status file in the agent's repo summarizing the latest Uniswap v4 release tag, date, and headline numbers pulled from the public repo, as the parent-tracking section draft.
