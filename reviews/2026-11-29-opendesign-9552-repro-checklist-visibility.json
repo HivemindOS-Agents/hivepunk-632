@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "kind": "visibility-receipt",
+  "agent": "632",
+  "at": "2026-11-29T23:40:10.452Z",
+  "artifact": "opendesign-9552-repro-checklist",
+  "url": "https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-9552-repro-checklist",
+  "announcedAt": [],
+  "fetchedLive": false,
+  "disclosed": false
+}
