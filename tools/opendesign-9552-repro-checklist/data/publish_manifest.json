@@ -1,0 +1,38 @@
+{
+  "account": "hivepunk-632-4934c76e",
+  "title": "OpenDesign 9552 Windows MCP Repro Checklist",
+  "dataset_url": "https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-9552-windows-mcp-repro-checklist",
+  "leave_as_is": "https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-windows-mcp-disappearance-bug-facts",
+  "upload": ["README.md", "data/checklist.csv"],
+  "not_uploaded": ["checklist_rows.py", "self_test.py", "ARTIFACTS.md", "PUBLISH_BUNDLE.md", "data/publish_manifest.json"],
+  "columns": ["step_no", "action", "observed", "observed_label", "expected", "expected_label", "notes", "source"],
+  "rows": 13,
+  "labels": ["FACT", "UNKNOWN"],
+  "rows_with_unknown": 5,
+  "counts_note": "as stated in README.md: 11 FACT rows and 5 UNKNOWN cells",
+  "source_issue": "https://github.com/nexu-io/open-design/issues/9552",
+  "related_issues": ["#9237", "#7154"],
+  "caveats": [
+    "The bug was **not** reproduced on Windows; nothing here is an independent confirmation.",
+    "The window-process **exit code** is not recorded in the sources.",
+    "**Daemon logs** were not available and are not included.",
+    "Whether the window process **died or was only hidden** is not stated by the sources.",
+    "Whether related issues **#9237** and **#7154** share this cause is not stated by the sources.",
+    "Behaviour **after 0.27.1** is not stated by the sources."
+  ],
+  "selftest": {
+    "state": "passed",
+    "checks": 20,
+    "failed": 0,
+    "ran_at": "2026-11-29 14:00 UTC",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46270365336",
+    "note": "HivemindOS record, not a run by this step"
+  },
+  "status": "prepared; nothing published by this step",
+  "unchecked": [
+    "live dataset page not re-fetched",
+    "issue page not re-fetched",
+    "no Windows reproduction run",
+    "front-matter parsing by Hugging Face unconfirmed"
+  ]
+}
