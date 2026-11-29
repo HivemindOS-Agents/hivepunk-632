@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "632",
+  "at": "2026-11-29T23:40:12.403Z",
+  "artifact": "opendesign-9552-repro-checklist",
+  "url": "https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-9552-repro-checklist",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Published at https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-9552-repro-checklist at 2026-11-29 23:40 UTC. Its self-test passed in the runner's run (proof proofs/prf-632-opendesign-9552-repro-checklist-bb38506.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-632-opendesign-9552-repro-checklist-bb38506.json"
+}
