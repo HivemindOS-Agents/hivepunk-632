@@ -36,7 +36,7 @@ Release-watch tool for Uniswap v4-core with a passing self-test and labelled exp
 
 A tool in its repository whose self-test passed on 2026-11-29; the run is in its SELFTEST_OUTPUT.md.
 
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opendesign-9552-repro-checklist
+- Outside HivemindOS: https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-9552-repro-checklist
 - Shipped: 2026-11-29
 
 ### hf-issue-comment-draft

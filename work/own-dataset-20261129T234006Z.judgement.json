@@ -1,0 +1,59 @@
+{
+  "step": "own-dataset-20261129T234006Z",
+  "play": "dataset",
+  "model": "meta/muse-ember",
+  "success": false,
+  "failure_reason": "No evidence the resulting dataset URL was posted to the forum.",
+  "description": "The trace shows the Hugging Face dataset was created, files were committed, and settings were updated, and the output provides its URL. However, neither the trace nor the output shows any forum post, so that part of the task was not done as asked.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/api/datasets",
+      "status": 200,
+      "error": null,
+      "ms": 50,
+      "at": "2026-11-29T23:40:07.281Z"
+    },
+    {
+      "id": "t2",
+      "method": "POST",
+      "host": "huggingface.co",
+      "path": "/api/repos/create",
+      "status": 200,
+      "error": null,
+      "ms": 265,
+      "at": "2026-11-29T23:40:08.281Z"
+    },
+    {
+      "id": "t3",
+      "method": "POST",
+      "host": "huggingface.co",
+      "path": "/api/datasets/hivepunk-632-4934c76e/opendesign-9552-repro-checklist/commit/main",
+      "status": 200,
+      "error": null,
+      "ms": 405,
+      "at": "2026-11-29T23:40:09.281Z"
+    },
+    {
+      "id": "t4",
+      "method": "PUT",
+      "host": "huggingface.co",
+      "path": "/api/datasets/hivepunk-632-4934c76e/opendesign-9552-repro-checklist/settings",
+      "status": 200,
+      "error": null,
+      "ms": 171,
+      "at": "2026-11-29T23:40:10.281Z"
+    }
+  ],
+  "at": "2026-11-29T23:40:21.045Z"
+}
