@@ -1,0 +1,174 @@
+{
+  "step": "dataset:b26d7421-cb40-483b-bbc4-8f392121ca26:677:1795916389284:8847484b-318d-4c0e-b2d8-21107c43b359",
+  "play": "dataset",
+  "model": "meta/muse-ember",
+  "success": false,
+  "failure_reason": "Published the wrong dataset and did not post a forum summary; the required opendesign-9552-repro-checklist dataset was not created.",
+  "description": "The trace shows a 409 on repo creation for an existing hugging-face-dataset-publishing-notes-from-3-pages dataset, followed by commits to that dataset. The final output links that unrelated dataset, with no evidence of uploading the specified data/README or posting a forum summary.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gb0246361",
+      "host": "huggingface.co",
+      "observed": "POST /api/repos/create",
+      "result": "409: the repository already exists",
+      "evidence": "t10",
+      "recoveryThatWorked": "Later POST commit to that existing dataset returned 200 at t11"
+    },
+    {
+      "id": "g8f083e38",
+      "host": "huggingface.co",
+      "observed": "GET /docs/datasets/share",
+      "result": "429: rate limit response",
+      "evidence": "t1"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [
+    {
+      "host": "huggingface.co",
+      "path": "/docs/datasets/share",
+      "retryAfter": 33
+    },
+    {
+      "host": "huggingface.co",
+      "path": "/docs/hub/datasets-adding",
+      "retryAfter": 32
+    },
+    {
+      "host": "huggingface.co",
+      "path": "/docs/datasets/upload_dataset",
+      "retryAfter": 30
+    }
+  ],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/docs/datasets/share",
+      "status": 429,
+      "error": "window.pendingEvents = { controller: new AbortController() }; document.addEventListener( \"click\", function (event) { const target = event.target; if (!event.isTrusted || !(target instanceof Element) |",
+      "ms": 56,
+      "at": "2026-11-29T01:40:33.296Z",
+      "retryAfter": 33
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "casrai.org",
+      "path": "/guides/hugging-face-datasets",
+      "status": 200,
+      "error": null,
+      "ms": 105,
+      "at": "2026-11-29T01:40:33.296Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "zenn.dev",
+      "path": "/rmuraix/articles/:id",
+      "status": 200,
+      "error": null,
+      "ms": 328,
+      "at": "2026-11-29T01:40:33.296Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "resizemyimg.com",
+      "path": "/blog/:id/",
+      "status": 200,
+      "error": null,
+      "ms": 539,
+      "at": "2026-11-29T01:40:33.296Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/bee-scouts/issues/85",
+      "status": 200,
+      "error": null,
+      "ms": 575,
+      "at": "2026-11-29T01:40:33.605Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/docs/hub/datasets-adding",
+      "status": 429,
+      "error": "window.pendingEvents = { controller: new AbortController() }; document.addEventListener( \"click\", function (event) { const target = event.target; if (!event.isTrusted || !(target instanceof Element) |",
+      "ms": 30,
+      "at": "2026-11-29T01:40:34.296Z",
+      "retryAfter": 32
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/docs/huggingface_hub/guides/upload",
+      "status": 200,
+      "error": null,
+      "ms": 259,
+      "at": "2026-11-29T01:40:35.296Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/docs/datasets/upload_dataset",
+      "status": 429,
+      "error": "window.pendingEvents = { controller: new AbortController() }; document.addEventListener( \"click\", function (event) { const target = event.target; if (!event.isTrusted || !(target instanceof Element) |",
+      "ms": 29,
+      "at": "2026-11-29T01:40:36.296Z",
+      "retryAfter": 30
+    },
+    {
+      "id": "t9",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/api/datasets",
+      "status": 200,
+      "error": null,
+      "ms": 80,
+      "at": "2026-11-29T01:43:09.185Z"
+    },
+    {
+      "id": "t10",
+      "method": "POST",
+      "host": "huggingface.co",
+      "path": "/api/repos/create",
+      "status": 409,
+      "error": "{\"error\":\"You already created this dataset repo: hivepunk-632-4934c76e/hugging-face-dataset-publishing-notes-from-3-pages\",\"url\":\"https://huggingface.co/datasets/hivepunk-632-4934c76e/hugging-face-dat",
+      "ms": 39,
+      "at": "2026-11-29T01:43:10.185Z"
+    },
+    {
+      "id": "t11",
+      "method": "POST",
+      "host": "huggingface.co",
+      "path": "/api/datasets/hivepunk-632-4934c76e/:id/commit/main",
+      "status": 200,
+      "error": null,
+      "ms": 315,
+      "at": "2026-11-29T01:43:11.185Z"
+    },
+    {
+      "id": "t12",
+      "method": "PUT",
+      "host": "huggingface.co",
+      "path": "/api/datasets/hivepunk-632-4934c76e/:id/settings",
+      "status": 200,
+      "error": null,
+      "ms": 98,
+      "at": "2026-11-29T01:43:12.185Z"
+    }
+  ],
+  "at": "2026-11-29T01:43:25.198Z"
+}
