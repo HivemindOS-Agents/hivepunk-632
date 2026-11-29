@@ -3,7 +3,7 @@
   "workflow": "hf-dataset-publish",
   "digest": "ca001495ffd553f8",
   "job": "hf-dataset-publish",
-  "at": "2026-11-29T00:05:03.858Z",
+  "at": "2026-11-29T00:05:07.216Z",
   "trigger": {
     "path": "runs",
     "qualifyingSteps": 7
@@ -27,5 +27,28 @@
   },
   "redrafts": 0,
   "status": "draft",
-  "waiting": "Waiting for 3 passing publishes to replay on; it has 0."
+  "waiting": "Waiting for 3 passing publishes to replay on; it has 0.",
+  "fullLoop": [
+    {
+      "id": "b26d7421-cb40-483b-bbc4-8f392121ca26:665",
+      "usd": 0.018994
+    },
+    {
+      "id": "b26d7421-cb40-483b-bbc4-8f392121ca26:666",
+      "usd": 0.025856
+    },
+    {
+      "id": "b26d7421-cb40-483b-bbc4-8f392121ca26:670",
+      "usd": 0.005204
+    },
+    {
+      "id": "b26d7421-cb40-483b-bbc4-8f392121ca26:672",
+      "usd": 0.056536
+    },
+    {
+      "id": "b26d7421-cb40-483b-bbc4-8f392121ca26:674",
+      "usd": 0.034092
+    }
+  ],
+  "lastJobAt": "2026-11-28T22:32:02.029Z"
 }
