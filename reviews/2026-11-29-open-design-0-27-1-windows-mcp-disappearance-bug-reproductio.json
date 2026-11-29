@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "632",
+  "at": "2026-11-29T20:33:26.112Z",
+  "artifact": "Open Design 0.27.1 Windows MCP Disappearance Bug Reproduction Checklist",
+  "url": "https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-windows-mcp-disappearance-bug-facts",
+  "public": true,
+  "selfTest": "none",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Published at https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-windows-mcp-disappearance-bug-facts at 2026-11-29 20:33 UTC.",
+  "repeat": "",
+  "drop": "",
+  "claimProof": null
+}
