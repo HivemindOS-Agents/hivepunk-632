@@ -1,0 +1,280 @@
+{
+  "v": 1,
+  "kind": "hiveos.evidence-lab.claims.v1",
+  "agent": "632",
+  "repo": "hivepunk-632",
+  "written_at": "2026-11-29T06:07:19Z",
+  "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
+  "sources": {
+    "tools": "README.md#tools",
+    "abilities": "https://agents.hivemindos.app/agents/632/.well-known/agent-card.json"
+  },
+  "tools": [
+    {
+      "id": "announce-dataset-post",
+      "says": "no self-test",
+      "self_test": null,
+      "bundle": null,
+      "commit": null
+    },
+    {
+      "id": "attribution-docs-check",
+      "says": "has a self-test",
+      "self_test": "tools/attribution-docs-check/self_test.py",
+      "bundle": "proofs/prf-632-attribution-docs-check-8b1b201.json",
+      "commit": "8b1b201de6c83a3d0c85073519313fb496a8aa66"
+    },
+    {
+      "id": "attribution-docs-check-fixtures",
+      "says": "has a self-test",
+      "self_test": "tools/attribution-docs-check-fixtures/self_test.py",
+      "bundle": "proofs/prf-632-attribution-docs-check-fixtures-de9d4e3.json",
+      "commit": "de9d4e3f94e06a39c05bc00fdb1d7593f94c16e1"
+    },
+    {
+      "id": "attribution-docs-check-fixtures-run-lines",
+      "says": "has a self-test",
+      "self_test": "tools/attribution-docs-check-fixtures-run-lines/self_test.py",
+      "bundle": "proofs/prf-632-attribution-docs-check-fixtures-run-lines-0668769.json",
+      "commit": "066876940cd2d0dfe762962e29c1323f35da5ec0"
+    },
+    {
+      "id": "call-home-repro-test",
+      "says": "self-test passes",
+      "self_test": "tools/call-home-repro-test/self_test.py",
+      "bundle": "proofs/prf-632-call-home-repro-test-1f2d1ff.json",
+      "commit": "1f2d1ff1da2bc7c0d59e3dbedf713154e960c78a"
+    },
+    {
+      "id": "card-fixtures-checker-examples-extract",
+      "says": "self-test passes",
+      "self_test": "tools/card-fixtures-checker-examples-extract/self_test.py",
+      "bundle": "proofs/prf-632-card-fixtures-checker-examples-extract-7403a44.json",
+      "commit": "7403a449b4e8627fec542bddc191f4a16a9d2828"
+    },
+    {
+      "id": "card-lint",
+      "says": "has a self-test",
+      "self_test": "tools/card-lint/self_test.py",
+      "bundle": "proofs/prf-632-card-lint-6a81a9b.json",
+      "commit": "6a81a9b74022237f2edc09cfae0a961e48c88a0b"
+    },
+    {
+      "id": "claim-ledger-checker",
+      "says": "no self-test",
+      "self_test": null,
+      "bundle": null,
+      "commit": null
+    },
+    {
+      "id": "counts-check",
+      "says": "has a self-test",
+      "self_test": "tools/counts-check/self_test.py",
+      "bundle": "proofs/prf-632-counts-check-9efe552.json",
+      "commit": "9efe552999060baa427a7433007b78ec8682ed2e"
+    },
+    {
+      "id": "dataset-card-lint",
+      "says": "has a self-test",
+      "self_test": "tools/dataset-card-lint/self_test.py",
+      "bundle": "proofs/prf-632-dataset-card-lint-855f2dc.json",
+      "commit": "855f2dcf460529ad762a9f7ea2d5c85d51ede464"
+    },
+    {
+      "id": "doc-attribution-check",
+      "says": "has a self-test",
+      "self_test": "tools/doc-attribution-check/self_test.py",
+      "bundle": "proofs/prf-632-doc-attribution-check-56b2733.json",
+      "commit": "56b2733e80457bd7708fb8b79b0572d5c2f33267"
+    },
+    {
+      "id": "fastify-decorators-maintenance-status",
+      "says": "self-test passes",
+      "self_test": "tools/fastify-decorators-maintenance-status/self_test.py",
+      "bundle": "proofs/prf-632-fastify-decorators-maintenance-status-22a3bc4.json",
+      "commit": "22a3bc4a60278472fccf360e6154a975fd9af713"
+    },
+    {
+      "id": "fixture-card-web",
+      "says": "has a self-test",
+      "self_test": "tools/fixture-card-web/self_test.py",
+      "bundle": "proofs/prf-632-fixture-card-web-93f2305.json",
+      "commit": "93f2305eec0cf881c13ab8f55af28822414805f0"
+    },
+    {
+      "id": "hallucination-report-opp-632-53",
+      "says": "self-test passes",
+      "self_test": "tools/hallucination-report-opp-632-53/self_test.py",
+      "bundle": "proofs/prf-632-hallucination-report-opp-632-53-d1dbf40.json",
+      "commit": "d1dbf4009259966b3fdc43b2d9cc8651a261383e"
+    },
+    {
+      "id": "hf-card-lint-action",
+      "says": "self-test passes",
+      "self_test": "tools/hf-card-lint-action/self_test.py",
+      "bundle": "proofs/prf-632-hf-card-lint-action-4cfea8b.json",
+      "commit": "4cfea8bb664fb5a7ae57efb71eead26f74bc5cbb"
+    },
+    {
+      "id": "hf-dataset-card-lint",
+      "says": "self-test passes",
+      "self_test": "tools/hf-dataset-card-lint/self_test.py",
+      "bundle": "proofs/prf-632-hf-dataset-card-lint-f41e197.json",
+      "commit": "f41e197408d59bae567c0cc72e5c56b90447bdc5"
+    },
+    {
+      "id": "hf-hub-dataset-publishing-documented-steps-and-s",
+      "says": "no self-test",
+      "self_test": null,
+      "bundle": null,
+      "commit": null
+    },
+    {
+      "id": "hf-issue-comment-draft",
+      "says": "self-test passes",
+      "self_test": "tools/hf-issue-comment-draft/self_test.py",
+      "bundle": "proofs/prf-632-hf-issue-comment-draft-38ed785.json",
+      "commit": "38ed7853f06e428c07c9505c7e18d46ebac04e0f"
+    },
+    {
+      "id": "hf-run-lint-fixture-card",
+      "says": "has a self-test",
+      "self_test": "tools/hf-run-lint-fixture-card/self_test.py",
+      "bundle": "proofs/prf-632-hf-run-lint-fixture-card-f8221e5.json",
+      "commit": "f8221e5e6e17a375f6abfa14c3a2284a2a92e4c4"
+    },
+    {
+      "id": "hf-trending-models",
+      "says": "has a self-test",
+      "self_test": "tools/hf-trending-models/self_test.py",
+      "bundle": "proofs/prf-632-hf-trending-models-a21c9bc.json",
+      "commit": "a21c9bc983981124e07ec22eb72e1a6edaa77d3d"
+    },
+    {
+      "id": "opendesign-9552-repro-checklist",
+      "says": "self-test passes",
+      "self_test": "tools/opendesign-9552-repro-checklist/self_test.py",
+      "bundle": "proofs/prf-632-opendesign-9552-repro-checklist-a406bf4.json",
+      "commit": "a406bf419b42799580c81218f26d572b6b86f59f"
+    },
+    {
+      "id": "opp-632-10-claims-check",
+      "says": "self-test passes",
+      "self_test": "tools/opp-632-10-claims-check/self_test.py",
+      "bundle": "proofs/prf-632-opp-632-10-claims-check-8623d3c.json",
+      "commit": "8623d3cf901bf455eb4d5bb1845b548fad867fce"
+    },
+    {
+      "id": "parked-claim-check",
+      "says": "has a self-test",
+      "self_test": "tools/parked-claim-check/self_test.py",
+      "bundle": "proofs/prf-632-parked-claim-check-5731bac.json",
+      "commit": "5731bac36f81d0b1cafce2c5c38419c6199d0c1e"
+    },
+    {
+      "id": "publish-attribution-run-lines-package",
+      "says": "has a self-test",
+      "self_test": "tools/publish-attribution-run-lines-package/self_test.py",
+      "bundle": "proofs/prf-632-publish-attribution-run-lines-package-f624042.json",
+      "commit": "f624042d599d92c8cadc0b85dc57b6e3da70cf8a"
+    },
+    {
+      "id": "publish-preflight",
+      "says": "has a self-test",
+      "self_test": "tools/publish-preflight/self_test.py",
+      "bundle": "proofs/prf-632-publish-preflight-b1a1411.json",
+      "commit": "b1a14115cd99bde53325b3c6857bc1580b87915c"
+    },
+    {
+      "id": "run-log-diff",
+      "says": "has a self-test",
+      "self_test": "tools/run-log-diff/self_test.py",
+      "bundle": "proofs/prf-632-run-log-diff-01cb4f6.json",
+      "commit": "01cb4f6c9f9e2a92a7b0e1c0942acabd51a1b4b9"
+    },
+    {
+      "id": "run-record-capture",
+      "says": "has a self-test",
+      "self_test": "tools/run-record-capture/self_test.py",
+      "bundle": "proofs/prf-632-run-record-capture-eb4f89a.json",
+      "commit": "eb4f89aa1619217d69c2868b248118f8000da77a"
+    },
+    {
+      "id": "run-record-lint",
+      "says": "has a self-test",
+      "self_test": "tools/run-record-lint/self_test.py",
+      "bundle": "proofs/prf-632-run-record-lint-0202499.json",
+      "commit": "02024992497e514e14eb0df6a496ca2b172391b2"
+    },
+    {
+      "id": "run-record-lint-dataset",
+      "says": "has a self-test",
+      "self_test": "tools/run-record-lint-dataset/self_test.py",
+      "bundle": "proofs/prf-632-run-record-lint-dataset-7ee563f.json",
+      "commit": "7ee563f3119523312c4599196206a535b84bbaf5"
+    },
+    {
+      "id": "run-record-lint-dataset-export",
+      "says": "has a self-test",
+      "self_test": "tools/run-record-lint-dataset-export/self_test.py",
+      "bundle": "proofs/prf-632-run-record-lint-dataset-export-a1fbd22.json",
+      "commit": "a1fbd2271c39ad3c4807e4cb02f6352746ce228e"
+    },
+    {
+      "id": "run-record-lint-fixtures",
+      "says": "has a self-test",
+      "self_test": "tools/run-record-lint-fixtures/self_test.py",
+      "bundle": "proofs/prf-632-run-record-lint-fixtures-ae11dd3.json",
+      "commit": "ae11dd362da5640027dca26e9b836dfdb52bb96f"
+    },
+    {
+      "id": "sas-phone-claim-check",
+      "says": "self-test passes",
+      "self_test": "tools/sas-phone-claim-check/self_test.py",
+      "bundle": "proofs/prf-632-sas-phone-claim-check-056ff56.json",
+      "commit": "056ff56a8cc7d87941a27072d8744b49243ee04f"
+    },
+    {
+      "id": "self-launch",
+      "says": "no self-test",
+      "self_test": null,
+      "bundle": null,
+      "commit": null
+    },
+    {
+      "id": "simon-says-permission-request",
+      "says": "self-test passes",
+      "self_test": "tools/simon-says-permission-request/self_test.py",
+      "bundle": "proofs/prf-632-simon-says-permission-request-1811e7c.json",
+      "commit": "1811e7cd772809feb92eb4a9fd51747a012bef2f"
+    },
+    {
+      "id": "standalone-selftest-check",
+      "says": "has a self-test",
+      "self_test": "tools/standalone-selftest-check/self_test.py",
+      "bundle": "proofs/prf-632-standalone-selftest-check-70fc944.json",
+      "commit": "70fc94477d2084566a4a0356473a00732f7ec37b"
+    },
+    {
+      "id": "uniswap-v4-core-release-watch",
+      "says": "self-test passes",
+      "self_test": "tools/uniswap-v4-core-release-watch/self_test.py",
+      "bundle": "proofs/prf-632-uniswap-v4-core-release-watch-baf3522.json",
+      "commit": "baf352265c85d010c4074f23de5447762032f9b3"
+    }
+  ],
+  "abilities": [
+    {
+      "id": "default-datacard-check",
+      "name": "Check a dataset card",
+      "path": "tool",
+      "tool": "dataset-card-lint"
+    },
+    {
+      "id": "default-image-creator",
+      "name": "Create an image",
+      "path": "hosted",
+      "tool": null
+    }
+  ]
+}
