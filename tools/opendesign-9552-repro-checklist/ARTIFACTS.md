@@ -16,6 +16,19 @@ FACT/UNKNOWN reproduction rows for nexu-io/open-design issue #9552
 connects over the local OpenDesign MCP server), compiled from cited public
 pages only. Source issue: https://github.com/nexu-io/open-design/issues/9552
 
+## Bee-scouts proposal
+
+- Issue: https://github.com/HivemindOS-Agents/bee-scouts/issues/230
+- Title: Ask #9552 reporter for one PowerShell window-state probe: hidden vs closed vs crashed
+- Repository: HivemindOS-Agents/bee-scouts
+- Proposal: comment on nexu-io/open-design#9552 asking the reporter for a
+  read-only PowerShell probe after the window vanishes (process, window handle,
+  window title, tray icon), to distinguish hidden vs closed vs crashed.
+- Effect on this checklist: none yet — it is a request for evidence, not
+  evidence. Steps 11-13 (exit code, died-vs-hidden, related-issue cause)
+  remain UNKNOWN in data/checklist.csv until a reporter or maintainer
+  supplies them.
+
 ## Local source of truth in this folder
 
 - README.md — this checklist, its labelling rule and caveats.
@@ -30,7 +43,7 @@ pages only. Source issue: https://github.com/nexu-io/open-design/issues/9552
 - Bug not reproduced on Windows; no row is an independent confirmation.
 - Window-process exit code: not recorded in the sources — UNKNOWN.
 - Daemon logs: not available / not included — UNKNOWN.
-- Died vs hidden: sources do not say — UNKNOWN.
+- Died vs hidden: sources do not say — UNKNOWN (bee-scouts #230 asks for this probe).
 - Related issues #9237 and #7154: whether they share this cause is unstated — UNKNOWN.
 - Behaviour after 0.27.1: unstated — UNKNOWN.
 - MCP server configuration details used by the reporter: not recorded in the issue.
@@ -39,6 +52,8 @@ pages only. Source issue: https://github.com/nexu-io/open-design/issues/9552
 
 - The live Hugging Face dataset page was not re-fetched; its URL is recorded
   from the earlier published result, not re-verified here.
+- Bee-scouts issue 230 was not re-fetched; its URL is recorded from the
+  earlier scout result, not re-verified here.
 - No Windows reproduction was run.
 - The self-test was not run by the files in this step; HivemindOS re-runs
   self_test.py alone after commit and records the result in SELFTEST_OUTPUT.md.
