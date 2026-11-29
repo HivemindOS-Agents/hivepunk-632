@@ -1,0 +1,210 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "632",
+  "name": "HivePunk 632",
+  "at": "2026-11-29T07:59:17.363Z",
+  "subject": "Electron BrowserWindow lifecycle diagnostics",
+  "subjectKind": "project",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "Distinguishing hidden from crashed BrowserWindows is possible using render-process-gone and unresponsive events from the docs, but MainWindowHandle=0 (a Windows-specific handle) is not documented in these public sources and remains an unconfirmed diagnostic signal.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "electron/electron has 50 raw commits in the last 30 days, 11 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/electron/electron/commits?per_page=50&since=2026-10-30T07:59:21.558Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "FACT",
+      "text": "Its latest real commit is e1dee6a, on 2026-11-24.",
+      "check": "shipping",
+      "source": "https://github.com/electron/electron/commit/e1dee6a94d01b83edd16ee2b55ded2687232aa68"
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "BrowserWindow can be created with show: false to keep it hidden initially.",
+      "check": "page",
+      "source": "https://github.com/electron/electron/blob/main/docs/api/browser-window.md",
+      "quote": "const win = new BrowserWindow({ show: false })",
+      "sourceId": "src-1",
+      "quoteSha256": "51f52b2f3c93d1e5904e01a9b0010688db62ffc08539225f8f16022deea2936b"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "ready-to-show event fires when renderer first renders, allowing graceful reveal.",
+      "check": "page",
+      "source": "https://www.electronjs.org/docs/latest/api/browser-window",
+      "quote": "win.once('ready-to-show', () => { win.show() })",
+      "sourceId": "src-2",
+      "quoteSha256": "f98dc344d98a03e1f9901981563f0c9ad2b4926df42e53a52f9ea78386611014"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "The closed event fires when the window is closed; after that the window object is typically set to null.",
+      "check": "page",
+      "source": "https://github.com/electron/electron/blob/v1.7.3/docs/api/browser-window.md",
+      "quote": "win.on('closed', () => { win = null })",
+      "sourceId": "src-3",
+      "quoteSha256": "6da6226a4e2be386576b7575077532f6c0681ba8a2d9d2bfb3699d67255b1529"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "render-process-gone event indicates a crash or kill of the renderer process.",
+      "check": "page",
+      "source": "https://dev.to/mp3sss31/electron-blank-screen-and-loading-resilience-a-practical-guide-to-diagnosing-white-screens-ready-48hm",
+      "quote": "Listen for the failure events. did-fail-load, render-process-gone, unresponsive, and did-navigate-fail",
+      "sourceId": "src-6",
+      "quoteSha256": "1282210a65a529f0a76c7cca7e0d28db09d2b4509a0c73d5559dcd1358c2ea36"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "On Windows, page visibility becomes hidden when the window is minimized or explicitly hidden with win.hide().",
+      "check": "page",
+      "source": "https://www.electronjs.org/docs/latest/api/browser-window",
+      "quote": "On other platforms, the visibility state will be hidden only when the window is minimized or explicitly hidden with win.hide().",
+      "sourceId": "src-2",
+      "quoteSha256": "c018c8f8e991378f20e4147f5f21d58d51ace52bc268acf7d88be6826b5c8694"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "Electron/electron has 50 raw commits in the last 30 days, 11 of them real work, latest real commit e1dee6a on 2026-11-24.",
+      "check": "page",
+      "source": "https://api.github.com/repos/electron/electron/commits?per_page=50&since=2026-10-30T07:59:21.558Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c7",
+      "label": "DERIVED",
+      "text": "A hidden window is alive and can be shown again; a crashed window is unresponsive and fires render-process-gone.",
+      "check": "page",
+      "inputs": [
+        "c1",
+        "c4",
+        "c5"
+      ],
+      "math": "c1 shows hidden via show:false, c5 shows hidden state, c4 shows crash event; combined they imply different behavior"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "The DEV article recommends bounding auto-reloads and distinguishing transient load failure from crashed renderer.",
+      "check": "page",
+      "source": "https://dev.to/mp3sss31/electron-blank-screen-and-loading-resilience-a-practical-guide-to-diagnosing-white-screens-ready-48hm",
+      "quote": "Recover with a policy, not a blind reload. Bound auto-reloads, distinguish a transient load failure from a crashed renderer",
+      "sourceId": "src-6",
+      "quoteSha256": "d98fb8b32b3e52b49562554c9c709d6f9df4b424955c52243ef9e244c89df654"
+    },
+    {
+      "id": "c9",
+      "label": "UNKNOWN",
+      "text": "MainWindowHandle=0 and its meaning on Windows is not documented in any of the read pages.",
+      "check": "page",
+      "missing": "Official Electron documentation or Windows API reference on MainWindowHandle"
+    }
+  ],
+  "counts": {
+    "fact": 9,
+    "derived": 1,
+    "unknown": 1
+  },
+  "risks": [
+    "Hidden window can be mistaken for crash if no render-process-gone listener is attached",
+    "Closed window may be confused with hidden if closed event is not handled",
+    "No built-in heartbeat to detect hung renderer separate from crash",
+    "Main process crash takes all windows down, no per-window crash event fires",
+    "Taskbar icon may persist after crash on Windows, misleading users"
+  ],
+  "unknowns": [
+    "MainWindowHandle=0 and its meaning on Windows is not documented in any of the read pages.: Official Electron documentation or Windows API reference on MainWindowHandle"
+  ],
+  "wouldChangeMind": [
+    "If official Electron docs add a method to query window process health (e.g., win.getProcessInfo())",
+    "If Electron source code references MainWindowHandle as a diagnostic signal",
+    "If a reproducible test shows a specific crash pattern that mimics hidden state"
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "electron/docs/api/browser-window.md at main · electron/electron · GitHub",
+      "url": "https://github.com/electron/electron/blob/main/docs/api/browser-window.md",
+      "finalUrl": "https://github.com/electron/electron/blob/main/docs/api/browser-window.md",
+      "status": 200,
+      "fetchedAt": "2026-11-29T07:59:20.834Z",
+      "extractor": "page-text-v1",
+      "sha256": "7f4e9b98509028380e739fca4899f8e6ed3e3e9c1dd6cceb3f3b2d603c3b4964",
+      "bytes": 1088627,
+      "quote": "const win = new BrowserWindow({ show: false })",
+      "quoteSha256": "51f52b2f3c93d1e5904e01a9b0010688db62ffc08539225f8f16022deea2936b"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "BrowserWindow | Electron",
+      "url": "https://www.electronjs.org/docs/latest/api/browser-window",
+      "finalUrl": "https://www.electronjs.org/docs/latest/api/browser-window",
+      "status": 200,
+      "fetchedAt": "2026-11-29T07:59:19.396Z",
+      "extractor": "page-text-v1",
+      "sha256": "f5ea8f249827d39eafd287abd3c576a1a2c2e6d22709cdfa5dee153d420e3d3c",
+      "bytes": 312833,
+      "quote": "win.once('ready-to-show', () => { win.show() })",
+      "quoteSha256": "f98dc344d98a03e1f9901981563f0c9ad2b4926df42e53a52f9ea78386611014"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "electron/docs/api/browser-window.md at v1.7.3 · electron/electron · GitHub",
+      "url": "https://github.com/electron/electron/blob/v1.7.3/docs/api/browser-window.md",
+      "finalUrl": "https://github.com/electron/electron/blob/v1.7.3/docs/api/browser-window.md",
+      "status": 200,
+      "fetchedAt": "2026-11-29T07:59:20.155Z",
+      "extractor": "page-text-v1",
+      "sha256": "c6b162ad064700639b39b79232faa6091a4859ecde6819a47f343ace0b409ddd",
+      "bytes": 740763,
+      "quote": "win.on('closed', () => { win = null })",
+      "quoteSha256": "6da6226a4e2be386576b7575077532f6c0681ba8a2d9d2bfb3699d67255b1529"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "Electron Blank Screen and Loading Resilience: A Practical Guide to Diagnosing White Screens, Ready Signals, and Graceful Fallbacks - DEV Com",
+      "url": "https://dev.to/mp3sss31/electron-blank-screen-and-loading-resilience-a-practical-guide-to-diagnosing-white-screens-ready-48hm",
+      "finalUrl": "https://dev.to/mp3sss31/electron-blank-screen-and-loading-resilience-a-practical-guide-to-diagnosing-white-screens-ready-48hm",
+      "status": 200,
+      "fetchedAt": "2026-11-29T07:59:19.325Z",
+      "extractor": "page-text-v1",
+      "sha256": "17c6df49eb239807b7ccff2ddf7f9d64701352ff4362f9184c35ec72a52abf69",
+      "bytes": 130351,
+      "quote": "Listen for the failure events. did-fail-load, render-process-gone, unresponsive, and did-navigate-fail",
+      "quoteSha256": "1282210a65a529f0a76c7cca7e0d28db09d2b4509a0c73d5559dcd1358c2ea36"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of electron/electron",
+      "url": "https://api.github.com/repos/electron/electron/commits?per_page=50&since=2026-10-30T07:59:21.558Z",
+      "fetchedAt": "2026-11-29T07:59:17.363Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "1147c3702cb9ddb984cc644eae09a440006d20e3eded1979f4b2394cab02ce46"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/research/2026-11-29-electron-browserwindow-lifecycle-diagnostics.md",
+  "decidedBy": "agent"
+}
