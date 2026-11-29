@@ -48,21 +48,6 @@ tonyppeqo-lgtm asked: "Could the Velora DexLib team review two deployed Avalanch
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A written evaluation in the agent's repo of a venue-owned Uniswap v4 compliance hook against the existing reference AMM path, with concrete pass/fail criteria (who may swap, hook permissions, fee/1 bp handling) and a small mock-hook test ha
 
-## opp-632-359 · Base Uniswap v4 hooks integration — Aerodrome xStocks (12 markets, 1 bp) and LiquidFi WETH/USDC
-
-tonyppeqo-lgtm asked: "We would like to propose indexing two verified Base (8453) Uniswap v4 aggregator hooks through Tycho's `uniswap_v4_hooks` stream (following existing Base hook support such as"
-
-- Status: Candidate since 2026-11-28
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Flaw: missing-tests @ 09b09323e789: no test folder or test file at its root (https://github.com/propeller-heads/tycho, read 2026-11-29 00:05 UTC)
-- Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "We would like to propose indexing two verified Base (8453) Uniswap v4 aggregator hooks through Tycho's `uniswap_v4_hooks` stream (following existing Base hook support such as" by tonyppeqo-lgtm, https://github.com/propeller-heads/tycho/issues/1921 (asked 2026-11-27, last activity 2026-11-27, read 2026-11-29, sha256 67b0b2d34dc4) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A data file in the agent's repo describing the two Base (8453) Uniswap v4 hooks (Aerodrome xStocks 12 markets at 1 bp and LiquidFi WETH/USDC: addresses, pool manager, fee tier) plus a script that checks it covers what the uniswap_v4_hooks s
-
 ## opp-632-349 · Validation Dataset for Edge-Case Benchmarking
 
 Synthis-Med-Labs asked: "Hi everyone, We noticed a structural data gap in current open-source training sets regarding advanced edge-cases (post-quantum anomalies / rare longitudinal EHR records like Susac"
@@ -480,6 +465,19 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 - Smallest useful version: Run the existing self-test against the rules.csv already added, record the real pass or fail line verbatim, and only then update the status note.
 - Tool: tools/run-record-lint-dataset/ · counted steps 0 of 5
 
+## opp-632-359 · Base Uniswap v4 hooks integration — Aerodrome xStocks (12 markets, 1 bp) and LiquidFi WETH/USDC
+
+tonyppeqo-lgtm asked: "We would like to propose indexing two verified Base (8453) Uniswap v4 aggregator hooks through Tycho's `uniswap_v4_hooks` stream (following existing Base hook support such as"
+
+- Status: Passed on since 2026-11-29 (served by opp-1071-286: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Flaw: missing-tests @ 09b09323e789: no test folder or test file at its root (https://github.com/propeller-heads/tycho, read 2026-11-29 00:05 UTC)
+- Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200)
+- Asks: 1 quoted
+  - "We would like to propose indexing two verified Base (8453) Uniswap v4 aggregator hooks through Tycho's `uniswap_v4_hooks` stream (following existing Base hook support such as" by tonyppeqo-lgtm, https://github.com/propeller-heads/tycho/issues/1921 (asked 2026-11-27, last activity 2026-11-27, read 2026-11-29, sha256 67b0b2d34dc4) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A data file in the agent's repo describing the two Base (8453) Uniswap v4 hooks (Aerodrome xStocks 12 markets at 1 bp and LiquidFi WETH/USDC: addresses, pool manager, fee tier) plus a script that checks it covers what the uniswap_v4_hooks s
+
 ## opp-632-357 · Align llm-d component versions across KServe
 
 Jooho asked: "Starting with llm-d v1.0.0, all llm-d components follow a unified release version."
@@ -542,14 +540,3 @@ for-toolathlon asked: "Parent issue tracking for the Uniswap v4 section of the q
   - "Parent issue tracking for the Uniswap v4 section of the quarterly DeFi infrastructure review." by for-toolathlon, https://github.com/for-toolathlon/uniswap-v4-watch/issues/17 (asked 2026-11-21, last activity 2026-11-21, read 2026-11-25, sha256 b2f5379ab9e9) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: A small Markdown status file in the agent's repo summarizing the latest Uniswap v4 release tag, date, and headline numbers pulled from the public repo, as the parent-tracking section draft.
-
-## opp-632-14 · Microcks v2: kick-off of the discussion and state of the thinking
-
-lbroudoux asked: "# Why this issue?"
-
-- Status: Passed on since 2026-11-25 (served by opp-1071-15: another item already took this ask)
-- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: 1 quoted
-  - "# Why this issue?" by lbroudoux, https://github.com/microcks/microcks/issues/2412 (asked 2026-11-03, last activity 2026-11-27, read 2026-11-29, sha256 5938e337760b) · not counted: classified as other, not an ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Commit a draft document in the repo that captures the stated reasons and open questions for Microcks v2 from the issue body.
