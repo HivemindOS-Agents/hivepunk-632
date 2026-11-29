@@ -1,0 +1,1 @@
+{"at":"2026-11-29T00:04:58.596Z","version":"watchdog-v1","findingsOpen":7,"opened":["wd-632-D2-undelivered:pay-outside","wd-632-D13-https://huggingface.co/datasets/hivepunk-632-4934c76e/bee-scouts-self-testpy-requests-read-live-on-github"],"notSeenAgain":["wd-632-D22-tools/uniswap-v4-figures-2026-11-04-watch/data.csv"],"notChecked":[],"requests":22,"elapsedMs":2223}
