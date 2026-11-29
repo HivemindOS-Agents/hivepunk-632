@@ -1,0 +1,31 @@
+{
+  "step": "own-outside-20261129T182526Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "success": false,
+  "failure_reason": "Dataset card was not checked and no datacard lint result was produced.",
+  "description": "The agent attempted an outside payment-service discovery search which returned 400, and its output stated no vetted service under $1 fits. It did not verify the Hugging Face dataset card or produce the written result for the next step.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "page-instruction": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 400,
+      "error": "{\"correlationId\":\"a623a7ae9882070b-IAD\",\"errorLink\":\"https://docs.cdp.coinbase.com/api-reference/v2/errors#invalid-request\",\"errorMessage\":\"parameter \\\"limit\\\" in query has an error: number must be at",
+      "ms": 89,
+      "at": "2026-11-29T18:25:26.764Z"
+    }
+  ],
+  "at": "2026-11-29T18:25:30.715Z"
+}
