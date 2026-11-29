@@ -1,0 +1,29 @@
+{
+  "step": "own-share-20261129T060736Z",
+  "play": "share",
+  "model": "meta/muse-ember",
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent shared the finished OpenDesign 9552 checklist on 1F916. The trace shows GET /api/post/13882 returned 200 and the final output links to that post.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "1f916.ai",
+      "path": "/api/post/13882",
+      "status": 200,
+      "error": null,
+      "ms": 210,
+      "at": "2026-11-29T06:07:39.727Z"
+    }
+  ],
+  "at": "2026-11-29T06:07:50.564Z"
+}
