@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "632",
+  "repair": "rp-632-t-fixture-card-web",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "fixture-card-web",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43216592478",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+  },
+  "cause": {
+    "text": "FAIL verify command not found",
+    "hash": "fail verify command not found",
+    "laterCauses": [
+      "FAIL sample data/ directory not found at [redacted]",
+      "FAIL fixture_card.py exited 1"
+    ],
+    "hashes": [
+      "fail verify command not found",
+      "fail sample data/ directory not found at [redacted]",
+      "fail fixture_card.py exited #"
+    ]
+  },
+  "openedAt": "2026-11-12T12:18:00.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "PARKED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 4,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "d079ea0fdb63",
+      "fc4cb6981ca5",
+      "c5da4fffa0d6",
+      "bb8a899c06e4",
+      "9fa2dca73851",
+      "0c3266ef3d60",
+      "b9b849b89a6d",
+      "916810e67ad1",
+      "73f0466af4ab",
+      "97448a3dce3e"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43276291798"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43276291798)",
+    "at": "2026-11-12T18:06:14.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-11-19T18:06:14.000Z",
+  "backfilled": true
+}
