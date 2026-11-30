@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "632",
+  "repair": "rp-632-t-run-record-lint-fixtures",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "run-record-lint-fixtures",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43998753435",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+  },
+  "cause": {
+    "text": "FAIL clean.txt prints no finding line: got ['unlabelled-claim', 'unlabelled-claim']",
+    "hash": "fail clean.txt prints no finding line: got unlabelled-claim, unlabelled-claim",
+    "laterCauses": [],
+    "hashes": [
+      "fail clean.txt prints no finding line: got unlabelled-claim, unlabelled-claim"
+    ]
+  },
+  "openedAt": "2026-11-17T01:52:05.000Z",
+  "states": [
+    "RECURRENCE_DETECTED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 3
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "4b2f2c8d876e",
+      "004d646180b3"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44002668951"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44002668951)",
+    "at": "2026-11-17T02:24:04.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-11-24T02:24:04.000Z",
+  "backfilled": true
+}
