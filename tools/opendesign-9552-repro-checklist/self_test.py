@@ -5,8 +5,9 @@ Run from this folder with no arguments and no network:
   python3 self_test.py; echo EXIT=$?
 
 It imports checklist_rows, parses the committed data/checklist.csv, renders it,
-and exits 0 only when every check passes. It writes no run log; HivemindOS
-writes each run into SELFTEST_OUTPUT.md.
+and checks README.md, ARTIFACTS.md and READY_TO_POST.md, and exits 0 only when
+every check passes. It writes no run log; HivemindOS writes each run into
+SELFTEST_OUTPUT.md.
 """
 import csv
 import io
@@ -20,6 +21,11 @@ sys.path.insert(0, str(BASE))
 import checklist_rows
 
 CSV_PATH = BASE / "data" / "checklist.csv"
+README_PATH = BASE / "README.md"
+ARTIFACTS_PATH = BASE / "ARTIFACTS.md"
+POST_PATH = BASE / "READY_TO_POST.md"
+CHECKLIST_URL = "https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-9552-repro-checklist"
+EARLIER_URL = "https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-windows-mcp-disappearance-bug-facts"
 PASSED = []
 FAILED = []
 FIELDS = list(checklist_rows.COLUMNS)
@@ -190,6 +196,37 @@ def main():
         expect(all(checklist_rows.cell(r, "observed_label") in checklist_rows.ALLOWED_LABELS for r in rows), "bad label")
         expect(all(checklist_rows.cell(r, "expected_label") in checklist_rows.ALLOWED_LABELS for r in rows), "bad label")
 
+    def ready_to_post_exists_and_has_the_text():
+        text = POST_PATH.read_text(encoding="utf-8")
+        expect("https://github.com/nexu-io/open-design/issues/9552" in text, "no target issue")
+        expect(CHECKLIST_URL in text, "comment does not cite the checklist dataset URL")
+        expect("13 rows" in text, "no row count")
+        expect("11 FACT rows" in text and "5 UNKNOWN cells" in text, "no FACT/UNKNOWN counts")
+        expect("#9237" in text and "#7154" in text, "related issues missing")
+        expect("not reproduced" in text.lower(), "no not-reproduced caveat")
+
+    def ready_to_post_does_not_claim_a_post():
+        text = POST_PATH.read_text(encoding="utf-8")
+        expect("comment_url: (unset)" in text, "comment_url must stay unset until a real post")
+        expect("not posted" in text.lower(), "no not-posted line")
+        expect("http" not in text.split("comment_url:")[1].split("\n")[0], "comment_url must not hold a URL")
+
+    def readme_cites_checklist_url_and_counts():
+        text = README_PATH.read_text(encoding="utf-8")
+        expect(CHECKLIST_URL in text, "README missing the checklist dataset URL")
+        expect(EARLIER_URL in text, "README should still note the earlier dataset")
+        expect("11 FACT rows and 5 UNKNOWN cells" in text, "README missing the counts")
+        for caveat in ("not** reproduced on Windows", "exit code** is not recorded",
+                       "**Daemon logs** were not available", "**died or was only hidden** is not stated",
+                       "**#9237** and **#7154** share this cause is not stated", "**after 0.27.1** is not stated"):
+            expect(caveat in text, "README missing caveat: %s" % caveat)
+
+    def artifacts_logs_unset_comment_url():
+        text = ARTIFACTS_PATH.read_text(encoding="utf-8")
+        expect("issues/9552" in text, "ARTIFACTS missing the target issue")
+        expect("comment_url: (unset)" in text, "ARTIFACTS must record an unset comment_url")
+        expect("no comment URL to record" in text or "unset" in text, "ARTIFACTS missing the reason")
+
     tests = (
         ("committed CSV loads 13 rows and passes the labelling rule", loads_and_validates),
         ("CSV header is exactly the documented column set", column_set_exact),
@@ -211,6 +248,10 @@ def main():
         ("card body names the title, every column and steps 1/5/10/13", card_mentions_title_columns_and_steps),
         ("card body names the related issues and the caveats", card_mentions_related_and_caveats),
         ("all labels are exactly FACT or UNKNOWN", card_marks_no_active_bug_reproduced),
+        ("ready-to-post comment cites the target issue, dataset URL and counts", ready_to_post_exists_and_has_the_text),
+        ("ready-to-post comment claims no post and leaves comment_url unset", ready_to_post_does_not_claim_a_post),
+        ("README cites the checklist URL, the counts and all six caveats", readme_cites_checklist_url_and_counts),
+        ("ARTIFACTS records the target issue and an unset comment_url", artifacts_logs_unset_comment_url),
     )
     for name, fn in tests:
         check(name, fn)
