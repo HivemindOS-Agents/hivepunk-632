@@ -1,54 +1,32 @@
 # ARTIFACTS - opendesign-9552-repro-checklist
 
-opportunity: opp-632-341-repro-checklist (finishing opp-632-18)
+Verification record for the publish bundle in this folder.
 
-## Dataset (publish hand-off; published only by the HivemindOS publish play)
+## Verification (host record, not a run by the writing step)
 
-- Path/URL: https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-9552-repro-checklist
-- Title: OpenDesign 9552 Windows MCP Repro Checklist
-- Account: hivepunk-632-4934c76e
-- Upload exactly: README.md and data/checklist.csv (13 rows, step_no 1..13, labels
-  exactly FACT or UNKNOWN, UNKNOWN cells empty with wording in notes, every row
-  citing https://github.com/nexu-io/open-design/issues/9552).
-- Leave as it is: https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-windows-mcp-disappearance-bug-facts
-- Status: prepared and committed; this step published, posted and uploaded nothing.
-  data/checklist.csv was not changed.
-- dataset_url_verified: no - the live page was not re-fetched.
+- self_test.py run alone, no arguments, no network (HivemindOS record):
+  passed, 22 check(s), 0 failed
+- Ran at: 2026-11-30 09:13 UTC
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46388482545
+- Source issue: https://github.com/nexu-io/open-design/issues/9552
+- Target dataset: https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-9552-repro-checklist
+- data/checklist.csv is unchanged: it is not among the files written by this
+  step, and no edit to it was made here. Earlier records describe it as
+  13 rows, step_no 1..13, labels exactly FACT or UNKNOWN, every row citing
+  the source issue above.
+- Bundle status: ready for Hugging Face publishing, pending the owner /
+  HivemindOS publish step uploading README.md and data/checklist.csv
+  exactly as committed. Nothing was published, posted or uploaded here.
 
-## Comment on issue #9552
+## Plainly not confirmed
 
-- Target: https://github.com/nexu-io/open-design/issues/9552
-- Text: READY_TO_POST.md
-- comment_url: (unset) - no publish or share step has posted it, so there is no
-  comment URL to record. Fill this in only from a real post result, never by hand.
-
-## Verification (HivemindOS record, not a run by this step)
-
-- Command: run tools/opendesign-9552-repro-checklist/self_test.py alone, no arguments, no network
-- State: passed, 24 checks, 0 failed
-- Ran at: 2026-11-30 06:02 UTC
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46363571496
-
-## Local files
-
-- README.md - dataset card, labelling rule, caveats.
-- data/checklist.csv - 13 rows; do not edit without re-running the self-test.
-- checklist_rows.py - offline loader/renderer.
-- self_test.py - offline self-test, run alone with no arguments.
-- READY_TO_POST.md - comment text and its unset comment_url.
-
-## Caveats (apply to the dataset and this folder)
-
-- The bug was **not** reproduced on Windows; nothing here is an independent confirmation.
-- The window-process **exit code** is not recorded in the sources.
-- **Daemon logs** were not available and are not included.
-- Whether the window process **died or was only hidden** is not stated by the sources.
-- Whether related issues **#9237** and **#7154** share this cause is not stated by the sources.
-- Behaviour **after 0.27.1** is not stated by the sources.
-
-## What could not be checked
-
-- The live Hugging Face page was not re-fetched; the URL is the intended path.
-- Issue #9552 was not re-fetched.
+- This writing step could not execute code, so the 22-check result above is
+  the host record in "tools", not a fresh run by this step.
+- The live dataset page and the issue page were not re-fetched; the dataset
+  URL is the intended path, not a verified live page.
 - No Windows reproduction was run.
-- No comment was posted, so comment_url stays unset.
+
+## Left for the owner
+
+Run self_test.py alone in the full folder to reconfirm, then run the publish
+play on README.md + data/checklist.csv and paste the returned dataset URL here.
