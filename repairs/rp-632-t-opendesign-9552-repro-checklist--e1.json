@@ -1,0 +1,57 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "632",
+  "repair": "rp-632-t-opendesign-9552-repro-checklist",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "opendesign-9552-repro-checklist",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46451125186",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+  },
+  "cause": {
+    "text": "HivemindOS: this self-test exited 0 without importing or starting any of the tool's own code, so it does not count. Import or run the tool on its sample data and compare what comes out.",
+    "hash": "hivemindos: this self-test exited # without importing or starting any of the tools own code, so it does not count. import or run the tool on its sample data and",
+    "laterCauses": [
+      "FAIL row without issue source rejected by tool (AssertionError('validate_rows accepted mutated rows'))"
+    ],
+    "hashes": [
+      "hivemindos: this self-test exited # without importing or starting any of the tools own code, so it does not count. import or run the tool on its sample data and",
+      "fail row without issue source rejected by tool assertionerrorvalidate_rows accepted mutated rows"
+    ]
+  },
+  "openedAt": "2026-11-30T15:31:01.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "f6111969f03a",
+      "5b956ed1411d",
+      "37216e14aa9f"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "test-edit-only",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46460766770"
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "code: self-test runner passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46460766770)",
+    "at": "2026-11-30T16:21:04.000Z",
+    "removedWithoutClosure": false,
+    "why": "its fix changed only its self-test or fixtures, so it is not a verified fix (HB-075)"
+  },
+  "recheckDue": "2026-12-07T16:21:04.000Z"
+}
