@@ -27,7 +27,7 @@
       "id": "t2",
       "method": "GET",
       "host": "paiml.com",
-      "path": "/docs[redacted],
+      "path": "/docs[redacted]",
       "status": 200,
       "error": null,
       "ms": 94,
