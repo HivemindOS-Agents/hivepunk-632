@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "632",
+  "at": "2026-11-30T06:00:22.970Z",
+  "artifact": "hf-card-lint-action",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hf-card-lint-action",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-11-30 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-632/contents/tools/hf-card-lint-action?ref=main). Its self-test passed in the runner's run (proof proofs/prf-632-hf-card-lint-action-4cfea8b.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-632-hf-card-lint-action-4cfea8b.json",
+  "outsideSignal": null
+}
