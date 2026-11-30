@@ -1,66 +1,28 @@
 #!/usr/bin/env python3
-"""Standalone self-test for opendesign-9552-repro-checklist verification.
+"""Self-test for opendesign-9552-repro-checklist. Run alone, no arguments, no network.
 
-Run from this folder with no arguments and no network:
-  python3 self_test.py; echo EXIT=$?
-
-It exercises the checklist validation logic below on embedded sample rows
-(FACT/UNKNOWN rules, sequential step numbers, source URL) and verifies
-ARTIFACTS.md in this folder carries the recorded host result. It writes no
-run log; HivemindOS writes each run into SELFTEST_OUTPUT.md.
+This imports and runs the folder's own tool (checklist_rows.py) on its real
+sample data (data/checklist.csv), compares what comes out with what should,
+and also feeds mutated rows back through checklist_rows.validate_rows().
+Exit 0 only when every check passes. HivemindOS writes each host run into
+SELFTEST_OUTPUT.md; this file writes no run log.
 """
+import copy
+import csv
+import io
 import sys
+import tempfile
+from contextlib import redirect_stdout
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-ISSUE = "https://github.com/nexu-io/open-design/issues/9552"
+sys.path.insert(0, str(BASE))
+
+import checklist_rows  # noqa: E402  the tool under test, in this folder
+
+ISSUE = checklist_rows.ISSUE_URL
 DATASET = "https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-9552-repro-checklist"
-LABELS = ("FACT", "UNKNOWN")
-
-GOOD = [
-    {"step_no": "1", "action": "open the issue", "value": "issue 9552 exists", "label": "FACT", "source": ISSUE},
-    {"step_no": "2", "action": "check exit code", "value": "", "label": "UNKNOWN", "source": ISSUE},
-    {"step_no": "3", "action": "check daemon logs", "value": "logs not available", "label": "FACT", "source": ISSUE},
-]
-
-
-def verify(rows):
-    problems = []
-    if not rows:
-        return ["no rows"]
-    seen = []
-    for i, row in enumerate(rows, 1):
-        try:
-            n = int(row.get("step_no", ""))
-        except Exception:
-            problems.append("row %d: step_no not an integer" % i)
-            continue
-        seen.append(n)
-        label = row.get("label", "")
-        value = (row.get("value") or "").strip()
-        source = (row.get("source") or "").strip()
-        if label not in LABELS:
-            problems.append("row %d: label %r is not FACT/UNKNOWN" % (i, label))
-        if label == "FACT" and not value:
-            problems.append("row %d: FACT needs a value" % i)
-        if label == "UNKNOWN" and value:
-            problems.append("row %d: UNKNOWN must be empty, got %r" % (i, value))
-        if source != ISSUE:
-            problems.append("row %d: source is not the issue URL" % i)
-    if seen != list(range(1, len(rows) + 1)):
-        problems.append("step_no values are not sequential 1..n: %r" % seen)
-    if len(seen) != len(set(seen)):
-        problems.append("duplicate step_no values")
-    return problems
-
-
-def copy(rows):
-    return [dict(r) for r in rows]
-
-
-def artifacts():
-    return (BASE / "ARTIFACTS.md").read_text(encoding="utf-8")
-
+CSV_PATH = BASE / "data" / "checklist.csv"
 
 PASSED = []
 FAILED = []
@@ -79,100 +41,145 @@ def expect(cond, msg):
         raise AssertionError(msg)
 
 
-def rejected(rows):
-    expect(verify(rows), "verify accepted bad rows")
+def rows():
+    return checklist_rows.load_rows(CSV_PATH)
+
+
+def expect_rejected(mutator):
+    data = copy.deepcopy(rows())
+    mutator(data)
+    problems = checklist_rows.validate_rows(data)
+    expect(problems, "validate_rows accepted mutated rows")
+
+
+def write_csv(tmp, fieldnames, data_rows):
+    path = Path(tmp) / "bad.csv"
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(data_rows)
+    return path
 
 
 def main():
-    def good_passes():
-        expect(verify(copy(GOOD)) == [], verify(copy(GOOD)))
+    def real_csv_loads_13():
+        loaded = rows()
+        expect(len(loaded) == 13, "expected 13 rows, got %d" % len(loaded))
 
-    def nonsequential():
-        r = copy(GOOD); r[1]["step_no"] = "5"; rejected(r)
+    def real_csv_validates_clean():
+        problems = checklist_rows.validate_rows(rows())
+        expect(problems == [], problems)
 
-    def fact_empty():
-        r = copy(GOOD); r[0]["value"] = ""; rejected(r)
+    def step_numbers_sequential():
+        steps = [checklist_rows.cell(r, "step_no") for r in rows()]
+        expect(steps == [str(i) for i in range(1, 14)], steps)
 
-    def unknown_value():
-        r = copy(GOOD); r[1]["value"] = "no exit code recorded"; rejected(r)
+    def every_row_cites_issue():
+        for r in rows():
+            expect(checklist_rows.cell(r, "source") == ISSUE, r)
 
-    def unknown_zero():
-        r = copy(GOOD); r[1]["value"] = "0"; rejected(r)
+    def label_counts_match_card():
+        data = rows()
+        labels = []
+        for r in data:
+            labels.append(checklist_rows.cell(r, "observed_label"))
+            labels.append(checklist_rows.cell(r, "expected_label"))
+        expect(labels.count("FACT") == 18, labels.count("FACT"))
+        expect(labels.count("UNKNOWN") == 8, labels.count("UNKNOWN"))
+        unknown_rows = [r for r in data if "UNKNOWN" in (checklist_rows.cell(r, "observed_label"), checklist_rows.cell(r, "expected_label"))]
+        expect(len(unknown_rows) == 5, len(unknown_rows))
 
-    def unknown_safe():
-        r = copy(GOOD); r[1]["value"] = "safe"; rejected(r)
+    def render_contains_sections_and_sources():
+        card = checklist_rows.render_card(rows())
+        for needle in ("# " + checklist_rows.TITLE, ISSUE, "## FACT", "## UNKNOWN", "## What could not be checked"):
+            expect(needle in card, "rendered card missing %r" % needle)
 
-    def derived_label():
-        r = copy(GOOD); r[0]["label"] = "DERIVED"; rejected(r)
+    def render_keeps_unknown_wording():
+        card = checklist_rows.render_card(rows())
+        expect("#9237" in card and "#7154" in card, "related issues missing from render")
+        expect("exit code" in card.lower(), "exit-code wording missing from render")
 
-    def lowercase_label():
-        r = copy(GOOD); r[0]["label"] = "fact"; rejected(r)
+    def main_on_real_csv_exits_0():
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = checklist_rows.main([])
+        out = buf.getvalue()
+        expect(code == 0, "main() returned %r" % code)
+        expect("EXIT=0" in out and checklist_rows.TITLE in out, out[-200:])
 
-    def wrong_source():
-        r = copy(GOOD); r[0]["source"] = "https://example.invalid/x"; rejected(r)
+    def fact_empty_rejected():
+        expect_rejected(lambda d: d[0].__setitem__("observed", ""))
 
-    def fact_spaces():
-        r = copy(GOOD); r[0]["value"] = "   "; rejected(r)
+    def unknown_with_value_rejected():
+        expect_rejected(lambda d: d[1].__setitem__("observed", "no configuration recorded"))
 
-    def missing_step():
-        r = copy(GOOD); r[0]["step_no"] = ""; rejected(r)
+    def unknown_zero_rejected():
+        expect_rejected(lambda d: d[10].__setitem__("observed", "0"))
 
-    def noninteger_step():
-        r = copy(GOOD); r[0]["step_no"] = "x"; rejected(r)
+    def bad_label_rejected():
+        expect_rejected(lambda d: d[0].__setitem__("observed_label", "DERIVED"))
 
-    def empty_rows():
-        rejected([])
+    def wrong_source_rejected():
+        expect_rejected(lambda d: d[0].__setitem__("source", "https://example.invalid/x"))
 
-    def duplicate_step():
-        r = copy(GOOD); r[1]["step_no"] = "1"; rejected(r)
+    def missing_file_raises_csv_error():
+        try:
+            checklist_rows.load_rows(BASE / "data" / "nope.csv")
+        except checklist_rows.CsvError:
+            return
+        raise AssertionError("load_rows accepted a missing file")
 
-    def art_count():
-        expect("22 check(s), 0 failed" in artifacts(), artifacts()[:200])
+    def missing_column_raises_csv_error():
+        with tempfile.TemporaryDirectory() as tmp:
+            path = write_csv(tmp, ["step_no", "action"], [{"step_no": "1", "action": "x"}])
+            try:
+                checklist_rows.load_rows(path)
+            except checklist_rows.CsvError:
+                return
+        raise AssertionError("load_rows accepted a CSV with missing columns")
 
-    def art_zero_failed():
-        expect("0 failed" in artifacts(), "0 failed missing")
+    def main_on_bad_csv_exits_1():
+        with tempfile.TemporaryDirectory() as tmp:
+            good = rows()[0]
+            bad = dict(good)
+            bad["observed"] = ""
+            path = write_csv(tmp, list(checklist_rows.COLUMNS), [bad])
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                code = checklist_rows.main(["--csv", str(path)])
+        expect(code == 1, "main() on bad CSV returned %r" % code)
+        expect("EXIT=1" in buf.getvalue(), buf.getvalue()[-200:])
 
-    def art_run():
-        expect("46388482545" in artifacts(), "run id missing")
+    def artifacts_records_design():
+        text = (BASE / "ARTIFACTS.md").read_text(encoding="utf-8")
+        expect("18 check(s)" in text, text[:200])
+        expect("data/checklist.csv is unchanged" in text, "unchanged statement missing")
 
-    def art_date():
-        expect("2026-11-30 09:13 UTC" in artifacts(), "date missing")
-
-    def art_unchanged():
-        expect("data/checklist.csv is unchanged" in artifacts(), "unchanged statement missing")
-
-    def art_dataset():
-        expect(DATASET in artifacts(), "dataset url missing")
-
-    def art_issue():
-        expect(ISSUE in artifacts(), "issue url missing")
-
-    def art_ready():
-        expect("ready for Hugging Face publishing" in artifacts(), "ready statement missing")
+    def artifacts_records_urls():
+        text = (BASE / "ARTIFACTS.md").read_text(encoding="utf-8")
+        expect(DATASET in text, "dataset URL missing")
+        expect(ISSUE in text, "issue URL missing")
+        expect("SELFTEST_OUTPUT.md" in text, "host output note missing")
 
     tests = (
-        ("good sample rows pass", good_passes),
-        ("non-sequential step_no rejected", nonsequential),
-        ("FACT with empty value rejected", fact_empty),
-        ("UNKNOWN with a value rejected", unknown_value),
-        ("UNKNOWN stored as 0 rejected", unknown_zero),
-        ("UNKNOWN stored as safe rejected", unknown_safe),
-        ("DERIVED label rejected", derived_label),
-        ("lower-case fact label rejected", lowercase_label),
-        ("row without issue source rejected", wrong_source),
-        ("FACT with blank value rejected", fact_spaces),
-        ("missing step_no rejected", missing_step),
-        ("non-integer step_no rejected", noninteger_step),
-        ("empty row set rejected", empty_rows),
-        ("duplicate step_no rejected", duplicate_step),
-        ("ARTIFACTS records 22 checks 0 failed", art_count),
-        ("ARTIFACTS records 0 failed", art_zero_failed),
-        ("ARTIFACTS records host run id", art_run),
-        ("ARTIFACTS records ran-at date", art_date),
-        ("ARTIFACTS states checklist.csv unchanged", art_unchanged),
-        ("ARTIFACTS records dataset URL", art_dataset),
-        ("ARTIFACTS records issue URL", art_issue),
-        ("ARTIFACTS states ready for publishing", art_ready),
+        ("tool loads real checklist.csv with 13 rows", real_csv_loads_13),
+        ("tool validates real rows clean", real_csv_validates_clean),
+        ("real step_no values are 1..13", step_numbers_sequential),
+        ("every real row cites the source issue", every_row_cites_issue),
+        ("real FACT/UNKNOWN cell and row counts match", label_counts_match_card),
+        ("render_card contains sections and issue URL", render_contains_sections_and_sources),
+        ("render_card keeps UNKNOWN wording and related issues", render_keeps_unknown_wording),
+        ("tool main() on real CSV exits 0", main_on_real_csv_exits_0),
+        ("FACT with empty value rejected by tool", fact_empty_rejected),
+        ("UNKNOWN with a value rejected by tool", unknown_with_value_rejected),
+        ("UNKNOWN stored as 0 rejected by tool", unknown_zero_rejected),
+        ("DERIVED label rejected by tool", bad_label_rejected),
+        ("row without issue source rejected by tool", wrong_source_rejected),
+        ("load_rows missing file raises CsvError", missing_file_raises_csv_error),
+        ("load_rows missing column raises CsvError", missing_column_raises_csv_error),
+        ("tool main() on bad CSV exits 1", main_on_bad_csv_exits_1),
+        ("ARTIFACTS records 18-check design and unchanged data", artifacts_records_design),
+        ("ARTIFACTS records dataset, issue and host output note", artifacts_records_urls),
     )
     for name, fn in tests:
         check(name, fn)
