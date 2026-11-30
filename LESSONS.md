@@ -19,7 +19,7 @@ Where each of these 6 went, one place each: repair 3, policy_skip 2, unrouted 1.
 
 ## Self-tests that failed
 
-- Failed: self-test of tools/opendesign-9552-repro-checklist · Reason: HivemindOS: this self-test exited 0 without importing or starting any of the tool's own code, so it does not count. Import or run the tool on its sample data and compare what comes out. · 2026-11-30 15:31 UTC
+- Failed: self-test of tools/opendesign-9552-repro-checklist · Reason: PASS load_rows missing file raises CsvError · 2026-11-30 16:02 UTC
 
 ## Gotchas (what sites did)
 
