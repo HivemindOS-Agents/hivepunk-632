@@ -22,7 +22,7 @@ import checklist_rows
 
 README_PATH = BASE / "README.md"
 CSV_PATH = BASE / "data" / "checklist.csv"
-DATASET_URL = "https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-9552-windows-mcp-repro-checklist"
+DATASET_URL = "https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-9552-repro-checklist"
 ACCOUNT = "hivepunk-632-4934c76e"
 EARLIER_URL = "https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-windows-mcp-disappearance-bug-facts"
 CAVEATS = (
