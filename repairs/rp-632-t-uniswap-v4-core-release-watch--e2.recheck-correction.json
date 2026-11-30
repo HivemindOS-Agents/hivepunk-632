@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "kind": "repair-recheck-correction",
+  "agent": "632",
+  "repair": "rp-632-t-uniswap-v4-core-release-watch",
+  "episode": 2,
+  "was": "held",
+  "now": "recurred",
+  "why": "A later episode of the same repair (e3) opened in its window; it read held because the cause's words differed.",
+  "at": "2026-11-30T17:07:11.316Z"
+}
