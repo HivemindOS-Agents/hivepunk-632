@@ -122,6 +122,9 @@ def main():
     def wrong_source_rejected():
         expect_rejected(lambda d: d[0].__setitem__("source", "https://example.invalid/x"))
 
+    def no_issue_source_rejected():
+        expect_rejected(lambda d: d[0].__setitem__("source", ""))
+
     def missing_file_raises_csv_error():
         try:
             checklist_rows.load_rows(BASE / "data" / "nope.csv")
@@ -152,7 +155,7 @@ def main():
 
     def artifacts_records_design():
         text = (BASE / "ARTIFACTS.md").read_text(encoding="utf-8")
-        expect("18 check(s)" in text, text[:200])
+        expect("19 check(s)" in text, text[:200])
         expect("data/checklist.csv is unchanged" in text, "unchanged statement missing")
 
     def artifacts_records_urls():
@@ -175,10 +178,11 @@ def main():
         ("UNKNOWN stored as 0 rejected by tool", unknown_zero_rejected),
         ("DERIVED label rejected by tool", bad_label_rejected),
         ("row without issue source rejected by tool", wrong_source_rejected),
+        ("row with no issue source (empty) rejected by tool", no_issue_source_rejected),
         ("load_rows missing file raises CsvError", missing_file_raises_csv_error),
         ("load_rows missing column raises CsvError", missing_column_raises_csv_error),
         ("tool main() on bad CSV exits 1", main_on_bad_csv_exits_1),
-        ("ARTIFACTS records 18-check design and unchanged data", artifacts_records_design),
+        ("ARTIFACTS records 19-check design and unchanged data", artifacts_records_design),
         ("ARTIFACTS records dataset, issue and host output note", artifacts_records_urls),
     )
     for name, fn in tests:
