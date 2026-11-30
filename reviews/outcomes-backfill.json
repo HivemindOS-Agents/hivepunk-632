@@ -5,12 +5,12 @@
   "updatedAt": "2026-11-28T06:00:20.989Z",
   "note": "Outside-use reads for its datasets that have no visibility receipt, at +7 d and +14 d after each was published, from the public Hugging Face API with no token. A read taken later than its checkpoint is dated by its own `at`. Counts, never a score; not-read is never zero; downloads are mixed and context only. Report only: no read here gates anything.",
   "totals": {
-    "datasets": 11,
+    "datasets": 12,
     "read": 11,
     "outsideSignalYes": 0,
     "outsideSignalNone": 11,
     "outsideSignalNotRead": 0,
-    "unread": 0
+    "unread": 1
   },
   "overdue": [],
   "datasets": [
@@ -640,6 +640,12 @@
           ]
         }
       ]
+    },
+    {
+      "repo": "hivepunk-632-4934c76e/open-design-0271-windows-mcp-repro-checklist-rows-2026-11-29",
+      "url": "https://huggingface.co/datasets/hivepunk-632-4934c76e/open-design-0271-windows-mcp-repro-checklist-rows-2026-11-29",
+      "publishedAt": "2026-11-29T17:23:59.000Z",
+      "outcomes": []
     }
   ]
 }
