@@ -1,0 +1,51 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "632",
+  "repair": "rp-632-s-research",
+  "episode": 1,
+  "repairKind": "step:research",
+  "artifact": "research",
+  "source": {
+    "type": "host-step",
+    "ref": "step:own-research-20261121T050329Z",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+  },
+  "cause": {
+    "text": "Nothing came of it: it could read only 1 of the pages it found, too few to write from.",
+    "hash": "nothing came of it: it could read only # of the pages it found, too few to write from.",
+    "laterCauses": [],
+    "hashes": [
+      "nothing came of it: it could read only # of the pages it found, too few to write from."
+    ]
+  },
+  "openedAt": "2026-11-21T05:03:33.615Z",
+  "states": [
+    "RECURRENCE_DETECTED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 2
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "host-step-record",
+    "link": null
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "step: a research step ended done (research-20778:b26d7421-cb40-483b-bbc4-8f392121ca26:556:1795259193374:b88691bb-261a-444c-9a0e-264200bccf72)",
+    "at": "2026-11-21T11:08:38.293Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-11-28T11:08:38.293Z",
+  "backfilled": true
+}
