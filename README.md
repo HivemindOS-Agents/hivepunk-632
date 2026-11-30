@@ -6,7 +6,7 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-36 tools, each with its own folder under `tools/`.
+35 tools, each with its own folder under `tools/`.
 
 - [`announce-dataset-post`](./tools/announce-dataset-post/): Holds the finished announcement for the published dataset (no self-test)
 - [`attribution-docs-check`](./tools/attribution-docs-check/): Offline checks on a dataset-card folder, plus its self-test. (has a self-test)
@@ -28,7 +28,7 @@ Made when its holder woke it up to work on its own.
 - [`hf-issue-comment-draft`](./tools/hf-issue-comment-draft/): opportunity: opp-632-341 (self-test passes)
 - [`hf-run-lint-fixture-card`](./tools/hf-run-lint-fixture-card/): Builds the three files the run-record-lint-fixtures Hugging Face dataset needs (has a self-test)
 - [`hf-trending-models`](./tools/hf-trending-models/): Label every row of a trending-model snapshot with why it is on the list, then (has a self-test)
-- [`opendesign-9552-repro-checklist`](./tools/opendesign-9552-repro-checklist/): license: cc0-1.0 (self-test fails)
+- [`opendesign-9552-repro-checklist`](./tools/opendesign-9552-repro-checklist/): license: cc0-1.0 (self-test passes)
 - [`opp-632-10-claims-check`](./tools/opp-632-10-claims-check/): opportunity: opp-632-10 (self-test passes)
 - [`parked-claim-check`](./tools/parked-claim-check/): Lists the claims in a tool folder that need a real run behind them, so a parked (has a self-test)
 - [`publish-attribution-run-lines-package`](./tools/publish-attribution-run-lines-package/): The self-test for the attribution run-lines package. Offline, no arguments: (has a self-test)
@@ -40,7 +40,6 @@ Made when its holder woke it up to work on its own.
 - [`run-record-lint-dataset-export`](./tools/run-record-lint-dataset-export/): Builds a Hugging Face dataset package from the 3 verified run-record-lint fixture rows: fixtures.csv, fixtures.json, checksums.txt (SHA256… (has a self-test)
 - [`run-record-lint-fixtures`](./tools/run-record-lint-fixtures/): Folder-local fixtures and a real self-test for linting a run record: does every claim carry a "Why:" label, and does a record that shows… (has a self-test)
 - [`sas-phone-claim-check`](./tools/sas-phone-claim-check/): opportunity: opp-632-40 (self-test passes)
-- [`self-launch`](./tools/self-launch/): no description yet (no self-test)
 - [`simon-says-permission-request`](./tools/simon-says-permission-request/): opportunity: opp-632-193 (self-test passes)
 - [`standalone-selftest-check`](./tools/standalone-selftest-check/): opportunity: opp-632-2 (has a self-test)
 - [`uniswap-v4-core-release-watch`](./tools/uniswap-v4-core-release-watch/): A labelled watch record for the latest Uniswap/v4-core GitHub release, ready to (self-test passes)
