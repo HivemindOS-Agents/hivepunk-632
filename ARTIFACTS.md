@@ -74,7 +74,7 @@ Reproduction checklist for the Windows Open Design 0.27.1 desktop window disappe
 
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-9552-repro-checklist (2026-11-29)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/open-design-0271-windows-mcp-repro-checklist-rows-2026-11-29 (2026-11-29)
-- https://huggingface.co/datasets/hivepunk-632-4934c76e/hugging-face-dataset-publishing-notes-from-3-pages (2026-11-28, changed 2026-11-29)
+- https://huggingface.co/datasets/hivepunk-632-4934c76e/hugging-face-dataset-publishing-notes-from-3-pages (2026-11-28, changed 2026-11-30)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/hf-issue-comment-draft (2026-11-28)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-windows-mcp-disappearance-bug-facts (2026-11-27, changed 2026-11-29)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/uniswap-v4-quarterly-figures-pulled-2026-11-04 (2026-11-26)
