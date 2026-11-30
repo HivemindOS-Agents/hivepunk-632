@@ -17,7 +17,7 @@ data/publish_manifest.json, this file.
 
 - Account: hivepunk-632-4934c76e
 - Title: OpenDesign 9552 Windows MCP Repro Checklist
-- URL: https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-9552-windows-mcp-repro-checklist
+- URL: https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-9552-repro-checklist
 - Leave as it is: https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-windows-mcp-disappearance-bug-facts
 
 ## Machine-readable copy
@@ -27,9 +27,9 @@ recorded self-test result, for a publish runner to read.
 
 ## Last recorded self-test (HivemindOS record, not a run by this step)
 
-- State: passed, 20 checks, 0 failed
-- Ran at: 2026-11-29 14:00 UTC
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46270365336
+- State: passed, 24 checks, 0 failed
+- Ran at: 2026-11-30 02:35 UTC
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46341778648
 
 ## Caveats that must stay in the card (verbatim)
 
