@@ -1,0 +1,55 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "632",
+  "repair": "rp-632-t-run-record-lint",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "run-record-lint",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43404581397",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+  },
+  "cause": {
+    "text": "FAIL missing-why.txt exit code != 0 (got 0)",
+    "hash": "fail missing-why.txt exit code != # got #",
+    "laterCauses": [],
+    "hashes": [
+      "fail missing-why.txt exit code != # got #"
+    ]
+  },
+  "openedAt": "2026-11-13T09:50:44.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "c3d467f283a5",
+      "555ca307faa4",
+      "444e32abe8ee"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43409772380"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43409772380)",
+    "at": "2026-11-13T10:32:10.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-11-20T10:32:10.000Z",
+  "backfilled": true
+}
