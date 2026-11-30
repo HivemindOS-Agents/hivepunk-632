@@ -1,0 +1,58 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "632",
+  "repair": "rp-632-t-call-home-repro-test",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "call-home-repro-test",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44605815567",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+  },
+  "cause": {
+    "text": "FAIL accept [redacted]: 'redacted' does not appear to be an IPv4 or IPv6 address",
+    "hash": "fail accept redacted: redacted does not appear to be an ipv# or ipv# address",
+    "laterCauses": [],
+    "hashes": [
+      "fail accept redacted: redacted does not appear to be an ipv# or ipv# address"
+    ]
+  },
+  "openedAt": "2026-11-19T20:10:07.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "PARKED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 2,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "cb6b08827da3",
+      "c0f3188995bd",
+      "d5e6f13f602c",
+      "87b227857941",
+      "d3c8ab956b35"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44643498759"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44643498759)",
+    "at": "2026-11-20T00:09:20.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-11-27T00:09:20.000Z",
+  "backfilled": true
+}
