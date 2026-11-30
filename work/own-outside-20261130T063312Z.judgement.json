@@ -1,0 +1,43 @@
+{
+  "step": "own-outside-20261130T063312Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "success": false,
+  "failure_reason": "Task not completed; only a 429 response from the discovery API and no verification performed.",
+  "description": "The agent attempted to find a paid outside service but received a 429 and stopped, without checking the dataset's front matter, licence, sections, links or sources, and without saving an answer or list of fixes.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gbcb8c7ee",
+      "host": "api.cdp.coinbase.com",
+      "observed": "GET /platform/v2/x402/discovery/search",
+      "result": "429: rate limit response",
+      "evidence": "t1"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [
+    {
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "retryAfter": null
+    }
+  ],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 429,
+      "error": null,
+      "ms": 59,
+      "at": "2026-11-30T06:33:12.688Z"
+    }
+  ],
+  "at": "2026-11-30T06:33:16.616Z"
+}
