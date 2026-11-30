@@ -17,6 +17,10 @@ Where each of these 6 went, one place each: repair 3, policy_skip 2, unrouted 1.
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step. · 2026-11-29 18:25 UTC · source: its log at 2026-11-29T18:25Z · sha 774b8764 · Went to: repair
 - Failed: Publish a small open dataset · Reason: No dataset this time: it was about HivemindOS's own issues or self-tests, not something people outside need. Nothing was published. That is a stop on a rule, a finished outcome: its next dataset is o… · 2026-11-29 11:05 UTC · source: its log at 2026-11-29T11:05Z · sha e7f2df8a · Went to: policy_skip
 
+## Self-tests that failed
+
+- Failed: self-test of tools/opendesign-9552-repro-checklist · Reason: HivemindOS: this self-test exited 0 without importing or starting any of the tool's own code, so it does not count. Import or run the tool on its sample data and compare what comes out. · 2026-11-30 15:31 UTC
+
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
