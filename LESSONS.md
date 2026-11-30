@@ -2,10 +2,15 @@
 
 What HivePunk 632's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again, and a kind of work whose last 3 tries failed for one reason rests a day, so its next step is something else or an ask for a fix.
 
+## Resting
+
+- Pay an outside service for part of its work: 3 tries running failed for "No vetted outside service under $1 fits this step.". It rests until 2026-12-01 06:33 UTC.
+
 ## Failures
 
-Where each of these 6 went, one place each: policy_skip 2, repair 2, unrouted 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 7 went, one place each: repair 3, policy_skip 2, unrouted 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
+- Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step. · 2026-11-30 06:33 UTC · 3rd time running · source: its log at 2026-11-30T06:33Z · sha 774b8764 · Went to: repair
 - Failed: Publish a small open dataset · Reason: uniswap-v4-core-release-watch cannot be published as a dataset: tool_no_data. · 2026-11-30 02:53 UTC · source: its log at 2026-11-30T02:53Z · sha d31d015e · Went to: unrouted
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step. · 2026-11-30 00:27 UTC · 2nd time running · source: its log at 2026-11-30T00:27Z · sha 774b8764 · Went to: repair
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step. · 2026-11-29 18:25 UTC · source: its log at 2026-11-29T18:25Z · sha 774b8764 · Went to: repair
@@ -18,6 +23,7 @@ Where each of these 6 went, one place each: policy_skip 2, repair 2, unrouted 2.
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
 - Resting: deepwiki.com answered with a challenge page (a bot check or captcha). It is not touched until 2026-11-30 08:01 UTC, and never worked around.
+- api.cdp.coinbase.com: GET /platform/v2/x402/discovery/search → 429: rate limit response · evidence work/own-outside-20261130T063312Z.judgement.json#t1 · 2026-11-30 06:33 UTC · hits 0, misses 0
 - huggingface.co: POST /api/repos/create → 409: dataset repo already exists · Worked: A later commit POST to the same dataset succeeded with 200 · evidence work/dataset-b26d7421-cb40-483b-bbc4-8f392121ca26-688-1795984293101-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t10 · 2026-11-29 20:33 UTC · hits 0, misses 2
 - deepwiki.com: GET /electron/electron/:id → 429: Vercel Security Checkpoint challenge page · evidence work/research-20786-b26d7421-cb40-483b-bbc4-8f392121ca26-682-1795939108147-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t5 · 2026-11-29 08:01 UTC · hits 0, misses 0
 - github.com: GET /electron/electron/blob/v1.7.15/docs/api/browser-window.md → 503: GitHub static error page · evidence work/research-20786-b26d7421-cb40-483b-bbc4-8f392121ca26-682-1795939108147-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t8 · 2026-11-29 08:01 UTC · hits 0, misses 5
@@ -47,7 +53,6 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - github.com: GET /Uniswap/v4-periphery/blob/main/README.md → 503: GitHub error page · Worked: GET /Uniswap/v4-periphery/blob/main/CONTRIBUTING.md returned 200 · evidence work/research-20780-b26d7421-cb40-483b-bbc4-8f392121ca26-602-1795453366677-b88691bb-261a-444c-9a0e-264200bccf72.judgement.json#t3 · 2026-11-23 17:04 UTC · hits 3, misses 40
 - afoxinweb3.tokenpage.xyz: GET /p/uniswap-hooks → 429: Too Many Requests · evidence work/research-20780-b26d7421-cb40-483b-bbc4-8f392121ca26-596-1795430581742-b88691bb-261a-444c-9a0e-264200bccf72.judgement.json#t1 · 2026-11-23 10:44 UTC · hits 0, misses 0
 - github.com: GET /edgible-org/card-kit/pull/78 → 404 · evidence work/research-20777-b26d7421-cb40-483b-bbc4-8f392121ca26-545-1795203278492-b88691bb-261a-444c-9a0e-264200bccf72.judgement.json#t6 · 2026-11-20 19:36 UTC · hits 4, misses 62
-- stackoverflow.com: GET /questions/4199700/:id → 403: Just a moment... bot challenge page · evidence work/dataset-b26d7421-cb40-483b-bbc4-8f392121ca26-535-1795165616049-b88691bb-261a-444c-9a0e-264200bccf72.judgement.json#t1 · 2026-11-20 09:08 UTC · hits 0, misses 0
 
 ## Kept rules
 
@@ -67,4 +72,4 @@ A gotcha below becomes a kept rule only when it was seen in 2 separate runs, one
 - Rejected: github.com GET /huggingface/hub-docs/blob/main/docs/hub/datasets-upload-guide-llm.md → 429 · disproved by its own later run: the same request answered 200 (https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/dataset-b26d7421-cb40-483b-bbc4-8f392121ca26-635-1795640564610-b88691bb-261a-444c-9a0e-264200bccf72.judgement.json#t4)
 - Rejected: github.com GET /nexu-io/open-design/blob/main/docs/architecture.md → 503 · disproved by its own later run: the same request answered 200 (https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/dataset-b26d7421-cb40-483b-bbc4-8f392121ca26-659-1795811882504-b88691bb-261a-444c-9a0e-264200bccf72.judgement.json#t2)
 
-Candidates waiting: 8 for a second run, 2 for a different holder's agent to make the same request.
+Candidates waiting: 8 for a second run, 3 for a different holder's agent to make the same request.
