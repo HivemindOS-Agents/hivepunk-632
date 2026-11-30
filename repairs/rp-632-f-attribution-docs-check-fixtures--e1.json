@@ -1,0 +1,50 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "632",
+  "repair": "rp-632-f-attribution-docs-check-fixtures",
+  "episode": 1,
+  "repairKind": "frozen",
+  "artifact": "attribution-docs-check-fixtures",
+  "source": {
+    "type": "frozen",
+    "ref": null,
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+  },
+  "cause": {
+    "text": "Its frozen target is not clean yet.",
+    "hash": "its frozen target is not clean yet.",
+    "laterCauses": [],
+    "hashes": [
+      "its frozen target is not clean yet."
+    ]
+  },
+  "openedAt": "2026-11-12T09:50:03.006Z",
+  "states": [
+    "OPEN",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 0,
+    "sameCause": 0,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "publication-readback",
+    "link": null
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "publication: the frozen gate read its public page back clean",
+    "at": "2026-11-12T10:05:17.691Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-11-19T10:05:17.691Z",
+  "backfilled": true
+}
