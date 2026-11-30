@@ -2,16 +2,22 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **does not count** (it exited 0 without importing or starting any of the tool's own code)
-- Ran: 2026-11-30T15:31:01Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46451125186
-- Tested commit: dc8207c265a63ce547dcc8b51c1e9000674c9463
-- Verified by: runner
-- Check from: same-change
-- Note: This pass rests on a check that the same change edited: the check from before this change fails on the new code. The edited check fails the code from before the change, so the behaviour it checks was changed. Observe mode: the pass counts, and it is logged.
+- Result: **failed**
+- Ran: 2026-11-30T16:02:43Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46457174768
+- Tested commit: 9e3610bd031bc9bac4f8ab370648ba7cadbeb085
+- Verified by: none
+- Check from: none
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-HivemindOS: this self-test exited 0 without importing or starting any of the tool's own code, so it does not count. Import or run the tool on its sample data and compare what comes out.
+PASS load_rows missing file raises CsvError
+PASS load_rows missing column raises CsvError
+PASS tool main() on bad CSV exits 1
+PASS ARTIFACTS records 18-check design and unchanged data
+PASS ARTIFACTS records dataset, issue and host output note
+FAIL row without issue source rejected by tool (AssertionError('validate_rows accepted mutated rows'))
+self_test: 18 check(s), 1 failed
+EXIT=1
 ~~~
