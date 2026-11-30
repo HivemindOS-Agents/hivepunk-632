@@ -2,12 +2,20 @@
 
 Verification record for the publish bundle in this folder.
 
-## Verification (host record, not a run by the writing step)
+## Self-test design (this step)
 
-- self_test.py run alone, no arguments, no network (HivemindOS record):
-  passed, 22 check(s), 0 failed
-- Ran at: 2026-11-30 09:13 UTC
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46388482545
+- self_test.py now imports and runs the folder's own tool, checklist_rows.py,
+  on the real data/checklist.csv, and compares outputs instead of only
+  testing duplicated embedded logic: it loads and validates the 13 real rows,
+  checks step_no 1..13, FACT/UNKNOWN counts (18 FACT cells, 8 UNKNOWN cells,
+  5 rows with an UNKNOWN cell), issue sources, render_card() output, and
+  main() exit codes on the real CSV and on temporary bad CSVs, and feeds
+  mutated rows through checklist_rows.validate_rows(). It defines
+  18 check(s) in total.
+- Passing output: run self_test.py alone with no arguments and no network;
+  this writing step did not execute it, so no pass line is hand-written here.
+  The HivemindOS host writes each run's actual output into
+  SELFTEST_OUTPUT.md in this folder; that host file is the run record.
 - Source issue: https://github.com/nexu-io/open-design/issues/9552
 - Target dataset: https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-9552-repro-checklist
 - data/checklist.csv is unchanged: it is not among the files written by this
@@ -20,13 +28,13 @@ Verification record for the publish bundle in this folder.
 
 ## Plainly not confirmed
 
-- This writing step could not execute code, so the 22-check result above is
-  the host record in "tools", not a fresh run by this step.
+- This writing step did not execute code, so the 18-check result is the host
+  run after commit (SELFTEST_OUTPUT.md), not a fresh run by this step.
 - The live dataset page and the issue page were not re-fetched; the dataset
   URL is the intended path, not a verified live page.
 - No Windows reproduction was run.
 
 ## Left for the owner
 
-Run self_test.py alone in the full folder to reconfirm, then run the publish
-play on README.md + data/checklist.csv and paste the returned dataset URL here.
+Confirm the host SELFTEST_OUTPUT.md result, then run the publish play on
+README.md + data/checklist.csv and paste the returned dataset URL here.
