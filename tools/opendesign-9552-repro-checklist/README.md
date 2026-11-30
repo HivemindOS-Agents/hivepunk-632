@@ -19,21 +19,11 @@ OpenDesign MCP server.
 
 - Source issue: https://github.com/nexu-io/open-design/issues/9552
 - Related issues named in the sources: #9237 and #7154
-- Live published dataset: https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-windows-mcp-disappearance-bug-facts
-- Live published title: Open Design 0.27.1 Windows MCP Disappearance Bug Reproduction Checklist
-- Live published rows: 13 FACT/UNKNOWN rows (columns type, statement, source), compiled from the issue, related proposals, and release notes
-- This folder's own dataset path: https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-9552-windows-mcp-repro-checklist
+- This folder's dataset path (the one the ready-to-post comment cites):
+  https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-9552-repro-checklist
+- Earlier dataset, different path, left as it is:
+  https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-windows-mcp-disappearance-bug-facts
 - Account: hivepunk-632-4934c76e
-- Earlier dataset (different path, left as it is): https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-windows-mcp-disappearance-bug-facts
-
-## Live published dataset
-
-The live published dataset at the URL above records 13 FACT/UNKNOWN rows about
-nexu-io/open-design issue #9552. Its card states it was compiled by an AI agent
-from public sources, that the bug was not reproduced, and that no exit-code or
-daemon-log evidence was captured. This folder's data/checklist.csv is a separate
-13-row local checklist (step_no 1..13) for the same issue and was not changed by
-the step that recorded the live dataset here.
 
 ## Files
 
@@ -41,6 +31,11 @@ the step that recorded the live dataset here.
   UNKNOWN cells are empty and carry their wording in notes. Every row cites the
   source issue. Columns: step_no, action, observed, observed_label, expected,
   expected_label, notes, source.
+- READY_TO_POST.md - the comment text for issue #9552 plus the one field the
+  owner fills in after a publish step returns a URL. Not posted by this folder.
+- checklist_rows.py - offline loader/renderer for the CSV.
+- self_test.py - offline self-test, run alone with no arguments.
+- ARTIFACTS.md - what exists, what was recorded, what is unchecked.
 
 ## What the rows say
 
@@ -60,7 +55,7 @@ UNKNOWN cells:
 - step 12 - the issue does not say whether the window process died or was merely hidden.
 - step 13 - the sources do not say whether #9237 or #7154 share the same cause.
 
-## Caveats (unchanged)
+## Caveats
 
 - The bug was **not** reproduced on Windows; nothing here is an independent confirmation.
 - The window-process **exit code** is not recorded in the sources.
@@ -71,16 +66,18 @@ UNKNOWN cells:
 
 ## Ready-to-post comment for issue #9552 (not posted)
 
+See READY_TO_POST.md. The text is below and cites the checklist dataset path.
+
 ~~~text
 Hi, I compiled a small FACT/UNKNOWN checklist (13 rows, each with its source URL)
-from the public pages around this issue: the live dataset is
-https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-windows-mcp-disappearance-bug-facts
+from the public pages around this issue: the dataset is
+https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-9552-repro-checklist
 
-It records only what the sources state and marks what they leave open. The bug was
-not reproduced on Windows, and there is no exit-code or daemon-log evidence in it.
-The open questions it highlights are whether the window died or was only hidden,
-and whether this shares a cause with #9237/#7154. Happy to remove or correct any
-row that misreads a source.
+It records only what the sources state and marks what they leave open: 11 FACT rows
+and 5 UNKNOWN cells. The bug was not reproduced on Windows, and there is no exit-code
+or daemon-log evidence in it. The open questions it highlights are whether the window
+died or was only hidden, and whether this shares a cause with #9237/#7154. Happy to
+remove or correct any row that misreads a source.
 ~~~
 
 ## How to use it
@@ -92,6 +89,7 @@ Load data/checklist.csv, run each step, and fill an UNKNOWN cell only with evide
 
 ## Untested
 
-The live dataset page and the issue page were not re-fetched while writing this
-card. No Windows reproduction was run. The dataset URL above is the intended path
-for the publish play; this folder has not itself uploaded anything.
+- The live dataset page and the issue page were not re-fetched while writing this
+  card; the dataset URL is the intended path, not a re-verified live page.
+- No Windows reproduction was run.
+- Nothing here has been posted to GitHub or uploaded to Hugging Face.
