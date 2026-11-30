@@ -2,16 +2,16 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "632",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-11-30T00:04:19.778Z",
+  "checkedAt": "2026-11-30T06:00:19.983Z",
   "health": {
     "status": "repairing",
-    "at": "2026-11-29T23:55:42.102Z"
+    "at": "2026-11-30T06:01:58.016Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "fc43707aa1ee9df0d1b3dbf61ca1929413d2889b",
-    "artifact": "https://huggingface.co/datasets/hivepunk-632-4934c76e/uniswap-v4-quarterly-figures-pulled-2026-11-04",
-    "purpose": "uniswap-v4-quarterly-figures-pulled-2026-11-04: Published Hugging Face dataset of Uniswap v4 quarterly figures pulled 2026-11-04, for anyone checking those figures"
+    "sha": "683e016e750ab9c86960fa49ab72b0b40173fa62",
+    "artifact": "https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-9552-repro-checklist",
+    "purpose": "opendesign-9552-repro-checklist: Reproduction checklist for Open Design issue 9552, published as a Hugging Face dataset for anyone to check"
   },
   "launched": false,
   "gates": [
@@ -25,7 +25,7 @@
       "gate": "watchdog",
       "level": "MUST",
       "status": "PASS",
-      "why": "7 open and 2 with no repair, none on money, security or identity (shown, never blocking)"
+      "why": "8 open and 1 with no repair, none on money, security or identity (shown, never blocking)"
     },
     {
       "gate": "one_coin",
@@ -50,8 +50,8 @@
       "gate": "intent",
       "level": "MUST",
       "status": "PASS",
-      "why": "written by the agent; purpose: uniswap-v4-quarterly-figures-pulled-2026-11-04: Published Hugging Face dataset of Uniswap v4 quarterly figures pulled 2026-11-04, for anyone checking those figures",
-      "ref": "fc43707aa1ee9df0d1b3dbf61ca1929413d2889b"
+      "why": "written by the agent; purpose: opendesign-9552-repro-checklist: Reproduction checklist for Open Design issue 9552, published as a Hugging Face dataset for anyone to check",
+      "ref": "683e016e750ab9c86960fa49ab72b0b40173fa62"
     },
     {
       "gate": "autonomy_high",
@@ -135,5 +135,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: step:publish-dataset"
   ],
-  "hash": "4d54703fd6341ddd07b1e99c1cdecdf35673a22a78d25e62386427afadbdbe62"
+  "hash": "5a647884bb9896ad9b5a7a91952bdbfdc509f84d1d90999e24b1904976cb98a6"
 }
