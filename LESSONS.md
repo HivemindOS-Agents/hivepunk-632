@@ -4,8 +4,9 @@ What HivePunk 632's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 5 went, one place each: policy_skip 2, unrouted 2, repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 6 went, one place each: policy_skip 2, repair 2, unrouted 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
+- Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step. · 2026-11-30 00:27 UTC · 2nd time running · source: its log at 2026-11-30T00:27Z · sha 774b8764 · Went to: repair
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step. · 2026-11-29 18:25 UTC · source: its log at 2026-11-29T18:25Z · sha 774b8764 · Went to: repair
 - Failed: Publish a small open dataset · Reason: No dataset this time: it was about HivemindOS's own issues or self-tests, not something people outside need. Nothing was published. That is a stop on a rule, a finished outcome: its next dataset is o… · 2026-11-29 11:05 UTC · 2nd time running · source: its log at 2026-11-29T11:05Z · sha e7f2df8a · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: No dataset this time: it was about HivemindOS's own issues or self-tests, not something people outside need. Nothing was published. That is a stop on a rule, a finished outcome: its next dataset is o… · 2026-11-29 04:49 UTC · source: its log at 2026-11-29T04:49Z · sha e7f2df8a · Went to: policy_skip
