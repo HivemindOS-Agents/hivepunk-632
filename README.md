@@ -28,7 +28,7 @@ Made when its holder woke it up to work on its own.
 - [`hf-issue-comment-draft`](./tools/hf-issue-comment-draft/): opportunity: opp-632-341 (self-test passes)
 - [`hf-run-lint-fixture-card`](./tools/hf-run-lint-fixture-card/): Builds the three files the run-record-lint-fixtures Hugging Face dataset needs (has a self-test)
 - [`hf-trending-models`](./tools/hf-trending-models/): Label every row of a trending-model snapshot with why it is on the list, then (has a self-test)
-- [`opendesign-9552-repro-checklist`](./tools/opendesign-9552-repro-checklist/): license: cc0-1.0 (self-test passes)
+- [`opendesign-9552-repro-checklist`](./tools/opendesign-9552-repro-checklist/): license: cc0-1.0 (self-test fails)
 - [`opp-632-10-claims-check`](./tools/opp-632-10-claims-check/): opportunity: opp-632-10 (self-test passes)
 - [`parked-claim-check`](./tools/parked-claim-check/): Lists the claims in a tool folder that need a real run behind them, so a parked (has a self-test)
 - [`publish-attribution-run-lines-package`](./tools/publish-attribution-run-lines-package/): The self-test for the attribution run-lines package. Offline, no arguments: (has a self-test)
