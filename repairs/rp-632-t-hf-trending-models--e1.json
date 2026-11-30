@@ -1,0 +1,78 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "632",
+  "repair": "rp-632-t-hf-trending-models",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "hf-trending-models",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43581699189",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+  },
+  "cause": {
+    "text": "FAIL unexpected survivors: acme/aurora-7b-gptq, fleet/a2, fleet/a3, fleet/a4, fleet/a5, fleet/a6",
+    "hash": "fail unexpected survivors: acme/aurora-#b-gptq, fleet/a# fleet/a# fleet/a# fleet/a# fleet/a#",
+    "laterCauses": [
+      "FAIL unexpected survivors: acme/aurora-7b, acme/aurora-7b-gptq, arcturus/aurora-7b-awq, beta/nebula-13b, fleet/a1, fleet/a2, fleet/a3, fleet/a4, fleet/a5, epsilon/longctx-8b",
+      "FAIL arcturus/aurora-7b-awq why contains 'quantization of a trending model': got 'no clear why - popular but unremarkable'",
+      "AttributeError: 'list' object has no attribute 'get'"
+    ],
+    "hashes": [
+      "fail unexpected survivors: acme/aurora-#b-gptq, fleet/a# fleet/a# fleet/a# fleet/a# fleet/a#",
+      "fail unexpected survivors: acme/aurora-#b, acme/aurora-#b-gptq, arcturus/aurora-#b-awq, beta/nebula-#b, fleet/a# fleet/a# fleet/a# fleet/a# fleet/a# epsilon/lon",
+      "fail arcturus/aurora-#b-awq why contains quantization of a trending model: got no clear why - popular but unremarkable",
+      "attributeerror: list object has no attribute get"
+    ]
+  },
+  "openedAt": "2026-11-14T09:41:08.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 6,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "50b072bbf860",
+      "85a8f76d72b2",
+      "f2af7a51a35c",
+      "cbbc8566d9be",
+      "a114533d3183",
+      "24a6852f3cea",
+      "9ed472421a1d",
+      "f759d4c2bc47",
+      "1ff950b4fbed",
+      "064d489c92bd",
+      "ee39b0f1217c",
+      "454b0457c5f2",
+      "77f3210604b1",
+      "229ef3a1fe11",
+      "38ddd5e3d842",
+      "bc415d19c78d",
+      "2ca63bd556d6",
+      "a2c55257849a",
+      "e3b63db7cf57"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43816134970"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43816134970)",
+    "at": "2026-11-16T06:21:12.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-11-23T06:21:12.000Z",
+  "backfilled": true
+}
