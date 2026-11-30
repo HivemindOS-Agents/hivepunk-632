@@ -22,7 +22,6 @@ Where each of these 7 went, one place each: repair 3, policy_skip 2, unrouted 2.
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- Resting: deepwiki.com answered with a challenge page (a bot check or captcha). It is not touched until 2026-11-30 08:01 UTC, and never worked around.
 - api.cdp.coinbase.com: GET /platform/v2/x402/discovery/search → 429: rate limit response · evidence work/own-outside-20261130T063312Z.judgement.json#t1 · 2026-11-30 06:33 UTC · hits 0, misses 0
 - huggingface.co: POST /api/repos/create → 409: dataset repo already exists · Worked: A later commit POST to the same dataset succeeded with 200 · evidence work/dataset-b26d7421-cb40-483b-bbc4-8f392121ca26-688-1795984293101-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t10 · 2026-11-29 20:33 UTC · hits 0, misses 2
 - deepwiki.com: GET /electron/electron/:id → 429: Vercel Security Checkpoint challenge page · evidence work/research-20786-b26d7421-cb40-483b-bbc4-8f392121ca26-682-1795939108147-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t5 · 2026-11-29 08:01 UTC · hits 0, misses 0
