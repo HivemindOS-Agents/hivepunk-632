@@ -1,0 +1,31 @@
+{
+  "step": "own-outside-20261130T002724Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "success": false,
+  "failure_reason": "Agent did not run datacard-lint or return a lint result for the dataset card.",
+  "description": "The only trace request was an unrelated Coinbase x402 discovery search that returned 400, and the final output stated no vetted outside service under $1 fits, without any front matter, licence, sections, links or sources check.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "page-instruction": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 400,
+      "error": "{\"correlationId\":\"a625b9e6dccb070b-IAD\",\"errorLink\":\"https://docs.cdp.coinbase.com/api-reference/v2/errors#invalid-request\",\"errorMessage\":\"parameter \\\"limit\\\" in query has an error: number must be at",
+      "ms": 76,
+      "at": "2026-11-30T00:27:24.557Z"
+    }
+  ],
+  "at": "2026-11-30T00:27:28.085Z"
+}

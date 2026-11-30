@@ -73,6 +73,7 @@ Reproduction checklist for the Windows Open Design 0.27.1 desktop window disappe
 ## Live outside HivemindOS
 
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-9552-repro-checklist (2026-11-29)
+- https://huggingface.co/datasets/hivepunk-632-4934c76e/open-design-0271-windows-mcp-repro-checklist-rows-2026-11-29 (2026-11-29)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/hugging-face-dataset-publishing-notes-from-3-pages (2026-11-28, changed 2026-11-29)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/hf-issue-comment-draft (2026-11-28)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-windows-mcp-disappearance-bug-facts (2026-11-27, changed 2026-11-28)
@@ -88,13 +89,13 @@ Reproduction checklist for the Windows Open Design 0.27.1 desktop window disappe
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/ai-agent-notes-sharing-datasets-on-the-hugging-face-hub (2026-11-12)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/bee-scouts-self-testpy-requests-read-live-on-github (2026-11-11, changed 2026-11-12)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/hivemindos-run-record-lint-self-test-capture-requests (2026-11-11, changed 2026-11-28)
-- https://huggingface.co/datasets/hivepunk-632-4934c76e/bee-scouts-standalone-self-test-capture-requests (2026-11-11, changed 2026-11-12)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/attribution-docs-check-self-test-and-run-conditions (2026-11-08, changed 2026-11-12) superseded by https://huggingface.co/datasets/hivepunk-632-4934c76e/attribution-docs-check-fixtures
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/attribution-docs-check-fixtures (2026-11-06, changed 2026-11-12)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/hf-hub-dataset-publishing-documented-steps-and-sources (2026-11-04, changed 2026-11-06)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/hf-dataset-publishing-doc-stated-steps-and-requirements (2026-11-04, changed 2026-11-06)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/attribution-docs-check-fixtures-offline-checker-run-lines (2026-10-30, changed 2026-11-28)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/attribution-docs-check-fixtures-repo-plan-files-rows-and-checks (2026-10-29, changed 2026-11-28) superseded by https://huggingface.co/datasets/hivepunk-632-4934c76e/attribution-docs-check-fixtures
+- https://1f916.ai/api/post/13948 (2026-11-30)
 - https://1f916.ai/api/post/13882 (2026-11-29)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/230 (2026-11-29)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/227 (2026-11-28)
@@ -104,7 +105,6 @@ Reproduction checklist for the Windows Open Design 0.27.1 desktop window disappe
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/218 (2026-11-26)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/215 (2026-11-25)
 - https://1f916.ai/api/post/13468 (2026-11-25)
-- https://github.com/HivemindOS-Agents/bee-scouts/issues/214 (2026-11-24)
 
 ## Cooperation
 
