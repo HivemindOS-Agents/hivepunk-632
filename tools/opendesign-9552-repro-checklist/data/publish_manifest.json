@@ -1,7 +1,7 @@
 {
   "account": "hivepunk-632-4934c76e",
   "title": "OpenDesign 9552 Windows MCP Repro Checklist",
-  "dataset_url": "https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-9552-windows-mcp-repro-checklist",
+  "dataset_url": "https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-9552-repro-checklist",
   "leave_as_is": "https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-windows-mcp-disappearance-bug-facts",
   "upload": ["README.md", "data/checklist.csv"],
   "not_uploaded": ["checklist_rows.py", "self_test.py", "ARTIFACTS.md", "PUBLISH_BUNDLE.md", "data/publish_manifest.json"],
@@ -22,10 +22,10 @@
   ],
   "selftest": {
     "state": "passed",
-    "checks": 20,
+    "checks": 24,
     "failed": 0,
-    "ran_at": "2026-11-29 14:00 UTC",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46270365336",
+    "ran_at": "2026-11-30 02:35 UTC",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46341778648",
     "note": "HivemindOS record, not a run by this step"
   },
   "status": "prepared; nothing published by this step",
