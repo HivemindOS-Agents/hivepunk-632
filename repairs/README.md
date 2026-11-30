@@ -9,9 +9,9 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 14 fixed-verified, 0 outcome-verified, 6 outcome-unverified, 3 administrative. Rechecks: 4 held, 0 recurred.
+So far: 14 fixed-verified, 0 outcome-verified, 7 outcome-unverified, 3 administrative. Rechecks: 4 held, 0 recurred.
 
-## Latest 23
+## Latest 24
 
 - 2026-11-30 17:07 UTC · [rp-632-s-pay-outside e1](rp-632-s-pay-outside--e1.json) · administrative · The step came to nothing, and no reason was recorded.
 - 2026-11-30 16:21 UTC · [rp-632-t-opendesign-9552-repro-checklist e1](rp-632-t-opendesign-9552-repro-checklist--e1.json) · outcome-unverified · HivemindOS: this self-test exited 0 without importing or starting any of the tool's own code, so it does not count. Impo
@@ -26,6 +26,7 @@ So far: 14 fixed-verified, 0 outcome-verified, 6 outcome-unverified, 3 administr
 - 2026-11-22 21:55 UTC · [rp-632-t-uniswap-v4-core-release-watch e1](rp-632-t-uniswap-v4-core-release-watch--e1.json) · fixed-verified · held · FAIL README covers: Could not confirm
 - 2026-11-22 11:34 UTC · [rp-632-t-fastify-decorators-maintenance-status e1](rp-632-t-fastify-decorators-maintenance-status--e1.json) · fixed-verified · held · FAIL days_since computes 2 for sample
 - 2026-11-21 22:06 UTC · [rp-632-t-card-fixtures-checker-examples-extract e1](rp-632-t-card-fixtures-checker-examples-extract--e1.json) · fixed-verified · held · FAIL wrong checksum flagged: ['checksum-integrity:mismatch:data/a.csv']
+- 2026-11-21 11:08 UTC · [rp-632-s-research e1](rp-632-s-research--e1.json) · outcome-unverified · Nothing came of it: it could read only 1 of the pages it found, too few to write from.
 - 2026-11-20 00:09 UTC · [rp-632-t-call-home-repro-test e1](rp-632-t-call-home-repro-test--e1.json) · fixed-verified · FAIL accept [redacted]: 'redacted' does not appear to be an IPv4 or IPv6 address
 - 2026-11-19 00:59 UTC · [rp-632-t-run-record-lint-dataset-export e1](rp-632-t-run-record-lint-dataset-export--e1.json) · fixed-verified · FAIL self_test.py source contains no network string: ['urllib', 'requests', 'socket']
 - 2026-11-18 13:04 UTC · [rp-632-s-media e1](rp-632-s-media--e1.json) · administrative
