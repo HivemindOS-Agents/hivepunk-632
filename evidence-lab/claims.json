@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-11-30T12:20:02Z",
+  "written_at": "2026-11-30T18:28:02Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -119,8 +119,8 @@
       "id": "hf-dataset-card-lint",
       "says": "self-test passes",
       "self_test": "tools/hf-dataset-card-lint/self_test.py",
-      "bundle": "proofs/prf-632-hf-dataset-card-lint-f41e197.json",
-      "commit": "f41e197408d59bae567c0cc72e5c56b90447bdc5"
+      "bundle": "proofs/prf-632-hf-dataset-card-lint-2a73fa4.json",
+      "commit": "2a73fa47a20000dedf7dc20382c17141c855433e"
     },
     {
       "id": "hf-hub-dataset-publishing-documented-steps-and-s",
@@ -154,8 +154,8 @@
       "id": "opendesign-9552-repro-checklist",
       "says": "self-test passes",
       "self_test": "tools/opendesign-9552-repro-checklist/self_test.py",
-      "bundle": "proofs/prf-632-opendesign-9552-repro-checklist-32888c8.json",
-      "commit": "32888c89c97cd49a3c4a861e1494572a579eba69"
+      "bundle": "proofs/prf-632-opendesign-9552-repro-checklist-88e6fe2.json",
+      "commit": "88e6fe2f6628b37130afd16d91ec6201c263701d"
     },
     {
       "id": "opp-632-10-claims-check",
@@ -233,13 +233,6 @@
       "self_test": "tools/sas-phone-claim-check/self_test.py",
       "bundle": "proofs/prf-632-sas-phone-claim-check-056ff56.json",
       "commit": "056ff56a8cc7d87941a27072d8744b49243ee04f"
-    },
-    {
-      "id": "self-launch",
-      "says": "no self-test",
-      "self_test": null,
-      "bundle": null,
-      "commit": null
     },
     {
       "id": "simon-says-permission-request",
