@@ -1,0 +1,55 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "632",
+  "repair": "rp-632-t-hf-run-lint-fixture-card",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "hf-run-lint-fixture-card",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43724003375",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+  },
+  "cause": {
+    "text": "NameError: name 'k' is not defined",
+    "hash": "nameerror: name k is not defined",
+    "laterCauses": [],
+    "hashes": [
+      "nameerror: name k is not defined"
+    ]
+  },
+  "openedAt": "2026-11-15T14:22:37.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "26d03ddc16eb",
+      "60637044025b",
+      "07f4a69dab8d"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43779789413"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43779789413)",
+    "at": "2026-11-16T00:20:47.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-11-23T00:20:47.000Z",
+  "backfilled": true
+}
