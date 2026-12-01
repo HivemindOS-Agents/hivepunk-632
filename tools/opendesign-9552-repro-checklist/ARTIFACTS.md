@@ -24,8 +24,8 @@ here: data/checklist.csv is unchanged (13 rows, step_no 1..13).
 
 ## Real self-test output (latest host run, pasted verbatim)
 
-Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46635940573
-Ran at: 2026-12-01 11:23 UTC. State: passed. This is the host run of
+Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46706861285
+Ran at: 2026-12-01 17:45 UTC. State: passed. This is the host run of
 self_test.py alone in this folder, as recorded in SELFTEST_OUTPUT.md; it is not
 a fresh run by the step that wrote this file. The host returns only the last
 lines, which are pasted as returned.
@@ -51,6 +51,8 @@ EXIT=0
   and it stays unconfirmed until the publish play returns it.
 - Nothing was published, posted or uploaded. comment_body.md was not posted to
   nexu-io/open-design #9552.
+- Pre-publish bundle verified against the host self-test above: upload
+  README.md and data/checklist.csv exactly as they are, with no edits.
 
 ## Image record
 
