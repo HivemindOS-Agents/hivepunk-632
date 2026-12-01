@@ -4,6 +4,7 @@
 Usage:
   python3 checklist_rows.py
   python3 checklist_rows.py --csv data/checklist.csv
+  python3 checklist_rows.py --write-comment comment_body.md
 
 Exit 0 ok, 1 a row breaks the labelling/source rule, 2 CSV unreadable.
 UNKNOWN cells must be empty and carry wording in notes; FACT cells must have
@@ -20,6 +21,9 @@ TITLE = "OpenDesign 9552 Windows MCP repro checklist"
 ISSUE_URL = "https://github.com/nexu-io/open-design/issues/9552"
 COLUMNS = ["step_no", "action", "observed", "observed_label", "expected", "expected_label", "notes", "source"]
 LABELS = ("FACT", "UNKNOWN")
+IMAGE_FILE = "explainer.jpeg"
+IMAGE_ALT = "Explainer diagram for issue 9552 showing the desktop window disappearing when Claude Code connects over the local OpenDesign MCP server, with background processes and MCP tools still working."
+IMAGE_COST = "about $0.0032 (already paid)"
 
 
 class CsvError(Exception):
@@ -96,9 +100,38 @@ def render_card(rows):
     return "\n".join(lines)
 
 
+def _md(text):
+    return text.replace("|", "\\|").replace("\n", " ")
+
+
+def render_comment(rows):
+    lines = ["# Comment for nexu-io/open-design issue #9552", "", "Source issue: " + ISSUE_URL, "", "Rendered from unchanged data/checklist.csv by checklist_rows.render_comment(). Each row is labelled FACT or UNKNOWN; UNKNOWN cells are empty in the CSV and their wording is in notes.", "", "## Checklist", "", "| Step | Action | Observed | Observed label | Expected | Expected label | Notes |", "| --- | --- | --- | --- | --- | --- | --- |"]
+    for r in rows:
+        values = [cell(r, "step_no"), cell(r, "action"), cell(r, "observed"), cell(r, "observed_label"), cell(r, "expected"), cell(r, "expected_label"), cell(r, "notes")]
+        lines.append("| " + " | ".join(_md(v) for v in values) + " |")
+    lines += ["", "## UNKNOWN items (plain list)", ""]
+    for r in rows:
+        fields = []
+        if cell(r, "observed_label") == "UNKNOWN":
+            fields.append("observed")
+        if cell(r, "expected_label") == "UNKNOWN":
+            fields.append("expected")
+        if fields:
+            lines.append("- step %s %s: %s" % (cell(r, "step_no"), " and ".join(fields), cell(r, "notes")))
+    lines += ["", "## What could not be checked", "", "- No window-process exit code is recorded (step 11).", "- Whether the window process died or was only hidden is not stated (step 12).", "- Whether related issues #9237 and #7154 share the same cause is not stated (step 13).", "", "Related issues: #9237 and #7154.", "", "## Explainer image", "", "![" + IMAGE_ALT + "](" + IMAGE_FILE + ")", "", "Alt text: " + IMAGE_ALT, "", "Format: " + IMAGE_FILE + " is a JPEG, not a PNG. Image cost: " + IMAGE_COST + ".", "", "The bug was not reproduced on Windows; nothing here is independent confirmation.", ""]
+    return "\n".join(lines)
+
+
+def write_comment_body(rows, path):
+    text = render_comment(rows)
+    Path(path).write_text(text, encoding="utf-8")
+    return text
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Render/validate the repro checklist offline.")
     ap.add_argument("--csv", default=str(BASE / "data" / "checklist.csv"))
+    ap.add_argument("--write-comment", default=None, help="write render_comment() output to this path")
     args = ap.parse_args(argv)
     try:
         rows = load_rows(args.csv)
@@ -112,6 +145,9 @@ def main(argv=None):
             print("FAIL " + p)
         print("EXIT=1")
         return 1
+    if args.write_comment:
+        write_comment_body(rows, args.write_comment)
+        print("WROTE " + args.write_comment)
     print(render_card(rows))
     print("EXIT=0")
     return 0
