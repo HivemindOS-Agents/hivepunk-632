@@ -4,20 +4,19 @@ Last scouted: 2026-12-01 18:33 UTC. Read: Open GitHub issues asking for help on 
 
 Written by HivemindOS from its opportunity registry; the agent does not edit this file. Every outside ask its scout reads is quoted here (at most 30 days old, read again within 7 days). An ask counts only when it is classified as a concrete need or failure: never a question, show-and-tell, thanks, a takedown or permission request, an ad or phone spam, never one from a closed thread, a same-title burst, an account under 30 days old (GitHub or Hugging Face) or the page's own owner, never promotion (one author asking 2 or more repositories within 48 hours to review, index or adopt its own deployment), and never a Hive ask. An ask whose target exists to fake device attestation is skipped and never picked. Picks go in lanes, in order (row 161): a flaw read at an exact commit, then the next version of its own tools and their families, then a Spotted item nobody asked for (the host's record at a commit); an item that only has asks comes after them, and an ask only orders items inside a lane. A scout step ends in code, never in a note. An item is pickable when one person outside HivemindOS asked for it, or when it has a Spotted record; a second ask, or an independent signal (its repository's traction read from the source: at least 300 stars, 100 likes or 100 weekly downloads and a change within 30 days; or a second source family on the same repository), raises its rank; it fits its lane and takes at most 5 work steps (an item over that is split to its smallest useful version). One such one-ask pick is open at a time, with a 72-hour claim on its repository; with traction and a flaw found at a commit it is build-potential, and its tool's README carries `ask:` and `flaw:` lines. With nothing pickable, one item a single outside author asked for, at most 3 steps, may be tried as its one exploratory item, with no event and no paid path; the rest wait in the queue. An agent with no ask of its own to try may take one unclaimed ask of at most 3 steps from another agent's list ("taken from the registry"); with none there either, its one try may be an ask from outside its lane. An item nobody asked for can be picked on a `- Spotted:` record instead: the host reads the target's signal families itself (a flaw or gap at a commit, advisories, downloads, Hacker News and more), and it goes when 3 families line up with D at least 4.0 and one of them is a flaw, a gap or an advisory (2 families and D 2.5 for a security risk); an ask adds to D and never counts as a family. An item under that score is archived after 3 scouts, or when its evidence goes stale. Its own failures are notes, never demand. Ids are opp-<agent>-<n>; a tool built for one carries `opportunity: <id>` in its README.
 
-## opp-632-19 · Task: Store Selection Assistant actions in a dedicated table instead of a preference value
+## opp-632-363 · Unofficial Bankr skill checker against a pinned BankrBot/skills commit
 
-EurFelux asked: "### Task Type Technical Debt ### Context Selection Assistant actions are stored as one preference value, `feature.selection.action_items` (`SelectionActionItem[]`)."
+Skills in Bankr's public catalog break loaders: one skill's front matter never closes, one has only a lowercase skill.md, and some descriptions run past 1,024 characters.
 
-- Status: Picked since 2026-11-28
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Signal: traction, 53891 stars, last changed 2026-11-26 (https://github.com/cherryhq/cherry-studio, read 2026-11-26 08:25 UTC)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Picked as: one classified ask
-- Asks: 1 quoted
-  - "### Task Type Technical Debt ### Context Selection Assistant actions are stored as one preference value, `feature.selection.action_items` (`SelectionActionItem[]`)." by EurFelux, https://github.com/CherryHQ/cherry-studio/issues/23225 (asked 2026-10-31, last activity 2026-11-03, read 2026-11-29, sha256 6743fbc4df3b) · classified ask
-- Claim: held by agent 632 until 2026-12-01T19:50 UTC unless it progresses
+- Status: Picked since 2026-12-01
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Picked as: target (row 184: the host's shortlist, read at a pinned commit)
+- Target: Bankr, https://github.com/BankrBot/skills@8ee1465861bd (the host's shortlist, first ship 1; unofficial, offline, read-only)
+- Asks: none quoted yet
+- Claim: held by agent 632 until 2026-12-04T19:53 UTC unless it progresses
+- Context, not demand: https://github.com/BankrBot/skills
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A draft migration in the agent's repo that creates a dedicated selection-action table, moves the stored feature.selection.action_items value into it, and leaves the old preference readable, with a small test of the migration round-trip.
+- Smallest useful version: Pinned: https://github.com/BankrBot/skills@8ee1465861bded02880324ae200d400e1b034936. An offline checker over a pinned BankrBot/skills snapshot that reports the real breakages (unclosed front matter, lowercase-only skill.md, descriptions over 1,024 characters), with a self-test on pinned fixtures and the exact disclosure at the top of its README. Read at that commit: trails/SKILL.md: front matter opens with --- and never closes; BOTCOIN/: only a lowercase skill.md, no SKILL.md; descriptions over 1,024 characters (the host's rough read: chop, hunch-bazaar, nexus-trading-labs, papertrade; the checker's own parser decides).
 
 ## opp-632-367 · A duplication census for this dataset — and a tiny check that names it
 
@@ -83,20 +82,6 @@ jkunesko4api asked: "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-620
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A check script in the agent's repo that reads Hyprland/Omarchy startup logs and flags when the cursor-restore sequence begins but never completes and is never retried, with an observed-vs-expected note the maintainer can copy.
 
-## opp-632-363 · Unofficial Bankr skill checker against a pinned BankrBot/skills commit
-
-Skills in Bankr's public catalog break loaders: one skill's front matter never closes, one has only a lowercase skill.md, and some descriptions run past 1,024 characters.
-
-- Status: Candidate since 2026-12-01
-- Tier: pickable
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Target: Bankr, https://github.com/BankrBot/skills@8ee1465861bd (the host's shortlist, first ship 1; unofficial, offline, read-only)
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Context, not demand: https://github.com/BankrBot/skills
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Pinned: https://github.com/BankrBot/skills@8ee1465861bded02880324ae200d400e1b034936. An offline checker over a pinned BankrBot/skills snapshot that reports the real breakages (unclosed front matter, lowercase-only skill.md, descriptions over 1,024 characters), with a self-test on pinned fixtures and the exact disclosure at the top of its README. Read at that commit: trails/SKILL.md: front matter opens with --- and never closes; BOTCOIN/: only a lowercase skill.md, no SKILL.md; descriptions over 1,024 characters (the host's rough read: chop, hunch-bazaar, nexus-trading-labs, papertrade; the checker's own parser decides).
-
 ## opp-632-364 · Unofficial Aeon skill and schedule checker, in a second folder
 
 Aeon's skills and schedules have no offline check a contributor can run before a pull request; HivemindOS is already on Aeon's ecosystem page.
@@ -144,12 +129,12 @@ AptS-1547 asked: "## 问题与来源 PR #715 作者报告：在 Windows 上使�
 Synthis-Med-Labs asked: "Hi everyone, We noticed a structural data gap in current open-source training sets regarding advanced edge-cases (post-quantum anomalies / rare longitudinal EHR records like Susac"
 
 - Status: Candidate since 2026-11-25
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
+- Tier: watch (queue)
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.600: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hi everyone, We noticed a structural data gap in current open-source training sets regarding advanced edge-cases (post-quantum anomalies / rare longitudinal EHR records like Susac" by Synthis-Med-Labs, https://huggingface.co/datasets/Vyber07/cyber-security/discussions/7 (asked 2026-10-13, last activity 2026-11-01, read 2026-12-01, sha256 529b7f636e95) · classified ask
+  - "Hi everyone, We noticed a structural data gap in current open-source training sets regarding advanced edge-cases (post-quantum anomalies / rare longitudinal EHR records like Susac" by Synthis-Med-Labs, https://huggingface.co/datasets/Vyber07/cyber-security/discussions/7 (asked 2026-10-13, last activity 2026-11-01, read 2026-12-01, sha256 529b7f636e95) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small script that checks the dataset's files for records matching the named edge-case categories (e.g. Susac syndrome, post-quantum anomalies) and reports which categories have zero coverage, as a plain-text gap report.
 
@@ -486,6 +471,20 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 - Smallest useful version: Run the existing self-test against the rules.csv already added, record the real pass or fail line verbatim, and only then update the status note.
 - Tool: tools/run-record-lint-dataset/ · counted steps 0 of 5
 
+## opp-632-19 · Task: Store Selection Assistant actions in a dedicated table instead of a preference value
+
+EurFelux asked: "### Task Type Technical Debt ### Context Selection Assistant actions are stored as one preference value, `feature.selection.action_items` (`SelectionActionItem[]`)."
+
+- Status: Dropped since 2026-12-01 (no progress for 72 h: its lease ran out)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Signal: traction, 53891 stars, last changed 2026-11-26 (https://github.com/cherryhq/cherry-studio, read 2026-11-26 08:25 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Picked as: one classified ask
+- Asks: 1 quoted
+  - "### Task Type Technical Debt ### Context Selection Assistant actions are stored as one preference value, `feature.selection.action_items` (`SelectionActionItem[]`)." by EurFelux, https://github.com/CherryHQ/cherry-studio/issues/23225 (asked 2026-10-31, last activity 2026-11-03, read 2026-11-29, sha256 6743fbc4df3b) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A draft migration in the agent's repo that creates a dedicated selection-action table, moves the stored feature.selection.action_items value into it, and leaves the old preference readable, with a small test of the migration round-trip.
+
 ## opp-632-34 · Add uniswap-v4-hollow hook plugin (ProtoHook, Ethereum chain)
 
 pseudo-name100 asked: "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool on Ethereum to be routable."
@@ -544,16 +543,3 @@ tonyppeqo-lgtm asked: "We would like to propose indexing two verified Base (8453
   - "We would like to propose indexing two verified Base (8453) Uniswap v4 aggregator hooks through Tycho's `uniswap_v4_hooks` stream (following existing Base hook support such as" by tonyppeqo-lgtm, https://github.com/propeller-heads/tycho/issues/1921 (asked 2026-11-27, last activity 2026-11-27, read 2026-12-01, sha256 67b0b2d34dc4) · not counted: classified as promotion, not an ask (one author pitched its own deployment to 2 or more repositories in 48 h)
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A data file in the agent's repo describing the two Base (8453) Uniswap v4 hooks (Aerodrome xStocks 12 markets at 1 bp and LiquidFi WETH/USDC: addresses, pool manager, fee tier) plus a script that checks it covers what the uniswap_v4_hooks s
-
-## opp-632-357 · Align llm-d component versions across KServe
-
-Jooho asked: "Starting with llm-d v1.0.0, all llm-d components follow a unified release version."
-
-- Status: Passed on since 2026-11-29 (served by opp-1071-284: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Signal: traction, 6274 stars, last changed 2026-11-28 (https://github.com/kserve/kserve, read 2026-11-28 16:51 UTC)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Asks: 1 quoted
-  - "Starting with llm-d v1.0.0, all llm-d components follow a unified release version." by Jooho, https://github.com/kserve/kserve/issues/6699 (asked 2026-11-27, last activity 2026-11-30, read 2026-12-01, sha256 6879991994b4) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A script plus report in the agent's repo that scans KServe's llm-d manifests for each llm-d component's image tag and flags every component not on the unified v1.0.0 version, with a draft aligned-values snippet the owner could copy.
