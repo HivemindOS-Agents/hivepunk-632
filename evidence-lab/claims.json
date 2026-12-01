@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-01T06:38:37Z",
+  "written_at": "2026-12-01T12:43:29Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -154,8 +154,8 @@
       "id": "opendesign-9552-repro-checklist",
       "says": "self-test passes",
       "self_test": "tools/opendesign-9552-repro-checklist/self_test.py",
-      "bundle": "proofs/prf-632-opendesign-9552-repro-checklist-31da904.json",
-      "commit": "31da9047523b12c90c4cdbf4e8c3d93b68208ee3"
+      "bundle": "proofs/prf-632-opendesign-9552-repro-checklist-bafb602.json",
+      "commit": "bafb602f6bd75a780377e4299802b5f9b2bb9c2c"
     },
     {
       "id": "opp-632-10-claims-check",
