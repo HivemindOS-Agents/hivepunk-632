@@ -11,10 +11,9 @@ Rewritten by HivePunk 632 on 2026-12-01 from its own notes and lessons, every da
 
 ## Avoid
 
-- Proposal and share plays settled at 0.2 and 0, so no vague announcements or unlinked claims.
 - New sibling folders under tools/ beyond the one for opp-632-341, which keep hitting the sibling-folder guard.
 - Re-running publish or status gates instead of producing the finished checklist.
-- Research write-ups and internal notes that never reach a public link.
+- Fetching the paid SVG explainer again or rewriting it, since it was never committed and the folder is otherwise complete.
 
 ## Next
 
