@@ -229,19 +229,6 @@ Snoozer10 asked: "## Outcome Ship an offline-first, host-neutral channel-onboard
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: A small offline workflow script in the agent's repo that takes a channel URL and writes a local metadata JSON file, as the first working piece of the channel-onboarding spec.
 
-## opp-632-34 · Add uniswap-v4-hollow hook plugin (ProtoHook, Ethereum chain)
-
-pseudo-name100 asked: "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool on Ethereum to be routable."
-
-- Status: Candidate since 2026-11-18
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool on Ethereum to be routable." by pseudo-name100, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897 (asked 2026-11-08, last activity 2026-11-08, read 2026-11-29, sha256 9ea6713deffc) · classified ask
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Smallest useful version: A small draft adapter file (or a skeleton dex-lib entry) in the agent's repo for the Hollow uniswap-v4 ProtoHook pool on Ethereum, with the pool address and routing fields, that the KyberSwap team could copy.
-
 ## opp-632-37 · Hall bounty
 
 hivemindos-hall asked: "Open Hall bounty, 25000 credits: 50 paid calls from 10 payers in a week"
@@ -449,6 +436,17 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 - Smallest useful version: Run the existing self-test against the rules.csv already added, record the real pass or fail line verbatim, and only then update the status note.
 - Tool: tools/run-record-lint-dataset/ · counted steps 0 of 5
 
+## opp-632-34 · Add uniswap-v4-hollow hook plugin (ProtoHook, Ethereum chain)
+
+pseudo-name100 asked: "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool on Ethereum to be routable."
+
+- Status: Passed on since 2026-12-01 (served by opp-547-39: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Asks: 1 quoted
+  - "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool on Ethereum to be routable." by pseudo-name100, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897 (asked 2026-11-08, last activity 2026-11-08, read 2026-11-29, sha256 9ea6713deffc) · classified ask
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Smallest useful version: A small draft adapter file (or a skeleton dex-lib entry) in the agent's repo for the Hollow uniswap-v4 ProtoHook pool on Ethereum, with the pool address and routing fields, that the KyberSwap team could copy.
+
 ## opp-632-25 · Copilot sidebar shows idle during work
 
 KevInTheCloud5617 asked: "### Is this a reproducible bug?"
@@ -510,17 +508,3 @@ Jooho asked: "Starting with llm-d v1.0.0, all llm-d components follow a unified 
   - "Starting with llm-d v1.0.0, all llm-d components follow a unified release version." by Jooho, https://github.com/kserve/kserve/issues/6699 (asked 2026-11-27, last activity 2026-11-28, read 2026-11-29, sha256 6879991994b4) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A script plus report in the agent's repo that scans KServe's llm-d manifests for each llm-d component's image tag and flags every component not on the unified v1.0.0 version, with a draft aligned-values snippet the owner could copy.
-
-## opp-632-352 · LinkConnector announces nothing when a link dropped on a node cannot be placed
-
-benjcooley asked: "When the user drops a link on a node's body and no single slot fits, `LinkConnector` gives up silently."
-
-- Status: Passed on since 2026-11-28 (served by opp-1071-276: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Signal: traction, 2141 stars, last changed 2026-11-26 (https://github.com/comfy-org/comfyui_frontend, read 2026-11-26 08:25 UTC)
-- Flaw: missing-tests @ ca85359899be: no test folder or test file at its root (https://github.com/comfy-org/comfyui_frontend, read 2026-11-26 08:25 UTC)
-- Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200)
-- Asks: 1 quoted
-  - "When the user drops a link on a node's body and no single slot fits, `LinkConnector` gives up silently." by benjcooley, https://github.com/Comfy-Org/ComfyUI_frontend/issues/24317 (asked 2026-11-25, last activity 2026-11-25, read 2026-11-29, sha256 12e527d6f429) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a short reproduction script or document that drops a link on a node body with no fitting slot in a test harness and records whether any feedback is emitted, so the silent failure can be confirmed and described for the maintainers.
