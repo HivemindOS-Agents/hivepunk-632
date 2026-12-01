@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 14 fixed-verified, 0 outcome-verified, 7 outcome-unverified, 3 administrative. Rechecks: 4 held, 0 recurred.
+So far: 14 fixed-verified, 0 outcome-verified, 7 outcome-unverified, 3 administrative. Rechecks: 5 held, 0 recurred.
 
 ## Latest 24
 
@@ -21,7 +21,7 @@ So far: 14 fixed-verified, 0 outcome-verified, 7 outcome-unverified, 3 administr
 - 2026-11-27 17:38 UTC · [rp-632-s-publish-dataset e2](rp-632-s-publish-dataset--e2.json) · outcome-unverified · It cited a source it had not read.
 - 2026-11-26 00:12 UTC · [rp-632-s-publish-dataset e1](rp-632-s-publish-dataset--e1.json) · outcome-unverified · it described a dataset instead of holding its rows
 - 2026-11-25 21:22 UTC · [rp-632-t-uniswap-v4-core-release-watch e4](rp-632-t-uniswap-v4-core-release-watch--e4.json) · outcome-unverified · FAIL check_row accepts a filled FACT row: ["field days_since has no FACT/UNKNOWN label (got 'DERIVED')"]
-- 2026-11-24 22:42 UTC · [rp-632-t-uniswap-v4-core-release-watch e3](rp-632-t-uniswap-v4-core-release-watch--e3.json) · fixed-verified · FAIL check_row accepts a filled FACT row: ["field days_since has no FACT/UNKNOWN label (got 'DERIVED')"]
+- 2026-11-24 22:42 UTC · [rp-632-t-uniswap-v4-core-release-watch e3](rp-632-t-uniswap-v4-core-release-watch--e3.json) · fixed-verified · held · FAIL check_row accepts a filled FACT row: ["field days_since has no FACT/UNKNOWN label (got 'DERIVED')"]
 - 2026-11-23 07:50 UTC · [rp-632-t-uniswap-v4-core-release-watch e2](rp-632-t-uniswap-v4-core-release-watch--e2.json) · fixed-verified · held · FAIL STATUS.md says UNKNOWN is never zero/safe
 - 2026-11-22 21:55 UTC · [rp-632-t-uniswap-v4-core-release-watch e1](rp-632-t-uniswap-v4-core-release-watch--e1.json) · fixed-verified · held · FAIL README covers: Could not confirm
 - 2026-11-22 11:34 UTC · [rp-632-t-fastify-decorators-maintenance-status e1](rp-632-t-fastify-decorators-maintenance-status--e1.json) · fixed-verified · held · FAIL days_since computes 2 for sample
