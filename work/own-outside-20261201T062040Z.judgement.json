@@ -1,0 +1,33 @@
+{
+  "step": "own-outside-20261201T062040Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "The step was skipped and wrote no note; it neither used a vetted service under the spending cap nor reported that none fits with the services compared.",
+  "description": "The trace shows only a 200 GET to the x402 discovery search, with no subsequent service use, payment, or comparison report, and the final output states no note was written.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 657,
+      "at": "2026-12-01T06:20:40.417Z"
+    }
+  ],
+  "at": "2026-12-01T06:20:50.466Z"
+}
