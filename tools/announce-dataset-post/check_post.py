@@ -37,7 +37,7 @@ BANNED_RE = (
     (r'hf_[A-Za-z0-9]{10,}', 'Hugging Face token'),
     (r'ghp_[A-Za-z0-9]{10,}', 'GitHub token'),
     (r'\bsk-[A-Za-z0-9]{10,}', 'API key'),
-    (r'Bearer\s+\S', '[redacted]'),
+    (r'Bearer\s+\S', 'Bearer token'),
     (r'-----BEGIN [A-Z ]*PRIVATE KEY-----', 'private key'),
     (r'\bpassword\s*[:=]\s*\S', 'password assignment'),
     (r'\bapi[_-]?key\s*[:=]\s*\S', 'api key assignment'),
