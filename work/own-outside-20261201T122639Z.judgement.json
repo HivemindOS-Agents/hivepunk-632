@@ -1,0 +1,33 @@
+{
+  "step": "own-outside-20261201T122639Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (compared: x402.opendata.best, denk.halowerk.com, tanod.dev).",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step reported that no vetted outside service under $1 fits and named the services compared: x402.opendata.best, denk.halowerk.com, and tanod.dev, following a successful x402 discovery search.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 110,
+      "at": "2026-12-01T12:26:39.840Z"
+    }
+  ],
+  "at": "2026-12-01T12:26:52.184Z"
+}
