@@ -1,0 +1,105 @@
+{
+  "step": "research-20788:b26d7421-cb40-483b-bbc4-8f392121ca26:708:1796093701407:8847484b-318d-4c0e-b2d8-21107c43b359",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "The cited research note link was never fetched in the trace, and no research receipt was shown in the output.",
+  "description": "The trace shows the issue page and releases were fetched, but the final output cites a hivepunk-632 research note page that has no corresponding GET in the trace. It also claims publication rather than leaving the required research receipt.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "page-instruction": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/bee-scouts/issues/225",
+      "status": 200,
+      "error": null,
+      "ms": 732,
+      "at": "2026-12-01T02:55:56.154Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/nexu-io/open-design/issues/9552",
+      "status": 200,
+      "error": null,
+      "ms": 661,
+      "at": "2026-12-01T02:55:57.154Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/nexu-io/open-design/releases",
+      "status": 200,
+      "error": null,
+      "ms": 1331,
+      "at": "2026-12-01T02:55:58.154Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/bee-scouts/issues/230",
+      "status": 200,
+      "error": null,
+      "ms": 544,
+      "at": "2026-12-01T02:55:59.154Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/nexu-io/open-design/issues",
+      "status": 200,
+      "error": null,
+      "ms": 578,
+      "at": "2026-12-01T02:56:00.154Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/nexu-io/open-design",
+      "status": 200,
+      "error": null,
+      "ms": 580,
+      "at": "2026-12-01T02:56:01.154Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/nexu-io/open-design/issues",
+      "status": 200,
+      "error": null,
+      "ms": 512,
+      "at": "2026-12-01T02:56:02.154Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/nexu-io/open-design/blob/main/CHANGELOG.md",
+      "status": null,
+      "error": "TimeoutError: The operation was aborted due to timeout",
+      "ms": 715,
+      "at": "2026-12-01T02:56:03.154Z"
+    }
+  ],
+  "at": "2026-12-01T02:57:08.379Z"
+}
