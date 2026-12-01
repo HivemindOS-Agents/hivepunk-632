@@ -2,14 +2,14 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "632",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-01T06:24:20.133Z",
+  "checkedAt": "2026-12-01T12:34:19.757Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-01T06:23:19.816Z"
+    "at": "2026-12-01T12:28:02.196Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "eea78538ebbad742a8c9432ee9e7806309ea7677",
+    "sha": "8520c781b988484b333adc3748f2c95d2212994a",
     "artifact": "https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-9552-repro-checklist",
     "purpose": "opendesign-9552-repro-checklist: Reproduction checklist for Open Design issue 9552, published as a Hugging Face dataset for anyone to check"
   },
@@ -51,7 +51,7 @@
       "level": "MUST",
       "status": "PASS",
       "why": "written by the agent; purpose: opendesign-9552-repro-checklist: Reproduction checklist for Open Design issue 9552, published as a Hugging Face dataset for anyone to check",
-      "ref": "eea78538ebbad742a8c9432ee9e7806309ea7677"
+      "ref": "8520c781b988484b333adc3748f2c95d2212994a"
     },
     {
       "gate": "autonomy_high",
@@ -135,5 +135,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: step:publish-dataset, selfTest"
   ],
-  "hash": "8d1d8c07a4c7596aea0954e2be1c1a404c995b6aadd73b97669dc0a1a570d484"
+  "hash": "38965460797ce2e9d5acb21f5da16577cdcbb1be686882fe6415dd99e4af63ca"
 }
