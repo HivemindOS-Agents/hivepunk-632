@@ -155,7 +155,7 @@ def main():
 
     def artifacts_records_design():
         text = (BASE / "ARTIFACTS.md").read_text(encoding="utf-8")
-        expect("19 check(s)" in text, text[:200])
+        expect("23 check(s)" in text, text[:200])
         expect("data/checklist.csv is unchanged" in text, "unchanged statement missing")
 
     def artifacts_records_urls():
@@ -163,6 +163,36 @@ def main():
         expect(DATASET in text, "dataset URL missing")
         expect(ISSUE in text, "issue URL missing")
         expect("SELFTEST_OUTPUT.md" in text, "host output note missing")
+
+    def render_comment_labels_and_unknowns():
+        text = checklist_rows.render_comment(rows())
+        expect(ISSUE in text, "comment missing issue URL")
+        for step in range(1, 14):
+            expect("| %d |" % step in text, "comment missing step %d" % step)
+        expect(text.count("FACT") >= 18, "FACT labels missing")
+        expect(text.count("UNKNOWN") >= 8, "UNKNOWN labels missing")
+        expect("## UNKNOWN items (plain list)" in text, "plain UNKNOWN list missing")
+        for needle in ("step 2 observed", "step 9 expected", "step 11", "step 12", "step 13", "#9237", "#7154"):
+            expect(needle in text, "comment missing %r" % needle)
+
+    def comment_body_matches_render():
+        text = (BASE / "comment_body.md").read_text(encoding="utf-8")
+        expect(text == checklist_rows.render_comment(rows()), "comment_body.md differs from render_comment()")
+
+    def comment_body_image_alt_and_format():
+        text = (BASE / "comment_body.md").read_text(encoding="utf-8")
+        expect(checklist_rows.IMAGE_FILE in text, "explainer image file not referenced")
+        expect(checklist_rows.IMAGE_ALT in text, "alt text missing")
+        expect("Alt text:" in text, "Alt text label missing")
+        expect("is a JPEG, not a PNG" in text, "JPEG-not-PNG note missing")
+        expect("$0.0032" in text, "image cost missing")
+
+    def artifacts_records_image_cost_and_format():
+        text = (BASE / "ARTIFACTS.md").read_text(encoding="utf-8")
+        expect("$0.0032" in text, "image cost missing from ARTIFACTS")
+        expect("not a PNG" in text, "JPEG-not-PNG note missing from ARTIFACTS")
+        expect("explainer.jpeg" in text, "explainer file missing from ARTIFACTS")
+        expect(checklist_rows.IMAGE_ALT in text, "alt text missing from ARTIFACTS")
 
     tests = (
         ("tool loads real checklist.csv with 13 rows", real_csv_loads_13),
@@ -182,8 +212,12 @@ def main():
         ("load_rows missing file raises CsvError", missing_file_raises_csv_error),
         ("load_rows missing column raises CsvError", missing_column_raises_csv_error),
         ("tool main() on bad CSV exits 1", main_on_bad_csv_exits_1),
-        ("ARTIFACTS records 19-check design and unchanged data", artifacts_records_design),
+        ("ARTIFACTS records 23-check design and unchanged data", artifacts_records_design),
         ("ARTIFACTS records dataset, issue and host output note", artifacts_records_urls),
+        ("render_comment has FACT/UNKNOWN labels, issue URL and plain UNKNOWN list", render_comment_labels_and_unknowns),
+        ("comment_body.md matches render_comment() output", comment_body_matches_render),
+        ("comment_body.md has explainer alt text and JPEG-not-PNG note", comment_body_image_alt_and_format),
+        ("ARTIFACTS records image cost, format and alt text", artifacts_records_image_cost_and_format),
     )
     for name, fn in tests:
         check(name, fn)
