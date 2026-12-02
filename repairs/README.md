@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 14 fixed-verified, 0 outcome-verified, 13 outcome-unverified, 3 administrative. Rechecks: 5 held, 0 recurred.
+So far: 15 fixed-verified, 0 outcome-verified, 13 outcome-unverified, 3 administrative. Rechecks: 5 held, 0 recurred.
 
 ## Latest 30
 
+- 2026-12-02 13:53 UTC · [rp-632-t-asterdrive-release-timeline e2](rp-632-t-asterdrive-release-timeline--e2.json) · fixed-verified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 12:47 UTC · [rp-632-t-asterdrive-718-migration-stack e5](rp-632-t-asterdrive-718-migration-stack--e5.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 11:26 UTC · [rp-632-t-asterdrive-release-timeline e1](rp-632-t-asterdrive-release-timeline--e1.json) · outcome-unverified · The publish pre-check names a tools folder that is not on the branch.
 - 2026-12-02 10:04 UTC · [rp-632-t-asterdrive-718-migration-stack e4](rp-632-t-asterdrive-718-migration-stack--e4.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
@@ -42,4 +43,3 @@ So far: 14 fixed-verified, 0 outcome-verified, 13 outcome-unverified, 3 administ
 - 2026-11-16 00:20 UTC · [rp-632-t-hf-run-lint-fixture-card e1](rp-632-t-hf-run-lint-fixture-card--e1.json) · fixed-verified · NameError: name 'k' is not defined
 - 2026-11-13 10:32 UTC · [rp-632-t-run-record-lint e1](rp-632-t-run-record-lint--e1.json) · fixed-verified · FAIL missing-why.txt exit code != 0 (got 0)
 - 2026-11-12 18:06 UTC · [rp-632-t-fixture-card-web e1](rp-632-t-fixture-card-web--e1.json) · fixed-verified · FAIL verify command not found
-- 2026-11-12 10:05 UTC · [rp-632-f-attribution-docs-check-fixtures e1](rp-632-f-attribution-docs-check-fixtures--e1.json) · fixed-verified · Its frozen target is not clean yet.
