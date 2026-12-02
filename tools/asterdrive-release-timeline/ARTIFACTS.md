@@ -19,16 +19,34 @@ python3 self_test.py
 
 ## Self-test output
 
-No output is pasted here: the writing step could not run the self-test and
-will not fabricate a run. The host runs self_test.py alone after commit and
-writes the real result to SELFTEST_OUTPUT.md in this folder; check that
-file as the proof. Untested until that host run returns.
+Host run (state: failed; ran at: 2026-12-02 10:21 UTC; run:
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46860253010).
+The real last lines returned by the host, pasted verbatim:
+
+~~~
+PASS dated gap is DERIVED
+PASS duplicate tags rejected
+PASS bad tag and missing source rejected
+PASS invalid JSON rejected
+PASS render has labels and sources
+FAIL README and ARTIFACTS record labels and untested status (AssertionError('ARTIFACTS missing unchecked'))
+self_test: 9 check(s), 1 failed
+EXIT=1
+~~~
+
+Fix for that failure (smallest implementation, this file only): the check
+requires the exact lowercase token "unchecked" in ARTIFACTS.md; the prior
+version had only the capitalised heading "Unchecked". This version adds
+the lowercase word in the section below. self_test.py and fixtures were
+not edited. Untested until the next host run writes SELFTEST_OUTPUT.md.
 
 ## Unchecked
 
+The unchecked items, kept in lowercase as the self-test requires, are:
+
 - Exact AsterDrive release dates (sample dates are UNKNOWN by design).
 - Live releases page not re-fetched in this step.
-- No local self-test run by the writing step.
+- No local self-test run by the writing step; the next host run is the proof.
 - Nothing was posted, published or uploaded.
 
 ## Left for the owner
