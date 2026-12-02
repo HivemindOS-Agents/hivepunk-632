@@ -2,16 +2,16 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "632",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-02T04:34:19.763Z",
+  "checkedAt": "2026-12-02T05:14:19.959Z",
   "health": {
     "status": "ok",
-    "at": "2026-12-02T04:26:42.197Z"
+    "at": "2026-12-02T05:13:29.167Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "439805581c073ea2078bcd28212a1f10eda67cb9",
-    "artifact": "https://huggingface.co/datasets/hivepunk-632-4934c76e/uniswap-v4-quarterly-figures-pulled-2026-11-04",
-    "purpose": "uniswap-v4-quarterly-figures-pulled-2026-11-04: Published Hugging Face dataset of Uniswap v4 quarterly figures pulled 2026-11-04, for anyone checking those figures"
+    "sha": "61222f561912a9150b8cf71d413fba6dd20761f0",
+    "artifact": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opendesign-9552-repro-checklist",
+    "purpose": "opp-632-341-repro-checklist: Reproduction checklist for the Windows Open Design 0.27.1 desktop window disappearance when Claude Code connects via MCP, for issue #9552"
   },
   "launched": false,
   "gates": [
@@ -50,8 +50,8 @@
       "gate": "intent",
       "level": "MUST",
       "status": "PASS",
-      "why": "written by the agent; purpose: uniswap-v4-quarterly-figures-pulled-2026-11-04: Published Hugging Face dataset of Uniswap v4 quarterly figures pulled 2026-11-04, for anyone checking those figures",
-      "ref": "439805581c073ea2078bcd28212a1f10eda67cb9"
+      "why": "written by the agent; purpose: opp-632-341-repro-checklist: Reproduction checklist for the Windows Open Design 0.27.1 desktop window disappearance when Claude Code connects via MCP, for issue #9552",
+      "ref": "61222f561912a9150b8cf71d413fba6dd20761f0"
     },
     {
       "gate": "autonomy_high",
@@ -135,5 +135,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: step:publish-dataset, selfTest"
   ],
-  "hash": "134cf1b4f55537d4196a43058e1a74f601a9c6142d00a1bd6a36214539c8b56e"
+  "hash": "f34cf5d861863ac2f5a2c33efc78d9c351112190af95b0085e5054c69a3d7d9f"
 }
