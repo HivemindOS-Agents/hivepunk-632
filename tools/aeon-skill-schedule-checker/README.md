@@ -43,16 +43,27 @@ https://github.com/aeonfun/aeon@43516abfa6ed578c3ff40f740b7279f3a0bd7823
   embedded in the module, labelled with the pinned commit, so the
   self-test runs alone in this folder.
 
+`snapshot_report.py` (new) reuses the checker to emit labelled report
+rows (JSON or CSV) for a checkout directory or the pinned fixtures:
+FACT for each parsed skill/schedule entry, DERIVED for counts computed
+from them, UNKNOWN for a reactive schedule's absent cron (empty,
+never guessed). This is the row set a dataset card could describe;
+no dataset is published by this step.
+
 ## How to run
 
 ~~~
 python3 aeon_skill_schedule_checker.py   # checks the pinned fixtures
 python3 aeon_skill_schedule_checker.py /path/to/aeon/checkout  # scan a real checkout
+python3 snapshot_report.py               # labelled report on pinned fixtures (JSON)
+python3 snapshot_report.py /path/to/aeon/checkout  # labelled report on a real checkout
 python3 self_test.py                     # offline self-test, no args, no network
 ~~~
 
 In Python: `aeon_skill_schedule_checker.check_all(my_yml, my_skills)`
-or `aeon_skill_schedule_checker.check_snapshot_dir(my_checkout_root)`.
+or `aeon_skill_schedule_checker.check_snapshot_dir(my_checkout_root)`,
+or `snapshot_report.build_report(my_checkout_root)` /
+`snapshot_report.render_csv(rows)`.
 
 ## Real pinned checkout attempt
 
@@ -69,6 +80,7 @@ Owner run (one command after checkout):
 
 ~~~
 python3 aeon_skill_schedule_checker.py /path/to/aeon/checkout
+python3 snapshot_report.py /path/to/aeon/checkout
 ~~~
 
 Paste its real output into ARTIFACTS.md; fix only implementation
@@ -81,10 +93,11 @@ issues it reveals (never self_test.py or fixtures).
   tool, so fixture keys may differ from the real `aeon.yml` at that
   commit. Compare against a real checkout at the pinned commit before
   relying on it.
-- Snapshot-directory validation was exercised only on temp-dir
-  synthetic checkouts built by self_test.py; it was not run against a
-  real aeonfun/aeon checkout (see blocker above), so real-world
-  layouts (different skills path, extra aeon.yml keys) are untested.
+- Snapshot-directory validation and snapshot_report were exercised
+  only on temp-dir synthetic checkouts built by self_test.py and on
+  the pinned fixtures; they were not run against a real aeonfun/aeon
+  checkout (see blocker above), so real-world layouts (different
+  skills path, extra aeon.yml keys) are untested.
 - The YAML parser covers only the documented subset above; other
   `aeon.yml` keys (anchors, nested maps) are reported as problems,
   not silently accepted.
