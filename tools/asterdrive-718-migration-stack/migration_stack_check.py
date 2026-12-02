@@ -59,9 +59,11 @@ their leading ' ', '-' or '+' marker kept).
 def validate_patch(text):
     """Return a list of structural problems; empty means well-formed.
 
-Checks ---/+++ headers, at least one hunk with body lines, and no stray
-fences. Header counts in the draft patch are descriptive and are not
-treated as authoritative, so they are not enforced here.
+Strict checks: ---/+++ headers, at least one hunk with body lines, no stray
+fences, and header counts/line numbers exactly matching hunk bodies.
+For each hunk, old_count must equal the number of context (' ') plus
+deletion ('-') lines, new_count must equal context plus addition ('+')
+lines, and both start numbers must be >= 1.
 """
     problems = []
     if _FENCE in text:
@@ -80,6 +82,15 @@ treated as authoritative, so they are not enforced here.
         for hunk in entry["hunks"]:
             if not hunk["lines"]:
                 problems.append("hunk with no body lines")
+                continue
+            if hunk["old_start"] < 1 or hunk["new_start"] < 1:
+                problems.append("hunk start line numbers must be >= 1")
+            old_actual = sum(1 for ln in hunk["lines"] if ln[:1] in (" ", "-"))
+            new_actual = sum(1 for ln in hunk["lines"] if ln[:1] in (" ", "+"))
+            if hunk["old_count"] != old_actual:
+                problems.append("hunk old_count %d does not match body (%d context+deletion lines)" % (hunk["old_count"], old_actual))
+            if hunk["new_count"] != new_actual:
+                problems.append("hunk new_count %d does not match body (%d context+addition lines)" % (hunk["new_count"], new_actual))
     return problems
 
 
