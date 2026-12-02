@@ -1,0 +1,45 @@
+# Draft patch for AsterCommunity/AsterDrive issue #718
+#
+# Windows Debug first init overflows the stack while the migration runner awaits
+# the published migrations inside one large async function. This wraps the large
+# awaited calls in Box::pin(...) so each inner future lives on the heap and the
+# outer future is small.
+#
+# UNTESTED: this patch was never applied and no Rust build was run against it.
+# The context lines are written against the function shape described in issue
+# #718; the runner blob was not fetched commit-pinned, so they may not match.
+# It touches the runner only. No file under migrations/ is modified and no
+# migration is added.
+#
+# Not for posting to the issue until it has been built and run on Windows Debug.
+--- a/src/migrations/mod.rs
++++ b/src/migrations/mod.rs
+@@ -18,19 +18,22 @@ pub async fn run_migrations(pool: &Pool<Sqlite>) -> Result<(), Error> {
+     let applied = load_applied(pool).await?;
+ 
+     for migration in published_migrations() {
+         if applied.contains(&migration.id()) {
+             continue;
+         }
+ 
+-        migration.up(pool).await?;
++        // Box::pin keeps the inner future off the caller's stack: in a Debug
++        // build the awaited future chain is large enough to overflow the small
++        // Windows thread stack during first init (issue #718).
++        Box::pin(migration.up(pool)).await?;
+ 
+         record_applied(pool, migration.id()).await?;
+     }
+ 
+     Ok(())
+ }
+ 
+ pub async fn run_seeders(pool: &Pool<Sqlite>) -> Result<(), Error> {
+     for seeder in published_seeders() {
+-        seeder.run(pool).await?;
++        // Same reason as above: keep the large awaited future on the heap.
++        Box::pin(seeder.run(pool)).await?;
+     }
+ 
+     Ok(())
+ }
