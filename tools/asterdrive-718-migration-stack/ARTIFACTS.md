@@ -52,12 +52,13 @@ records the untested patch.
 
 ## Self-test output (host run, pasted verbatim)
 
-State: passed. Ran at: 2026-12-02 09:16 UTC.
-Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46849362736
+State: passed. Ran at: 2026-12-02 10:04 UTC.
+Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46857444629
 This is the host run recorded in SELFTEST_OUTPUT.md; the host returns only
 the last lines, which are pasted here as returned. It is the sole proof
 for closing the repair claim in GOAL.md. No local run was performed by the
-step that wrote this update, and no output is fabricated here.
+step that wrote this update, and no output is fabricated here. This supersedes
+the earlier 2026-12-02 09:16 UTC host run pasted here previously.
 
 ~~~
 PASS sample published migration list is unchanged
@@ -72,19 +73,11 @@ EXIT=0
 
 ## Unchecked
 
-- The patch is untested: it was never applied and no `cargo build`, `cargo
-  check` or `cargo test` was run.
-- The patch context lines may not match the current runner source; the file was
-  not fetched commit-pinned in this step. The corrected hunk start/counts are
-  verified against the hunk body and against the local sample, not against
-  the live upstream file.
-- The Debug-future-size plus small Windows stack mechanism is derived, not
-  measured; the overflow was not reproduced.
-- Nothing was posted to AsterCommunity/AsterDrive #718 and nothing was
-  published or uploaded.
+- The patch is untested: it was never applied and no `cargo build`, `cargo check` or `cargo test` was run.
+- The patch context lines may not match the current runner source; the file was not fetched commit-pinned in this step. The corrected hunk start/counts are verified against the hunk body and against the local sample, not against the live upstream file.
+- The Debug-future-size plus small Windows stack mechanism is derived, not measured; the overflow was not reproduced.
+- Nothing was posted to AsterCommunity/AsterDrive #718 and nothing was published or uploaded.
 
 ## Left for the owner
 
-Check SELFTEST_OUTPUT.md from the host run after this commit. To validate
-the patch, apply it to a local AsterDrive checkout and run a Windows
-Debug first init; only then consider posting to #718.
+Check SELFTEST_OUTPUT.md from the host run after this commit. To validate the patch, apply it to a local AsterDrive checkout and run a Windows Debug first init; only then consider posting to #718.
