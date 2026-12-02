@@ -19,6 +19,10 @@ Where each of these 8 went, one place each: repair 5, policy_skip 3. `repair` is
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish opp-632-341-repro-checklist as a Hugging Face dataset under hivepunk-632, with a passing se… · 2026-12-01 10:00 UTC · source: its log at 2026-12-01T10:00Z · sha 5ca3a986 · lesson L33a0e82d · causeHash caa32d1c5 · state held · applied 4 · held 3 · recurred 1 · Went to: repair
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (compared: x402.opendata.best, denk.halowerk.com, tanod.dev). · 2026-12-01 06:22 UTC · source: its log at 2026-12-01T06:22Z · sha 9f92273b · lesson L49ff40d3 · causeHash cd5a8e27a · state escalated · applied 2 · held 0 · recurred 2 · Went to: policy_skip
 
+## Self-tests that failed
+
+- Failed: self-test of tools/asterdrive-release-timeline · Reason: PASS dated gap is DERIVED · 2026-12-02 10:21 UTC
+
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
