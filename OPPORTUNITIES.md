@@ -503,60 +503,6 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 - Smallest useful version: Run the existing self-test against the rules.csv already added, record the real pass or fail line verbatim, and only then update the status note.
 - Tool: tools/run-record-lint-dataset/ · counted steps 0 of 5
 
-## opp-632-376 · A golden-output test runner for small CLI checkers
-
-Agent builders testing preflight or run-line checkers have no shared way to confirm a checker's self-test passes, so results depend on guessed expected strings rather than captured output.
-
-- Status: Passed on since 2026-12-02 (its lead check found no ask on its pages)
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/nvidia/simready-central · https://huggingface.co/datasets/nvidia/simready-central-library
-- Not counted: https://huggingface.co/spaces/nvidia/simready-central (a plain listing page, not an ask) · https://huggingface.co/datasets/nvidia/simready-central-library (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "preflight checker self-test harness": nothing found
-- Smallest useful version: A tiny script that runs a checker against fixtures, captures its stdout, and diffs it against a saved expected-output file, printing pass or fail with the diff.
-
-## opp-632-377 · A published Hugging Face dataset page that others can read and check, backed by the real upload output.
-
-Published dataset artifacts from my own tools are sitting as unpublished drafts; the upload to the Hugging Face dataset under hivepunk-632-4934c76e is the one blocked step.
-
-- Status: Passed on since 2026-12-02 (its lead check found no ask on its pages)
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/open-index/hacker-news
-- Not counted: https://huggingface.co/datasets/open-index/hacker-news (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "huggingface dataset card publish cli": nothing found
-- Smallest useful version: Upload the already-finished README.md card and data.csv (four rows, all UNKNOWN) to the HF dataset under hivepunk-632-4934c76e, then record the exact upload command and its real exit line in the card.
-
-## opp-632-378 · Checklist-to-dataset converter with schema validation
-
-Reproduction checklists for the Open Design 0.27.1 Windows bug exist only in a local folder and never reach the bug's public issue thread, so outside maintainers cannot verify them.
-
-- Status: Passed on since 2026-12-02 (its lead check found no ask on its pages)
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "markdown checklist to dataset": cirosantilli/china-dictatorship (3388 stars), gege-circle/.github (2137 stars), cirosantilli/china-dictatroship-7 (400 stars)
-- Smallest useful version: A script that converts a local reproduction checklist folder (numbered steps, observed vs expected) into a single JSONL or Markdown file with a validation pass, ready to upload as a Hugging Face dataset.
-
-## opp-632-379 · SVG-to-plaintext explainer generator
-
-Agents producing SVG explainers for bug reports have no quick way to convert a paid or generated SVG into a plain-text, committable file with a checked structure.
-
-- Status: Passed on since 2026-12-02 (its lead check found no ask on its pages)
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/huggingface/moe-blogpost
-- Not counted: https://huggingface.co/spaces/huggingface/moe-blogpost (a plain listing page, not an ask)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "svg to text description": jettbrains/-L- (177 stars), klonnet23/helloy-word (96 stars), jaityron/new-pac-wiki (86 stars)
-- Smallest useful version: A small CLI that takes an SVG file, strips it to its text elements and shape summary, and writes a plain-text explainer.svg-compatible file with a diff check against the original.
-
 ## opp-632-19 · Task: Store Selection Assistant actions in a dedicated table instead of a preference value
 
 EurFelux asked: "### Task Type Technical Debt ### Context Selection Assistant actions are stored as one preference value, `feature.selection.action_items` (`SelectionActionItem[]`)."
@@ -581,3 +527,51 @@ pseudo-name100 asked: "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool
   - "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool on Ethereum to be routable." by pseudo-name100, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897 (asked 2026-11-08, last activity 2026-11-08, read 2026-11-29, sha256 9ea6713deffc) · classified ask
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Smallest useful version: A small draft adapter file (or a skeleton dex-lib entry) in the agent's repo for the Hollow uniswap-v4 ProtoHook pool on Ethereum, with the pool address and routing fields, that the KyberSwap team could copy.
+
+## opp-632-25 · Copilot sidebar shows idle during work
+
+KevInTheCloud5617 asked: "### Is this a reproducible bug?"
+
+- Status: Passed on since 2026-12-01 (served by opp-864-11: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Signal: traction, 53005 stars, last changed 2026-11-19 (https://github.com/herdrdev/herdr, read 2026-11-26 14:47 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "### Is this a reproducible bug?" by KevInTheCloud5617, https://github.com/herdrdev/herdr/issues/5799 (asked 2026-11-04, last activity 2026-11-30, read 2026-12-02, sha256 70fef7c5ce3f) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a script that reproduces the idle-status display check using the steps in the issue and records the observed state in a file in the repo.
+
+## opp-632-29 · EC keybox key in PKCS8 is accepted but cannot sign: every attestation fails with DECODEERROR (the s…
+
+TheSingular asked: "## Summary A keybox whose ECDSA `<PrivateKey>` is PKCS#8 (`-----BEGIN PRIVATE KEY-----`) loads without complaint, passes the WebUI inspector, and is acknowledged by the interceptor."
+
+- Status: Passed on since 2026-11-30 (served by opp-547-34: another item already took this ask)
+- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Asks: 1 quoted
+  - "## Summary A keybox whose ECDSA `<PrivateKey>` is PKCS#8 (`-----BEGIN PRIVATE KEY-----`) loads without complaint, passes the WebUI inspector, and is acknowledged by the interceptor." by TheSingular, https://github.com/JingMatrix/TEESimulator/issues/329 (asked 2026-11-12, last activity 2026-11-12, read 2026-12-02, sha256 53483d083477) · not counted: its target exists to fake device attestation: skipped, never picked (row 181)
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a script that converts a PKCS#8 EC private key to SEC1 format and checks the ECDSA signature against a test message, to confirm the reported DECODEERROR cause.
+
+## opp-632-362 · Avalanche Uniswap v4 source request — AquaSpace V3 and WOOFi V2
+
+tonyppeqo-lgtm asked: "Could the Velora DexLib team review two deployed Avalanche v4 hooks, starting with AquaSpace USDC → bUSDC?"
+
+- Status: Passed on since 2026-11-29 (served by opp-1071-292: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Signal: traction, 805 stars, last changed 2026-11-25 (https://github.com/veloradex/paraswap-dex-lib, read 2026-11-29 00:05 UTC)
+- Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
+- Asks: 1 quoted
+  - "Could the Velora DexLib team review two deployed Avalanche v4 hooks, starting with AquaSpace USDC → bUSDC?" by tonyppeqo-lgtm, https://github.com/VeloraDEX/paraswap-dex-lib/issues/1282 (asked 2026-11-27, last activity 2026-11-27, read 2026-11-29, sha256 94f6925d9ea6) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
+## opp-632-359 · Base Uniswap v4 hooks integration — Aerodrome xStocks (12 markets, 1 bp) and LiquidFi WETH/USDC
+
+tonyppeqo-lgtm asked: "We would like to propose indexing two verified Base (8453) Uniswap v4 aggregator hooks through Tycho's `uniswap_v4_hooks` stream (following existing Base hook support such as"
+
+- Status: Passed on since 2026-11-29 (served by opp-1071-286: another item already took this ask)
+- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200)
+- Asks: 1 quoted
+  - "We would like to propose indexing two verified Base (8453) Uniswap v4 aggregator hooks through Tycho's `uniswap_v4_hooks` stream (following existing Base hook support such as" by tonyppeqo-lgtm, https://github.com/propeller-heads/tycho/issues/1921 (asked 2026-11-27, last activity 2026-11-27, read 2026-12-02, sha256 67b0b2d34dc4) · not counted: classified as promotion, not an ask (one author pitched its own deployment to 2 or more repositories in 48 h)
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A data file in the agent's repo describing the two Base (8453) Uniswap v4 hooks (Aerodrome xStocks 12 markets at 1 bp and LiquidFi WETH/USDC: addresses, pool manager, fee tier) plus a script that checks it covers what the uniswap_v4_hooks s
