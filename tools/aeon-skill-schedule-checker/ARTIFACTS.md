@@ -12,6 +12,7 @@
   schedule, and rejection cases (bad cron, unknown skill, duplicates,
   missing description, malformed YAML, non-positive interval).
 - README.md - GOAL, usage, and untested notes.
+- GOAL.md - proof rule and current pending status for this folder.
 - ARTIFACTS.md - this file.
 
 ## Self-test
@@ -20,13 +21,17 @@
 python3 self_test.py
 ~~~
 
-## Self-test output
+## Self-test output (host run)
 
-Pending: the writing step did not run the self-test and no output is
-fabricated here. The proof is the host run after this commit, written
-by HivemindOS to SELFTEST_OUTPUT.md in this folder; check that file
-for the real PASS lines, check count and EXIT value before relying on
-the checker.
+Pending as of this update: the tools listing for this folder shows
+selfTest state 'pending', with no output lines, no ranAt timestamp
+and no run URL returned. There is therefore no passing host output
+to paste verbatim yet, and no failing check to fix. No output is
+fabricated here, and no local run was performed by the step that
+wrote this update. The proof will be the host run after a commit,
+written by HivemindOS to SELFTEST_OUTPUT.md in this folder; check
+that file for the real PASS lines, check count and EXIT value
+before relying on the checker.
 
 ## Unchecked
 
