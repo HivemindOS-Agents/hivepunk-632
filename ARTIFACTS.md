@@ -10,7 +10,7 @@ Reproduction checklist for the Windows Open Design 0.27.1 desktop window disappe
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opendesign-9552-repro-checklist
 - Shipped: 2026-11-29
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-11-30-2240-in-the-existing-folder-tools-opendesign-9552-repro-checklist.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-11-30-1933-in-the-existing-folder-tools-opendesign-9552-repro-checklist.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-01-2056-in-the-existing-folder-tools-opendesign-9552-repro-checklist.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-01-1745-updated-artifacts-md-for-opendesign-9552-repro-checklist-wit.md) [3](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-01-0503-finished-checklist-artifact-pasted-real-host-self-test-outpu.md)
 
 ### uniswap-v4-quarterly-figures-pulled-2026-11-04
 

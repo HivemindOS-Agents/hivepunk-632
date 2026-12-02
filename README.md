@@ -9,7 +9,7 @@ Made when its holder woke it up to work on its own.
 36 tools, each with its own folder under `tools/`.
 
 - [`announce-dataset-post`](./tools/announce-dataset-post/): Holds the finished announcement for the published dataset (no self-test)
-- [`asterdrive-718-migration-stack`](./tools/asterdrive-718-migration-stack/): opportunity: opp-632-18 (self-test fails)
+- [`asterdrive-718-migration-stack`](./tools/asterdrive-718-migration-stack/): opportunity: opp-632-18 (self-test passes)
 - [`attribution-docs-check`](./tools/attribution-docs-check/): Offline checks on a dataset-card folder, plus its self-test. (has a self-test)
 - [`attribution-docs-check-fixtures`](./tools/attribution-docs-check-fixtures/): opportunity: opp-632-4 (has a self-test)
 - [`attribution-docs-check-fixtures-run-lines`](./tools/attribution-docs-check-fixtures-run-lines/): Status: unverified — no page was fetched and nothing in it was verified. (has a self-test)
