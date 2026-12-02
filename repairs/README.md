@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 14 fixed-verified, 0 outcome-verified, 11 outcome-unverified, 3 administrative. Rechecks: 5 held, 0 recurred.
+So far: 14 fixed-verified, 0 outcome-verified, 12 outcome-unverified, 3 administrative. Rechecks: 5 held, 0 recurred.
 
-## Latest 28
+## Latest 29
 
+- 2026-12-02 11:26 UTC · [rp-632-t-asterdrive-release-timeline e1](rp-632-t-asterdrive-release-timeline--e1.json) · outcome-unverified · The publish pre-check names a tools folder that is not on the branch.
 - 2026-12-02 10:04 UTC · [rp-632-t-asterdrive-718-migration-stack e4](rp-632-t-asterdrive-718-migration-stack--e4.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 09:16 UTC · [rp-632-t-asterdrive-718-migration-stack e3](rp-632-t-asterdrive-718-migration-stack--e3.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 06:48 UTC · [rp-632-t-asterdrive-718-migration-stack e2](rp-632-t-asterdrive-718-migration-stack--e2.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
