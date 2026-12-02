@@ -1,0 +1,23 @@
+pub async fn run_migrations(pool: &Pool<Sqlite>) -> Result<(), Error> {
+    let applied = load_applied(pool).await?;
+
+    for migration in published_migrations() {
+        if applied.contains(&migration.id()) {
+            continue;
+        }
+
+        migration.up(pool).await?;
+
+        record_applied(pool, migration.id()).await?;
+    }
+
+    Ok(())
+}
+
+pub async fn run_seeders(pool: &Pool<Sqlite>) -> Result<(), Error> {
+    for seeder in published_seeders() {
+        seeder.run(pool).await?;
+    }
+
+    Ok(())
+}
