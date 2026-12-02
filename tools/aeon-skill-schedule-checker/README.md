@@ -65,14 +65,25 @@ duplicates, for rows, JSONL or CSV. In Python:
 `dataset_validate.validate_rows(rows)` /
 `validate_jsonl(text)` / `validate_csv(text)`.
 
+`publish_preflight.py` is the last gate before a publish step: it
+re-validates the `dataset_export.py`-generated rows and checks
+`DATASET_CARD.md` and `FORUM_POST_DRAFT.md` carry the pinned
+commit, synthetic-fixture limits, FACT/DERIVED/UNKNOWN labels,
+untested-real-checkout wording, a passing self-test statement,
+the dataset link and draft-not-posted wording. In Python:
+`publish_preflight.check_preflight(rows, card_text, forum_text)`
+returns problems, empty means ready.
+
 `self_test.py` covers `dataset_export.py` for the pinned
 fixtures (dataset rows carry dataset name, `pinned_commit`,
 `label` and `label_definition`, and the JSONL/CSV renderings
-round-trip) and `dataset_validate.py` (valid rows/JSONL/CSV
+round-trip), `dataset_validate.py` (valid rows/JSONL/CSV
 accepted, tampered pinned commit, label definition or UNKNOWN
-detail rejected). That is 20 check(s) in total (previously 19);
-the host run after this commit is the proof, and no local run is
-claimed here.
+detail rejected) and `publish_preflight.py` (good card/forum
+accepted, missing synthetic-limit wording rejected). That is
+21 check(s) in total (previously 20, which passed as run
+46982981060 on 2026-12-02 22:15 UTC); the host run after this
+commit is the proof, and no local run is claimed here.
 
 ## How to run
 
@@ -84,13 +95,15 @@ python3 snapshot_report.py /path/to/aeon/checkout  # labelled report on a real c
 python3 dataset_export.py                # dataset-ready JSONL on pinned fixtures
 python3 dataset_export.py /path/to/aeon/checkout  # dataset-ready JSONL on a real checkout
 python3 dataset_validate.py aeon-skill-schedule-pinned-fixtures.jsonl  # validate an export
+python3 publish_preflight.py             # check card + forum draft + generated rows are publish-ready
 python3 self_test.py                     # offline self-test, no args, no network
 ~~~
 
 In Python: `dataset_export.build_dataset()` /
 `dataset_export.render_csv(rows)` / `dataset_export.render_jsonl(rows)`.
 Save an export with e.g. `python3 dataset_export.py > aeon-skill-schedule-pinned-fixtures.jsonl`,
-then `python3 dataset_validate.py aeon-skill-schedule-pinned-fixtures.jsonl`.
+then `python3 dataset_validate.py aeon-skill-schedule-pinned-fixtures.jsonl`
+and `python3 publish_preflight.py`.
 
 ## Real pinned checkout attempt
 
@@ -122,13 +135,14 @@ issues it reveals (never self_test.py or fixtures).
   tool, so fixture keys may differ from the real `aeon.yml` at that
   commit. Compare against a real checkout at the pinned commit before
   relying on it.
-- Snapshot-directory validation, snapshot_report, dataset_export and
-  dataset_validate were exercised only on temp-dir synthetic checkouts
-  built by self_test.py and on the pinned fixtures; a real pinned
-  checkout remains untested (see blocker above), so real-world layouts
-  (different skills path, extra aeon.yml keys) are untested.
+- Snapshot-directory validation, snapshot_report, dataset_export,
+  dataset_validate and publish_preflight were exercised only on
+  temp-dir synthetic checkouts built by self_test.py and on the
+  pinned fixtures; a real pinned checkout remains untested (see
+  blocker above), so real-world layouts (different skills path,
+  extra aeon.yml keys) are untested.
 - dataset_export.py rows for a real checkout remain untested; the
-  self-test coverage (20 check(s) total) exercises only the
+  self-test coverage (21 check(s) total) exercises only the
   pinned fixtures. No output is fabricated here.
 - The YAML parser covers only the documented subset above; other
   `aeon.yml` keys (anchors, nested maps) are reported as problems,
