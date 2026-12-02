@@ -55,22 +55,26 @@ The host output returned in the tools listing (last lines only) is
 pasted verbatim in ARTIFACTS.md and is the sole proof for those
 versions. No fix was needed and none was made then.
 
-Dataset export coverage (this step): self_test.py now covers
-dataset_export.py for the pinned fixtures - dataset rows carry
-the dataset name, pinned_commit, label and label_definition
-fields, and the JSONL/CSV renderings round-trip. That adds
-2 checks, for 19 check(s) in total. No checker logic, fixtures
-or other tools were edited this step, and no local run was
-performed or fabricated; the host self-test after this commit
-is the proof for the 19-check version.
+Dataset export coverage: self_test.py covers dataset_export.py for
+the pinned fixtures - dataset rows carry the dataset name,
+pinned_commit, label and label_definition fields, and the JSONL/CSV
+renderings round-trip. That adds 2 checks, for 19 check(s) in total.
+
+Current status (19-check dataset_export coverage version): host
+self-test passed (19 check(s), 0 failed, EXIT=0, 2026-12-02 21:10
+UTC, run
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46971327087).
+The host output returned in the tools listing (last lines only) is
+pasted verbatim in ARTIFACTS.md and is the sole proof for this
+version. No fix was needed and none was made this step; no local
+run was performed or fabricated.
 
 Still unchecked: the YAML subset may differ from the real aeon.yml,
 no local self-test run was performed in the step that wrote this
 update, and a real pinned checkout remains untested. Nothing was
 posted, published or uploaded.
 
-Next: owner checks SELFTEST_OUTPUT.md after this commit, then checks
-out aeonfun/aeon at the pinned commit and runs
+Next: owner checks out aeonfun/aeon at the pinned commit and runs
 `python3 aeon_skill_schedule_checker.py <checkout>`,
 `python3 snapshot_report.py <checkout>` and
 `python3 dataset_export.py <checkout>`; paste real output into
