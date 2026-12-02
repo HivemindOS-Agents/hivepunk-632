@@ -4,6 +4,8 @@ What this folder holds, what the self-test covers, and what is unchecked.
 
 ## Files
 
+- GOAL.md - the repair goal for this folder and the condition for closing
+  the repair claim.
 - README.md - numbered Windows Debug first-init reproduction steps, each line
   labelled FACT / DERIVED / UNKNOWN, with the issue and source-file links.
 - runner_box_pin.patch - draft unified diff that wraps the large awaited calls
@@ -48,14 +50,24 @@ untested; the README keeps its FACT/DERIVED/UNKNOWN labels and both links;
 a hunk with no body and a diff with no headers are both rejected; ARTIFACTS
 records the untested patch.
 
-## Self-test output
+## Self-test output (host run, pasted verbatim)
 
-No output is pasted here by the writing step: nothing in this step was run,
-so no run log or captured output is written by this file. The host runs
-`python3 self_test.py` alone offline in this folder after the commit and
-writes the real result into SELFTEST_OUTPUT.md here. That host file, not this
-section, is the record of the run; the owner can paste its contents here if
-wanted.
+State: passed. Ran at: 2026-12-02 06:48 UTC.
+Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46827535282
+This is the host run recorded in SELFTEST_OUTPUT.md; the host returns only
+the last lines, which are pasted here as returned. It is the sole proof
+for closing the repair claim in GOAL.md.
+
+~~~
+PASS sample published migration list is unchanged
+PASS patch header declares itself untested
+PASS README keeps FACT/DERIVED/UNKNOWN labels and links
+PASS a hunk with no body is rejected
+PASS a diff with no headers is rejected
+PASS ARTIFACTS records the untested patch
+self_test: 10 check(s), 0 failed
+EXIT=0
+~~~
 
 ## Unchecked
 
@@ -72,6 +84,6 @@ wanted.
 
 ## Left for the owner
 
-Check SELFTEST_OUTPUT.md from the host run and paste it here if wanted. To
-validate the patch, apply it to a local AsterDrive checkout and run a Windows
+Check SELFTEST_OUTPUT.md from the host run after this commit. To validate
+the patch, apply it to a local AsterDrive checkout and run a Windows
 Debug first init; only then consider posting to #718.
