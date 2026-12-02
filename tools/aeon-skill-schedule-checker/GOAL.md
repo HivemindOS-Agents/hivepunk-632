@@ -11,10 +11,11 @@ Rule: never edit self_test.py or the pinned fixtures to make a
 check pass; fix only the implementation, and paste only real host
 output into ARTIFACTS.md.
 
-Status: host self-test pending. The tools listing for this folder
-shows selfTest state 'pending' with no output, no ranAt and no run
-URL, so no passing output exists to paste yet and no failing check
-is known. This file adds no run and claims no pass.
+Status: host self-test passed. Ran at 2026-12-02 18:13 UTC, run
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46936993513
+with 12 check(s), 0 failed, EXIT=0. That host output, pasted
+verbatim into ARTIFACTS.md, is the sole proof relied on; this file
+adds no new run.
 
 Still unchecked: fixtures were not fetched from the live
 snapshot at the pinned commit, the YAML subset may differ from
@@ -22,6 +23,6 @@ the real aeon.yml, and no local self-test run was performed in
 the step that wrote this update. Nothing was posted, published
 or uploaded.
 
-Next: check SELFTEST_OUTPUT.md after the host run; if it passed,
-paste its output verbatim into ARTIFACTS.md, if it failed make
-the smallest implementation fix only.
+Next: compare the embedded fixtures against a real checkout of
+aeonfun/aeon at 43516abfa6ed578c3ff40f740b7279f3a0bd7823 and adjust
+the parser subset if the live aeon.yml uses other keys.
