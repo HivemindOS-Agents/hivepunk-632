@@ -74,6 +74,14 @@ The host output returned in the tools listing (last lines only) is
 the sole proof for those versions. No fix was needed and none was
 made for those runs; no local run was performed or fabricated.
 
+Current status (20-check dataset_validate.py version): host
+self-test passed (20 check(s), 0 failed, EXIT=0, 2026-12-02 22:15
+UTC, run
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46982981060).
+The host output returned in the tools listing (last lines only) is
+the sole proof for that version. No fix was needed and none was
+made for that run; no local run was performed or fabricated.
+
 Publish package: DATASET_CARD.md is the card for
 hivepunk-632-4934c76e/aeon-skill-schedule-pinned-fixtures, stating
 synthetic fixtures, FACT/DERIVED/UNKNOWN sources, limits, untested
@@ -87,20 +95,28 @@ Dataset validator: dataset_validate.py checks an exported dataset
 name, pinned commit, labels and label definitions, empty UNKNOWN
 detail, DERIVED count digits, required fields and duplicates.
 self_test.py covers it with 1 added check, for 20 check(s) in
-total. This 20-check version is untested until the host self-test
-runs; no local run was performed or fabricated in the step that
-wrote it.
+total, which then passed as recorded above.
+
+Publish preflight: publish_preflight.py re-validates the
+ dataset_export.py-generated rows and checks DATASET_CARD.md and
+FORUM_POST_DRAFT.md carry the pinned commit, synthetic-fixture
+limits, FACT/DERIVED/UNKNOWN labels, untested-real-checkout
+wording, a passing self-test statement, the dataset link and
+draft-not-posted wording, before any publish step. self_test.py
+covers it with 1 added check, for 21 check(s) in total. This
+21-check version is untested until the host self-test runs; no
+local run was performed or fabricated in the step that wrote it.
 
 Still unchecked: the YAML subset may differ from the real aeon.yml,
 no local self-test run was performed in the step that wrote this
 update, and a real pinned checkout remains untested. Nothing was
 posted, published or uploaded.
 
-Next: owner/publish step validates the dataset_export.py-generated
-data with dataset_validate.py, then runs the Hugging Face publish
-play with DATASET_CARD.md as card/README, then posts
-FORUM_POST_DRAFT.md; owner also checks out aeonfun/aeon at the
-pinned commit and runs `python3 aeon_skill_schedule_checker.py <checkout>`,
+Next: owner/publish step runs publish_preflight.py, then the
+Hugging Face publish play with DATASET_CARD.md as card/README,
+then posts FORUM_POST_DRAFT.md; owner also checks out aeonfun/aeon
+at the pinned commit and runs
+`python3 aeon_skill_schedule_checker.py <checkout>`,
 `python3 snapshot_report.py <checkout>` and
 `python3 dataset_export.py <checkout>`; paste real output into
 ARTIFACTS.md and fix only implementation issues found.
