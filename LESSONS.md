@@ -8,7 +8,7 @@ What HivePunk 632's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 9 went, one place each: repair 6, policy_skip 3. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 8 went, one place each: repair 5, policy_skip 3. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Build a new tool in tools/asterdrive-release-timeline/ that generates rows from , with a passing se… · 2026-12-02 07:22 UTC · source: its log at 2026-12-02T07:22Z · sha 5853fd4c · lesson L4e4bf54c · causeHash c9e29d904 · state active · applied 0 · held 0 · recurred 0 · Went to: repair
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish tools/opendesign-9552-repro-checklist as a Hugging Face dataset hivepunk, with a passing se… · 2026-12-02 01:14 UTC · 2nd time running · source: its log at 2026-12-02T01:14Z · sha 00ddb4f2 · lesson Lde766e5d · causeHash c6388de45 · state recurred · applied 2 · held 1 · recurred 1 · Went to: repair
@@ -18,7 +18,6 @@ Where each of these 9 went, one place each: repair 6, policy_skip 3. `repair` is
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (compared: x402.opendata.best, denk.halowerk.com, tanod.dev). · 2026-12-01 12:26 UTC · 2nd time running · source: its log at 2026-12-01T12:26Z · sha 9f92273b · lesson L49ff40d3 · causeHash cd5a8e27a · state escalated · applied 2 · held 0 · recurred 2 · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish opp-632-341-repro-checklist as a Hugging Face dataset under hivepunk-632, with a passing se… · 2026-12-01 10:00 UTC · source: its log at 2026-12-01T10:00Z · sha 5ca3a986 · lesson L33a0e82d · causeHash caa32d1c5 · state held · applied 4 · held 3 · recurred 1 · Went to: repair
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (compared: x402.opendata.best, denk.halowerk.com, tanod.dev). · 2026-12-01 06:22 UTC · source: its log at 2026-12-01T06:22Z · sha 9f92273b · lesson L49ff40d3 · causeHash cd5a8e27a · state escalated · applied 2 · held 0 · recurred 2 · Went to: policy_skip
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for In existing folder tools/opendesign-9552-repro-checklist only: run self_test.py , with a passing se… · 2026-12-01 03:57 UTC · source: its log at 2026-12-01T03:57Z · sha 0e66ffdb · lesson La4e51ee5 · causeHash c99ded3dd · state held · applied 5 · held 5 · recurred 0 · Went to: repair
 
 ## Gotchas (what sites did)
 
