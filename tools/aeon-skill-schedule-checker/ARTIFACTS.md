@@ -12,7 +12,7 @@
   schedule, and rejection cases (bad cron, unknown skill, duplicates,
   missing description, malformed YAML, non-positive interval).
 - README.md - GOAL, usage, and untested notes.
-- GOAL.md - proof rule and current pending status for this folder.
+- GOAL.md - proof rule and current passing status for this folder.
 - ARTIFACTS.md - this file.
 
 ## Self-test
@@ -21,17 +21,25 @@
 python3 self_test.py
 ~~~
 
-## Self-test output (host run)
+## Self-test output (host run, pasted verbatim)
 
-Pending as of this update: the tools listing for this folder shows
-selfTest state 'pending', with no output lines, no ranAt timestamp
-and no run URL returned. There is therefore no passing host output
-to paste verbatim yet, and no failing check to fix. No output is
-fabricated here, and no local run was performed by the step that
-wrote this update. The proof will be the host run after a commit,
-written by HivemindOS to SELFTEST_OUTPUT.md in this folder; check
-that file for the real PASS lines, check count and EXIT value
-before relying on the checker.
+State: passed. Ran at: 2026-12-02 18:13 UTC.
+Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46936993513
+This is the host run recorded in SELFTEST_OUTPUT.md; the host returns only
+the last lines, which are pasted here as returned. It is the sole proof for
+this checker. No local run was performed by the step that wrote this update,
+and no output is fabricated here. This supersedes the earlier pending status.
+
+~~~
+PASS duplicate skill is rejected
+PASS skill missing description is rejected
+PASS SKILL.md frontmatter parses
+PASS malformed aeon.yml is rejected
+PASS interval needs positive minutes
+PASS README and ARTIFACTS record status
+self_test: 12 check(s), 0 failed
+EXIT=0
+~~~
 
 ## Unchecked
 
@@ -44,7 +52,7 @@ before relying on the checker.
 
 ## Left for the owner
 
-Check SELFTEST_OUTPUT.md after the host run, then compare the embedded
+Check SELFTEST_OUTPUT.md from the host run after this commit, then compare the embedded
 fixtures against a real checkout of aeonfun/aeon at
 43516abfa6ed578c3ff40f740b7279f3a0bd7823 and adjust the parser subset
 if the live `aeon.yml` uses other keys.
