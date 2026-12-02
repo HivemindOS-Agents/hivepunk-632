@@ -27,8 +27,15 @@ that wrote this file. The parser covers a documented subset of aeon.yml:
 Reactive schedules are ALLOWED: a reactive schedule must name at least
 one event and must not require a cron expression. Skills are dicts
 {name, description} parsed from SKILL.md frontmatter by parse_skill_md.
+
+Snapshot-directory validation: scan_snapshot(root) / check_snapshot_dir(root)
+scan a real checkout directory for aeon.yml at the root and
+skills/**/SKILL.md files, reusing parse_skill_md, check_skills,
+parse_aeon_yml and check_schedules. No network, no writes.
 """
 import re
+import sys
+from pathlib import Path
 
 PINNED_COMMIT = "43516abfa6ed578c3ff40f740b7279f3a0bd7823"
 PINNED_REPO = "https://github.com/aeonfun/aeon"
@@ -263,7 +270,69 @@ def check_all(yml_text, skills):
     return problems + check_skills(skills) + check_schedules(schedules, skills)
 
 
+# --- Snapshot-directory validation ---
+def scan_snapshot(root):
+    """Scan a checkout directory. Returns (result, problems).
+
+    result = {"root": str, "skills": [...], "schedules": [...],
+              "skill_files": [relpaths], "aeon_yml": relpath or None}
+    problems is a list of strings; [] means OK. Read-only, no network.
+    Expects root/aeon.yml and root/skills/**/SKILL.md.
+    """
+    problems = []
+    root_path = Path(root)
+    result = {"root": str(root_path), "skills": [], "schedules": [],
+              "skill_files": [], "aeon_yml": None}
+    if not root_path.is_dir():
+        return result, ["snapshot directory not found: %s" % root_path]
+    skill_files = sorted(root_path.glob("skills/**/SKILL.md"))
+    if not skill_files:
+        problems.append("no skills/**/SKILL.md found under %s" % root_path)
+    for path in skill_files:
+        rel = path.relative_to(root_path).as_posix()
+        result["skill_files"].append(rel)
+        try:
+            text = path.read_text(encoding="utf-8")
+        except OSError as exc:
+            problems.append("%s: cannot read (%s)" % (rel, exc))
+            continue
+        skill, errs = parse_skill_md(text)
+        for err in errs:
+            problems.append("%s: %s" % (rel, err))
+        if skill:
+            result["skills"].append(skill)
+    problems.extend(check_skills(result["skills"]))
+    yml_path = root_path / "aeon.yml"
+    if not yml_path.is_file():
+        problems.append("missing aeon.yml at %s" % yml_path)
+        return result, problems
+    result["aeon_yml"] = "aeon.yml"
+    try:
+        yml_text = yml_path.read_text(encoding="utf-8")
+    except OSError as exc:
+        problems.append("aeon.yml: cannot read (%s)" % exc)
+        return result, problems
+    schedules, errs = parse_aeon_yml(yml_text)
+    for err in errs:
+        problems.append("aeon.yml: %s" % err)
+    result["schedules"] = schedules
+    problems.extend(check_schedules(schedules, result["skills"]))
+    return result, problems
+
+
+def check_snapshot_dir(root):
+    """Return problems for a snapshot directory; [] means OK."""
+    _, problems = scan_snapshot(root)
+    return problems
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        found = check_snapshot_dir(sys.argv[1])
+        for p in found:
+            print("PROBLEM " + p)
+        print("snapshot problems:", found)
+        raise SystemExit(0 if not found else 1)
     found = check_all(GOOD_YML, GOOD_SKILLS)
     print("pinned fixture problems:", found)
     raise SystemExit(0 if not found else 1)
