@@ -6,6 +6,7 @@ Imports aeon_skill_schedule_checker and checks it on the pinned fixtures
 scans. Exit 0 only if all pass. HivemindOS writes each host run into
 SELFTEST_OUTPUT.md; this file writes no run log.
 """
+import copy
 import json
 import sys
 import tempfile
@@ -16,6 +17,7 @@ sys.path.insert(0, str(BASE))
 
 import aeon_skill_schedule_checker as chk  # noqa: E402
 import dataset_export as dex  # noqa: E402
+import dataset_validate as dv  # noqa: E402
 import snapshot_report as rep  # noqa: E402
 
 PASSED, FAILED = [], []
@@ -103,6 +105,7 @@ def main():
         expect("reactive" in readme.lower(), "README missing reactive note")
         expect("untested" in readme.lower(), "README must say untested")
         expect("snapshot_report" in readme, "README missing report note")
+        expect("dataset_validate" in readme, "README missing validator note")
         expect("SELFTEST_OUTPUT.md" in artifacts, "ARTIFACTS must point at host output")
         expect("untested" in artifacts.lower(), "ARTIFACTS must say untested")
 
@@ -200,6 +203,28 @@ def main():
         expect(dex.DATASET_NAME in csv_text, "CSV missing dataset name")
         expect("FACT" in csv_text and "UNKNOWN" in csv_text, "CSV missing labels")
 
+    def dataset_validator_accepts_good_and_rejects_tampered():
+        rows, problems = dex.build_dataset()
+        expect(problems == [], problems)
+        expect(dv.validate_rows(rows) == [], dv.validate_rows(rows))
+        parsed, probs = dv.validate_jsonl(dex.render_jsonl(rows))
+        expect(probs == [] and parsed == rows, probs)
+        parsed_csv, probs_csv = dv.validate_csv(dex.render_csv(rows))
+        expect(probs_csv == [] and len(parsed_csv) == len(rows), probs_csv)
+        bad_commit = copy.deepcopy(rows)
+        bad_commit[0]["pinned_commit"] = "0" * 40
+        expect(any("pinned_commit" in p for p in dv.validate_rows(bad_commit)), "tampered commit accepted")
+        bad_def = copy.deepcopy(rows)
+        bad_def[0]["label_definition"] = "guessed"
+        expect(any("label_definition" in p for p in dv.validate_rows(bad_def)), "tampered definition accepted")
+        bad_unknown = copy.deepcopy(rows)
+        for r in bad_unknown:
+            if r["label"] == "UNKNOWN":
+                r["detail"] = "0"
+        expect(any("UNKNOWN" in p for p in dv.validate_rows(bad_unknown)), "UNKNOWN detail accepted")
+        expect(dv.validate_rows(rows + [rows[0]]) != [], "duplicate accepted")
+        expect(dv.validate_rows([]) != [], "empty accepted")
+
     tests = (
         ("pinned commit recorded", pinned_commit_recorded),
         ("good pinned fixture passes", good_fixture_passes),
@@ -220,6 +245,7 @@ def main():
         ("report from snapshot dir matches fixtures", report_from_snapshot_dir_matches_fixtures),
         ("dataset from fixtures has label and pinned commit", dataset_from_fixtures_has_label_and_pinned_commit),
         ("dataset CSV and JSONL round trip", dataset_csv_and_jsonl_round_trip),
+        ("dataset validator accepts good and rejects tampered", dataset_validator_accepts_good_and_rejects_tampered),
     )
     for name, fn in tests:
         check(name, fn)
