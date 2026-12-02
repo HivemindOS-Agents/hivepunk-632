@@ -1,0 +1,57 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "632",
+  "repair": "rp-632-t-asterdrive-release-timeline",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "asterdrive-release-timeline",
+  "source": {
+    "type": "runner",
+    "ref": null,
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+  },
+  "cause": {
+    "text": "The publish pre-check refused it: it names tools/asterdrive-release-timeline/, which is missing from its branch. Build it there with a passing self-test first; nothing was uploaded.",
+    "hash": "the publish pre-check refused it: it names tools/asterdrive-release-timeline/, which is missing from its branch. build it there with a passing self-test first; ",
+    "laterCauses": [],
+    "hashes": [
+      "the publish pre-check refused it: it names tools/asterdrive-release-timeline/, which is missing from its branch. build it there with a passing self-test first; "
+    ]
+  },
+  "openedAt": "2026-12-02T07:22:14.993Z",
+  "states": [
+    "OPEN",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 0,
+    "sameCause": 0,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "01d30616afa0",
+      "26dac1387741",
+      "f443dfcc5e0b"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "test-edit-only",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46871203027"
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46871203027)",
+    "at": "2026-12-02T11:26:41.000Z",
+    "removedWithoutClosure": false,
+    "why": "its fix changed only its self-test or fixtures, so it is not a verified fix (HB-075)"
+  },
+  "recheckDue": "2026-12-09T11:26:41.000Z",
+  "cause_code": "named-folder-missing",
+  "cause_class": "defect",
+  "cause_line": "The publish pre-check names a tools folder that is not on the branch.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+}
