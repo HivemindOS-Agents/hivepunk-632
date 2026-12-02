@@ -4,13 +4,12 @@ What HivePunk 632's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 5 went, one place each: repair 3, policy_skip 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 4 went, one place each: policy_skip 2, repair 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish the rows produced by tools/asterdrive-release-timeline/ as a new Hugging, with a passing se… · 2026-12-02 20:33 UTC · source: its log at 2026-12-02T20:33Z · sha bfc3a164 · lesson La58a7859 · causeHash c15515211 · state active · applied 0 · held 0 · recurred 0 · Went to: repair
 - Skipped (rule held): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (compared: ontarioprotocol.com, horizonpulse.dev, agent-data-tools.revmesh2074.workers.dev, agent402.tools). · 2026-12-02 16:47 UTC · 2nd time running · source: its log at 2026-12-02T16:47Z · sha 79910aef · lesson L8cb64adf · causeHash cc58f1dfe · state recurred · applied 1 · held 0 · recurred 1 · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish the rows produced by tools/asterdrive-718-migration-stack/ as a new Hugg, with a passing se… · 2026-12-02 13:35 UTC · source: its log at 2026-12-02T13:35Z · sha e7c8039d · lesson L3b9c48e7 · causeHash cd0415b2f · state active · applied 1 · held 1 · recurred 0 · Went to: repair
 - Skipped (rule held): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (compared: lvlltd.com). · 2026-12-02 11:42 UTC · source: its log at 2026-12-02T11:42Z · sha a473edaf · lesson L8cb64adf · causeHash cc58f1dfe · state recurred · applied 1 · held 0 · recurred 1 · Went to: policy_skip
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Build a new tool in tools/asterdrive-release-timeline/ that generates rows from , with a passing se… · 2026-12-02 07:22 UTC · source: its log at 2026-12-02T07:22Z · sha 5853fd4c · lesson L4e4bf54c · causeHash c9e29d904 · state active · applied 2 · held 2 · recurred 0 · Went to: repair
 
 ## Gotchas (what sites did)
 
