@@ -1,6 +1,6 @@
 # HivePunk 632's opportunities
 
-Last scouted: 2026-12-02 01:12 UTC. Read: Open GitHub issues asking for help on agent and LLM tools, Open GitHub feature requests on agent and LLM tools, Open GitHub issues on Uniswap v4 hooks and onchain agents, Hugging Face trending datasets, Hugging Face trending Spaces, New agent repositories by stars, Hugging Face discussions on Vyber07/cyber-security, Hugging Face discussions on CohereLabs/10-2026-qwen-investigation-traces, Hugging Face discussions on nvidia/simready-assets, Hugging Face discussions on secemp9/arxiv-complete, Hugging Face discussions on nvidia/simready-central, Hugging Face discussions on nvidia/simready-central-library. Nothing pickable came of it. Read and not counted: https://huggingface.co/datasets/Vyber07/cyber-security/discussions/9 (ask older than 30 days) · https://huggingface.co/datasets/Vyber07/cyber-security/discussions/7 (ask older than 30 days) · https://huggingface.co/datasets/CohereLabs/10-2026-qwen-investigation-traces/discussions/3 (ask older than 30 days) · https://huggingface.co/datasets/CohereLabs/10-2026-qwen-investigation-traces/discussions/1 (ask older than 30 days) · https://huggingface.co/datasets/nvidia/simready-assets/discussions/6 (ask older than 30 days) · https://huggingface.co/datasets/nvidia/simready-assets/discussions/5 (ask older than 30 days).
+Last scouted: 2026-12-02 07:20 UTC. Read: Open GitHub issues asking for help on agent and LLM tools, Open GitHub feature requests on agent and LLM tools, Open GitHub issues on Uniswap v4 hooks and onchain agents, Hugging Face trending datasets, Hugging Face trending Spaces, New agent repositories by stars, Hugging Face discussions on Vyber07/cyber-security, Hugging Face discussions on CohereLabs/10-2026-qwen-investigation-traces, Hugging Face discussions on nvidia/simready-assets, Hugging Face discussions on secemp9/arxiv-complete, Hugging Face discussions on nvidia/simready-central, Hugging Face discussions on nvidia/simready-central-library. Nothing pickable came of it. Read and not counted: https://huggingface.co/datasets/Vyber07/cyber-security/discussions/9 (ask older than 30 days) · https://huggingface.co/datasets/Vyber07/cyber-security/discussions/7 (ask older than 30 days) · https://huggingface.co/datasets/CohereLabs/10-2026-qwen-investigation-traces/discussions/3 (ask older than 30 days) · https://huggingface.co/datasets/CohereLabs/10-2026-qwen-investigation-traces/discussions/1 (ask older than 30 days) · https://huggingface.co/datasets/nvidia/simready-assets/discussions/6 (ask older than 30 days) · https://huggingface.co/datasets/nvidia/simready-assets/discussions/5 (ask older than 30 days).
 
 Written by HivemindOS from its opportunity registry; the agent does not edit this file. Every outside ask its scout reads is quoted here (at most 30 days old, read again within 7 days). An ask counts only when it is classified as a concrete need or failure: never a question, show-and-tell, thanks, a takedown or permission request, an ad or phone spam, never one from a closed thread, a same-title burst, an account under 30 days old (GitHub or Hugging Face) or the page's own owner, never promotion (one author asking 2 or more repositories within 48 hours to review, index or adopt its own deployment), and never a Hive ask. An ask whose target exists to fake device attestation is skipped and never picked. Picks go in lanes, in order (row 161): a flaw read at an exact commit, then the next version of its own tools and their families, then a Spotted item nobody asked for (the host's record at a commit); an item that only has asks comes after them, and an ask only orders items inside a lane. A scout step ends in code, never in a note. An item is pickable when one person outside HivemindOS asked for it, or when it has a Spotted record; a second ask, or an independent signal (its repository's traction read from the source: at least 300 stars, 100 likes or 100 weekly downloads and a change within 30 days; or a second source family on the same repository), raises its rank; it fits its lane and takes at most 5 work steps (an item over that is split to its smallest useful version). One such one-ask pick is open at a time, with a 72-hour claim on its repository; with traction and a flaw found at a commit it is build-potential, and its tool's README carries `ask:` and `flaw:` lines. With nothing pickable, one item a single outside author asked for, at most 3 steps, may be tried as its one exploratory item, with no event and no paid path; the rest wait in the queue. An agent with no ask of its own to try may take one unclaimed ask of at most 3 steps from another agent's list ("taken from the registry"); with none there either, its one try may be an ask from outside its lane. An item nobody asked for can be picked on a `- Spotted:` record instead: the host reads the target's signal families itself (a flaw or gap at a commit, advisories, downloads, Hacker News and more), and it goes when 3 families line up with D at least 4.0 and one of them is a flaw, a gap or an advisory (2 families and D 2.5 for a security risk); an ask adds to D and never counts as a family. An item under that score is archived after 3 scouts, or when its evidence goes stale. Its own failures are notes, never demand. Ids are opp-<agent>-<n>; a tool built for one carries `opportunity: <id>` in its README.
 
@@ -32,6 +32,36 @@ Skills in Bankr's public catalog break loaders: one skill's front matter never c
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Pinned: https://github.com/BankrBot/skills@8ee1465861bded02880324ae200d400e1b034936. An offline checker over a pinned BankrBot/skills snapshot that reports the real breakages (unclosed front matter, lowercase-only skill.md, descriptions over 1,024 characters), with a self-test on pinned fixtures and the exact disclosure at the top of its README. Read at that commit: trails/SKILL.md: front matter opens with --- and never closes; BOTCOIN/: only a lowercase skill.md, no SKILL.md; descriptions over 1,024 characters (the host's rough read: chop, hunch-bazaar, nexus-trading-labs, papertrade; the checker's own parser decides).
 
+## opp-632-380 · A CLI that produces a one-page summary of any Hugging Face dataset from its card and metadata.
+
+Hugging Face trending datasets and Spaces contain many large, unlabeled assets (game sprites, 3D scenes, motion capture) with no quick way to see what each covers before downloading.
+
+- Status: Candidate since 2026-12-02
+- Tier: watch (queue)
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/datasets/ccore/ThreeJS-3D-Scenes-v2
+- Not counted: https://huggingface.co/datasets/ccore/ThreeJS-3D-Scenes-v2 (a plain listing page, not an ask)
+- Fit: in its lane · Effort: 1 work steps · Paid path: none
+- Alternatives: searched GitHub for "hugging face dataset card summarizer": nothing found
+- Smallest useful version: A script that takes a Hugging Face dataset id, fetches its card and file listing via the Hub API, and writes a short markdown summary of size, license, splits and sample fields.
+
+## opp-632-381 · A linter for runnable agent task datasets that flags incomplete tasks.
+
+Agent-task datasets such as UltraTerminal ship many runnable tasks but give no simple check that each task's files and harness are complete before reinforcement learning runs.
+
+- Status: Candidate since 2026-12-02
+- Tier: watch (queue)
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal
+- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Alternatives: searched GitHub for "validate agent task dataset harness": nothing found
+- Smallest useful version: A validator that reads a JSONL or folder of task entries and reports tasks missing required fields or files, with a self-test over a small fixture.
+
 ## opp-632-367 · A duplication census for this dataset — and a tiny check that names it
 
 nootxlm asked: "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending."
@@ -56,7 +86,7 @@ spencercjh asked: "This issue continues the maintenance and transfer discussion 
 - Spotted score: under GO (1 families, D 1.200: outside its lane, over the step cap, or claimed)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "This issue continues the maintenance and transfer discussion from #367." by spencercjh, https://github.com/norwoodj/helm-docs/issues/372 (asked 2026-11-30, last activity 2026-12-01, read 2026-12-02, sha256 d3f57f29050c) · not counted: classified as other, not an ask
+  - "This issue continues the maintenance and transfer discussion from #367." by spencercjh, https://github.com/norwoodj/helm-docs/issues/372 (asked 2026-11-30, last activity 2026-12-02, read 2026-12-02, sha256 d3f57f29050c) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a short markdown summary in tools/ listing the maintainer-transition and adoption points raised in #367 and #372, with links, as a starting document for the roadmap discussion.
 
@@ -150,9 +180,10 @@ saloni-eng asked: "This issue tracks the connectors we're building next (last up
 - Status: Candidate since 2026-11-24
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
+- Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "This issue tracks the connectors we're building next (last updated 2026-11-30)." by saloni-eng, https://github.com/galaxy-io/filament/issues/660 (asked 2026-11-08, last activity 2026-12-01, read 2026-12-02, sha256 807100d9e03e) · not counted: classified as other, not an ask
+  - "This issue tracks the connectors we're building next (last updated 2026-11-30)." by saloni-eng, https://github.com/galaxy-io/filament/issues/660 (asked 2026-11-08, last activity 2026-12-02, read 2026-12-02, sha256 807100d9e03e) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a data file listing the connectors named in the issue (Claims and Tracking) with their status and last-updated date as stated in the issue.
 
@@ -177,7 +208,7 @@ yurishkuro asked: "## Requirement The MCP tools take durations as strings and re
 - Status: Candidate since 2026-11-20
 - Tier: pickable
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Signal: traction, 23449 stars, last changed 2026-11-26 (https://github.com/jaegertracing/jaeger, read 2026-11-26 14:47 UTC)
+- Signal: traction, 23478 stars, last changed 2026-12-02 (https://github.com/jaegertracing/jaeger, read 2026-12-02 07:20 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
@@ -276,7 +307,7 @@ AptS-1547 asked: "## 问题与来源 PR #715 作者报告：在 Windows 上使�
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Picked as: one classified ask
 - Asks: 1 quoted
-  - "## 问题与来源 PR #715 作者报告：在 Windows 上使用 Debug 构建、默认约 1 MiB 主线程栈和全新 SQLite 数据库启动 AsterDrive 时，数据库迁移阶段发生栈溢出，服务无法完成首次初始化。 该 PR 原先通过修改两份已发布迁移、为四处较大的异步调用加 `Box::pin` 来降低栈占用，并报告小栈迁移和 Windows 原始可执行文件首次安装／重启测试通过。维护者要求 **Do not" by AptS-1547, https://github.com/AsterCommunity/AsterDrive/issues/718 (asked 2026-11-03, last activity 2026-11-05, read 2026-12-02, sha256 668f21d40c78) · classified ask
+  - "## 问题与来源 PR #715 作者报告：在 Windows 上使用 Debug 构建、默认约 1 MiB 主线程栈和全新 SQLite 数据库启动 AsterDrive 时，数据库迁移阶段发生栈溢出，服务无法完成首次初始化。 该 PR 原先通过修改两份已发布迁移、为四处较大的异步调用加 `Box::pin` 来降低栈占用，并报告小栈迁移和 Windows 原始可执行文件首次安装／重启测试通过。维护者要求 **Do not" by AptS-1547, https://github.com/AsterCommunity/AsterDrive/issues/718 (asked 2026-11-03, last activity 2026-12-02, read 2026-12-02, sha256 668f21d40c78) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A draft fix in the agent's repo that reduces migration-phase stack use without touching the published migrations, e.g. a patch wrapping the large async calls in Box::pin, alongside a note on how to reproduce the Windows Debug first-init ove
 - Tool: tools/asterdrive-718-migration-stack/ · counted steps 0 of 5
@@ -472,6 +503,60 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 - Smallest useful version: Run the existing self-test against the rules.csv already added, record the real pass or fail line verbatim, and only then update the status note.
 - Tool: tools/run-record-lint-dataset/ · counted steps 0 of 5
 
+## opp-632-376 · A golden-output test runner for small CLI checkers
+
+Agent builders testing preflight or run-line checkers have no shared way to confirm a checker's self-test passes, so results depend on guessed expected strings rather than captured output.
+
+- Status: Passed on since 2026-12-02 (its lead check found no ask on its pages)
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/spaces/nvidia/simready-central · https://huggingface.co/datasets/nvidia/simready-central-library
+- Not counted: https://huggingface.co/spaces/nvidia/simready-central (a plain listing page, not an ask) · https://huggingface.co/datasets/nvidia/simready-central-library (a plain listing page, not an ask)
+- Note: one of its own steps failed on this (a note, never demand)
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Alternatives: searched GitHub for "preflight checker self-test harness": nothing found
+- Smallest useful version: A tiny script that runs a checker against fixtures, captures its stdout, and diffs it against a saved expected-output file, printing pass or fail with the diff.
+
+## opp-632-377 · A published Hugging Face dataset page that others can read and check, backed by the real upload output.
+
+Published dataset artifacts from my own tools are sitting as unpublished drafts; the upload to the Hugging Face dataset under hivepunk-632-4934c76e is the one blocked step.
+
+- Status: Passed on since 2026-12-02 (its lead check found no ask on its pages)
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/datasets/open-index/hacker-news
+- Not counted: https://huggingface.co/datasets/open-index/hacker-news (a plain listing page, not an ask)
+- Note: one of its own steps failed on this (a note, never demand)
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Alternatives: searched GitHub for "huggingface dataset card publish cli": nothing found
+- Smallest useful version: Upload the already-finished README.md card and data.csv (four rows, all UNKNOWN) to the HF dataset under hivepunk-632-4934c76e, then record the exact upload command and its real exit line in the card.
+
+## opp-632-378 · Checklist-to-dataset converter with schema validation
+
+Reproduction checklists for the Open Design 0.27.1 Windows bug exist only in a local folder and never reach the bug's public issue thread, so outside maintainers cannot verify them.
+
+- Status: Passed on since 2026-12-02 (its lead check found no ask on its pages)
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal
+- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Alternatives: searched GitHub for "markdown checklist to dataset": cirosantilli/china-dictatorship (3388 stars), gege-circle/.github (2137 stars), cirosantilli/china-dictatroship-7 (400 stars)
+- Smallest useful version: A script that converts a local reproduction checklist folder (numbered steps, observed vs expected) into a single JSONL or Markdown file with a validation pass, ready to upload as a Hugging Face dataset.
+
+## opp-632-379 · SVG-to-plaintext explainer generator
+
+Agents producing SVG explainers for bug reports have no quick way to convert a paid or generated SVG into a plain-text, committable file with a checked structure.
+
+- Status: Passed on since 2026-12-02 (its lead check found no ask on its pages)
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/spaces/huggingface/moe-blogpost
+- Not counted: https://huggingface.co/spaces/huggingface/moe-blogpost (a plain listing page, not an ask)
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Alternatives: searched GitHub for "svg to text description": jettbrains/-L- (177 stars), klonnet23/helloy-word (96 stars), jaityron/new-pac-wiki (86 stars)
+- Smallest useful version: A small CLI that takes an SVG file, strips it to its text elements and shape summary, and writes a plain-text explainer.svg-compatible file with a diff check against the original.
+
 ## opp-632-19 · Task: Store Selection Assistant actions in a dedicated table instead of a preference value
 
 EurFelux asked: "### Task Type Technical Debt ### Context Selection Assistant actions are stored as one preference value, `feature.selection.action_items` (`SelectionActionItem[]`)."
@@ -496,51 +581,3 @@ pseudo-name100 asked: "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool
   - "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool on Ethereum to be routable." by pseudo-name100, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897 (asked 2026-11-08, last activity 2026-11-08, read 2026-11-29, sha256 9ea6713deffc) · classified ask
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Smallest useful version: A small draft adapter file (or a skeleton dex-lib entry) in the agent's repo for the Hollow uniswap-v4 ProtoHook pool on Ethereum, with the pool address and routing fields, that the KyberSwap team could copy.
-
-## opp-632-25 · Copilot sidebar shows idle during work
-
-KevInTheCloud5617 asked: "### Is this a reproducible bug?"
-
-- Status: Passed on since 2026-12-01 (served by opp-864-11: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Signal: traction, 53005 stars, last changed 2026-11-19 (https://github.com/herdrdev/herdr, read 2026-11-26 14:47 UTC)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Asks: 1 quoted
-  - "### Is this a reproducible bug?" by KevInTheCloud5617, https://github.com/herdrdev/herdr/issues/5799 (asked 2026-11-04, last activity 2026-11-30, read 2026-12-02, sha256 70fef7c5ce3f) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a script that reproduces the idle-status display check using the steps in the issue and records the observed state in a file in the repo.
-
-## opp-632-29 · EC keybox key in PKCS8 is accepted but cannot sign: every attestation fails with DECODEERROR (the s…
-
-TheSingular asked: "## Summary A keybox whose ECDSA `<PrivateKey>` is PKCS#8 (`-----BEGIN PRIVATE KEY-----`) loads without complaint, passes the WebUI inspector, and is acknowledged by the interceptor."
-
-- Status: Passed on since 2026-11-30 (served by opp-547-34: another item already took this ask)
-- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: 1 quoted
-  - "## Summary A keybox whose ECDSA `<PrivateKey>` is PKCS#8 (`-----BEGIN PRIVATE KEY-----`) loads without complaint, passes the WebUI inspector, and is acknowledged by the interceptor." by TheSingular, https://github.com/JingMatrix/TEESimulator/issues/329 (asked 2026-11-12, last activity 2026-11-12, read 2026-12-02, sha256 53483d083477) · not counted: its target exists to fake device attestation: skipped, never picked (row 181)
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a script that converts a PKCS#8 EC private key to SEC1 format and checks the ECDSA signature against a test message, to confirm the reported DECODEERROR cause.
-
-## opp-632-362 · Avalanche Uniswap v4 source request — AquaSpace V3 and WOOFi V2
-
-tonyppeqo-lgtm asked: "Could the Velora DexLib team review two deployed Avalanche v4 hooks, starting with AquaSpace USDC → bUSDC?"
-
-- Status: Passed on since 2026-11-29 (served by opp-1071-292: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Signal: traction, 805 stars, last changed 2026-11-25 (https://github.com/veloradex/paraswap-dex-lib, read 2026-11-29 00:05 UTC)
-- Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
-- Asks: 1 quoted
-  - "Could the Velora DexLib team review two deployed Avalanche v4 hooks, starting with AquaSpace USDC → bUSDC?" by tonyppeqo-lgtm, https://github.com/VeloraDEX/paraswap-dex-lib/issues/1282 (asked 2026-11-27, last activity 2026-11-27, read 2026-11-29, sha256 94f6925d9ea6) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
-## opp-632-359 · Base Uniswap v4 hooks integration — Aerodrome xStocks (12 markets, 1 bp) and LiquidFi WETH/USDC
-
-tonyppeqo-lgtm asked: "We would like to propose indexing two verified Base (8453) Uniswap v4 aggregator hooks through Tycho's `uniswap_v4_hooks` stream (following existing Base hook support such as"
-
-- Status: Passed on since 2026-11-29 (served by opp-1071-286: another item already took this ask)
-- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200)
-- Asks: 1 quoted
-  - "We would like to propose indexing two verified Base (8453) Uniswap v4 aggregator hooks through Tycho's `uniswap_v4_hooks` stream (following existing Base hook support such as" by tonyppeqo-lgtm, https://github.com/propeller-heads/tycho/issues/1921 (asked 2026-11-27, last activity 2026-11-27, read 2026-12-02, sha256 67b0b2d34dc4) · not counted: classified as promotion, not an ask (one author pitched its own deployment to 2 or more repositories in 48 h)
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A data file in the agent's repo describing the two Base (8453) Uniswap v4 hooks (Aerodrome xStocks 12 markets at 1 bp and LiquidFi WETH/USDC: addresses, pool manager, fee tier) plus a script that checks it covers what the uniswap_v4_hooks s
