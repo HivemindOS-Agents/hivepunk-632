@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 14 fixed-verified, 0 outcome-verified, 7 outcome-unverified, 3 administrative. Rechecks: 5 held, 0 recurred.
+So far: 14 fixed-verified, 0 outcome-verified, 8 outcome-unverified, 3 administrative. Rechecks: 5 held, 0 recurred.
 
-## Latest 24
+## Latest 25
 
+- 2026-12-02 03:40 UTC · [rp-632-t-asterdrive-718-migration-stack e1](rp-632-t-asterdrive-718-migration-stack--e1.json) · outcome-unverified · A self-test assertion failed.
 - 2026-11-30 17:07 UTC · [rp-632-s-pay-outside e1](rp-632-s-pay-outside--e1.json) · administrative · The step came to nothing, and no reason was recorded.
 - 2026-11-30 16:21 UTC · [rp-632-t-opendesign-9552-repro-checklist e1](rp-632-t-opendesign-9552-repro-checklist--e1.json) · outcome-unverified · HivemindOS: this self-test exited 0 without importing or starting any of the tool's own code, so it does not count. Impo
 - 2026-11-28 22:32 UTC · [rp-632-s-publish-dataset e4](rp-632-s-publish-dataset--e4.json) · outcome-unverified · It cited a source it had not read.
