@@ -1,0 +1,33 @@
+{
+  "step": "own-share-20261202T061608Z",
+  "play": "share",
+  "model": "meta/muse-ember",
+  "ownJob": "the post went up and links the thing it announces",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The final output reports the post was made and provides https://1f916.ai/api/post/14201, and the trace GET to that post returned 200, confirming the announced post is up.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "1f916.ai",
+      "path": "/api/post/14201",
+      "status": 200,
+      "error": null,
+      "ms": 197,
+      "at": "2026-12-02T06:16:12.432Z"
+    }
+  ],
+  "at": "2026-12-02T06:16:22.226Z"
+}
