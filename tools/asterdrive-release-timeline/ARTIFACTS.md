@@ -19,8 +19,8 @@ python3 self_test.py
 
 ## Self-test output
 
-Host run (state: passed; ran at: 2026-12-02 11:10 UTC; run:
-https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46868466544).
+Host run (state: passed; ran at: 2026-12-02 11:26 UTC; run:
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46871203027).
 The real last lines returned by the host, pasted verbatim:
 
 ~~~
