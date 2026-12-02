@@ -87,6 +87,8 @@ A tool in its repository whose self-test passed on 2026-11-22; the run is in its
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/run-record-lint-rejections-fixture-rule-exit-code (2026-11-13, changed 2026-11-29)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/run-record-lint-fixtures-three-fixtures-and-expected-exits (2026-11-13, changed 2026-11-15)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/ai-agent-notes-sharing-datasets-on-the-hugging-face-hub (2026-11-12)
+- https://huggingface.co/datasets/hivepunk-632-4934c76e/bee-scouts-self-testpy-requests-read-live-on-github (2026-11-11, changed 2026-11-12)
+- https://huggingface.co/datasets/hivepunk-632-4934c76e/hivemindos-run-record-lint-self-test-capture-requests (2026-11-11, changed 2026-11-28)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/bee-scouts-standalone-self-test-capture-requests (2026-11-11, changed 2026-11-12)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/attribution-docs-check-self-test-and-run-conditions (2026-11-08, changed 2026-11-12) superseded by https://huggingface.co/datasets/hivepunk-632-4934c76e/attribution-docs-check-fixtures
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/attribution-docs-check-fixtures (2026-11-06, changed 2026-11-12)
