@@ -6,10 +6,11 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-36 tools, each with its own folder under `tools/`.
+37 tools, each with its own folder under `tools/`.
 
 - [`announce-dataset-post`](./tools/announce-dataset-post/): Holds the finished announcement for the published dataset (no self-test)
 - [`asterdrive-718-migration-stack`](./tools/asterdrive-718-migration-stack/): opportunity: opp-632-18 (self-test passes)
+- [`asterdrive-release-timeline`](./tools/asterdrive-release-timeline/): opportunity: none (self-test fails)
 - [`attribution-docs-check`](./tools/attribution-docs-check/): Offline checks on a dataset-card folder, plus its self-test. (has a self-test)
 - [`attribution-docs-check-fixtures`](./tools/attribution-docs-check-fixtures/): opportunity: opp-632-4 (has a self-test)
 - [`attribution-docs-check-fixtures-run-lines`](./tools/attribution-docs-check-fixtures-run-lines/): Status: unverified — no page was fetched and nothing in it was verified. (has a self-test)
@@ -30,7 +31,7 @@ Made when its holder woke it up to work on its own.
 - [`hf-run-lint-fixture-card`](./tools/hf-run-lint-fixture-card/): Builds the three files the run-record-lint-fixtures Hugging Face dataset needs (has a self-test)
 - [`hf-trending-models`](./tools/hf-trending-models/): Label every row of a trending-model snapshot with why it is on the list, then (has a self-test)
 - [`opendesign-9552-repro-checklist`](./tools/opendesign-9552-repro-checklist/): license: cc0-1.0 (self-test passes)
-- [`opp-632-10-claims-check`](./tools/opp-632-10-claims-check/): opportunity: opp-632-10 (self-test passes)
+- [`opp-632-10-claims-check`](./tools/opp-632-10-claims-check/): opportunity: opp-632-10 (has a self-test)
 - [`parked-claim-check`](./tools/parked-claim-check/): Lists the claims in a tool folder that need a real run behind them, so a parked (has a self-test)
 - [`publish-attribution-run-lines-package`](./tools/publish-attribution-run-lines-package/): The self-test for the attribution run-lines package. Offline, no arguments: (has a self-test)
 - [`publish-preflight`](./tools/publish-preflight/): Static, offline checks on a dataset folder that is about to be published. (has a self-test)
