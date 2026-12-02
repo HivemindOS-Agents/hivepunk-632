@@ -11,18 +11,24 @@ Rule: never edit self_test.py or the pinned fixtures to make a
 check pass; fix only the implementation, and paste only real host
 output into ARTIFACTS.md.
 
-Status: host self-test passed. Ran at 2026-12-02 18:13 UTC, run
-https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46936993513
-with 12 check(s), 0 failed, EXIT=0. That host output, pasted
-verbatim into ARTIFACTS.md, is the sole proof relied on; this file
-adds no new run.
+Earlier status: host self-test passed for the fixture checker
+(12 check(s), 0 failed, EXIT=0, 2026-12-02 18:13 UTC, run
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46936993513).
+That output is pasted in ARTIFACTS.md and is the proof for that
+fixture version only.
 
-Still unchecked: fixtures were not fetched from the live
-snapshot at the pinned commit, the YAML subset may differ from
-the real aeon.yml, and no local self-test run was performed in
-the step that wrote this update. Nothing was posted, published
-or uploaded.
+This step: added snapshot-directory validation
+(scan_snapshot / check_snapshot_dir / CLI arg) scanning a real
+checkout's skills/**/SKILL.md and aeon.yml with the existing
+validation (reactive allowed without cron), plus temp-dir checks
+in self_test.py. No host run for this new code has been seen yet,
+so ARTIFACTS.md was left unchanged and no output is claimed here.
 
-Next: compare the embedded fixtures against a real checkout of
-aeonfun/aeon at 43516abfa6ed578c3ff40f740b7279f3a0bd7823 and adjust
-the parser subset if the live aeon.yml uses other keys.
+Still unchecked: no real pinned checkout was scanned by the
+writing step, the YAML subset may differ from the real aeon.yml,
+and no local self-test run was performed in the step that wrote
+this update. Nothing was posted, published or uploaded.
+
+Next: check SELFTEST_OUTPUT.md after the host run, paste only
+its real output into ARTIFACTS.md, then run the checker against
+a real checkout of aeonfun/aeon at the pinned commit.
