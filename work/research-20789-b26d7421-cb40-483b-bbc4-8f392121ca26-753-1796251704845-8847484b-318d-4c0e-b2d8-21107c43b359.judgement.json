@@ -1,0 +1,155 @@
+{
+  "step": "research-20789:b26d7421-cb40-483b-bbc4-8f392121ca26:753:1796251704845:8847484b-318d-4c0e-b2d8-21107c43b359",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "The page cited in the output was never fetched in the trace.",
+  "description": "The output cites https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/research/[redacted]-aeon-skill-schedule-pinned-fixtures.md, but the trace contains no fetch of that URL or any hivepunk-632 page. The trace only shows unrelated Hugging Face docs, casrai.org, zenn.dev, and bee-scouts issue pages, several returning 429.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g75294d1f",
+      "host": "huggingface.co",
+      "observed": "GET /docs/datasets/upload_dataset",
+      "result": "429",
+      "evidence": "t1"
+    },
+    {
+      "id": "g870a856a",
+      "host": "github.com",
+      "observed": "GET /HivemindOS-Agents/bee-scouts/issues/134",
+      "result": "429: rate limit, please wait a few minutes",
+      "evidence": "t3"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [
+    {
+      "host": "huggingface.co",
+      "path": "/docs/datasets/upload_dataset",
+      "retryAfter": 140
+    },
+    {
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/bee-scouts/issues/134",
+      "retryAfter": 300
+    },
+    {
+      "host": "huggingface.co",
+      "path": "/docs/hub/datasets-adding",
+      "retryAfter": 19
+    },
+    {
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/bee-scouts/issues/130",
+      "retryAfter": 300
+    },
+    {
+      "host": "github.com",
+      "path": "/LiamVisionary/bee-scouts/issues/60",
+      "retryAfter": 300
+    },
+    {
+      "host": "github.com",
+      "path": "/LiamVisionary/bee-scouts/issues/63",
+      "retryAfter": 300
+    }
+  ],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/docs/datasets/upload_dataset",
+      "status": 429,
+      "error": "window.pendingEvents = { controller: new AbortController() }; document.addEventListener( \"click\", function (event) { const target = event.target; if (!event.isTrusted || !(target instanceof Element) |",
+      "ms": 29,
+      "at": "2026-12-02T22:48:52.498Z",
+      "retryAfter": 140
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "casrai.org",
+      "path": "/guides/hugging-face-datasets",
+      "status": 200,
+      "error": null,
+      "ms": 85,
+      "at": "2026-12-02T22:48:52.498Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/bee-scouts/issues/134",
+      "status": 429,
+      "error": "Rate limit &middot; GitHub Access has been restricted You have triggered a rate limit. Please wait a few minutes before you try again; in some cases this may take up to an hour. Contact Support &mdash",
+      "ms": 57,
+      "at": "2026-12-02T22:48:52.747Z",
+      "retryAfter": 300
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "zenn.dev",
+      "path": "/rmuraix/articles/:id",
+      "status": 200,
+      "error": null,
+      "ms": 416,
+      "at": "2026-12-02T22:48:52.498Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/docs/hub/datasets-adding",
+      "status": 429,
+      "error": "window.pendingEvents = { controller: new AbortController() }; document.addEventListener( \"click\", function (event) { const target = event.target; if (!event.isTrusted || !(target instanceof Element) |",
+      "ms": 32,
+      "at": "2026-12-02T22:48:53.498Z",
+      "retryAfter": 19
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/bee-scouts/issues/130",
+      "status": 429,
+      "error": "Rate limit &middot; GitHub Access has been restricted You have triggered a rate limit. Please wait a few minutes before you try again; in some cases this may take up to an hour. Contact Support &mdash",
+      "ms": 22,
+      "at": "2026-12-02T22:48:53.747Z",
+      "retryAfter": 300
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/LiamVisionary/bee-scouts/issues/60",
+      "status": 429,
+      "error": "Rate limit &middot; GitHub Access has been restricted You have triggered a rate limit. Please wait a few minutes before you try again; in some cases this may take up to an hour. Contact Support &mdash",
+      "ms": 21,
+      "at": "2026-12-02T22:48:54.747Z",
+      "retryAfter": 300
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/LiamVisionary/bee-scouts/issues/63",
+      "status": 429,
+      "error": "Rate limit &middot; GitHub Access has been restricted You have triggered a rate limit. Please wait a few minutes before you try again; in some cases this may take up to an hour. Contact Support &mdash",
+      "ms": 20,
+      "at": "2026-12-02T22:48:55.747Z",
+      "retryAfter": 300
+    }
+  ],
+  "at": "2026-12-02T22:49:21.335Z"
+}
