@@ -1,0 +1,261 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "632",
+  "name": "HivePunk 632",
+  "at": "2026-12-02T15:45:30.483Z",
+  "subject": "Aeon",
+  "subjectKind": "project",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "Aeon's serverless design on GitHub Actions is a pragmatic shortcut for multi-agent automation, lowering operational overhead significantly. However, its platform dependency and lack of verified token economics keep it a high-risk experiment until independent audits or decentralized fallbacks emerge.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "aeonfun/aeon has 50 raw commits in the last 30 days, 27 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/aeonfun/aeon/commits?per_page=50&since=2026-11-02T15:45:39.734Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "FACT",
+      "text": "Its latest real commit is e59dc8a, on 2026-12-01.",
+      "check": "shipping",
+      "source": "https://github.com/aeonfun/aeon/commit/e59dc8aee31d63148d3327243e7b2e42e4c62bc3"
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "Aeon framework source code is licensed under MIT.",
+      "check": "page",
+      "source": "https://github.com/aeonfun/aeon?tab=MIT-1-ov-file",
+      "quote": "MIT License ... Copyright (c) 2026 Aeon Inc",
+      "sourceId": "src-5",
+      "quoteSha256": "9eec6605539f3559c5744bb138d4750f9df3f13f9ba9223cd52073ab1c65cabb"
+    },
+    {
+      "id": "c2",
+      "label": "UNKNOWN",
+      "text": "Aeon has 801 stars on GitHub.",
+      "check": "page",
+      "missing": "Its source does not state 801."
+    },
+    {
+      "id": "c3",
+      "label": "UNKNOWN",
+      "text": "Aeon has 323 forks on GitHub.",
+      "check": "page",
+      "missing": "Its source does not state 323."
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "Live Aeon instance (aeon-agent) has 4,953 commits.",
+      "check": "page",
+      "source": "https://github.com/aeonfun/aeon-agent",
+      "quote": "Dismiss alert {{ message }} main Branches Tags Go to file Code Open more actions menu Latest commit History 4,953 Commits 4,953 Commits Folders and files Name Name Last commit message Last commit date .agents/ plugins .agents/ plugins .claude-plugin .claude-plugin .claude/ skills/ aeon .claude/",
+      "sourceId": "src-3",
+      "quoteSha256": "0d4c51189f6ef23b65ab6ddbe60f7d92a13a668193c6cdc6609eb2fc81b4da83"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "The framework supports six harnesses: Claude, Grok, Codex, Pi, Vibe, Kimi.",
+      "check": "page",
+      "source": "https://github.com/aeonfun/aeon-agent",
+      "quote": "Support six harnesses: Claude, Grok, Codex, Pi, Vibe, Kimi",
+      "sourceId": "src-3",
+      "quoteSha256": "50d2f12f47cc121deba2248f4ae422cd8bc07b7053ceaca8c354c1ab5ed85137"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "97 skills are available in the catalog.",
+      "check": "page",
+      "source": "https://github.com/aeonfun/aeon-agent",
+      "quote": "Full catalog - all 97 skills by pack",
+      "sourceId": "src-3",
+      "quoteSha256": "cb441ab4fa138d2c14cb80ebcb32d9e800cf9ef87f9adb59859570efa08bed7c"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "$AEON token supply is 100B, total fixed, no more can be minted.",
+      "check": "page",
+      "source": "https://github.com/aeonfun",
+      "quote": "100B $AEON in total, fixed: no more can be minted.",
+      "sourceId": "src-2",
+      "quoteSha256": "0f1701078ec3b68651e66d88aaf5513f5abb5a44e5e14f9901fdc6f4743d0699"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "$AEON fair launched on Base with no insider allocation and no unlocks.",
+      "check": "page",
+      "source": "https://github.com/aeonfun",
+      "quote": "Fair launched on Base, with no insider allocation and no unlocks.",
+      "sourceId": "src-2",
+      "quoteSha256": "1f985a4148bf6fd2ed3cb2048fc844096fe3b2263c3c3e2dbcf3a919fde8acc7"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "Aeon's scheduler wakes every 30 minutes and checks which enabled skills are due.",
+      "check": "page",
+      "source": "https://www.aeon.fun/blog/the-agent-that-runs-while-you-sleep",
+      "quote": "Aeon's scheduler workflow wakes every 30 minutes, checks which enabled skills are due, and starts a fresh skill run for each one.",
+      "sourceId": "src-6",
+      "quoteSha256": "224a1360ef389a178e5add478aaa6bb30005ec357a205d8b7aa09a2ba3f890c8"
+    },
+    {
+      "id": "c10",
+      "label": "FACT",
+      "text": "Memory is kept in git between runs.",
+      "check": "page",
+      "source": "https://www.aeon.fun/blog/the-agent-that-runs-while-you-sleep",
+      "quote": "Memory is kept in git between runs",
+      "sourceId": "src-6",
+      "quoteSha256": "1d126b447eb13e77aaea58921ef916e1728841c592c61ae8bb8f8076147c7e10"
+    },
+    {
+      "id": "c11",
+      "label": "FACT",
+      "text": "In the last 30 days, aeonfun/aeon had 50 raw commits, 27 of which are real work (not docs, formatting, bots, templates or trivial).",
+      "check": "page",
+      "source": "https://api.github.com/repos/aeonfun/aeon/commits?per_page=50&since=2026-11-02T15:45:39.734Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "The exact on-chain activity and holder distribution of $AEON token is not publicly documented in the pages read.",
+      "check": "page",
+      "missing": "On-chain data or a transparency dashboard showing holder distribution and transaction volume."
+    }
+  ],
+  "counts": {
+    "fact": 11,
+    "derived": 0,
+    "unknown": 3
+  },
+  "risks": [
+    "Framework execution is tied entirely to GitHub Actions; service outages or minutes limits affect uptime and cost. (https://www.aeon.fun/blog/the-agent-that-runs-while-you-sleep)",
+    "No public security audit or bug bounty program is mentioned in the pages read.",
+    "Token $AEON utility beyond buybacks and fee capture is not defined in the pages read.",
+    "Self-healing only handles skill failures; no resilience for infrastructure-level failures is described."
+  ],
+  "unknowns": [
+    "Aeon has 801 stars on GitHub.: Its source does not state 801.",
+    "Aeon has 323 forks on GitHub.: Its source does not state 323.",
+    "The exact on-chain activity and holder distribution of $AEON token is not publicly documented in the pages read.: On-chain data or a transparency dashboard showing holder distribution and transaction volume."
+  ],
+  "wouldChangeMind": [
+    "A publicly documented, third-party security audit of the framework's codebase.",
+    "Verification of $AEON token supply and buyback mechanics via on-chain contracts and audit.",
+    "Demonstration of a user deploying a non-trivial multi-agent workflow that runs unattended for over a month without issues."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "GitHub - aeonfun/aeon: Multiply yourself ⭐ Give every idea its own swarm, 24/7. Outwork any company. · GitHub",
+      "url": "https://github.com/aeonfun/aeon",
+      "finalUrl": "https://github.com/aeonfun/aeon",
+      "status": 200,
+      "fetchedAt": "2026-12-02T15:45:37.188Z",
+      "extractor": "page-text-v1",
+      "sha256": "ff3718ee8fb519ecf3fa818f1302ce2325ce7a342c8e54af916b638cd3b3034e",
+      "bytes": 371550,
+      "quote": "Sign in with GitHub at www.aeon.fun/connect and click Create your aeon : it makes your own repo (public = a fork of aeonfun/aeon , free Actions minutes; private = a copy, on your own minutes) and turns GitHub Actions on.",
+      "quoteSha256": "e066d75614764464936821a4f7112481f3566e53e4a37029c388b4d2f08e1b78"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "aeon · GitHub",
+      "url": "https://github.com/aeonfun",
+      "finalUrl": "https://github.com/aeonfun",
+      "status": 200,
+      "fetchedAt": "2026-12-02T15:45:36.229Z",
+      "extractor": "page-text-v1",
+      "sha256": "091686b89be2d1c4a410a33a81233aaacafe8b57779e41dd43fb558cce6e1a27",
+      "bytes": 258699,
+      "quote": "100B $AEON in total, fixed: no more can be minted.",
+      "quoteSha256": "0f1701078ec3b68651e66d88aaf5513f5abb5a44e5e14f9901fdc6f4743d0699"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "GitHub - aeonfun/aeon-agent: Live Aeon instance: the growth agent for aeonfun/aeon and $AEON, running skills on GitHub Actions cron. · GitHu",
+      "url": "https://github.com/aeonfun/aeon-agent",
+      "finalUrl": "https://github.com/aeonfun/aeon-agent",
+      "status": 200,
+      "fetchedAt": "2026-12-02T15:45:35.760Z",
+      "extractor": "page-text-v1",
+      "sha256": "030d2c0455f8c2302bad10c0cbb42011d641a72d983568625c9dfb920903cecc",
+      "bytes": 348570,
+      "quote": "Dismiss alert {{ message }} main Branches Tags Go to file Code Open more actions menu Latest commit History 4,953 Commits 4,953 Commits Folders and files Name Name Last commit message Last commit date .agents/ plugins .agents/ plugins .claude-plugin .claude-plugin .claude/ skills/ aeon .claude/",
+      "quoteSha256": "0d4c51189f6ef23b65ab6ddbe60f7d92a13a668193c6cdc6609eb2fc81b4da83"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "GitHub - aasa-hub/aeon: Aeon agent instance · GitHub",
+      "url": "https://github.com/aasa-hub/aeon",
+      "finalUrl": "https://github.com/aasa-hub/aeon",
+      "status": 200,
+      "fetchedAt": "2026-12-02T15:45:34.558Z",
+      "extractor": "page-text-v1",
+      "sha256": "f9b89348410998170dd073591440160e2c73ab5ca0c1262c4805ec47654781c7",
+      "bytes": 358961,
+      "quote": "Sign in with GitHub at www.aeon.fun/connect and click Create your aeon : it makes your own repo (public = a fork of aeonfun/aeon , free Actions minutes; private = a copy, on your own minutes) and turns GitHub Actions on.",
+      "quoteSha256": "e066d75614764464936821a4f7112481f3566e53e4a37029c388b4d2f08e1b78"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "GitHub - aeonfun/aeon: The most autonomous AI agent framework: runs unattended on GitHub Actions, self-healing skills, drives Claude Code, G",
+      "url": "https://github.com/aeonfun/aeon?tab=MIT-1-ov-file",
+      "finalUrl": "https://github.com/aeonfun/aeon?tab=MIT-1-ov-file",
+      "status": 200,
+      "fetchedAt": "2026-12-02T15:45:38.237Z",
+      "extractor": "page-text-v1",
+      "sha256": "3bc1aed86767393c41ab4e80111cbb3e7ced4fb935f066149e0d9c632365007c",
+      "bytes": 268710,
+      "quote": "MIT License ... Copyright (c) 2026 Aeon Inc",
+      "quoteSha256": "9eec6605539f3559c5744bb138d4750f9df3f13f9ba9223cd52073ab1c65cabb"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "Aeon - The Agent That Runs While You Sleep",
+      "url": "https://www.aeon.fun/blog/the-agent-that-runs-while-you-sleep",
+      "finalUrl": "https://www.aeon.fun/blog/the-agent-that-runs-while-you-sleep",
+      "status": 200,
+      "fetchedAt": "2026-12-02T15:45:32.564Z",
+      "extractor": "page-text-v1",
+      "sha256": "454bab257b48c1d1dc112843d513bfd1c7c0b69542e88005f66fdf6afcb4cfcb",
+      "bytes": 287804,
+      "quote": "Aeon's scheduler workflow wakes every 30 minutes, checks which enabled skills are due, and starts a fresh skill run for each one.",
+      "quoteSha256": "224a1360ef389a178e5add478aaa6bb30005ec357a205d8b7aa09a2ba3f890c8"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of aeonfun/aeon",
+      "url": "https://api.github.com/repos/aeonfun/aeon/commits?per_page=50&since=2026-11-02T15:45:39.734Z",
+      "fetchedAt": "2026-12-02T15:45:30.483Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "6368eb0eeefb99bb120d78daf68b18f5bb5595f5a2124f3b2e570ef6e389c07a"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/research/2026-12-02-aeon.md",
+  "decidedBy": "agent"
+}
