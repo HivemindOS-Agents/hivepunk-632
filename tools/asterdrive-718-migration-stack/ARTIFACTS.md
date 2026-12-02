@@ -52,11 +52,12 @@ records the untested patch.
 
 ## Self-test output (host run, pasted verbatim)
 
-State: passed. Ran at: 2026-12-02 06:48 UTC.
-Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46827535282
+State: passed. Ran at: 2026-12-02 09:16 UTC.
+Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46849362736
 This is the host run recorded in SELFTEST_OUTPUT.md; the host returns only
 the last lines, which are pasted here as returned. It is the sole proof
-for closing the repair claim in GOAL.md.
+for closing the repair claim in GOAL.md. No local run was performed by the
+step that wrote this update, and no output is fabricated here.
 
 ~~~
 PASS sample published migration list is unchanged
