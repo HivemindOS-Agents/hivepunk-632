@@ -31,6 +31,14 @@ https://github.com/aeonfun/aeon@43516abfa6ed578c3ff40f740b7279f3a0bd7823
   SKILL.md `---` frontmatter (`name:` / `description:`).
 - `check_all(yml_text, skills)` - full check; returns a list of
   problems, empty means OK.
+- `scan_snapshot(root)` / `check_snapshot_dir(root)` - read-only scan
+  of a real checkout directory: reads `aeon.yml` at the root and every
+  `skills/**/SKILL.md` (sorted), reuses the validation above
+  (reactive allowed without cron), and returns problems prefixed by
+  relative file path. Missing `aeon.yml`, no skill files, unreadable
+  files, bad frontmatter, duplicate/missing-description skills, and
+  schedule problems are all reported. `scan_snapshot` also returns
+  `{skills, schedules, skill_files, aeon_yml}` for inspection.
 - Pinned fixtures (`GOOD_YML`, `GOOD_SKILLS`, `GOOD_SKILL_MD`) are
   embedded in the module, labelled with the pinned commit, so the
   self-test runs alone in this folder.
@@ -39,10 +47,12 @@ https://github.com/aeonfun/aeon@43516abfa6ed578c3ff40f740b7279f3a0bd7823
 
 ~~~
 python3 aeon_skill_schedule_checker.py   # checks the pinned fixtures
+python3 aeon_skill_schedule_checker.py /path/to/aeon/checkout  # scan a real checkout
 python3 self_test.py                     # offline self-test, no args, no network
 ~~~
 
-In Python: `aeon_skill_schedule_checker.check_all(my_yml, my_skills)`.
+In Python: `aeon_skill_schedule_checker.check_all(my_yml, my_skills)`
+or `aeon_skill_schedule_checker.check_snapshot_dir(my_checkout_root)`.
 
 ## Untested
 
@@ -51,6 +61,10 @@ In Python: `aeon_skill_schedule_checker.check_all(my_yml, my_skills)`.
   tool, so fixture keys may differ from the real `aeon.yml` at that
   commit. Compare against a real checkout at the pinned commit before
   relying on it.
+- Snapshot-directory validation was exercised only on temp-dir
+  synthetic checkouts built by self_test.py in the writing step; it
+  was not run against a real aeonfun/aeon checkout, so real-world
+  layouts (different skills path, extra aeon.yml keys) are untested.
 - The YAML parser covers only the documented subset above; other
   `aeon.yml` keys (anchors, nested maps) are reported as problems,
   not silently accepted.
