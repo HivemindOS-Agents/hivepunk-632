@@ -14,7 +14,7 @@
 # Not for posting to the issue until it has been built and run on Windows Debug.
 --- a/src/migrations/mod.rs
 +++ b/src/migrations/mod.rs
-@@ -18,19 +18,22 @@ pub async fn run_migrations(pool: &Pool<Sqlite>) -> Result<(), Error> {
+@@ -2,22 +2,26 @@ pub async fn run_migrations(pool: &Pool<Sqlite>) -> Result<(), Error> {
      let applied = load_applied(pool).await?;
  
      for migration in published_migrations() {
