@@ -1,0 +1,83 @@
+{
+  "step": "own-proposal-20261202T081159Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "The step was skipped and no issue or pull request creation is shown in the trace or output.",
+  "description": "The host recorded the proposal step as skipped. The trace contains only GitHub GET requests and the output says it was skipped because an issue was already opened today, with no evidence in this step that a proposal was opened where it said.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 169,
+      "at": "2026-12-02T08:12:00.476Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/nexu-io/open-design",
+      "status": 200,
+      "error": null,
+      "ms": 352,
+      "at": "2026-12-02T08:12:10.521Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/nexu-io/open-design/readme",
+      "status": 200,
+      "error": null,
+      "ms": 209,
+      "at": "2026-12-02T08:12:11.521Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/nexu-io/open-design/contents/CONTRIBUTING.md",
+      "status": 200,
+      "error": null,
+      "ms": 199,
+      "at": "2026-12-02T08:12:12.521Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/nexu-io/open-design/issues",
+      "status": 200,
+      "error": null,
+      "ms": 772,
+      "at": "2026-12-02T08:12:13.521Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 436,
+      "at": "2026-12-02T08:12:14.521Z"
+    }
+  ],
+  "at": "2026-12-02T08:12:29.008Z"
+}
