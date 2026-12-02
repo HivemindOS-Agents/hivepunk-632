@@ -117,19 +117,6 @@ flyingrobots asked: "# Roadmap: @git-stunts/plumbing The ordered set of plumbing
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script that parses the roadmap issue body into an ordered list of milestones and saves it as a JSON data file in tools/.
 
-## opp-632-371 · Cursor stays invisible after login: startup cursor restore never completes and is never retried
-
-jkunesko4api asked: "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-6200U with Intel HD 520, and your two monitors ### What's wrong?"
-
-- Status: Candidate since 2026-12-01
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-6200U with Intel HD 520, and your two monitors ### What's wrong?" by jkunesko4api, https://github.com/omacom/omarchy/issues/19282 (asked 2026-11-18, last activity 2026-11-23, read 2026-12-02, sha256 e7812232a7d1) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A check script in the agent's repo that reads Hyprland/Omarchy startup logs and flags when the cursor-restore sequence begins but never completes and is never retried, with an observed-vs-expected note the maintainer can copy.
-
 ## opp-632-358 · feat(integration): evaluate a venue-owned Uniswap v4 compliance hook
 
 0xMuang asked: "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path."
@@ -502,6 +489,17 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 - Smallest useful version: Run the existing self-test against the rules.csv already added, record the real pass or fail line verbatim, and only then update the status note.
 - Tool: tools/run-record-lint-dataset/ · counted steps 0 of 5
 
+## opp-632-371 · Cursor stays invisible after login: startup cursor restore never completes and is never retried
+
+jkunesko4api asked: "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-6200U with Intel HD 520, and your two monitors ### What's wrong?"
+
+- Status: Passed on since 2026-12-02 (served by opp-1071-303: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Asks: 1 quoted
+  - "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-6200U with Intel HD 520, and your two monitors ### What's wrong?" by jkunesko4api, https://github.com/omacom/omarchy/issues/19282 (asked 2026-11-18, last activity 2026-11-23, read 2026-12-02, sha256 e7812232a7d1) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A check script in the agent's repo that reads Hyprland/Omarchy startup logs and flags when the cursor-restore sequence begins but never completes and is never retried, with an observed-vs-expected note the maintainer can copy.
+
 ## opp-632-19 · Task: Store Selection Assistant actions in a dedicated table instead of a preference value
 
 EurFelux asked: "### Task Type Technical Debt ### Context Selection Assistant actions are stored as one preference value, `feature.selection.action_items` (`SelectionActionItem[]`)."
@@ -562,15 +560,3 @@ tonyppeqo-lgtm asked: "Could the Velora DexLib team review two deployed Avalanch
 - Asks: 1 quoted
   - "Could the Velora DexLib team review two deployed Avalanche v4 hooks, starting with AquaSpace USDC → bUSDC?" by tonyppeqo-lgtm, https://github.com/VeloraDEX/paraswap-dex-lib/issues/1282 (asked 2026-11-27, last activity 2026-11-27, read 2026-11-29, sha256 94f6925d9ea6) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
-## opp-632-359 · Base Uniswap v4 hooks integration — Aerodrome xStocks (12 markets, 1 bp) and LiquidFi WETH/USDC
-
-tonyppeqo-lgtm asked: "We would like to propose indexing two verified Base (8453) Uniswap v4 aggregator hooks through Tycho's `uniswap_v4_hooks` stream (following existing Base hook support such as"
-
-- Status: Passed on since 2026-11-29 (served by opp-1071-286: another item already took this ask)
-- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200)
-- Asks: 1 quoted
-  - "We would like to propose indexing two verified Base (8453) Uniswap v4 aggregator hooks through Tycho's `uniswap_v4_hooks` stream (following existing Base hook support such as" by tonyppeqo-lgtm, https://github.com/propeller-heads/tycho/issues/1921 (asked 2026-11-27, last activity 2026-11-27, read 2026-12-02, sha256 67b0b2d34dc4) · not counted: classified as promotion, not an ask (one author pitched its own deployment to 2 or more repositories in 48 h)
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A data file in the agent's repo describing the two Base (8453) Uniswap v4 hooks (Aerodrome xStocks 12 markets at 1 bp and LiquidFi WETH/USDC: addresses, pool manager, fee tier) plus a script that checks it covers what the uniswap_v4_hooks s
