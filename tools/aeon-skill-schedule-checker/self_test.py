@@ -6,6 +6,7 @@ Imports aeon_skill_schedule_checker and checks it on the pinned fixtures
 scans. Exit 0 only if all pass. HivemindOS writes each host run into
 SELFTEST_OUTPUT.md; this file writes no run log.
 """
+import json
 import sys
 import tempfile
 from pathlib import Path
@@ -14,6 +15,7 @@ BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE))
 
 import aeon_skill_schedule_checker as chk  # noqa: E402
+import dataset_export as dex  # noqa: E402
 import snapshot_report as rep  # noqa: E402
 
 PASSED, FAILED = [], []
@@ -167,6 +169,37 @@ def main():
             expect(any(r["kind"] == "skill" and r["name"] == "triage" and r["label"] == "FACT" for r in rows), rows)
             expect(any(r["kind"] == "count" and r["name"] == "skills" and r["detail"] == "3" for r in rows), rows)
 
+    def dataset_from_fixtures_has_label_and_pinned_commit():
+        rows, problems = dex.build_dataset()
+        expect(problems == [], problems)
+        expect(len(rows) >= 4, rows)
+        expect(all(set(r) == set(dex.FIELDS) for r in rows), rows)
+        expect(all(r["dataset"] == dex.DATASET_NAME for r in rows), rows)
+        expect(all(r["pinned_commit"] == chk.PINNED_COMMIT for r in rows), rows)
+        expect(all(r["pinned_commit"] == "43516abfa6ed578c3ff40f740b7279f3a0bd7823" for r in rows), rows)
+        expect(all(r["label"] in ("FACT", "DERIVED", "UNKNOWN") for r in rows), rows)
+        expect(all(r["label_definition"] == dex.LABEL_DEFINITIONS[r["label"]] for r in rows), rows)
+        expect(all(r["label_definition"] for r in rows), rows)
+        expect(any(r["kind"] == "skill" and r["name"] == "triage" and r["label"] == "FACT" for r in rows), rows)
+        expect(any(r["kind"] == "count" and r["name"] == "skills" and r["label"] == "DERIVED" and r["detail"] == "3" for r in rows), rows)
+        expect(any(r["kind"] == "schedule_cron" and r["label"] == "UNKNOWN" and r["detail"] == "" for r in rows), rows)
+
+    def dataset_csv_and_jsonl_round_trip():
+        rows, problems = dex.build_dataset()
+        expect(problems == [], problems)
+        jsonl = dex.render_jsonl(rows)
+        parsed = [json.loads(line) for line in jsonl.splitlines() if line]
+        expect(parsed == rows, "JSONL round-trip mismatch")
+        expect(all(p["pinned_commit"] == chk.PINNED_COMMIT for p in parsed), parsed)
+        expect(all(p["label"] in ("FACT", "DERIVED", "UNKNOWN") for p in parsed), parsed)
+        csv_text = dex.render_csv(rows)
+        lines = csv_text.splitlines()
+        expect(lines[0] == ",".join(dex.FIELDS), lines[0])
+        expect(len(lines) == len(rows) + 1, (len(lines), len(rows)))
+        expect(chk.PINNED_COMMIT in csv_text, "CSV missing pinned commit")
+        expect(dex.DATASET_NAME in csv_text, "CSV missing dataset name")
+        expect("FACT" in csv_text and "UNKNOWN" in csv_text, "CSV missing labels")
+
     tests = (
         ("pinned commit recorded", pinned_commit_recorded),
         ("good pinned fixture passes", good_fixture_passes),
@@ -185,6 +218,8 @@ def main():
         ("snapshot dir bad skill and unknown skill rejected", snapshot_dir_bad_skill_and_unknown_skill_rejected),
         ("report from fixtures is labelled", report_from_fixtures_is_labelled),
         ("report from snapshot dir matches fixtures", report_from_snapshot_dir_matches_fixtures),
+        ("dataset from fixtures has label and pinned commit", dataset_from_fixtures_has_label_and_pinned_commit),
+        ("dataset CSV and JSONL round trip", dataset_csv_and_jsonl_round_trip),
     )
     for name, fn in tests:
         check(name, fn)
