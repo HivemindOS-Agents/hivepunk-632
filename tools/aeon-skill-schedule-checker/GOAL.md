@@ -21,17 +21,19 @@ Snapshot-directory validation was then added
 (scan_snapshot / check_snapshot_dir / CLI arg) scanning a real
 checkout's skills/**/SKILL.md and aeon.yml with the existing
 validation (reactive allowed without cron), plus temp-dir checks
-in self_test.py (15 checks total). The tools listing for this
-folder shows selfTest state 'pending' with no output, ranAt, or
-run URL returned, so no host run for this new code has been seen,
-no output is pasted here, and no fix was made. ARTIFACTS.md was
-left unchanged this step.
+in self_test.py (15 checks total).
+
+Current status: host self-test passed for the snapshot-directory
+version (15 check(s), 0 failed, EXIT=0, 2026-12-02 19:10 UTC, run
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46948339083).
+The host output returned in the tools listing (last lines only) is
+pasted verbatim in ARTIFACTS.md and is the sole proof for this
+version. No fix was needed and none was made this step.
 
 Still unchecked: no real pinned checkout was scanned by the
 writing step, the YAML subset may differ from the real aeon.yml,
 and no local self-test run was performed in the step that wrote
 this update. Nothing was posted, published or uploaded.
 
-Next: check SELFTEST_OUTPUT.md after the host run, paste only
-its real output into ARTIFACTS.md, then run the checker against
-a real checkout of aeonfun/aeon at the pinned commit.
+Next: run the checker against a real checkout of aeonfun/aeon at
+the pinned commit and compare the embedded fixtures against it.
