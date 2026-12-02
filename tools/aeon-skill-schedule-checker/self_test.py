@@ -14,6 +14,7 @@ BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE))
 
 import aeon_skill_schedule_checker as chk  # noqa: E402
+import snapshot_report as rep  # noqa: E402
 
 PASSED, FAILED = [], []
 
@@ -99,6 +100,7 @@ def main():
         expect(chk.PINNED_COMMIT in readme, "README missing pinned commit")
         expect("reactive" in readme.lower(), "README missing reactive note")
         expect("untested" in readme.lower(), "README must say untested")
+        expect("snapshot_report" in readme, "README missing report note")
         expect("SELFTEST_OUTPUT.md" in artifacts, "ARTIFACTS must point at host output")
         expect("untested" in artifacts.lower(), "ARTIFACTS must say untested")
 
@@ -138,6 +140,33 @@ def main():
             expect(any("description" in p for p in problems), problems)
             expect(any("unknown skill" in p for p in problems), problems)
 
+    def report_from_fixtures_is_labelled():
+        rows, problems = rep.build_report()
+        expect(problems == [], problems)
+        facts = [r for r in rows if r["label"] == "FACT"]
+        derived = [r for r in rows if r["label"] == "DERIVED"]
+        unknown = [r for r in rows if r["label"] == "UNKNOWN"]
+        expect(len(facts) >= 4, rows)
+        expect(any(r["kind"] == "count" and r["name"] == "skills" and r["detail"] == "3" for r in derived), rows)
+        expect(any(r["kind"] == "count" and r["name"] == "schedules" and r["detail"] == "3" for r in derived), rows)
+        expect(any(r["kind"] == "schedule_cron" and r["detail"] == "" for r in unknown), rows)
+        expect(all(set(r) == set(rep.FIELDS) for r in rows), rows)
+        text = rep.render_csv(rows)
+        expect(text.startswith("kind,name,label,detail,source"), text[:80])
+        expect("FACT" in rep.render_json(rows), "json render")
+
+    def report_from_snapshot_dir_matches_fixtures():
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            _write(root / "aeon.yml", chk.GOOD_YML)
+            for s in chk.GOOD_SKILLS:
+                _write(root / "skills" / s["name"] / "SKILL.md",
+                       "---\nname: %s\ndescription: %s\n---\n" % (s["name"], s["description"]))
+            rows, problems = rep.build_report(root)
+            expect(problems == [], problems)
+            expect(any(r["kind"] == "skill" and r["name"] == "triage" and r["label"] == "FACT" for r in rows), rows)
+            expect(any(r["kind"] == "count" and r["name"] == "skills" and r["detail"] == "3" for r in rows), rows)
+
     tests = (
         ("pinned commit recorded", pinned_commit_recorded),
         ("good pinned fixture passes", good_fixture_passes),
@@ -154,6 +183,8 @@ def main():
         ("snapshot dir valid with reactive", snapshot_dir_valid_with_reactive),
         ("snapshot dir missing yml and skills rejected", snapshot_dir_missing_yml_and_skills_rejected),
         ("snapshot dir bad skill and unknown skill rejected", snapshot_dir_bad_skill_and_unknown_skill_rejected),
+        ("report from fixtures is labelled", report_from_fixtures_is_labelled),
+        ("report from snapshot dir matches fixtures", report_from_snapshot_dir_matches_fixtures),
     )
     for name, fn in tests:
         check(name, fn)
