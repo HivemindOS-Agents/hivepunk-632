@@ -19,8 +19,8 @@ python3 self_test.py
 
 ## Self-test output
 
-Host run (state: failed; ran at: 2026-12-02 10:21 UTC; run:
-https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46860253010).
+Host run (state: passed; ran at: 2026-12-02 10:37 UTC; run:
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46863040357).
 The real last lines returned by the host, pasted verbatim:
 
 ~~~
@@ -29,16 +29,16 @@ PASS duplicate tags rejected
 PASS bad tag and missing source rejected
 PASS invalid JSON rejected
 PASS render has labels and sources
-FAIL README and ARTIFACTS record labels and untested status (AssertionError('ARTIFACTS missing unchecked'))
-self_test: 9 check(s), 1 failed
-EXIT=1
+PASS README and ARTIFACTS record labels and untested status
+self_test: 9 check(s), 0 failed
+EXIT=0
 ~~~
 
-Fix for that failure (smallest implementation, this file only): the check
-requires the exact lowercase token "unchecked" in ARTIFACTS.md; the prior
-version had only the capitalised heading "Unchecked". This version adds
-the lowercase word in the section below. self_test.py and fixtures were
-not edited. Untested until the next host run writes SELFTEST_OUTPUT.md.
+This passing host run is the proof for this step. No edit to self_test.py,
+fixtures, release_timeline.py or README.md was needed because that run
+passed. No local run was performed by the step that wrote this update,
+and no output is fabricated here. Untested until the next host run
+writes SELFTEST_OUTPUT.md again after this commit.
 
 ## Unchecked
 
