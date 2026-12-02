@@ -2,11 +2,12 @@
 """Self-test for aeon-skill-schedule-checker. Run alone, no args, no network.
 
 Imports aeon_skill_schedule_checker and checks it on the pinned fixtures
-(embedded in that module) plus negative cases. Exit 0 only if all pass.
-HivemindOS writes each host run into SELFTEST_OUTPUT.md; this file writes
-no run log.
+(embedded in that module), negative cases, and temp-dir snapshot
+scans. Exit 0 only if all pass. HivemindOS writes each host run into
+SELFTEST_OUTPUT.md; this file writes no run log.
 """
 import sys
+import tempfile
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
@@ -28,6 +29,11 @@ def check(name, fn):
 def expect(cond, msg=""):
     if not cond:
         raise AssertionError(msg or "expectation failed")
+
+
+def _write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
 
 
 def main():
@@ -96,6 +102,42 @@ def main():
         expect("SELFTEST_OUTPUT.md" in artifacts, "ARTIFACTS must point at host output")
         expect("untested" in artifacts.lower(), "ARTIFACTS must say untested")
 
+    def snapshot_dir_valid_with_reactive():
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            _write(root / "aeon.yml", chk.GOOD_YML)
+            for s in chk.GOOD_SKILLS:
+                _write(root / "skills" / s["name"] / "SKILL.md",
+                       "---\nname: %s\ndescription: %s\n---\n# %s\n" % (s["name"], s["description"], s["name"]))
+            result, problems = chk.scan_snapshot(root)
+            expect(problems == [], problems)
+            expect(chk.check_snapshot_dir(root) == [], "helper mismatch")
+            expect(len(result["skills"]) == 3, result)
+            expect(len(result["skill_files"]) == 3, result)
+            expect(result["aeon_yml"] == "aeon.yml", result)
+            reactive = [s for s in result["schedules"] if s.get("type") == "reactive"]
+            expect(len(reactive) == 1 and "cron" not in reactive[0], reactive)
+
+    def snapshot_dir_missing_yml_and_skills_rejected():
+        with tempfile.TemporaryDirectory() as td:
+            problems = chk.check_snapshot_dir(td)
+            expect(any("aeon.yml" in p for p in problems), problems)
+            expect(any("SKILL.md" in p for p in problems), problems)
+        expect(chk.check_snapshot_dir("/nonexistent-aeon-snapshot-dir"), "missing dir accepted")
+
+    def snapshot_dir_bad_skill_and_unknown_skill_rejected():
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            _write(root / "aeon.yml", chk.GOOD_YML.replace("skill: triage", "skill: nope"))
+            _write(root / "skills" / "review" / "SKILL.md",
+                   "---\nname: review\n---\n# review\n")
+            _write(root / "skills" / "triage" / "SKILL.md", chk.GOOD_SKILL_MD)
+            _write(root / "skills" / "watcher" / "SKILL.md",
+                   "---\nname: watcher\ndescription: Watches.\n---\n")
+            problems = chk.check_snapshot_dir(root)
+            expect(any("description" in p for p in problems), problems)
+            expect(any("unknown skill" in p for p in problems), problems)
+
     tests = (
         ("pinned commit recorded", pinned_commit_recorded),
         ("good pinned fixture passes", good_fixture_passes),
@@ -109,6 +151,9 @@ def main():
         ("malformed aeon.yml is rejected", malformed_yml_is_rejected),
         ("interval needs positive minutes", interval_needs_positive_minutes),
         ("README and ARTIFACTS record status", readme_and_artifacts_record_status),
+        ("snapshot dir valid with reactive", snapshot_dir_valid_with_reactive),
+        ("snapshot dir missing yml and skills rejected", snapshot_dir_missing_yml_and_skills_rejected),
+        ("snapshot dir bad skill and unknown skill rejected", snapshot_dir_bad_skill_and_unknown_skill_rejected),
     )
     for name, fn in tests:
         check(name, fn)
