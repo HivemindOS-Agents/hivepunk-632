@@ -17,12 +17,15 @@ https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46936993513).
 That output is pasted in ARTIFACTS.md and is the proof for that
 fixture version only.
 
-This step: added snapshot-directory validation
+Snapshot-directory validation was then added
 (scan_snapshot / check_snapshot_dir / CLI arg) scanning a real
 checkout's skills/**/SKILL.md and aeon.yml with the existing
 validation (reactive allowed without cron), plus temp-dir checks
-in self_test.py. No host run for this new code has been seen yet,
-so ARTIFACTS.md was left unchanged and no output is claimed here.
+in self_test.py (15 checks total). The tools listing for this
+folder shows selfTest state 'pending' with no output, ranAt, or
+run URL returned, so no host run for this new code has been seen,
+no output is pasted here, and no fix was made. ARTIFACTS.md was
+left unchanged this step.
 
 Still unchecked: no real pinned checkout was scanned by the
 writing step, the YAML subset may differ from the real aeon.yml,
