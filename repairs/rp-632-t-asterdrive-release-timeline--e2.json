@@ -1,0 +1,57 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "632",
+  "repair": "rp-632-t-asterdrive-release-timeline",
+  "episode": 2,
+  "repairKind": "selfTest",
+  "artifact": "asterdrive-release-timeline",
+  "source": {
+    "type": "runner",
+    "ref": null,
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+  },
+  "cause": {
+    "text": "Closed on a runner pass that its own fix's test edit made green (e1). It stays open until the earlier failing check passes on the new code, or a check by a different owner passes.",
+    "hash": "closed on a runner pass that its own fixs test edit made green e#. it stays open until the earlier failing check passes on the new code, or a check by a differe",
+    "laterCauses": [],
+    "hashes": [
+      "closed on a runner pass that its own fixs test edit made green e#. it stays open until the earlier failing check passes on the new code, or a check by a differe"
+    ]
+  },
+  "openedAt": "2026-12-02T07:22:14.993Z",
+  "states": [
+    "OPEN",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 0,
+    "sameCause": 0,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "01d30616afa0",
+      "26dac1387741",
+      "f443dfcc5e0b"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46896313689"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46896313689)",
+    "at": "2026-12-02T13:53:29.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-09T13:53:29.000Z",
+  "cause_code": "test-edit-green",
+  "cause_class": "host-cause",
+  "cause_line": "A runner pass was made by editing the test, so the earlier check still stands.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+}
