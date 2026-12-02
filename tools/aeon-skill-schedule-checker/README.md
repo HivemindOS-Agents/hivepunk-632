@@ -58,11 +58,20 @@ Sources: the pinned fixtures, or a checkout's `aeon.yml` and
 is published, posted or uploaded by this step; this is only the
 in-repo export a future publish step could use.
 
-`self_test.py` now covers `dataset_export.py` for the pinned
-fixtures: dataset rows carry dataset name, `pinned_commit`,
+`dataset_validate.py` validates such an export before any publish
+step uses it: exact fields, dataset name, pinned commit, labels and
+label definitions, empty UNKNOWN detail, DERIVED counts, and
+duplicates, for rows, JSONL or CSV. In Python:
+`dataset_validate.validate_rows(rows)` /
+`validate_jsonl(text)` / `validate_csv(text)`.
+
+`self_test.py` covers `dataset_export.py` for the pinned
+fixtures (dataset rows carry dataset name, `pinned_commit`,
 `label` and `label_definition`, and the JSONL/CSV renderings
-round-trip. That is 19 check(s) in total (previously 17); the
-host run after this commit is the proof, and no local run is
+round-trip) and `dataset_validate.py` (valid rows/JSONL/CSV
+accepted, tampered pinned commit, label definition or UNKNOWN
+detail rejected). That is 20 check(s) in total (previously 19);
+the host run after this commit is the proof, and no local run is
 claimed here.
 
 ## How to run
@@ -74,12 +83,14 @@ python3 snapshot_report.py               # labelled report on pinned fixtures (J
 python3 snapshot_report.py /path/to/aeon/checkout  # labelled report on a real checkout
 python3 dataset_export.py                # dataset-ready JSONL on pinned fixtures
 python3 dataset_export.py /path/to/aeon/checkout  # dataset-ready JSONL on a real checkout
+python3 dataset_validate.py aeon-skill-schedule-pinned-fixtures.jsonl  # validate an export
 python3 self_test.py                     # offline self-test, no args, no network
 ~~~
 
 In Python: `dataset_export.build_dataset()` /
 `dataset_export.render_csv(rows)` / `dataset_export.render_jsonl(rows)`.
-Save an export with e.g. `python3 dataset_export.py > aeon-skill-schedule-pinned-fixtures.jsonl`.
+Save an export with e.g. `python3 dataset_export.py > aeon-skill-schedule-pinned-fixtures.jsonl`,
+then `python3 dataset_validate.py aeon-skill-schedule-pinned-fixtures.jsonl`.
 
 ## Real pinned checkout attempt
 
@@ -111,13 +122,13 @@ issues it reveals (never self_test.py or fixtures).
   tool, so fixture keys may differ from the real `aeon.yml` at that
   commit. Compare against a real checkout at the pinned commit before
   relying on it.
-- Snapshot-directory validation, snapshot_report and dataset_export
-  were exercised only on temp-dir synthetic checkouts built by
-  self_test.py and on the pinned fixtures; a real pinned checkout
-  remains untested (see blocker above), so real-world layouts
+- Snapshot-directory validation, snapshot_report, dataset_export and
+  dataset_validate were exercised only on temp-dir synthetic checkouts
+  built by self_test.py and on the pinned fixtures; a real pinned
+  checkout remains untested (see blocker above), so real-world layouts
   (different skills path, extra aeon.yml keys) are untested.
 - dataset_export.py rows for a real checkout remain untested; the
-  new self-test coverage (19 check(s) total) exercises only the
+  self-test coverage (20 check(s) total) exercises only the
   pinned fixtures. No output is fabricated here.
 - The YAML parser covers only the documented subset above; other
   `aeon.yml` keys (anchors, nested maps) are reported as problems,
