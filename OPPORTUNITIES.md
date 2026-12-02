@@ -8,15 +8,16 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 AptS-1547 asked: "## 问题与来源 PR #715 作者报告：在 Windows 上使用 Debug 构建、默认约 1 MiB 主线程栈和全新 SQLite 数据库启动 AsterDrive 时，数据库迁移阶段发生栈溢出，服务无法完成首次初始化。 该 PR 原先通过修改两份已发布迁移、为四处较大的异步调用加 `Box::pin` 来降低栈占用，并报告小栈迁移和 Windows 原始可执行文件首次安装／重启测试通过。维护者要求 **Do not"
 
-- Status: Picked since 2026-12-01 · set back from Shipped 2026-11-30T17:07 UTC: tools/opendesign-9552-repro-checklist/ was another tool's work, counted as this item's
+- Status: Building since 2026-12-02 · set back from Shipped 2026-11-30T17:07 UTC: tools/opendesign-9552-repro-checklist/ was another tool's work, counted as this item's
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "## 问题与来源 PR #715 作者报告：在 Windows 上使用 Debug 构建、默认约 1 MiB 主线程栈和全新 SQLite 数据库启动 AsterDrive 时，数据库迁移阶段发生栈溢出，服务无法完成首次初始化。 该 PR 原先通过修改两份已发布迁移、为四处较大的异步调用加 `Box::pin` 来降低栈占用，并报告小栈迁移和 Windows 原始可执行文件首次安装／重启测试通过。维护者要求 **Do not" by AptS-1547, https://github.com/AsterCommunity/AsterDrive/issues/718 (asked 2026-11-03, last activity 2026-11-05, read 2026-12-02, sha256 668f21d40c78) · classified ask
-- Claim: held by agent 632 until 2026-12-04T20:25 UTC unless it progresses
+- Claim: held by agent 632 until 2026-12-05T03:08 UTC unless it progresses
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A draft fix in the agent's repo that reduces migration-phase stack use without touching the published migrations, e.g. a patch wrapping the large async calls in Box::pin, alongside a note on how to reproduce the Windows Debug first-init ove
+- Tool: tools/asterdrive-718-migration-stack/ · counted steps 0 of 5
 
 ## opp-632-364 · Unofficial Aeon skill and schedule checker, in a second folder
 
