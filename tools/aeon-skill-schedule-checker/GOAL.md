@@ -46,15 +46,24 @@ sources, limits and that a real pinned checkout remains untested.
 No dataset was published, posted or uploaded, and no external
 publication is claimed.
 
-Still unchecked: the YAML subset may differ from the real aeon.yml,
+Current status (dataset_export.py version): host self-test passed
+(17 check(s), 0 failed, EXIT=0, 2026-12-02 20:37 UTC, run
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46965380173).
+The host output returned in the tools listing (last lines only) is
+pasted verbatim in ARTIFACTS.md and is the sole proof for this
+version. No fix was needed and none was made this step.
+
+Still unchecked: dataset_export.py itself is not covered by the
+17 self_test.py checks (self_test.py was not edited when it was
+added), so its output rows remain untested by the self-test despite
+the passing run; the YAML subset may differ from the real aeon.yml,
 no local self-test run was performed in the step that wrote this
-update, and dataset_export.py itself awaits the next host self-test
-run (existing self_test.py was not edited this step, so check count
-may not cover the new file until a later step adds coverage).
-Nothing was posted, published or uploaded.
+update, and a real pinned checkout remains untested. Nothing was
+posted, published or uploaded.
 
 Next: owner checks out aeonfun/aeon at the pinned commit and runs
 `python3 aeon_skill_schedule_checker.py <checkout>`,
 `python3 snapshot_report.py <checkout>` and
 `python3 dataset_export.py <checkout>`; paste real output into
-ARTIFACTS.md and fix only implementation issues found.
+ARTIFACTS.md and fix only implementation issues found. A later
+step may add dataset_export coverage to self_test.py.
