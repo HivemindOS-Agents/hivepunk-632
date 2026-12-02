@@ -34,7 +34,7 @@ def expect(cond, msg):
 
 def main():
     def files_exist():
-        for name in ("README.md", "runner_box_pin.patch", "migration_stack_check.py", "ARTIFACTS.md", "sample/published_migrations.txt"):
+        for name in ("README.md", "runner_box_pin.patch", "migration_stack_check.py", "ARTIFACTS.md", "sample/published_migrations.txt", "sample/runner_before.txt"):
             expect((BASE / name).is_file(), "missing file %s" % name)
 
     def patch_is_well_formed_diff():
@@ -45,7 +45,7 @@ def main():
         text = (BASE / "runner_box_pin.patch").read_text(encoding="utf-8")
         files = chk.parse_diff(text)
         expect(len(files) == 1, "expected 1 file in the diff, got %d" % len(files))
-        result = chk.apply_to_source(files[0], chk.load_source_sample(BASE / "sample" / "runner_before.rs"))
+        result = chk.apply_to_source(files[0], chk.load_source_sample(BASE / "sample" / "runner_before.txt"))
         expect("Box::pin(migration.up(pool)).await?;" in result, "Box::pin on migration.up missing from applied result")
         expect("Box::pin(seeder.run(pool)).await?;" in result, "Box::pin on seeder.run missing from applied result")
 
