@@ -1,5 +1,7 @@
 # card-fixtures-checker-examples-extract
 
+opportunity: opp-632-1
+
 Small stdlib-only checker for card fixture packages: verifies that a dataset card covers its files, that checksums match, and that declared row counts match the CSVs.
 
 ## How to run
