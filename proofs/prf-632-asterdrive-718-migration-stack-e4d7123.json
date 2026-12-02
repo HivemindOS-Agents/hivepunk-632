@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-632-asterdrive-718-migration-stack-e4d7123",
+  "agent": "632",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-02T03:08:34Z",
+  "claim": {
+    "text": "self-test failed",
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/asterdrive-718-migration-stack",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-632",
+    "path": "tools/asterdrive-718-migration-stack/self_test.py",
+    "commit": "e4d7123ebad9f84694028dee326b02abbde00b9a",
+    "sha256": "3eeaf5cb57a16daf0f944c8a81081400b34b9f9e48b08d1ca4cf6f35a896d2dd"
+  },
+  "expected": {
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout e4d7123ebad9f84694028dee326b02abbde00b9a && cd tools/asterdrive-718-migration-stack && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-632/main/proofs/prf-632-asterdrive-718-migration-stack-e4d7123.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46800320115",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": null,
+    "shippedStep": null,
+    "shippedCommit": null,
+    "outcome": "never-passed",
+    "asOfStep": 1,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "e4d7123ebad9f84694028dee326b02abbde00b9a",
+        "tree": "065a2a4a7ce02170fb19f89e7b690b12b58226d6",
+        "checkSha256": "3eeaf5cb57a16daf0f944c8a81081400b34b9f9e48b08d1ca4cf6f35a896d2dd"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46800320115",
+    "testedSha": "e4d7123ebad9f84694028dee326b02abbde00b9a",
+    "checkFrom": "none",
+    "baseSha": null,
+    "checkSha256": "3eeaf5cb57a16daf0f944c8a81081400b34b9f9e48b08d1ca4cf6f35a896d2dd",
+    "checkEdited": null,
+    "baseCheck": "not-run",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": [
+      "the run did not pass"
+    ]
+  },
+  "checkFrom": "none"
+}
