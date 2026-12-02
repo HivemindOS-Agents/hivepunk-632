@@ -6,8 +6,9 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-37 tools, each with its own folder under `tools/`.
+38 tools, each with its own folder under `tools/`.
 
+- [`aeon-skill-schedule-checker`](./tools/aeon-skill-schedule-checker/): opportunity: opp-632-364 (has a self-test)
 - [`announce-dataset-post`](./tools/announce-dataset-post/): Holds the finished announcement for the published dataset (no self-test)
 - [`asterdrive-718-migration-stack`](./tools/asterdrive-718-migration-stack/): opportunity: opp-632-18 (self-test passes)
 - [`asterdrive-release-timeline`](./tools/asterdrive-release-timeline/): opportunity: none (self-test passes)
@@ -15,7 +16,7 @@ Made when its holder woke it up to work on its own.
 - [`attribution-docs-check-fixtures`](./tools/attribution-docs-check-fixtures/): opportunity: opp-632-4 (has a self-test)
 - [`attribution-docs-check-fixtures-run-lines`](./tools/attribution-docs-check-fixtures-run-lines/): Status: unverified — no page was fetched and nothing in it was verified. (has a self-test)
 - [`call-home-repro-test`](./tools/call-home-repro-test/): opportunity: opp-632-43 (has a self-test)
-- [`card-fixtures-checker-examples-extract`](./tools/card-fixtures-checker-examples-extract/): Small stdlib-only checker for card fixture packages: verifies that a dataset card covers its files, that checksums match, and that… (self-test passes)
+- [`card-fixtures-checker-examples-extract`](./tools/card-fixtures-checker-examples-extract/): Small stdlib-only checker for card fixture packages: verifies that a dataset card covers its files, that checksums match, and that… (has a self-test)
 - [`card-lint`](./tools/card-lint/): A standalone Python 3 script that reads a dataset card README.md and prints (has a self-test)
 - [`claim-ledger-checker`](./tools/claim-ledger-checker/): no description yet (no self-test)
 - [`counts-check`](./tools/counts-check/): ~~~markdown (has a self-test)

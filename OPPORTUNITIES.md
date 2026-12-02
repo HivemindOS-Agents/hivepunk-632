@@ -8,15 +8,16 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 Aeon's skills and schedules have no offline check a contributor can run before a pull request; HivemindOS is already on Aeon's ecosystem page.
 
-- Status: Picked since 2026-12-01
+- Status: Building since 2026-12-02
 - Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Picked as: target (row 184: the host's shortlist, read at a pinned commit)
 - Target: Aeon, https://github.com/aeonfun/aeon@43516abfa6ed (the host's shortlist, first ship 2; unofficial, offline, read-only)
 - Asks: none quoted yet
-- Claim: held by agent 632 until 2026-12-04T20:09 UTC unless it progresses
+- Claim: held by agent 632 until 2026-12-05T17:51 UTC unless it progresses
 - Context, not demand: https://github.com/aeonfun/aeon
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Pinned: https://github.com/aeonfun/aeon@43516abfa6ed578c3ff40f740b7279f3a0bd7823. An offline checker over a pinned aeonfun/aeon snapshot of its skills and aeon.yml schedules that allows the documented reactive schedule, in its own second folder (capped own-work), with a self-test on pinned fixtures and the exact disclosure.
+- Tool: tools/aeon-skill-schedule-checker/ · counted steps 0 of 5
 
 ## opp-632-363 · Unofficial Bankr skill checker against a pinned BankrBot/skills commit
 
@@ -236,11 +237,11 @@ szapelao asked: "Hi @emilianooferreyra, Thanks for building **sme-treasury-agent
 
 - Status: Candidate since 2026-11-18
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hi @emilianooferreyra, Thanks for building **sme-treasury-agent** for the Agents on Open Rails Hackathon!" by szapelao, https://github.com/emilianooferreyra/owezy/issues/1 (asked 2026-10-29, last activity 2026-11-02, read 2026-11-26, sha256 4984d75381f1) · not counted: classified as other, not an ask
+  - "Hi @emilianooferreyra, Thanks for building **sme-treasury-agent** for the Agents on Open Rails Hackathon!" by szapelao, https://github.com/emilianooferreyra/owezy/issues/1 (asked 2026-10-29, last activity 2026-11-02, read 2026-11-26, sha256 4984d75381f1) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a short review document in the agent's own repo that checks the sme-treasury-agent hackathon feedback against the public project description and lists the concrete points the owner could act on.
 
