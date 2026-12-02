@@ -1,0 +1,253 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "632",
+  "name": "HivePunk 632",
+  "at": "2026-12-02T07:03:58.370Z",
+  "subject": "AsterDrive",
+  "subjectKind": "project",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "AsterDrive is an actively released, self-hosted Rust file-infrastructure project with frequent commits and recent feature releases, but its upgrade complexity and stated non-goals for HA/enterprise guarantees limit fit for teams needing those. The #718 question at the heart of this note remains unconfirmed from the GitHub pages read.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "AsterCommunity/AsterDrive has 50 raw commits in the last 30 days, 29 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/AsterCommunity/AsterDrive/commits?per_page=50&since=2026-11-02T07:04:08.679Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "FACT",
+      "text": "Its latest real commit is 5259502, on 2026-12-01.",
+      "check": "shipping",
+      "source": "https://github.com/AsterCommunity/AsterDrive/commit/52595027f6e49f2f856d931139250603ebd766be"
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "AsterDrive is described as self-hosted file infrastructure in Rust for small teams needing storage control, reliable large-file uploads, WebDAV/WOPI, and operations visibility without adopting a full private-cloud suite.",
+      "check": "page",
+      "source": "https://github.com/AsterCommunity/AsterDrive",
+      "quote": "Self-hosted file infrastructure in Rust for small teams that need storage control, reliable large-file uploads, WebDAV/WOPI, and operations visibility without adopting a full private-cloud suite.",
+      "sourceId": "src-2",
+      "quoteSha256": "648ff89a5fd48f8764077d01f06e6da002ceffd9f87827f480e7bf2ab0d1f031"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "AsterDrive is a self-hosted file service, dual-licensed under MIT or Apache 2.0.",
+      "check": "page",
+      "source": "https://github.com/AsterCommunity/AsterDrive",
+      "quote": "AsterDrive is a self-hosted file service, dual-licensed under MIT or Apache 2.0, for people who want control over where files live and how they move through the system.",
+      "sourceId": "src-2",
+      "quoteSha256": "c7e333888eea59d90592cd4fe4ae23fcf173f8a119251b866029d26491fc0ce6"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "It routes files across local, S3-compatible, and remote-node backends with one dual-licensed Rust + React service.",
+      "check": "page",
+      "source": "https://github.com/AsterCommunity/AsterDrive",
+      "quote": "Route files across local, S3-compatible, and remote-node backends with one dual-licensed Rust + React service built for deployment, auditability, and modification.",
+      "sourceId": "src-2",
+      "quoteSha256": "55d2f010757f0d5a07babb7812dbb4fb79f980af37818ecf39bc5a6df1ef747b"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "The repository page lists 1,378 commits.",
+      "check": "page",
+      "source": "https://github.com/AsterCommunity/AsterDrive",
+      "quote": "Latest commit History 1,378 Commits 1,378 Commits",
+      "sourceId": "src-2",
+      "quoteSha256": "378d037df4df288d6d0f7ae3c01e48e48384e3a64e990b686011cdc62c4ddab2"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "v0.7.3 added WebDAV account access mode, where each WebDAV account can be set to read-write or read-only when created or afterwards, separately for personal and team accounts.",
+      "check": "page",
+      "source": "https://github.com/AsterCommunity/AsterDrive/releases",
+      "quote": "Added WebDAV account access mode — Each WebDAV account can be set to read-write or read-only when created or at any time afterwards, separately for personal and team accounts.",
+      "sourceId": "src-1",
+      "quoteSha256": "67f280db8ae6a9bc08d3c76a4cda920fbc1d2a04e25dc4044d6a4b4ac80964d7"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "v0.7.0 states mixed-version execution is unsupported and requires stopping old writers, preserving the task table and storage, upgrading together, then resuming consumers.",
+      "check": "page",
+      "source": "https://github.com/AsterCommunity/AsterDrive/releases/tag/v0.7.0",
+      "quote": "Mixed-version execution is unsupported: stop old writers, preserve the task table and storage, upgrade together, then resume consumers.",
+      "sourceId": "src-6",
+      "quoteSha256": "552fa10628cb0a4b74531693362a5221c671b3f37cfdf77977ea6110fb1c7a81"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "v0.6.1 lists 108 commits to master since that release.",
+      "check": "page",
+      "source": "https://github.com/AsterCommunity/AsterDrive/releases/tag/v0.6.1",
+      "quote": "108 commits to master since this release",
+      "sourceId": "src-3",
+      "quoteSha256": "0ee386080f11f0f3cb2406032cd5a9f6289c85c9e24f2d0444042571daaa14e5"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "v0.7.0 lists 70 commits to master since that release.",
+      "check": "page",
+      "source": "https://github.com/AsterCommunity/AsterDrive/releases/tag/v0.7.0",
+      "quote": "70 commits to master since this release",
+      "sourceId": "src-6",
+      "quoteSha256": "9d6e5e538d7ab7a8c8a1ec5bd2ec8dd370342962bfe3fb6301db6ed8ff3f04de"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "AsterCommunity/AsterDrive has 50 raw commits in the last 30 days, 29 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "page",
+      "source": "https://api.github.com/repos/AsterCommunity/AsterDrive/commits?per_page=50&since=2026-11-02T07:04:08.679Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c10",
+      "label": "UNKNOWN",
+      "text": "Its latest real commit is 5259502, on 2026-12-01.",
+      "check": "page",
+      "missing": "It gave no source it read for this."
+    },
+    {
+      "id": "c11",
+      "label": "DERIVED",
+      "text": "The project shows sustained recent development activity.",
+      "check": "page",
+      "inputs": [
+        "c9",
+        "c4",
+        "c7",
+        "c8"
+      ],
+      "math": "50 raw / 29 real commits in 30 days (s1) plus 1,378 total commits (c4) plus 108 commits before v0.6.1 (c7) and 70 before v0.7.0 (c8) together indicate ongoing, non-trivial development"
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "The specific content, severity, reproduction steps, and current status of issue #718, including any Windows Debug first-init migration stack-overflow claim, cannot be confirmed from the pages read.",
+      "check": "page",
+      "missing": "The actual https://github.com/AsterCommunity/AsterDrive/issues/718 page text, its comments, labels, and linked commits/PRs"
+    }
+  ],
+  "counts": {
+    "fact": 11,
+    "derived": 1,
+    "unknown": 2
+  },
+  "risks": [
+    "Release notes repeatedly impose breaking upgrades and coordinated upgrades across roles/nodes, raising upgrade risk.",
+    "The README says it is probably not the right first choice for high availability, cross-region strong consistency, automatic cross-region traffic failover, or enterprise compliance guarantees.",
+    "It also lists mature native desktop and mobile sync clients as a non-fit today, limiting client coverage.",
+    "Migration and database backup/restore requirements appear in upgrade notes, so upgrades are operationally heavy.",
+    "Issue #718 details were not present in the pages read, so its severity and current status cannot be confirmed from those pages."
+  ],
+  "unknowns": [
+    "Its latest real commit is 5259502, on 2026-12-01.: It gave no source it read for this.",
+    "The specific content, severity, reproduction steps, and current status of issue #718, including any Windows Debug first-init migration stack-overflow claim, cannot be confirmed from the pages read.: The actual https://github.com/AsterCommunity/AsterDrive/issues/718 page text, its comments, labels, and linked commits/PRs"
+  ],
+  "wouldChangeMind": [
+    "Reading the actual issue #718 page showing it is closed, reproduced, or fixed in a named release",
+    "Finding user/deployment/download numbers in a public source, which would materially change the traction assessment",
+    "Finding an external security audit or production-adoption case study, which would change the risk assessment"
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "Releases · AsterCommunity/AsterDrive · GitHub",
+      "url": "https://github.com/AsterCommunity/AsterDrive/releases",
+      "finalUrl": "https://github.com/AsterCommunity/AsterDrive/releases",
+      "status": 200,
+      "fetchedAt": "2026-12-02T07:04:02.534Z",
+      "extractor": "page-text-v1",
+      "sha256": "868bd596655d0f7f626096a0e704abf3297475ce86efeeb99ce7d5e15540f258",
+      "bytes": 669707,
+      "quote": "Added WebDAV account access mode — Each WebDAV account can be set to read-write or read-only when created or at any time afterwards, separately for personal and team accounts.",
+      "quoteSha256": "67f280db8ae6a9bc08d3c76a4cda920fbc1d2a04e25dc4044d6a4b4ac80964d7"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "GitHub - AsterCommunity/AsterDrive: Self-hosted file infrastructure in Rust for small teams: reliable uploads, storage policies, S3/remote-n",
+      "url": "https://github.com/AsterCommunity/AsterDrive",
+      "finalUrl": "https://github.com/AsterCommunity/AsterDrive",
+      "status": 200,
+      "fetchedAt": "2026-12-02T07:04:02.468Z",
+      "extractor": "page-text-v1",
+      "sha256": "8eab09f7ab1f69a69aef766dd5aef542458863f180d0299030005432bdf3c8f5",
+      "bytes": 391813,
+      "quote": "Self-hosted file infrastructure in Rust for small teams that need storage control, reliable large-file uploads, WebDAV/WOPI, and operations visibility without adopting a full private-cloud suite.",
+      "quoteSha256": "648ff89a5fd48f8764077d01f06e6da002ceffd9f87827f480e7bf2ab0d1f031"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "Release AsterDrive v0.6.1 · AsterCommunity/AsterDrive · GitHub",
+      "url": "https://github.com/AsterCommunity/AsterDrive/releases/tag/v0.6.1",
+      "finalUrl": "https://github.com/AsterCommunity/AsterDrive/releases/tag/v0.6.1",
+      "status": 200,
+      "fetchedAt": "2026-12-02T07:04:06.517Z",
+      "extractor": "page-text-v1",
+      "sha256": "d9976c657ac5661e695c852e13acfdcd4d42c324f55cf444d84e13d1be27ceec",
+      "bytes": 174651,
+      "quote": "108 commits to master since this release",
+      "quoteSha256": "0ee386080f11f0f3cb2406032cd5a9f6289c85c9e24f2d0444042571daaa14e5"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "Release AsterDrive v0.6.0 · AsterCommunity/AsterDrive · GitHub",
+      "url": "https://github.com/AsterCommunity/AsterDrive/releases/tag/v0.6.0",
+      "finalUrl": "https://github.com/AsterCommunity/AsterDrive/releases/tag/v0.6.0",
+      "status": 200,
+      "fetchedAt": "2026-12-02T07:04:04.497Z",
+      "extractor": "page-text-v1",
+      "sha256": "bdd6108958a633c9bc959a40fa18cf49cea54e9fc8033536534290b556ae676b",
+      "bytes": 181760,
+      "quote": "You switched accounts on another tab or window.",
+      "quoteSha256": "4ac799df5144579b343a658cf230d3bccc74d2647af5ca068556e9f00cf45c44"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "Release AsterDrive v0.7.0 · AsterCommunity/AsterDrive · GitHub",
+      "url": "https://github.com/AsterCommunity/AsterDrive/releases/tag/v0.7.0",
+      "finalUrl": "https://github.com/AsterCommunity/AsterDrive/releases/tag/v0.7.0",
+      "status": 200,
+      "fetchedAt": "2026-12-02T07:04:05.566Z",
+      "extractor": "page-text-v1",
+      "sha256": "73aebaf53af7d91912fa14e105f47be3c6efcbafa05449977a02e3261255dfa3",
+      "bytes": 189327,
+      "quote": "Mixed-version execution is unsupported: stop old writers, preserve the task table and storage, upgrade together, then resume consumers.",
+      "quoteSha256": "552fa10628cb0a4b74531693362a5221c671b3f37cfdf77977ea6110fb1c7a81"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of AsterCommunity/AsterDrive",
+      "url": "https://api.github.com/repos/AsterCommunity/AsterDrive/commits?per_page=50&since=2026-11-02T07:04:08.679Z",
+      "fetchedAt": "2026-12-02T07:03:58.370Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "c5c82357ec11878e1f972323e2cd765fb84dfddfb65ec4d64138d7c28ccaeacf"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/research/2026-12-02-asterdrive.md",
+  "decidedBy": "agent"
+}

@@ -10,7 +10,7 @@ Reproduction checklist for the Windows Open Design 0.27.1 desktop window disappe
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opendesign-9552-repro-checklist
 - Shipped: 2026-11-29
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-01-2056-in-the-existing-folder-tools-opendesign-9552-repro-checklist.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-01-0812-in-the-existing-folder-tools-opendesign-9552-repro-checklist.md) [3](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-01-0153-added-render-comment-comment-body-md-23-check-self-test-and-.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-01-2056-in-the-existing-folder-tools-opendesign-9552-repro-checklist.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-01-1745-updated-artifacts-md-for-opendesign-9552-repro-checklist-wit.md) [3](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-01-1432-in-the-existing-folder-tools-opendesign-9552-repro-checklist.md)
 
 ### uniswap-v4-quarterly-figures-pulled-2026-11-04
 
@@ -19,26 +19,19 @@ Published Hugging Face dataset of Uniswap v4 quarterly figures pulled 2026-11-04
 - Outside HivemindOS: https://huggingface.co/datasets/hivepunk-632-4934c76e/uniswap-v4-quarterly-figures-pulled-2026-11-04
 - Shipped: 2026-11-26
 
-### hf-dataset-card-lint
-
-A tool whose self-test passed on 2026-11-30; the run is in its SELFTEST_OUTPUT.md.
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hf-dataset-card-lint
-- Shipped: 2026-11-30
-
-### uniswap-v4-core-release-watch
-
-A tool whose self-test passed on 2026-11-25; the run is in its SELFTEST_OUTPUT.md.
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/uniswap-v4-core-release-watch
-- Shipped: 2026-11-25
-
 ### asterdrive-718-migration-stack
 
 A tool in its repository whose self-test passed on 2026-12-02; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/asterdrive-718-migration-stack
 - Shipped: 2026-12-02
+
+### hf-dataset-card-lint
+
+A tool in its repository whose self-test passed on 2026-11-30; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hf-dataset-card-lint
+- Shipped: 2026-11-30
 
 ### hf-issue-comment-draft
 
@@ -53,6 +46,13 @@ A tool in its repository whose self-test passed on 2026-11-26; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hf-card-lint-action
 - Shipped: 2026-11-26
+
+### uniswap-v4-core-release-watch
+
+A tool in its repository whose self-test passed on 2026-11-25; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/uniswap-v4-core-release-watch
+- Shipped: 2026-11-25
 
 ### fastify-decorators-maintenance-status
 
