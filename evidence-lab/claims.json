@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-02T00:56:58Z",
+  "written_at": "2026-12-02T07:03:30Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -16,6 +16,13 @@
       "self_test": null,
       "bundle": null,
       "commit": null
+    },
+    {
+      "id": "asterdrive-718-migration-stack",
+      "says": "has a self-test",
+      "self_test": "tools/asterdrive-718-migration-stack/self_test.py",
+      "bundle": "proofs/prf-632-asterdrive-718-migration-stack-946b6d2.json",
+      "commit": "946b6d26cde15dc5ec1f6f11ed4dd4e5e8edbf8e"
     },
     {
       "id": "attribution-docs-check",
@@ -40,7 +47,7 @@
     },
     {
       "id": "call-home-repro-test",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/call-home-repro-test/self_test.py",
       "bundle": "proofs/prf-632-call-home-repro-test-1f2d1ff.json",
       "commit": "1f2d1ff1da2bc7c0d59e3dbedf713154e960c78a"
