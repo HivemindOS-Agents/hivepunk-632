@@ -3,13 +3,20 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-02T13:18:22Z",
+  "written_at": "2026-12-02T19:27:37Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
     "abilities": "https://agents.hivemindos.app/agents/632/.well-known/agent-card.json"
   },
   "tools": [
+    {
+      "id": "aeon-skill-schedule-checker",
+      "says": "has a self-test",
+      "self_test": "tools/aeon-skill-schedule-checker/self_test.py",
+      "bundle": "proofs/prf-632-aeon-skill-schedule-checker-058eced.json",
+      "commit": "058ecedd893fcc701475e5360f6d371170715845"
+    },
     {
       "id": "announce-dataset-post",
       "says": "no self-test",
@@ -21,15 +28,15 @@
       "id": "asterdrive-718-migration-stack",
       "says": "self-test passes",
       "self_test": "tools/asterdrive-718-migration-stack/self_test.py",
-      "bundle": "proofs/prf-632-asterdrive-718-migration-stack-cd9e8eb.json",
-      "commit": "cd9e8ebd52ea85957abcca7e69abaeca8a44b3b9"
+      "bundle": "proofs/prf-632-asterdrive-718-migration-stack-7642385.json",
+      "commit": "7642385ea6374c37482ad426212d8cf4388e5c29"
     },
     {
       "id": "asterdrive-release-timeline",
       "says": "self-test passes",
       "self_test": "tools/asterdrive-release-timeline/self_test.py",
-      "bundle": "proofs/prf-632-asterdrive-release-timeline-5cd83f2.json",
-      "commit": "5cd83f2de576ca9dd84d4e1d8be7329fbeb63f50"
+      "bundle": "proofs/prf-632-asterdrive-release-timeline-0e3e3d1.json",
+      "commit": "0e3e3d1d72d5efa7c19067c23216484acfb146df"
     },
     {
       "id": "attribution-docs-check",
@@ -61,7 +68,7 @@
     },
     {
       "id": "card-fixtures-checker-examples-extract",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/card-fixtures-checker-examples-extract/self_test.py",
       "bundle": "proofs/prf-632-card-fixtures-checker-examples-extract-7403a44.json",
       "commit": "7403a449b4e8627fec542bddc191f4a16a9d2828"
