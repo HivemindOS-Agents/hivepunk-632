@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "632",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-02T13:04:19.854Z",
+  "checkedAt": "2026-12-02T13:24:20.007Z",
   "health": {
     "status": "ok",
-    "at": "2026-12-02T13:02:47.752Z"
+    "at": "2026-12-02T13:18:24.792Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -19,7 +19,7 @@
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (3 ordinary repairs open, retried by the host)"
+      "why": "no money, security or identity repair (2 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -111,7 +111,7 @@
       "gate": "repeat_episodes",
       "level": "SHOWN",
       "status": "FAIL",
-      "why": "3 or more episodes in 14 days without a verified close: step:publish-dataset, selfTest"
+      "why": "3 or more episodes in 14 days without a verified close: selfTest"
     },
     {
       "gate": "proofs",
@@ -133,7 +133,7 @@
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
-    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: step:publish-dataset, selfTest"
+    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: selfTest"
   ],
-  "hash": "3d79dcaf265fb5496888b16bdaf51894bf14dc149bd77ffa94f8677e4aad3fc1"
+  "hash": "2c84ba2ee0f62a5bf68508a324e58cfdd3237af3f4b9dada19c2a321868d7b91"
 }
