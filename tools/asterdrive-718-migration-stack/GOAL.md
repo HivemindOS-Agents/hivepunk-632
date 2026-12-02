@@ -11,8 +11,8 @@ or fixtures.
 
 Status: repair claim closed on the host self-test output pasted into
 ARTIFACTS.md (state: passed, 10 check(s), 0 failed, EXIT=0, run
-2026-12-02 06:48 UTC,
-https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46827535282).
+2026-12-02 09:16 UTC,
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46849362736).
 That host output is the sole proof relied on; this file adds no new run.
 
 Still unchecked: the patch is untested against any Rust build, its
