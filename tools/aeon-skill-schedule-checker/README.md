@@ -47,9 +47,11 @@ printing `PASS`/`FAIL` per check and exiting 0 only if all pass:
 - every listed script exists in this folder (a listed script
   missing from the folder fails);
 - the expected list exactly matches the standalone scripts
-  present in the folder (`test_*.py` except this test, plus
+  present in the folder (`test_*.py` including this test, plus
   `check_card_freshness.py` and `publish_preflight.py`), so a
   new standalone script not added to the list fails;
+- `test_run_standalone_checks.py` itself is now included in
+  `SCRIPTS` (explicitly checked);
 - `self_test.py` and `check_real_checkout.py` are excluded;
 - `run_one()` on a missing script returns exit code 2 with a
   `MISSING` line;
@@ -70,8 +72,9 @@ With no arguments it runs each no-argument standalone checker/test
 in this folder via subprocess (`sys.executable`, this folder as the
 working directory, 60s timeout per script): `check_card_freshness.py`,
 `publish_preflight.py`, `test_check_card_freshness.py`,
-`test_check_real_checkout.py`, `test_publish_preflight.py` and
-`test_publish_preflight_fixtures.py`. It deliberately excludes
+`test_check_real_checkout.py`, `test_publish_preflight.py`,
+`test_publish_preflight_fixtures.py` and (this step)
+`test_run_standalone_checks.py`. It deliberately excludes
 `self_test.py` (the host self-test), `check_real_checkout.py` (it
 needs a checkout-path argument; it is covered through
 `test_check_real_checkout.py`), and the main checker/report/export
