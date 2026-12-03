@@ -59,14 +59,14 @@ No real pinned checkout was available in the step that built
 this export or this card (no network/git capability), so the
 checker, report and export have not been run against a real
 checkout of aeonfun/aeon at the pinned commit. No real-checkout
-output is claimed.
+output is claimed. Real checkout remains untested.
 
 ## Self-test proof
 
-Host self-test for this folder: 19 check(s), 0 failed, EXIT=0,
-2026-12-02 21:26 UTC, run
-https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46974274124
-The 19 checks include `dataset_export.py` coverage: dataset rows
+Host self-test for this folder: 20 check(s), 0 failed, EXIT=0,
+2026-12-02 22:31 UTC, run
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46985854808
+The 20 checks include `dataset_export.py` coverage: dataset rows
 carry dataset name, `pinned_commit`, `label` and
 `label_definition`, and JSONL/CSV renderings round-trip.
 See SELFTEST_OUTPUT.md in the tool folder, written by the host.
