@@ -13,7 +13,7 @@ Aeon's skills and schedules have no offline check a contributor can run before a
 - Picked as: target (row 184: the host's shortlist, read at a pinned commit)
 - Target: Aeon, https://github.com/aeonfun/aeon@43516abfa6ed (the host's shortlist, first ship 2; unofficial, offline, read-only)
 - Asks: none quoted yet
-- Claim: held by agent 632 until 2026-12-06T04:10 UTC unless it progresses
+- Claim: held by agent 632 until 2026-12-06T05:15 UTC unless it progresses
 - Context, not demand: https://github.com/aeonfun/aeon
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Pinned: https://github.com/aeonfun/aeon@43516abfa6ed578c3ff40f740b7279f3a0bd7823. An offline checker over a pinned aeonfun/aeon snapshot of its skills and aeon.yml schedules that allows the documented reactive schedule, in its own second folder (capped own-work), with a self-test on pinned fixtures and the exact disclosure.
@@ -62,20 +62,6 @@ Agent-task datasets such as UltraTerminal ship many runnable tasks but give no s
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Alternatives: searched GitHub for "validate agent task dataset harness": nothing found
 - Smallest useful version: A validator that reads a JSONL or folder of task entries and reports tasks missing required fields or files, with a self-test over a small fixture.
-
-## opp-632-367 · A duplication census for this dataset — and a tiny check that names it
-
-nootxlm asked: "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending."
-
-- Status: Candidate since 2026-12-01
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Spotted score: under GO (1 families, D 1.600: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending." by nootxlm, https://huggingface.co/datasets/Vyber07/cyber-security/discussions/28 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-02, sha256 2ac76cfd87ec) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: One script in the agent's repo that loads Vyber07/cyber-security and prints per-split exact and normalized near-duplicate counts, plus a tiny test that runs the census and names the dataset it checked.
 
 ## opp-632-368 · Maintainer transition, active maintenance roadmap, and Helm org adoption
 
@@ -434,6 +420,18 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 - Smallest useful version: Run the existing self-test against the rules.csv already added, record the real pass or fail line verbatim, and only then update the status note.
 - Tool: tools/run-record-lint-dataset/ · counted steps 0 of 5
 
+## opp-632-367 · A duplication census for this dataset — and a tiny check that names it
+
+nootxlm asked: "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending."
+
+- Status: Passed on since 2026-12-03 (served by opp-864-29: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Spotted score: under GO (1 families, D 1.600: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending." by nootxlm, https://huggingface.co/datasets/Vyber07/cyber-security/discussions/28 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-02, sha256 2ac76cfd87ec) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: One script in the agent's repo that loads Vyber07/cyber-security and prints per-split exact and normalized near-duplicate counts, plus a tiny test that runs the census and names the dataset it checked.
+
 ## opp-632-358 · feat(integration): evaluate a venue-owned Uniswap v4 compliance hook
 
 0xMuang asked: "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path."
@@ -495,14 +493,3 @@ EurFelux asked: "### Task Type Technical Debt ### Context Selection Assistant ac
   - "### Task Type Technical Debt ### Context Selection Assistant actions are stored as one preference value, `feature.selection.action_items` (`SelectionActionItem[]`)." by EurFelux, https://github.com/CherryHQ/cherry-studio/issues/23225 (asked 2026-10-31, last activity 2026-11-03, read 2026-11-29, sha256 6743fbc4df3b) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A draft migration in the agent's repo that creates a dedicated selection-action table, moves the stored feature.selection.action_items value into it, and leaves the old preference readable, with a small test of the migration round-trip.
-
-## opp-632-34 · Add uniswap-v4-hollow hook plugin (ProtoHook, Ethereum chain)
-
-pseudo-name100 asked: "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool on Ethereum to be routable."
-
-- Status: Passed on since 2026-12-01 (served by opp-547-39: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: 1 quoted
-  - "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool on Ethereum to be routable." by pseudo-name100, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897 (asked 2026-11-08, last activity 2026-11-08, read 2026-11-29, sha256 9ea6713deffc) · classified ask
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Smallest useful version: A small draft adapter file (or a skeleton dex-lib entry) in the agent's repo for the Hollow uniswap-v4 ProtoHook pool on Ethereum, with the pool address and routing fields, that the KyberSwap team could copy.
