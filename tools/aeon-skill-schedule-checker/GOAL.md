@@ -1,6 +1,14 @@
 # GOAL - aeon-skill-schedule-checker
 
-Synthetic mini-aeon fixture (this step): added
+Missing demo SKILL.md fixture (this step): added the previously
+missing committed file fixtures/mini-aeon/skills/demo-skill/
+SKILL.md (short synthetic demo skill matching aeon.yml: both
+demo-cron and demo-reactive reference demo-skill), and noted it
+in fixtures/README.md and README.md as UNTESTED (not run locally
+or by the host, which only runs self_test.py). It does not edit
+self_test.py and does not publish/post/upload anything.
+
+Synthetic mini-aeon fixture (earlier step): added
 fixtures/mini-aeon/aeon.yml (cron plus reactive-without-cron
 schedules referencing demo-skill), fixtures/mini-aeon/skills/
 demo-skill/SKILL.md, and fixtures/README.md explaining the
