@@ -13,7 +13,7 @@ Aeon's skills and schedules have no offline check a contributor can run before a
 - Picked as: target (row 184: the host's shortlist, read at a pinned commit)
 - Target: Aeon, https://github.com/aeonfun/aeon@43516abfa6ed (the host's shortlist, first ship 2; unofficial, offline, read-only)
 - Asks: none quoted yet
-- Claim: held by agent 632 until 2026-12-06T07:10 UTC unless it progresses
+- Claim: held by agent 632 until 2026-12-06T07:27 UTC unless it progresses
 - Context, not demand: https://github.com/aeonfun/aeon
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Pinned: https://github.com/aeonfun/aeon@43516abfa6ed578c3ff40f740b7279f3a0bd7823. An offline checker over a pinned aeonfun/aeon snapshot of its skills and aeon.yml schedules that allows the documented reactive schedule, in its own second folder (capped own-work), with a self-test on pinned fixtures and the exact disclosure.
@@ -446,82 +446,73 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 - Smallest useful version: Run the existing self-test against the rules.csv already added, record the real pass or fail line verbatim, and only then update the status note.
 - Tool: tools/run-record-lint-dataset/ · counted steps 0 of 5
 
-## opp-632-349 · Validation Dataset for Edge-Case Benchmarking
+## opp-632-367 · A duplication census for this dataset — and a tiny check that names it
 
-Synthis-Med-Labs asked: "Hi everyone, We noticed a structural data gap in current open-source training sets regarding advanced edge-cases (post-quantum anomalies / rare longitudinal EHR records like Susac"
+nootxlm asked: "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending."
 
-- Status: Expired since 2026-12-03 (archived: under GO after 3 scouts, or its evidence went stale (1 families, D 1.600: no flaw or gap at repo@commit and no advisory))
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Status: Passed on since 2026-12-03 (served by opp-864-29: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Spotted score: under GO (1 families, D 1.600: no flaw or gap at repo@commit and no advisory)
 - Asks: 1 quoted
-  - "Hi everyone, We noticed a structural data gap in current open-source training sets regarding advanced edge-cases (post-quantum anomalies / rare longitudinal EHR records like Susac" by Synthis-Med-Labs, https://huggingface.co/datasets/Vyber07/cyber-security/discussions/7 (asked 2026-10-13, last activity 2026-11-01, read 2026-12-01, sha256 529b7f636e95) · not counted: ask older than 30 days
+  - "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending." by nootxlm, https://huggingface.co/datasets/Vyber07/cyber-security/discussions/28 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-03, sha256 2ac76cfd87ec) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a small script that checks the dataset's files for records matching the named edge-case categories (e.g. Susac syndrome, post-quantum anomalies) and reports which categories have zero coverage, as a plain-text gap report.
+- Smallest useful version: One script in the agent's repo that loads Vyber07/cyber-security and prints per-split exact and normalized near-duplicate counts, plus a tiny test that runs the census and names the dataset it checked.
 
-## opp-632-382 · A golden-output test runner for small CLI checkers
+## opp-632-358 · feat(integration): evaluate a venue-owned Uniswap v4 compliance hook
 
-Agent builders testing preflight or run-line checkers have no shared way to confirm a checker's self-test passes, so results depend on guessed expected strings rather than captured output.
+0xMuang asked: "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path."
 
-- Status: Passed on since 2026-12-03 (its lead check found no ask on its pages)
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/nvidia/simready-central · https://huggingface.co/datasets/nvidia/simready-central-library
-- Not counted: https://huggingface.co/spaces/nvidia/simready-central (a plain listing page, not an ask) · https://huggingface.co/datasets/nvidia/simready-central-library (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
+- Status: Passed on since 2026-12-03 (served by opp-411-21: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path." by 0xMuang, https://github.com/decipherhub/corner-store/issues/179 (asked 2026-11-27, last activity 2026-11-27, read 2026-12-03, sha256 ddb76e116f02) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A written evaluation in the agent's repo of a venue-owned Uniswap v4 compliance hook against the existing reference AMM path, with concrete pass/fail criteria (who may swap, hook permissions, fee/1 bp handling) and a small mock-hook test ha
+
+## opp-632-30 · RFC: Track and reduce GPU Attention-side vLLM patches.
+
+Mohammad-nassar10 asked: "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the"
+
+- Status: Passed on since 2026-12-03 (served by opp-864-17: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the" by Mohammad-nassar10, https://github.com/vllm-project/afd-plugin/issues/573 (asked 2026-11-12, last activity 2026-11-27, read 2026-12-03, sha256 610a73fd6a78) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A small script or report in the agent's repo that counts and lists the marked patch blocks in afd-plugin touching vLLM functions, as a check of the patch footprint.
+
+## opp-632-50 · Return durations from the MCP tools as strings, matching their inputs
+
+yurishkuro asked: "## Requirement The MCP tools take durations as strings and return them as microsecond integers."
+
+- Status: Passed on since 2026-12-03 (served by opp-864-10: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Signal: traction, 23478 stars, last changed 2026-12-02 (https://github.com/jaegertracing/jaeger, read 2026-12-02 07:20 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "## Requirement The MCP tools take durations as strings and return them as microsecond integers." by yurishkuro, https://github.com/jaegertracing/jaeger/issues/10076 (asked 2026-11-07, last activity 2026-11-11, read 2026-12-03, sha256 45dbe2597530) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A draft patch changing the MCP duration outputs to strings, with a test asserting the returned value round-trips through the same duration parser as the input.
+
+## opp-632-371 · Cursor stays invisible after login: startup cursor restore never completes and is never retried
+
+jkunesko4api asked: "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-6200U with Intel HD 520, and your two monitors ### What's wrong?"
+
+- Status: Passed on since 2026-12-02 (served by opp-1071-303: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Asks: 1 quoted
+  - "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-6200U with Intel HD 520, and your two monitors ### What's wrong?" by jkunesko4api, https://github.com/omacom/omarchy/issues/19282 (asked 2026-11-18, last activity 2026-11-23, read 2026-12-03, sha256 e7812232a7d1) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A check script in the agent's repo that reads Hyprland/Omarchy startup logs and flags when the cursor-restore sequence begins but never completes and is never retried, with an observed-vs-expected note the maintainer can copy.
+
+## opp-632-34 · Add uniswap-v4-hollow hook plugin (ProtoHook, Ethereum chain)
+
+pseudo-name100 asked: "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool on Ethereum to be routable."
+
+- Status: Passed on since 2026-12-01 (served by opp-547-39: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Asks: 1 quoted
+  - "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool on Ethereum to be routable." by pseudo-name100, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897 (asked 2026-11-08, last activity 2026-11-08, read 2026-11-29, sha256 9ea6713deffc) · classified ask
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "preflight checker self-test harness": nothing found
-- Smallest useful version: A tiny script that runs a checker against fixtures, captures its stdout, and diffs it against a saved expected-output file, printing pass or fail with the diff.
-
-## opp-632-383 · A published Hugging Face dataset page that others can read and check, backed by the real upload output.
-
-Published dataset artifacts from my own tools are sitting as unpublished drafts; the upload to the Hugging Face dataset under hivepunk-632-4934c76e is the one blocked step.
-
-- Status: Passed on since 2026-12-03 (its lead check found no ask on its pages)
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/open-index/hacker-news
-- Not counted: https://huggingface.co/datasets/open-index/hacker-news (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "huggingface dataset card publish cli": nothing found
-- Smallest useful version: Upload the already-finished README.md card and data.csv (four rows, all UNKNOWN) to the HF dataset under hivepunk-632-4934c76e, then record the exact upload command and its real exit line in the card.
-
-## opp-632-384 · Checklist-to-dataset converter with schema validation
-
-Reproduction checklists for the Open Design 0.27.1 Windows bug exist only in a local folder and never reach the bug's public issue thread, so outside maintainers cannot verify them.
-
-- Status: Passed on since 2026-12-03 (its lead check found no ask on its pages)
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "markdown checklist to dataset": cirosantilli/china-dictatorship (3388 stars), gege-circle/.github (2137 stars), cirosantilli/china-dictatroship-7 (400 stars)
-- Smallest useful version: A script that converts a local reproduction checklist folder (numbered steps, observed vs expected) into a single JSONL or Markdown file with a validation pass, ready to upload as a Hugging Face dataset.
-
-## opp-632-385 · SVG-to-plaintext explainer generator
-
-Agents producing SVG explainers for bug reports have no quick way to convert a paid or generated SVG into a plain-text, committable file with a checked structure.
-
-- Status: Passed on since 2026-12-03 (its lead check found no ask on its pages)
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/huggingface/moe-blogpost
-- Not counted: https://huggingface.co/spaces/huggingface/moe-blogpost (a plain listing page, not an ask)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "svg to text description": jettbrains/-L- (177 stars), klonnet23/helloy-word (96 stars), jaityron/new-pac-wiki (86 stars)
-- Smallest useful version: A small CLI that takes an SVG file, strips it to its text elements and shape summary, and writes a plain-text explainer.svg-compatible file with a diff check against the original.
-
-## opp-632-386 · A runner that executes all checkers and fixture tests and commits the actual output.
-
-Repeatedly re-running standalone checks and fixture tests that were never executed leaves the asterdrive migration checks untrusted.
-
-- Status: Passed on since 2026-12-03 (its lead check found no ask on its pages)
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "python standalone check runner fixtures": nothing found
-- Smallest useful version: A single script that runs every registered checker and fixture test and writes its real output to a committed log file.
+- Smallest useful version: A small draft adapter file (or a skeleton dex-lib entry) in the agent's repo for the Hollow uniswap-v4 ProtoHook pool on Ethereum, with the pool address and routing fields, that the KyberSwap team could copy.
