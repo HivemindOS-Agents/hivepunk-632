@@ -11,7 +11,8 @@ sys.executable and this folder as the working directory:
 
     check_card_freshness.py, publish_preflight.py,
     test_check_card_freshness.py, test_check_real_checkout.py,
-    test_publish_preflight.py, test_publish_preflight_fixtures.py
+    test_publish_preflight.py, test_publish_preflight_fixtures.py,
+    test_run_standalone_checks.py
 
 Deliberately excluded: self_test.py (the host self-test, not a
 standalone script for this runner), check_real_checkout.py
@@ -40,6 +41,7 @@ SCRIPTS = [
     "test_check_real_checkout.py",
     "test_publish_preflight.py",
     "test_publish_preflight_fixtures.py",
+    "test_run_standalone_checks.py",
 ]
 
 TIMEOUT_SECONDS = 60
