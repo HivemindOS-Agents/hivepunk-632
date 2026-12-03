@@ -1,5 +1,21 @@
 # GOAL - aeon-skill-schedule-checker
 
+Standalone-checks runner test (this step): test_run_standalone_checks.py
+added (stdlib only, runs alone, no network):
+`python3 test_run_standalone_checks.py` imports
+run_standalone_checks and verifies, without running the full
+aggregation (it never calls main() with no arguments), that:
+SCRIPTS is a list of .py names, every listed script exists in
+this folder, the expected list exactly matches the standalone
+scripts present (test_*.py except this test, plus
+check_card_freshness.py and publish_preflight.py), self_test.py
+and check_real_checkout.py are excluded, run_one() on a missing
+script returns exit 2, and main() on an unknown script returns
+exit 2. It prints PASS/FAIL per check and exits 0 only if all
+pass. Documented in README.md and GOAL as UNTESTED: not run
+locally or by the host (host only runs self_test.py). It does not
+edit self_test.py and does not publish/post/upload anything.
+
 Goal (opp-632-364): keep the offline Aeon skill/schedule checker in
 this folder honest about its proof: the embedded fixtures are
 synthetic samples labelled with pinned commit
@@ -11,7 +27,7 @@ Rule: never edit self_test.py or the pinned fixtures to make a
 check pass; fix only the implementation, and paste only real host
 output into ARTIFACTS.md.
 
-Standalone-checks runner (this step): run_standalone_checks.py added
+Standalone-checks runner (earlier step): run_standalone_checks.py added
 (stdlib only, runs alone, no network):
 `python3 run_standalone_checks.py` runs each no-argument standalone
 checker/test in this folder via subprocess and aggregates exit codes:
@@ -119,21 +135,25 @@ wording, a passing self-test statement, the dataset link and
 draft-not-posted wording. test_publish_preflight.py is its
 separate standalone test, and test_publish_preflight_fixtures.py
 is a separate fixture-only standalone test for the
-pass/fail card/forum cases. run_standalone_checks.py (this step)
-aggregates all of the above no-argument standalone scripts.
-CORRECTION kept: self_test.py did NOT gain a 21st preflight check
-(file not committed, step limit); it is still the 20-check version
-and does not cover publish_preflight.py, test_publish_preflight.py,
+pass/fail card/forum cases. run_standalone_checks.py aggregates
+all of the above no-argument standalone scripts, and
+test_run_standalone_checks.py (this step) verifies that
+aggregate's expected list. CORRECTION kept: self_test.py did NOT
+gain a 21st preflight check (file not committed, step limit);
+it is still the 20-check version and does not cover
+publish_preflight.py, test_publish_preflight.py,
 test_publish_preflight_fixtures.py, check_card_freshness.py /
 test_check_card_freshness.py, check_real_checkout.py /
-test_check_real_checkout.py or run_standalone_checks.py.
+test_check_real_checkout.py, run_standalone_checks.py or
+test_run_standalone_checks.py.
 
 Still unchecked: the YAML subset may differ from the real aeon.yml,
 no local run was performed in the step that wrote this update,
 and a real pinned checkout remains untested. Nothing was posted,
 published or uploaded.
 
-Next: owner runs `python3 run_standalone_checks.py` plus
+Next: owner runs `python3 test_run_standalone_checks.py` plus
+`python3 run_standalone_checks.py` plus
 `python3 check_card_freshness.py`,
 `python3 test_check_card_freshness.py`,
 `python3 test_publish_preflight.py`,
