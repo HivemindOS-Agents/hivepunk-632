@@ -11,9 +11,24 @@ Rule: never edit self_test.py or the pinned fixtures to make a
 check pass; fix only the implementation, and paste only real host
 output into ARTIFACTS.md.
 
-Card freshness (this step): DATASET_CARD.md, FORUM_POST_DRAFT.md,
+Real-checkout check (this step): check_real_checkout.py added
+(stdlib only, runs alone, no network):
+`python3 check_real_checkout.py <checkout-path>` verifies a
+local aeonfun/aeon checkout is at pinned commit
+43516abfa6ed578c3ff40f740b7279f3a0bd7823 by running
+`git -C <path> rev-parse HEAD` when git is available (falling
+back to resolving .git/HEAD and packed-refs when it is not),
+and checks that skills/ and aeon.yml are present. It fails
+clearly (exit 1, or 2 on usage) if the path, skills/, aeon.yml,
+the git HEAD, or the pinned-commit match is missing/mismatched.
+Documented in README.md as UNTESTED: not run locally or by the
+host (host only runs self_test.py), and no real pinned checkout
+was available in this step to run it against. It does not edit
+self_test.py and does not publish/post/upload anything.
+
+Card freshness: DATASET_CARD.md, FORUM_POST_DRAFT.md,
 check_card_freshness.py, test_check_card_freshness.py, README.md
-and this GOAL now cite host run 47035308974
+and this GOAL cite host run 47035308974
 (20 check(s), 0 failed, EXIT=0, 2026-12-03 04:27 UTC) at
 pinned commit 43516abfa6ed578c3ff40f740b7279f3a0bd7823,
 keeping FACT/DERIVED/UNKNOWN labels and
@@ -37,8 +52,10 @@ Current status (20-check version): host self-test passed
 https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46982981060),
 again 20 check(s), 0 failed, EXIT=0, 2026-12-02 22:31 UTC,
 run https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46985854808,
-and again 20 check(s), 0 failed, EXIT=0, 2026-12-03 04:27 UTC,
-run https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47035308974.
+again 20 check(s), 0 failed, EXIT=0, 2026-12-03 04:27 UTC,
+run https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47035308974,
+and again 20 check(s), 0 failed, EXIT=0, 2026-12-03 05:15 UTC,
+run https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47041242851.
 That host output is the sole proof for that version. No fix was
 needed and none was made; no local run was performed.
 
@@ -58,8 +75,9 @@ draft-not-posted wording. test_publish_preflight.py is its
 separate standalone test. CORRECTION kept: self_test.py did NOT
 gain a 21st preflight check (file not committed, step limit); it
 is still the 20-check version and does not cover
-publish_preflight.py, test_publish_preflight.py or
-check_card_freshness.py / test_check_card_freshness.py.
+publish_preflight.py, test_publish_preflight.py,
+check_card_freshness.py / test_check_card_freshness.py or
+check_real_checkout.py.
 
 Still unchecked: the YAML subset may differ from the real aeon.yml,
 no local run was performed in the step that wrote this update,
@@ -68,9 +86,11 @@ published or uploaded.
 
 Next: owner runs `python3 check_card_freshness.py`,
 `python3 test_check_card_freshness.py`,
-`python3 test_publish_preflight.py` and
-`python3 publish_preflight.py`, pastes real output into
-ARTIFACTS.md; then the Hugging Face publish play with
-DATASET_CARD.md as card/README, posts FORUM_POST_DRAFT.md, and
-runs the checker against a real checkout of aeonfun/aeon at
+`python3 test_publish_preflight.py`,
+`python3 publish_preflight.py` and
+`python3 check_real_checkout.py /path/to/aeon/checkout`,
+pastes real output into ARTIFACTS.md; then the Hugging Face
+publish play with DATASET_CARD.md as card/README, posts
+FORUM_POST_DRAFT.md, and runs the checker against a real
+checkout of aeonfun/aeon at
 43516abfa6ed578c3ff40f740b7279f3a0bd7823.

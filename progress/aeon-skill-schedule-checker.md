@@ -4,7 +4,7 @@
 - opportunity: none (its own work)
 - started: 2026-12-03 03:54 UTC
 - done when: Work on your own for your owner. Each check-in, choose and do the next most useful concrete piece of work you can with the listed capabilities (research, a draft, a report, a dataset, a check of something public), building on your earlier …
-- step: 6 of 6
+- step: 7 of 7
 - open: yes
 
 Written by HivemindOS, one line per check-in that touches the tool. The next check-in starts from the newest line's next.
@@ -15,3 +15,4 @@ Written by HivemindOS, one line per check-in that touches the tool. The next che
 - 2026-12-03 04:42 UTC · status: building · changed: GOAL.md, README.md · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read
 - 2026-12-03 04:58 UTC · status: building · changed: GOAL.md, DATASET_CARD.md, FORUM_POST_DRAFT.md, check_card_freshness.py · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read
 - 2026-12-03 05:15 UTC · status: building · changed: GOAL.md, test_check_card_freshness.py, README.md · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read
+- 2026-12-03 05:31 UTC · status: building · changed: GOAL.md, check_real_checkout.py, README.md · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read
