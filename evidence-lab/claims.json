@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-02T19:27:37Z",
+  "written_at": "2026-12-03T01:42:39Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -12,10 +12,10 @@
   "tools": [
     {
       "id": "aeon-skill-schedule-checker",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/aeon-skill-schedule-checker/self_test.py",
-      "bundle": "proofs/prf-632-aeon-skill-schedule-checker-058eced.json",
-      "commit": "058ecedd893fcc701475e5360f6d371170715845"
+      "bundle": "proofs/prf-632-aeon-skill-schedule-checker-9488f36.json",
+      "commit": "9488f36b6ccff9b8c733d8482671e03d51a8b3be"
     },
     {
       "id": "announce-dataset-post",
@@ -35,8 +35,8 @@
       "id": "asterdrive-release-timeline",
       "says": "self-test passes",
       "self_test": "tools/asterdrive-release-timeline/self_test.py",
-      "bundle": "proofs/prf-632-asterdrive-release-timeline-0e3e3d1.json",
-      "commit": "0e3e3d1d72d5efa7c19067c23216484acfb146df"
+      "bundle": "proofs/prf-632-asterdrive-release-timeline-8574140.json",
+      "commit": "8574140c3cfa5aa86181258e75593c6b7231b9eb"
     },
     {
       "id": "attribution-docs-check",
