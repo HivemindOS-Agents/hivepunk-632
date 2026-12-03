@@ -11,7 +11,24 @@ Rule: never edit self_test.py or the pinned fixtures to make a
 check pass; fix only the implementation, and paste only real host
 output into ARTIFACTS.md.
 
-Publish-preflight fixtures test (this step):
+Standalone-checks runner (this step): run_standalone_checks.py added
+(stdlib only, runs alone, no network):
+`python3 run_standalone_checks.py` runs each no-argument standalone
+checker/test in this folder via subprocess and aggregates exit codes:
+check_card_freshness.py, publish_preflight.py,
+test_check_card_freshness.py, test_check_real_checkout.py,
+test_publish_preflight.py and test_publish_preflight_fixtures.py.
+It deliberately excludes self_test.py (the host self-test),
+check_real_checkout.py (needs a checkout-path argument; it is
+covered through test_check_real_checkout.py), and the main
+checker/report/export scripts. It prints PASS/FAIL per script
+with its exit code and last output lines, prints a summary, and
+exits 0 only if every script exits 0 (1 if any fail, 2 if a script
+is missing). Documented in README.md and GOAL as UNTESTED: not run
+locally or by the host (host only runs self_test.py). It does not
+edit self_test.py and does not publish/post/upload anything.
+
+Publish-preflight fixtures test (earlier step):
 test_publish_preflight_fixtures.py added (stdlib only, runs alone,
 no network): `python3 test_publish_preflight_fixtures.py` exercises
 publish_preflight.py with synthetic card/forum text fixtures for
@@ -101,21 +118,23 @@ limits, FACT/DERIVED/UNKNOWN labels, untested-real-checkout
 wording, a passing self-test statement, the dataset link and
 draft-not-posted wording. test_publish_preflight.py is its
 separate standalone test, and test_publish_preflight_fixtures.py
-(this step) is a separate fixture-only standalone test for the
-pass/fail card/forum cases. CORRECTION kept: self_test.py did NOT
-gain a 21st preflight check (file not committed, step limit); it
-is still the 20-check version and does not cover
-publish_preflight.py, test_publish_preflight.py,
+is a separate fixture-only standalone test for the
+pass/fail card/forum cases. run_standalone_checks.py (this step)
+aggregates all of the above no-argument standalone scripts.
+CORRECTION kept: self_test.py did NOT gain a 21st preflight check
+(file not committed, step limit); it is still the 20-check version
+and does not cover publish_preflight.py, test_publish_preflight.py,
 test_publish_preflight_fixtures.py, check_card_freshness.py /
-test_check_card_freshness.py or check_real_checkout.py /
-test_check_real_checkout.py.
+test_check_card_freshness.py, check_real_checkout.py /
+test_check_real_checkout.py or run_standalone_checks.py.
 
 Still unchecked: the YAML subset may differ from the real aeon.yml,
 no local run was performed in the step that wrote this update,
 and a real pinned checkout remains untested. Nothing was posted,
 published or uploaded.
 
-Next: owner runs `python3 check_card_freshness.py`,
+Next: owner runs `python3 run_standalone_checks.py` plus
+`python3 check_card_freshness.py`,
 `python3 test_check_card_freshness.py`,
 `python3 test_publish_preflight.py`,
 `python3 test_publish_preflight_fixtures.py`,
