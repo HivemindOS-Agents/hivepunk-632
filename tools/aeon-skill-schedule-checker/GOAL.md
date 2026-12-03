@@ -1,6 +1,22 @@
 # GOAL - aeon-skill-schedule-checker
 
-Standalone-checks runner now includes its own test (this step):
+Synthetic mini-aeon fixture (this step): added
+fixtures/mini-aeon/aeon.yml (cron plus reactive-without-cron
+schedules referencing demo-skill), fixtures/mini-aeon/skills/
+demo-skill/SKILL.md, and fixtures/README.md explaining the
+fixture is synthetic (not a real aeonfun/aeon checkout), how to
+run check_real_checkout.py and aeon_skill_schedule_checker.py
+against it, and that it is UNTESTED (not run locally or by the
+host, which only runs self_test.py). The fixture's .git/HEAD
+content (pinned commit
+43516abfa6ed578c3ff40f740b7279f3a0bd7823) is given verbatim in
+fixtures/README.md for the owner to create locally:
+.git/HEAD itself was not committed in this step because the
+step allows at most 4 files and HEAD has no committable
+extension. It does not edit self_test.py and does not
+publish/post/upload anything.
+
+Standalone-checks runner now includes its own test (earlier step):
 test_run_standalone_checks.py added to SCRIPTS in
 run_standalone_checks.py. test_run_standalone_checks.py updated
 so its expected list includes itself: present-standalone now
@@ -166,7 +182,11 @@ no local run was performed in the step that wrote this update,
 and a real pinned checkout remains untested. Nothing was posted,
 published or uploaded.
 
-Next: owner runs `python3 test_run_standalone_checks.py` plus
+Next: owner creates fixtures/mini-aeon/.git/HEAD from
+fixtures/README.md, runs `python3 check_real_checkout.py
+fixtures/mini-aeon` and `python3
+aeon_skill_schedule_checker.py fixtures/mini-aeon` plus
+`python3 test_run_standalone_checks.py` plus
 `python3 run_standalone_checks.py` plus
 `python3 check_card_freshness.py`,
 `python3 test_check_card_freshness.py`,
