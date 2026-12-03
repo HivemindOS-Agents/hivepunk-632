@@ -11,19 +11,19 @@ Rule: never edit self_test.py or the pinned fixtures to make a
 check pass; fix only the implementation, and paste only real host
 output into ARTIFACTS.md.
 
-Card freshness (this step): DATASET_CARD.md, FORUM_POST_DRAFT.md
-and check_card_freshness.py now cite host run 47035308974
+Card freshness (this step): DATASET_CARD.md, FORUM_POST_DRAFT.md,
+check_card_freshness.py, test_check_card_freshness.py, README.md
+and this GOAL now cite host run 47035308974
 (20 check(s), 0 failed, EXIT=0, 2026-12-03 04:27 UTC) at
 pinned commit 43516abfa6ed578c3ff40f740b7279f3a0bd7823,
-instead of 46985854808, keeping FACT/DERIVED/UNKNOWN labels
-and untested-real-checkout limits. check_card_freshness.py
-LATEST_RUN is now 47035308974, so it should pass on the
-updated card/forum (untested: not run locally or by host).
-Still to do next step: test_check_card_freshness.py fixtures
-and README.md still reference 46985854808 and must be updated
-to 47035308974, or the standalone test will flag the new run
-as newer than its expected latest. README also still describes
-the checker as citing 46985854808.
+keeping FACT/DERIVED/UNKNOWN labels and
+untested-real-checkout limits. check_card_freshness.py
+LATEST_RUN is 47035308974, so it should pass on the
+updated card/forum, and its standalone test derives its
+fresh fixture from that same constant (untested: not run
+locally or by host). The test's newer-run fixture is now
+47040000000, numerically newer than 47035308974, replacing
+47033251986 which is now older than the latest run.
 
 Earlier status: host self-test passed for the fixture checker
 (12 check(s), 0 failed, EXIT=0, 2026-12-02 18:13 UTC), then
@@ -66,8 +66,7 @@ no local run was performed in the step that wrote this update,
 and a real pinned checkout remains untested. Nothing was posted,
 published or uploaded.
 
-Next: update test_check_card_freshness.py fixtures and README.md
-to run 47035308974; owner runs `python3 check_card_freshness.py`,
+Next: owner runs `python3 check_card_freshness.py`,
 `python3 test_check_card_freshness.py`,
 `python3 test_publish_preflight.py` and
 `python3 publish_preflight.py`, pastes real output into
