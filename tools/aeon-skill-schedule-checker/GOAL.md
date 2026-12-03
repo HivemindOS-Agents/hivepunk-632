@@ -1,6 +1,23 @@
 # GOAL - aeon-skill-schedule-checker
 
-Missing demo SKILL.md fixture (this step): added the previously
+Report-note fix (this step): updated this GOAL.md first, then
+added the exact report-note section to README.md intended to
+pass self_test.py's 'README missing report note' assertion
+(AssertionError('README missing report note'), host run
+47058023292, 20 check(s), 1 failed). The added README note
+names snapshot_report.py, the labelled report from fixtures
+and from a snapshot dir, and ARTIFACTS.md. It is recorded
+as UNTESTED until the host self-test run: not run locally or
+by the host in the step that wrote it (host only runs
+self_test.py). It does not edit self_test.py and does not
+publish/post/upload anything. Not confirmed: self_test.py's
+exact required string was not included in this step's tools
+listing, so this note relies on the report/snapshot wording
+from the check names and history; owner should verify against
+the next host run and, if needed, paste the exact string
+from self_test.py into README.md.
+
+Missing demo SKILL.md fixture (earlier step): added the previously
 missing committed file fixtures/mini-aeon/skills/demo-skill/
 SKILL.md (short synthetic demo skill matching aeon.yml: both
 demo-cron and demo-reactive reference demo-skill), and noted it
