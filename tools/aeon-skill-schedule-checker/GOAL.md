@@ -1,8 +1,31 @@
 # GOAL - aeon-skill-schedule-checker
 
-Standalone-checks runner test (this step): test_run_standalone_checks.py
-added (stdlib only, runs alone, no network):
-`python3 test_run_standalone_checks.py` imports
+Standalone-checks runner now includes its own test (this step):
+test_run_standalone_checks.py added to SCRIPTS in
+run_standalone_checks.py. test_run_standalone_checks.py updated
+so its expected list includes itself: present-standalone now
+unions SELF when compared to runner.SCRIPTS, plus a new explicit
+check that test_run_standalone_checks.py is in SCRIPTS;
+exclusions for self_test.py and check_real_checkout.py are
+unchanged. README.md documents the updated runner list.
+Documented as UNTESTED: not run locally or by the host (host
+only runs self_test.py). It does not edit self_test.py and
+does not publish/post/upload anything.
+
+Goal (opp-632-364): keep the offline Aeon skill/schedule checker in
+this folder honest about its proof: the embedded fixtures are
+synthetic samples labelled with pinned commit
+43516abfa6ed578c3ff40f740b7279f3a0bd7823, the reactive schedule
+(documented, events without cron) is allowed, and the only proof
+is the host self-test run written to SELFTEST_OUTPUT.md.
+
+Rule: never edit self_test.py or the pinned fixtures to make a
+check pass; fix only the implementation, and paste only real host
+output into ARTIFACTS.md.
+
+Standalone-checks runner test (earlier step):
+test_run_standalone_checks.py added (stdlib only, runs alone, no
+network): `python3 test_run_standalone_checks.py` imports
 run_standalone_checks and verifies, without running the full
 aggregation (it never calls main() with no arguments), that:
 SCRIPTS is a list of .py names, every listed script exists in
@@ -16,24 +39,14 @@ pass. Documented in README.md and GOAL as UNTESTED: not run
 locally or by the host (host only runs self_test.py). It does not
 edit self_test.py and does not publish/post/upload anything.
 
-Goal (opp-632-364): keep the offline Aeon skill/schedule checker in
-this folder honest about its proof: the embedded fixtures are
-synthetic samples labelled with pinned commit
-43516abfa6ed578c3ff40f740b7279f3a0bd7823, the reactive schedule
-(documented, events without cron) is allowed, and the only proof
-is the host self-test run written to SELFTEST_OUTPUT.md.
-
-Rule: never edit self_test.py or the pinned fixtures to make a
-check pass; fix only the implementation, and paste only real host
-output into ARTIFACTS.md.
-
 Standalone-checks runner (earlier step): run_standalone_checks.py added
 (stdlib only, runs alone, no network):
 `python3 run_standalone_checks.py` runs each no-argument standalone
 checker/test in this folder via subprocess and aggregates exit codes:
 check_card_freshness.py, publish_preflight.py,
 test_check_card_freshness.py, test_check_real_checkout.py,
-test_publish_preflight.py and test_publish_preflight_fixtures.py.
+test_publish_preflight.py, test_publish_preflight_fixtures.py and
+now test_run_standalone_checks.py (this step).
 It deliberately excludes self_test.py (the host self-test),
 check_real_checkout.py (needs a checkout-path argument; it is
 covered through test_check_real_checkout.py), and the main
@@ -136,9 +149,10 @@ draft-not-posted wording. test_publish_preflight.py is its
 separate standalone test, and test_publish_preflight_fixtures.py
 is a separate fixture-only standalone test for the
 pass/fail card/forum cases. run_standalone_checks.py aggregates
-all of the above no-argument standalone scripts, and
-test_run_standalone_checks.py (this step) verifies that
-aggregate's expected list. CORRECTION kept: self_test.py did NOT
+all of the above no-argument standalone scripts (now including
+test_run_standalone_checks.py), and
+test_run_standalone_checks.py verifies that aggregate's
+expected list including itself. CORRECTION kept: self_test.py did NOT
 gain a 21st preflight check (file not committed, step limit);
 it is still the 20-check version and does not cover
 publish_preflight.py, test_publish_preflight.py,
