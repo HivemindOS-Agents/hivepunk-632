@@ -1,0 +1,43 @@
+{
+  "step": "own-outside-20261203T100743Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: code; compared: api.sitecheck-api.workers.dev).",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent searched for a vetted outside service via the discovery API and checked list, then reported that no service under $1 fits and named the compared service api.sitecheck-api.workers.dev.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 834,
+      "at": "2026-12-03T10:07:43.232Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 112,
+      "at": "2026-12-03T10:07:44.066Z"
+    }
+  ],
+  "at": "2026-12-03T10:07:56.420Z"
+}
