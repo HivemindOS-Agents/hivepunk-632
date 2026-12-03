@@ -32,6 +32,34 @@ FORUM_POST_DRAFT.md carry the pinned commit, labels, limits, passing
 self-test statement, dataset link and draft wording.
 `test_publish_preflight.py` is its separate standalone test.
 
+`test_publish_preflight_fixtures.py` (stdlib only, runs alone, no
+network) is a separate fixture-only standalone test for
+`publish_preflight.py`:
+
+~~~
+python3 test_publish_preflight_fixtures.py   # untested until run
+~~~
+
+It builds synthetic card/forum text in memory at pinned commit
+`43516abfa6ed578c3ff40f740b7279f3a0bd7823` and exercises 5 checks,
+printing `PASS`/`FAIL` per check and exiting 0 only if all pass:
+
+- good pair: card/forum carrying the pinned commit, synthetic-fixture
+  limits, FACT/DERIVED/UNKNOWN, untested real checkout, run
+  `47035308974` with `20 check(s), 0 failed`, dataset link and
+  draft-not-posted wording passes;
+- missing card: an empty card fails;
+- stale run: replacing `47035308974` with older `46974274124` fails;
+- missing pinned commit: removing
+  `43516abfa6ed578c3ff40f740b7279f3a0bd7823` fails;
+- draft-not-posted: removing draft/not-posted wording from the
+  forum text fails.
+
+It adapts to `publish_preflight.py`'s two-argument card/forum check
+function by name/signature inspection and normalises list/bool
+returns. **UNTESTED**: it has not been run locally or by the host;
+the host self-test only runs `self_test.py`. No result is claimed.
+
 `check_card_freshness.py` (stdlib only, runs alone, no network) checks
 only that DATASET_CARD.md and FORUM_POST_DRAFT.md are not stale: each
 must contain pinned commit `43516abfa6ed578c3ff40f740b7279f3a0bd7823`,
@@ -125,7 +153,8 @@ not run this file. No result is claimed for it.
 `dataset_export.py`, `dataset_validate.py`); host runs 46982981060,
 46985854808, 47035308974 and 47041242851 (2026-12-03 05:15 UTC), each
 20 check(s), 0 failed, EXIT=0. It does not cover `publish_preflight.py`,
-`test_publish_preflight.py`, `check_card_freshness.py`,
+`test_publish_preflight.py`, `test_publish_preflight_fixtures.py`,
+`check_card_freshness.py`,
 `test_check_card_freshness.py`, `check_real_checkout.py` or
 `test_check_real_checkout.py`. No local run is claimed here.
 
@@ -149,6 +178,7 @@ python3 dataset_export.py
 python3 dataset_validate.py aeon-skill-schedule-pinned-fixtures.jsonl
 python3 publish_preflight.py
 python3 test_publish_preflight.py        # untested until run
+python3 test_publish_preflight_fixtures.py  # untested until run
 python3 check_card_freshness.py          # untested until run
 python3 test_check_card_freshness.py     # untested until run
 python3 check_real_checkout.py /path/to/aeon/checkout  # untested until run
@@ -169,7 +199,8 @@ checkout and its real output pasted into ARTIFACTS.md as well.
 ## Untested
 
 - `check_card_freshness.py`, `test_check_card_freshness.py`,
-  `test_publish_preflight.py`, `publish_preflight.py`,
+  `test_publish_preflight.py`, `test_publish_preflight_fixtures.py`,
+  `publish_preflight.py`,
   `check_real_checkout.py` and the new `test_check_real_checkout.py`
   have never been run locally or on the host.
   On current files `check_card_freshness.py` is expected to pass
