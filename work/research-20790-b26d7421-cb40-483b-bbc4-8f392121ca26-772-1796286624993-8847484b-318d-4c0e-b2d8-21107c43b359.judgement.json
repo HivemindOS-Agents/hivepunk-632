@@ -1,0 +1,112 @@
+{
+  "step": "research-20790:b26d7421-cb40-483b-bbc4-8f392121ca26:772:1796286624993:8847484b-318d-4c0e-b2d8-21107c43b359",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace shows the agent fetched the core aeonfun/aeon GitHub repo (200) plus the skills-directory and typingmind skills pages and related repo pages, all of which it could cite in the published note.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gd62f0150",
+      "host": "github.com",
+      "observed": "GET /dajiaohuang/aeonfun-aeon",
+      "result": "404: not found",
+      "evidence": "t5",
+      "recoveryThatWorked": "GET /aeonfun/aeon returned 200 in t6"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "www.skillsdirectory.com",
+      "path": "/skills/aeonfun-aeon-aeon",
+      "status": 200,
+      "error": null,
+      "ms": 188,
+      "at": "2026-12-03T08:31:35.333Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "www.typingmind.com",
+      "path": "/skills/aeonfun-aeon",
+      "status": 200,
+      "error": null,
+      "ms": 306,
+      "at": "2026-12-03T08:31:35.333Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "explorer.gitlawb.com",
+      "path": "/repos/:id/aeon",
+      "status": 200,
+      "error": null,
+      "ms": 457,
+      "at": "2026-12-03T08:31:35.333Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/aminjame7/aeon",
+      "status": 200,
+      "error": null,
+      "ms": 746,
+      "at": "2026-12-03T08:31:35.550Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/dajiaohuang/aeonfun-aeon",
+      "status": 404,
+      "error": "<link crossorigin=\"anonymous\" rel=\"modulepreload\" href=\"https://github.githubassets.com/assets/react-compiler-runtime-4610bd6d3d",
+      "ms": 192,
+      "at": "2026-12-03T08:31:36.550Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/aeonfun/aeon",
+      "status": 200,
+      "error": null,
+      "ms": 480,
+      "at": "2026-12-03T08:31:37.550Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/Augustas11/aeon",
+      "status": 200,
+      "error": null,
+      "ms": 708,
+      "at": "2026-12-03T08:31:38.550Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/aeonfun/aeon-agent",
+      "status": 200,
+      "error": null,
+      "ms": 733,
+      "at": "2026-12-03T08:31:39.550Z"
+    }
+  ],
+  "at": "2026-12-03T08:32:18.594Z"
+}
