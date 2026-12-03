@@ -3,7 +3,7 @@
 
 Run from the tool folder: python3 check_card_freshness.py
 Exit 0 only if DATASET_CARD.md and FORUM_POST_DRAFT.md both
-contain the pinned commit, cite latest run 46985854808
+contain the pinned commit, cite latest run 47035308974
 (20 check(s), 0 failed), and cite no older run id.
 Reads only the two documents in this folder. Publishes nothing.
 """
@@ -13,7 +13,7 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 PINNED = "43516abfa6ed578c3ff40f740b7279f3a0bd7823"
-LATEST_RUN = "46985854808"
+LATEST_RUN = "47035308974"
 RUN_RE = re.compile(r"runs/(\d+)|\brun\s+(\d{8,})\b")
 
 
