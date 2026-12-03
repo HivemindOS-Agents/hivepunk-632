@@ -47,7 +47,7 @@ from them, UNKNOWN for a reactive schedule's absent cron (empty,
 never guessed).
 
 `dataset_export.py` builds a dataset-ready export directly
-from `snapshot_report.py` output under the new name
+from `snapshot_report.py` output under the name
 `aeon-skill-schedule-pinned-fixtures`. Columns:
 `dataset, pinned_commit, kind, name, label, label_definition,
 detail, source`. Labels: FACT = copied from the parsed source;
@@ -74,16 +74,28 @@ the dataset link and draft-not-posted wording. In Python:
 `publish_preflight.check_preflight(rows, card_text, forum_text)`
 returns problems, empty means ready.
 
-`self_test.py` covers `dataset_export.py` for the pinned
-fixtures (dataset rows carry dataset name, `pinned_commit`,
-`label` and `label_definition`, and the JSONL/CSV renderings
-round-trip), `dataset_validate.py` (valid rows/JSONL/CSV
-accepted, tampered pinned commit, label definition or UNKNOWN
-detail rejected) and `publish_preflight.py` (good card/forum
-accepted, missing synthetic-limit wording rejected). That is
-21 check(s) in total (previously 20, which passed as run
-46982981060 on 2026-12-02 22:15 UTC); the host run after this
-commit is the proof, and no local run is claimed here.
+`test_publish_preflight.py` (stdlib only, runs alone, no network) is
+the separate test for `publish_preflight.py`. Its 10 checks:
+the pinned-commit constant; the real card, forum draft and
+generated rows pass; a tampered pinned commit is rejected (in a
+row and in the card); a card missing FACT, DERIVED or UNKNOWN is
+rejected; a blank row label is rejected; an UNKNOWN row with
+detail is rejected; missing synthetic/untested/"0 failed"
+wording is rejected; a forum draft without the dataset link or
+posted/draft status is rejected; empty inputs are rejected. It
+prints PASS/FAIL per check and exits 0 only if all pass.
+**UNTESTED**: it has not been run, locally or by the host. The
+host self-test only runs `self_test.py`, so it does not run this
+file.
+
+`self_test.py` is the 20-check version (covers the checker,
+snapshot dirs, report, `dataset_export.py` and
+`dataset_validate.py`); host runs 46982981060 (22:15 UTC) and
+46985854808 (22:31 UTC), 2026-12-02, each 20 check(s), 0 failed,
+EXIT=0. An earlier README claimed a 21st preflight check inside
+`self_test.py`; that file was not committed (30,000-character
+step limit), so that claim is withdrawn and `self_test.py` does
+not cover `publish_preflight.py`. No local run is claimed here.
 
 ## How to run
 
@@ -96,6 +108,7 @@ python3 dataset_export.py                # dataset-ready JSONL on pinned fixture
 python3 dataset_export.py /path/to/aeon/checkout  # dataset-ready JSONL on a real checkout
 python3 dataset_validate.py aeon-skill-schedule-pinned-fixtures.jsonl  # validate an export
 python3 publish_preflight.py             # check card + forum draft + generated rows are publish-ready
+python3 test_publish_preflight.py        # test the preflight (untested until run)
 python3 self_test.py                     # offline self-test, no args, no network
 ~~~
 
@@ -130,24 +143,30 @@ issues it reveals (never self_test.py or fixtures).
 
 ## Untested
 
+- `test_publish_preflight.py` and `publish_preflight.py` have never
+  been run by anyone, locally or on the host; no output is claimed.
+  The test may fail if the card or forum draft lacks a required
+  phrase.
 - The embedded fixtures are synthetic samples in the documented shape;
   the live pinned snapshot was not fetched in the step that wrote this
   tool, so fixture keys may differ from the real `aeon.yml` at that
   commit. Compare against a real checkout at the pinned commit before
   relying on it.
-- Snapshot-directory validation, snapshot_report, dataset_export,
-  dataset_validate and publish_preflight were exercised only on
-  temp-dir synthetic checkouts built by self_test.py and on the
-  pinned fixtures; a real pinned checkout remains untested (see
-  blocker above), so real-world layouts (different skills path,
-  extra aeon.yml keys) are untested.
+- Snapshot-directory validation, snapshot_report, dataset_export and
+  dataset_validate were exercised only on temp-dir synthetic
+  checkouts built by self_test.py and on the pinned fixtures; a real
+  pinned checkout remains untested (see blocker above), so
+  real-world layouts (different skills path, extra aeon.yml keys)
+  are untested.
 - dataset_export.py rows for a real checkout remain untested; the
-  self-test coverage (21 check(s) total) exercises only the
-  pinned fixtures. No output is fabricated here.
+  self-test coverage (20 check(s)) exercises only the pinned
+  fixtures. No output is fabricated here.
+- DATASET_CARD.md cites the older 19-check run 46974274124; the
+  newest host runs are 20-check.
 - The YAML parser covers only the documented subset above; other
   `aeon.yml` keys (anchors, nested maps) are reported as problems,
   not silently accepted.
-- `python3 self_test.py` was not run by the writing step; the host run
+- No local run was performed by the writing step; the host run
   writes its result to SELFTEST_OUTPUT.md in this folder (see
   ARTIFACTS.md).
 - Nothing was posted, published or uploaded.
