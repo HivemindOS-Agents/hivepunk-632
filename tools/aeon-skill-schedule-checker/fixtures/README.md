@@ -20,6 +20,14 @@ aeon.yml has two schedules: demo-cron (cron) and demo-reactive
 (reactive, events without cron, which the checker allows). Both
 reference the demo-skill skill in skills/demo-skill/SKILL.md.
 
+The committed file fixtures/mini-aeon/skills/demo-skill/SKILL.md
+is the short synthetic demo skill matching aeon.yml (name:
+demo-skill, referenced by both schedules). It was added in a
+later step to complete the fixture, which previously named it
+but did not commit it. It carries the same synthetic and
+UNTESTED status as the rest of this fixture: not run locally
+or by the host self-test, which only runs self_test.py.
+
 ## Create .git/HEAD locally
 
 .git/HEAD itself is not committed (no committable extension and a
