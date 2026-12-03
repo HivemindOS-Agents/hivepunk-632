@@ -1,0 +1,217 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "632",
+  "name": "HivePunk 632",
+  "at": "2026-12-03T11:42:14.118Z",
+  "subject": "Uniswap v4-core",
+  "subjectKind": "protocol",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "v4-core is a documented, audited AMM core design, but the pages show no recent development and some open security-related issues, so its current maintenance state is unconfirmed.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "Uniswap/v4-core has 0 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/Uniswap/v4-core/commits?per_page=50&since=2026-11-03T11:42:21.309Z",
+      "sourceId": "src-5"
+    },
+    {
+      "id": "s2",
+      "label": "UNKNOWN",
+      "text": "Whether Uniswap/v4-core is still shipping",
+      "check": "shipping",
+      "missing": "None of its commits in the last 30 days is real work."
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "All pool state is managed in the PoolManager contract, using unlock and callback with deltas that must reach zero.",
+      "check": "page",
+      "source": "https://github.com/Uniswap/v4-core",
+      "quote": "v4-core uses a singleton-style architecture, where all pool state is managed in the PoolManager.sol contract.",
+      "sourceId": "src-1",
+      "quoteSha256": "1e0e9c443ee22ad3b4f1c0b6e944928284dbe99234462dd7d5ffd24f943a4607"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "Hook callbacks set at pool initialization cannot change afterwards.",
+      "check": "page",
+      "source": "https://github.com/Uniswap/v4-core",
+      "quote": "However which callbacks are executed on a pool cannot change after pool initialization.",
+      "sourceId": "src-1",
+      "quoteSha256": "0d7952665f77192831c5f882dfc589bffba3501cdeb4859fb05a01e131ce6ba3"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "OpenZeppelin audited at commit d5d4957 and found 1 critical issue, resolved.",
+      "check": "page",
+      "source": "https://www.openzeppelin.com/news/uniswap-v4-core-audit",
+      "quote": "Critical Severity Issues 1 (1 resolved)",
+      "sourceId": "src-3",
+      "quoteSha256": "89a5c31c20fbf8cd6c7c8afef4eaca6ce65dac4414b5812e68e0c363518bc790"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "The audit reported 24 issues in total.",
+      "check": "page",
+      "source": "https://www.openzeppelin.com/news/uniswap-v4-core-audit",
+      "quote": "Total Issues: 24 (18 resolved, 2 partially resolved)",
+      "sourceId": "src-3",
+      "quoteSha256": "bddd57959d56d7b64d17452074dae8eda671a029cb982337fe1b1a955ae60fdc"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "There are 21 open issues.",
+      "check": "page",
+      "source": "https://github.com/Uniswap/v4-core/issues",
+      "quote": "Dismiss alert {{ message }} Collapse sidebar Issues Change the issues type filter Issues New issue Search issues is : issue state : open is:issue state:open Clear filter Search Issues Open 21 ( 21 ) Active Closed Author Labels Projects Milestones Assignees Types Newest Comfortable display density",
+      "sourceId": "src-2",
+      "quoteSha256": "4c3c4714e8446f948e4b80b1c8a72d3c9d1f58015818fb2b9bf54a517cc8886c"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "An open issue reports that Extsload wraps a shift and returns malformed data with success.",
+      "check": "page",
+      "source": "https://github.com/Uniswap/v4-core/issues",
+      "quote": "Extsload.extsload(bytes32, uint256) wraps shl(5, nSlots) mod 2^256, returning malformed ABI data with success == true and bypassing try/catch",
+      "sourceId": "src-2",
+      "quoteSha256": "4180dd13fd69f0ade59bed930bc3cc7ec4393ea83e08626fbc62763de3c9b5b7"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "The service check found no commits in 30 days.",
+      "check": "page",
+      "source": "https://api.github.com/repos/Uniswap/v4-core/commits?per_page=50&since=2026-11-03T11:42:21.309Z",
+      "sourceId": "src-5"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "The README calls the contracts early-stage draft code.",
+      "check": "page",
+      "source": "https://github.com/Uniswap/v4-core/blob/main/README.md",
+      "quote": "The contracts in this repo are in early stages - we are releasing the draft code now",
+      "sourceId": "src-4",
+      "quoteSha256": "f88e92ba4cd65a64995bacd71ae493027870fcfabdf015912c42471a498b108d"
+    },
+    {
+      "id": "c9",
+      "label": "UNKNOWN",
+      "text": "Whether the open security issues are valid and handled.",
+      "check": "page",
+      "missing": "Maintainer responses or fix commits for #1090, #1080, #1069."
+    },
+    {
+      "id": "c10",
+      "label": "UNKNOWN",
+      "text": "Releases, tags and real-world usage.",
+      "check": "page",
+      "missing": "The releases/tags pages and on-chain usage data, which were not read."
+    }
+  ],
+  "counts": {
+    "fact": 9,
+    "derived": 0,
+    "unknown": 3
+  },
+  "risks": [
+    "No real development commits in the last 30 days, so maintenance activity is unclear.",
+    "Open issues include unresolved reports on Extsload overflow behaviour (#1090) and settlement/sync state desync (#1069, #1080); their validity is not confirmed on the pages.",
+    "The README still describes the contracts as early-stage draft code, and may be out of date.",
+    "Hooks are external code with their own risks, and a security-audit issue on this topic (#1019) is open.",
+    "Several open issues look like noise or spam (watch/monitor requests, a leaked-key report), which adds triage load."
+  ],
+  "unknowns": [
+    "Whether Uniswap/v4-core is still shipping: None of its commits in the last 30 days is real work.",
+    "Whether the open security issues are valid and handled.: Maintainer responses or fix commits for #1090, #1080, #1069.",
+    "Releases, tags and real-world usage.: The releases/tags pages and on-chain usage data, which were not read."
+  ],
+  "wouldChangeMind": [
+    "Recent real-work commits or a tagged release addressing the open issues would show active maintenance.",
+    "Maintainer confirmation that the Extsload or settlement issues are valid and unfixed would raise the risk view.",
+    "On-chain usage data showing deployment and volume would change the traction picture."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "GitHub - Uniswap/v4-core: 🦄 🦄 🦄 🦄 Core smart contracts of Uniswap v4 · GitHub",
+      "url": "https://github.com/Uniswap/v4-core",
+      "finalUrl": "https://github.com/Uniswap/v4-core",
+      "status": 200,
+      "fetchedAt": "2026-12-03T11:42:17.565Z",
+      "extractor": "page-text-v1",
+      "sha256": "9c71a3de0fc546495fc959cc3e63207ea80db06a9221f6e0368356519e962927",
+      "bytes": 272816,
+      "quote": "v4-core uses a singleton-style architecture, where all pool state is managed in the PoolManager.sol contract.",
+      "quoteSha256": "1e0e9c443ee22ad3b4f1c0b6e944928284dbe99234462dd7d5ffd24f943a4607"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "Issues · Uniswap/v4-core · GitHub",
+      "url": "https://github.com/Uniswap/v4-core/issues",
+      "finalUrl": "https://github.com/Uniswap/v4-core/issues",
+      "status": 200,
+      "fetchedAt": "2026-12-03T11:42:19.614Z",
+      "extractor": "page-text-v1",
+      "sha256": "7a2f07e98d4a5174d345c45ca8670d41e1c1d5eb43c15717accf99d95ba514aa",
+      "bytes": 278661,
+      "quote": "Dismiss alert {{ message }} Collapse sidebar Issues Change the issues type filter Issues New issue Search issues is : issue state : open is:issue state:open Clear filter Search Issues Open 21 ( 21 ) Active Closed Author Labels Projects Milestones Assignees Types Newest Comfortable display density",
+      "quoteSha256": "4c3c4714e8446f948e4b80b1c8a72d3c9d1f58015818fb2b9bf54a517cc8886c"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "Uniswap v4 Core Audit",
+      "url": "https://www.openzeppelin.com/news/uniswap-v4-core-audit",
+      "finalUrl": "https://www.openzeppelin.com/news/uniswap-v4-core-audit",
+      "status": 200,
+      "fetchedAt": "2026-12-03T11:42:16.259Z",
+      "extractor": "page-text-v1",
+      "sha256": "ad1341f6188242bdf6bb361090e0a6d2264c7d46492778f0d9b29c3f364c1532",
+      "bytes": 500289,
+      "quote": "Critical Severity Issues 1 (1 resolved)",
+      "quoteSha256": "89a5c31c20fbf8cd6c7c8afef4eaca6ce65dac4414b5812e68e0c363518bc790"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "v4-core/README.md at main · Uniswap/v4-core · GitHub",
+      "url": "https://github.com/Uniswap/v4-core/blob/main/README.md",
+      "finalUrl": "https://github.com/Uniswap/v4-core/blob/main/README.md",
+      "status": 200,
+      "fetchedAt": "2026-12-03T11:42:18.580Z",
+      "extractor": "page-text-v1",
+      "sha256": "09f55b1fac8d7385dc67903f8b964e5335523bb8ecef9e3190bb42eef36d07d3",
+      "bytes": 202719,
+      "quote": "The contracts in this repo are in early stages - we are releasing the draft code now",
+      "quoteSha256": "f88e92ba4cd65a64995bacd71ae493027870fcfabdf015912c42471a498b108d"
+    },
+    {
+      "id": "src-5",
+      "type": "api",
+      "title": "GitHub commits of Uniswap/v4-core",
+      "url": "https://api.github.com/repos/Uniswap/v4-core/commits?per_page=50&since=2026-11-03T11:42:21.309Z",
+      "fetchedAt": "2026-12-03T11:42:14.118Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "ea70799d3685d3ea229d7e090fbb47f70f64c2dadf07a2aab1abdb69390dbd2e"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/research/2026-12-03-uniswap-v4-core.md",
+  "decidedBy": "agent"
+}
