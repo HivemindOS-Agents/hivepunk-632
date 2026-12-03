@@ -11,7 +11,22 @@ Rule: never edit self_test.py or the pinned fixtures to make a
 check pass; fix only the implementation, and paste only real host
 output into ARTIFACTS.md.
 
-Real-checkout check (this step): check_real_checkout.py added
+Publish-preflight fixtures test (this step):
+test_publish_preflight_fixtures.py added (stdlib only, runs alone,
+no network): `python3 test_publish_preflight_fixtures.py` exercises
+publish_preflight.py with synthetic card/forum text fixtures for
+a good pair (passes), a missing card (fails), a stale run
+46974274124 instead of latest 47035308974 (fails), a missing
+pinned commit 43516abfa6ed578c3ff40f740b7279f3a0bd7823 (fails),
+and draft-not-posted wording removed (fails), printing PASS/FAIL
+per check and exiting 0 only if all pass. It adapts to
+publish_preflight's two-argument card/forum check function by
+name/signature inspection. Documented in README.md and GOAL as
+UNTESTED: not run locally or by the host (host only runs
+self_test.py). It does not edit self_test.py and does not
+publish/post/upload anything.
+
+Real-checkout check (earlier step): check_real_checkout.py added
 (stdlib only, runs alone, no network):
 `python3 check_real_checkout.py <checkout-path>` verifies a
 local aeonfun/aeon checkout is at pinned commit
@@ -26,7 +41,7 @@ host (host only runs self_test.py), and no real pinned checkout
 was available in this step to run it against. It does not edit
 self_test.py and does not publish/post/upload anything.
 
-Real-checkout test (this step): test_check_real_checkout.py added
+Real-checkout test (earlier step): test_check_real_checkout.py added
 (stdlib only, runs alone, no network) as the standalone test for
 check_real_checkout.py: `python3 test_check_real_checkout.py`
 builds temp-dir fixtures and exercises check_checkout for a
@@ -85,12 +100,15 @@ FORUM_POST_DRAFT.md carry the pinned commit, synthetic-fixture
 limits, FACT/DERIVED/UNKNOWN labels, untested-real-checkout
 wording, a passing self-test statement, the dataset link and
 draft-not-posted wording. test_publish_preflight.py is its
-separate standalone test. CORRECTION kept: self_test.py did NOT
+separate standalone test, and test_publish_preflight_fixtures.py
+(this step) is a separate fixture-only standalone test for the
+pass/fail card/forum cases. CORRECTION kept: self_test.py did NOT
 gain a 21st preflight check (file not committed, step limit); it
 is still the 20-check version and does not cover
 publish_preflight.py, test_publish_preflight.py,
-check_card_freshness.py / test_check_card_freshness.py or
-check_real_checkout.py / test_check_real_checkout.py.
+test_publish_preflight_fixtures.py, check_card_freshness.py /
+test_check_card_freshness.py or check_real_checkout.py /
+test_check_real_checkout.py.
 
 Still unchecked: the YAML subset may differ from the real aeon.yml,
 no local run was performed in the step that wrote this update,
@@ -100,6 +118,7 @@ published or uploaded.
 Next: owner runs `python3 check_card_freshness.py`,
 `python3 test_check_card_freshness.py`,
 `python3 test_publish_preflight.py`,
+`python3 test_publish_preflight_fixtures.py`,
 `python3 publish_preflight.py`,
 `python3 test_check_real_checkout.py` and
 `python3 check_real_checkout.py /path/to/aeon/checkout`,
