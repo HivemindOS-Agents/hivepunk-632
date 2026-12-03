@@ -4,8 +4,7 @@
 Run from the tool folder: python3 test_check_card_freshness.py
 Exit 0 only if every check holds. UNTESTED until run; not run
 by the host self-test, which only runs self_test.py. Publishes
-and posts nothing. README.md freshness note is a follow-up file
-(owner, 4-file limit in the step that added this test).
+and posts nothing.
 """
 import sys
 from pathlib import Path
@@ -15,7 +14,7 @@ sys.path.insert(0, str(BASE))
 import check_card_freshness as cf  # noqa: E402
 
 PINNED = cf.PINNED
-LATEST = cf.LATEST_RUN
+LATEST = cf.LATEST_RUN  # 47035308974 (20 check(s), 0 failed)
 STALE = "46974274124"
 
 FRESH = "pinned %s run %s 20 check(s), 0 failed" % (PINNED, LATEST)
@@ -60,7 +59,7 @@ def t_wrong_check_count_rejected():
 
 
 def t_newer_run_flagged():
-    newer = FRESH.replace(LATEST, "47033251986")
+    newer = FRESH.replace(LATEST, "47040000000")
     problems = cf.check_files(newer, FRESH)
     assert has(problems, "newer than"), problems
 
