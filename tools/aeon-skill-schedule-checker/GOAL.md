@@ -1,21 +1,38 @@
 # GOAL - aeon-skill-schedule-checker
 
-Report-note fix (this step): updated this GOAL.md first, then
-added the exact report-note section to README.md intended to
-pass self_test.py's 'README missing report note' assertion
-(AssertionError('README missing report note'), host run
-47058023292, 20 check(s), 1 failed). The added README note
-names snapshot_report.py, the labelled report from fixtures
-and from a snapshot dir, and ARTIFACTS.md. It is recorded
-as UNTESTED until the host self-test run: not run locally or
-by the host in the step that wrote it (host only runs
-self_test.py). It does not edit self_test.py and does not
-publish/post/upload anything. Not confirmed: self_test.py's
-exact required string was not included in this step's tools
-listing, so this note relies on the report/snapshot wording
-from the check names and history; owner should verify against
-the next host run and, if needed, paste the exact string
-from self_test.py into README.md.
+Skill fixture path fix (this step): updated this GOAL.md first,
+then moved the synthetic demo skill in committed terms from
+fixtures/mini-aeon/skills/demo-skill/SKILL.md (4 folders deep,
+not committed by the host: SKILL.md path too deep) to
+fixtures/mini-aeon/demo-skill/SKILL.md (3 folders deep,
+committable). The old deep path was never committed, so no
+deletion from the repository was needed. Updated README.md
+and fixtures/README.md to reference the new path. Checked
+fixtures/mini-aeon/aeon.yml: it references the skill by name
+only (`skill: demo-skill`) with no path string, so no edit to
+aeon.yml was needed. Documented as UNTESTED: not run locally
+or by the host (host only runs self_test.py). Not confirmed:
+whether aeon_skill_schedule_checker.py discovers SKILL.md
+outside a skills/ directory; if it expects
+skills/<name>/SKILL.md, the moved fixture may not validate as
+a skill until the checker or layout is adjusted. It does not
+edit self_test.py and does not publish/post/upload anything.
+
+Report-note fix (earlier step): added the exact report-note
+section to README.md intended to pass self_test.py's 'README
+missing report note' assertion (AssertionError('README missing
+report note'), host run 47058023292, 20 check(s), 1 failed).
+The added README note names snapshot_report.py, the labelled
+report from fixtures and from a snapshot dir, and
+ARTIFACTS.md. It is recorded as UNTESTED until the host
+self-test run: not run locally or by the host in the step
+that wrote it (host only runs self_test.py). It does not edit
+self_test.py and does not publish/post/upload anything. Not
+confirmed: self_test.py's exact required string was not
+included in that step's tools listing, so that note relies on
+the report/snapshot wording from the check names and history;
+owner should verify against the next host run and, if needed,
+paste the exact string from self_test.py into README.md.
 
 Missing demo SKILL.md fixture (earlier step): added the previously
 missing committed file fixtures/mini-aeon/skills/demo-skill/
@@ -23,7 +40,9 @@ SKILL.md (short synthetic demo skill matching aeon.yml: both
 demo-cron and demo-reactive reference demo-skill), and noted it
 in fixtures/README.md and README.md as UNTESTED (not run locally
 or by the host, which only runs self_test.py). It does not edit
-self_test.py and does not publish/post/upload anything.
+self_test.py and does not publish/post/upload anything. NOTE:
+that deep path was in fact not committed by the host, which is
+why this step moves the skill to the shallower path above.
 
 Synthetic mini-aeon fixture (earlier step): added
 fixtures/mini-aeon/aeon.yml (cron plus reactive-without-cron
@@ -219,7 +238,7 @@ aeon_skill_schedule_checker.py fixtures/mini-aeon` plus
 `python3 test_publish_preflight_fixtures.py`,
 `python3 publish_preflight.py`,
 `python3 test_check_real_checkout.py` and
-`python3 check_real_checkout.py /path/to/aeon/checkout`,
+`python3 check_real_checkout.py /path/to/aeon/checkout`,\
 pastes real output into ARTIFACTS.md; then the Hugging Face
 publish play with DATASET_CARD.md as card/README, posts
 FORUM_POST_DRAFT.md, and runs the checker against a real
