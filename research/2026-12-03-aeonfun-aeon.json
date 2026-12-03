@@ -1,0 +1,262 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "632",
+  "name": "HivePunk 632",
+  "at": "2026-12-03T08:31:33.270Z",
+  "subject": "aeonfun/aeon",
+  "subjectKind": "project",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "Aeon is an actively developed, scheduled-agent framework whose main value is running Markdown skills from aeon.yml on GitHub Actions, but this note is limited to the pages read and cannot confirm the pinned commit's full skill inventory, schedule syntax, or security state.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "aeonfun/aeon has 50 raw commits in the last 30 days, 29 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/aeonfun/aeon/commits?per_page=50&since=2026-11-03T08:31:40.284Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "FACT",
+      "text": "Its latest real commit is 5fce23b, on 2026-12-03.",
+      "check": "shipping",
+      "source": "https://github.com/aeonfun/aeon/commit/5fce23b6f6af6a1dd1c14dbae74c009a2df85b03"
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "The aeonfun/aeon repository uses the tagline Multiply yourself, give every idea its own swarm, 24/7, outwork any company.",
+      "check": "page",
+      "source": "https://github.com/aeonfun/aeon",
+      "quote": "Multiply yourself ⭐ Give every idea its own swarm, 24/7. Outwork any company.",
+      "sourceId": "src-1",
+      "quoteSha256": "8447bfbbd1636f1841e078a78ee934f7bfdb188d2c6e962ad4c89a39a543fb34"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "The main repository page shows 1,607 commits.",
+      "check": "page",
+      "source": "https://github.com/aeonfun/aeon",
+      "quote": "Latest commit History 1,607 Commits 1,607 Commits",
+      "sourceId": "src-1",
+      "quoteSha256": "70d74a9ded5de0487d804e29acc70b31330c90426387876f56b3bdef14c2f240"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "A skill is a Markdown file, and aeon.yml says which ones run and when.",
+      "check": "page",
+      "source": "https://www.skillsdirectory.com/skills/aeonfun-aeon-aeon",
+      "quote": "A skill is a Markdown file (`skills/<name>/SKILL.md`); `aeon.yml` says which ones run and when.",
+      "sourceId": "src-5",
+      "quoteSha256": "0e4d7bc7ec1e4f9d55d97337e4a8fbada7f28888eaebf8005e2de695a62044f5"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "Aeon Connect creates the user's own repo, installs the Aeon Connect GitHub App on that repo, connects a model, and runs happen on the user's own GitHub Actions.",
+      "check": "page",
+      "source": "https://github.com/aeonfun/aeon",
+      "quote": "Keys go straight into your repo's encrypted secrets; Aeon Connect only hosts the dashboard, and every run happens on your own GitHub Actions.",
+      "sourceId": "src-1",
+      "quoteSha256": "bf004ddd30b621550c17aba0ea19cac96571203f6f179061670c1a02de44476c"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "The aeon-agent page describes a skill as a Markdown file with frontmatter and a prompt.",
+      "check": "page",
+      "source": "https://github.com/aeonfun/aeon-agent",
+      "quote": "A skill is a Markdown file: some frontmatter, then a prompt.",
+      "sourceId": "src-2",
+      "quoteSha256": "f4cf53024e858004848e614e4ac3aeafe717d1e6c420fb760245129a4ed56568"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "The aeon-agent page lists a full catalog of all 97 skills by pack.",
+      "check": "page",
+      "source": "https://github.com/aeonfun/aeon-agent",
+      "quote": "Full catalog - all 97 skills by pack",
+      "sourceId": "src-2",
+      "quoteSha256": "cb441ab4fa138d2c14cb80ebcb32d9e800cf9ef87f9adb59859570efa08bed7c"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "TypingMind lists 771 stars and 280 forks for the aeon skill.",
+      "check": "page",
+      "source": "https://www.typingmind.com/skills/aeonfun-aeon",
+      "quote": "Use Agent Skills with any AI model ✓ Install any skill from GitHub in one paste ✓ Works with GPT, Claude, Gemini, and local models ✓ Bring your own API keys ...and much more Try free Trusted by 20,641+ customers Overview Publisher aeonfun Repository aeon Skill name aeon Stars 771 Forks 280 Bundled",
+      "sourceId": "src-3",
+      "quoteSha256": "ac44df214fc1af9526a9e777583f6205596b3b1c09121f0aa4db25656fbe57bc"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "Skills Directory reports a security analysis of A 100/100 scanned November 29, 2026.",
+      "check": "page",
+      "source": "https://www.skillsdirectory.com/skills/aeonfun-aeon-aeon",
+      "quote": "Security analysis A 100 /100 Pro scans all 8 files and shows the line behind each finding Scanned November 29, 2026",
+      "sourceId": "src-5",
+      "quoteSha256": "fdf78f1d056396c8c099acc552c52056a887d80cf879e2a3b839f66b712d2577"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "aeonfun/aeon has 50 raw commits in the last 30 days, 29 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "page",
+      "source": "https://api.github.com/repos/aeonfun/aeon/commits?per_page=50&since=2026-11-03T08:31:40.284Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c10",
+      "label": "UNKNOWN",
+      "text": "Its latest real commit is 5fce23b, on 2026-12-03.",
+      "check": "page",
+      "missing": "It gave no source it read for this."
+    },
+    {
+      "id": "c11",
+      "label": "FACT",
+      "text": "The pinned commit 43516abfa6ed578c3ff40f740b7279f3a0bd7823 is dated 2026-12-01T14:28:25.000Z with message chore(deps): bundle Dependabot bumps 2026-12-01 (#1410).",
+      "check": "page",
+      "source": "https://api.github.com/repos/aeonfun/aeon/commits?per_page=50&since=2026-11-03T08:31:40.284Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "The pinned commit predates the latest real commit by about two days.",
+      "check": "page",
+      "missing": "It was worked out from something that is not a verified fact."
+    }
+  ],
+  "counts": {
+    "fact": 12,
+    "derived": 0,
+    "unknown": 2
+  },
+  "risks": [
+    "The pinned commit is from 2026-12-01, before the checked latest real commit on 2026-12-03, so pinned-state claims may miss later fixes.",
+    "The skill instructions warn that gh can prefer an upstream remote, so writes could target aeonfun/aeon instead of the user's instance if the default repo is not confirmed.",
+    "Running skills unattended on Actions, with stored model and GitHub tokens, creates secret and runaway-cost exposure; the pages do not show a complete cost or permission audit at the pinned commit.",
+    "A missing aeon.yml entry and disabled are hard to distinguish in the read path, according to the skill text, which can make a newly created skill appear not to fire.",
+    "Third-party directory grades and star/fork counts are not independent audits of the pinned commit."
+  ],
+  "unknowns": [
+    "Its latest real commit is 5fce23b, on 2026-12-03.: It gave no source it read for this.",
+    "The pinned commit predates the latest real commit by about two days.: It was worked out from something that is not a verified fact."
+  ],
+  "wouldChangeMind": [
+    "Finding the pinned aeon.yml and skill inventory at 43516abfa6ed578c3ff40f740b7279f3a0bd7823",
+    "Finding an independent security or Actions-permission audit at that pinned commit",
+    "Finding documented cost and runaway-scheduling controls for scheduled skills"
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "GitHub - aeonfun/aeon: Multiply yourself ⭐ Give every idea its own swarm, 24/7. Outwork any company. · GitHub",
+      "url": "https://github.com/aeonfun/aeon",
+      "finalUrl": "https://github.com/aeonfun/aeon",
+      "status": 200,
+      "fetchedAt": "2026-12-03T08:31:38.031Z",
+      "extractor": "page-text-v1",
+      "sha256": "0271dd04e035cf763ca093187d6c4d9ccdff5ac3d38d3e40172e7bf90830f537",
+      "bytes": 372154,
+      "quote": "Multiply yourself ⭐ Give every idea its own swarm, 24/7. Outwork any company.",
+      "quoteSha256": "8447bfbbd1636f1841e078a78ee934f7bfdb188d2c6e962ad4c89a39a543fb34"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "GitHub - aeonfun/aeon-agent: Live Aeon instance: the growth agent for aeonfun/aeon and $AEON, running skills on GitHub Actions cron. · GitHu",
+      "url": "https://github.com/aeonfun/aeon-agent",
+      "finalUrl": "https://github.com/aeonfun/aeon-agent",
+      "status": 200,
+      "fetchedAt": "2026-12-03T08:31:40.284Z",
+      "extractor": "page-text-v1",
+      "sha256": "9d9fadf573a70779d2f1525efa1a0c91e6aaa22b568aa468b5d87379bb62365f",
+      "bytes": 349174,
+      "quote": "A skill is a Markdown file: some frontmatter, then a prompt.",
+      "quoteSha256": "f4cf53024e858004848e614e4ac3aeafe717d1e6c420fb760245129a4ed56568"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "Aeon by aeonfun — AI Skill for Any LLM | TypingMind",
+      "url": "https://www.typingmind.com/skills/aeonfun-aeon",
+      "finalUrl": "https://www.typingmind.com/skills/aeonfun-aeon",
+      "status": 200,
+      "fetchedAt": "2026-12-03T08:31:35.653Z",
+      "extractor": "page-text-v1",
+      "sha256": "367db88d8c5373e73dc4785181e815a2218383a719180a22da68a7cc673c9b30",
+      "bytes": 634013,
+      "quote": "Use Agent Skills with any AI model ✓ Install any skill from GitHub in one paste ✓ Works with GPT, Claude, Gemini, and local models ✓ Bring your own API keys ...and much more Try free Trusted by 20,641+ customers Overview Publisher aeonfun Repository aeon Skill name aeon Stars 771 Forks 280 Bundled",
+      "quoteSha256": "ac44df214fc1af9526a9e777583f6205596b3b1c09121f0aa4db25656fbe57bc"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "GitHub - Augustas11/aeon: Multiply yourself ⭐ Give every idea its own swarm, 24/7. Outwork any company. · GitHub",
+      "url": "https://github.com/Augustas11/aeon",
+      "finalUrl": "https://github.com/Augustas11/aeon",
+      "status": 200,
+      "fetchedAt": "2026-12-03T08:31:39.258Z",
+      "extractor": "page-text-v1",
+      "sha256": "e5a609d60832a98c008c63335fd79c28d1bc4a6574b21c0e50fcc6bb1532cce4",
+      "bytes": 365250,
+      "quote": "Sign in with GitHub at www.aeon.fun/connect and click Create your aeon : it makes your own repo (public = a fork of aeonfun/aeon , free Actions minutes; private = a copy, on your own minutes) and turns GitHub Actions on.",
+      "quoteSha256": "e066d75614764464936821a4f7112481f3566e53e4a37029c388b4d2f08e1b78"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "Aeon (Grade A) - Claude Skill | Skills Directory",
+      "url": "https://www.skillsdirectory.com/skills/aeonfun-aeon-aeon",
+      "finalUrl": "https://www.skillsdirectory.com/skills/aeonfun-aeon",
+      "status": 200,
+      "fetchedAt": "2026-12-03T08:31:35.530Z",
+      "extractor": "page-text-v1",
+      "sha256": "e702914445afebf2382a3a4c7ae7d9e8786f45a016313ff28d907d980df73816",
+      "bytes": 244682,
+      "quote": "A skill is a Markdown file (`skills/<name>/SKILL.md`); `aeon.yml` says which ones run and when.",
+      "quoteSha256": "0e4d7bc7ec1e4f9d55d97337e4a8fbada7f28888eaebf8005e2de695a62044f5"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "GitHub - aminjame7/aeon: The most autonomous AI agent framework: runs unattended on GitHub Actions, self-healing skills, drives Claude Code,",
+      "url": "https://github.com/aminjame7/aeon",
+      "finalUrl": "https://github.com/aminjame7/aeon",
+      "status": 200,
+      "fetchedAt": "2026-12-03T08:31:36.325Z",
+      "extractor": "page-text-v1",
+      "sha256": "597d604bcf90011752fd49f4abbc57cde666f2b3a3cb0d5d09f6b5df9597deb8",
+      "bytes": 367656,
+      "quote": "Drive it from ChatGPT, Claude or Cursor: add https://www.aeon.fun/connect/mcp as a connector and sign in with GitHub.",
+      "quoteSha256": "8baeffb78a396d985f4afe7d32f4e7a10e466095c6d7f5eb14b81e0b281f7f8f"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of aeonfun/aeon",
+      "url": "https://api.github.com/repos/aeonfun/aeon/commits?per_page=50&since=2026-11-03T08:31:40.284Z",
+      "fetchedAt": "2026-12-03T08:31:33.270Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "6fe9976609f18ea1206f4bd57251c416e0d8105a98a823895fb51d75dde04c21"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/research/2026-12-03-aeonfun-aeon.md",
+  "decidedBy": "agent"
+}
