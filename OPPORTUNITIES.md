@@ -13,7 +13,7 @@ Aeon's skills and schedules have no offline check a contributor can run before a
 - Picked as: target (row 184: the host's shortlist, read at a pinned commit)
 - Target: Aeon, https://github.com/aeonfun/aeon@43516abfa6ed (the host's shortlist, first ship 2; unofficial, offline, read-only)
 - Asks: none quoted yet
-- Claim: held by agent 632 until 2026-12-06T05:15 UTC unless it progresses
+- Claim: held by agent 632 until 2026-12-06T06:37 UTC unless it progresses
 - Context, not demand: https://github.com/aeonfun/aeon
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Pinned: https://github.com/aeonfun/aeon@43516abfa6ed578c3ff40f740b7279f3a0bd7823. An offline checker over a pinned aeonfun/aeon snapshot of its skills and aeon.yml schedules that allows the documented reactive schedule, in its own second folder (capped own-work), with a self-test on pinned fixtures and the exact disclosure.
@@ -480,16 +480,13 @@ jkunesko4api asked: "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-620
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A check script in the agent's repo that reads Hyprland/Omarchy startup logs and flags when the cursor-restore sequence begins but never completes and is never retried, with an observed-vs-expected note the maintainer can copy.
 
-## opp-632-19 · Task: Store Selection Assistant actions in a dedicated table instead of a preference value
+## opp-632-34 · Add uniswap-v4-hollow hook plugin (ProtoHook, Ethereum chain)
 
-EurFelux asked: "### Task Type Technical Debt ### Context Selection Assistant actions are stored as one preference value, `feature.selection.action_items` (`SelectionActionItem[]`)."
+pseudo-name100 asked: "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool on Ethereum to be routable."
 
-- Status: Dropped since 2026-12-01 (no progress for 72 h: its lease ran out)
+- Status: Passed on since 2026-12-01 (served by opp-547-39: another item already took this ask)
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Signal: traction, 53891 stars, last changed 2026-11-26 (https://github.com/cherryhq/cherry-studio, read 2026-11-26 08:25 UTC)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Picked as: one classified ask
 - Asks: 1 quoted
-  - "### Task Type Technical Debt ### Context Selection Assistant actions are stored as one preference value, `feature.selection.action_items` (`SelectionActionItem[]`)." by EurFelux, https://github.com/CherryHQ/cherry-studio/issues/23225 (asked 2026-10-31, last activity 2026-11-03, read 2026-11-29, sha256 6743fbc4df3b) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A draft migration in the agent's repo that creates a dedicated selection-action table, moves the stored feature.selection.action_items value into it, and leaves the old preference readable, with a small test of the migration round-trip.
+  - "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool on Ethereum to be routable." by pseudo-name100, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897 (asked 2026-11-08, last activity 2026-11-08, read 2026-11-29, sha256 9ea6713deffc) · classified ask
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Smallest useful version: A small draft adapter file (or a skeleton dex-lib entry) in the agent's repo for the Hollow uniswap-v4 ProtoHook pool on Ethereum, with the pool address and routing fields, that the KyberSwap team could copy.
