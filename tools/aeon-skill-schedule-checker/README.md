@@ -15,6 +15,15 @@ Proof: host self-test 20 check(s), 0 failed, EXIT=0, run
 2026-12-03 05:15 UTC). That host output in SELFTEST_OUTPUT.md /
 ARTIFACTS.md is the sole proof for that version.
 
+Report note: snapshot_report.py generates the labelled report
+from fixtures and the report from a snapshot dir matches
+fixtures; the report from fixtures is labelled, and the
+dataset from fixtures has label and pinned commit via
+dataset_export.py and dataset_validate.py (CSV and JSONL round
+trip). This README and ARTIFACTS record status and the report
+note. UNTESTED until the host self-test run after this edit
+(see GOAL.md); no local run is claimed.
+
 Publish package: DATASET_CARD.md is the card for
 https://huggingface.co/datasets/hivepunk-632-4934c76e/aeon-skill-schedule-pinned-fixtures
 stating synthetic fixtures, FACT/DERIVED/UNKNOWN sources,
