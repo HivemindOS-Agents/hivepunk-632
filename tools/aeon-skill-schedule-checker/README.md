@@ -96,13 +96,38 @@ by the host (the host self-test only runs `self_test.py`), and no
 real pinned checkout of aeonfun/aeon was available in the step
 that wrote it, so no real-checkout result is claimed for it.
 
+`test_check_real_checkout.py` (stdlib only, runs alone, no network)
+is the standalone test for `check_real_checkout.py`:
+
+~~~
+python3 test_check_real_checkout.py   # untested until run
+~~~
+
+It imports `check_real_checkout` and exercises 7 checks against
+temp-dir fixtures, printing `PASS`/`FAIL` per check and exiting 0
+only if all pass:
+
+- missing path: a non-existent checkout path fails;
+- empty checkout: a directory with no `.git`, no `skills/` and no
+  `aeon.yml` fails on all three;
+- pinned commit pass: a fake checkout whose `.git/HEAD` is the
+  pinned commit `43516abfa6ed578c3ff40f740b7279f3a0bd7823` with
+  `skills/` and `aeon.yml` returns no problems;
+- wrong commit: a HEAD differing from the pinned commit fails;
+- missing `skills/` fails, and missing `aeon.yml` fails;
+- missing or empty `.git/HEAD` fails.
+
+**UNTESTED**: `test_check_real_checkout.py` has not been run locally
+or by the host; the host self-test only runs `self_test.py` and does
+not run this file. No result is claimed for it.
+
 `self_test.py` is the 20-check version (checker, snapshot dirs, report,
 `dataset_export.py`, `dataset_validate.py`); host runs 46982981060,
 46985854808, 47035308974 and 47041242851 (2026-12-03 05:15 UTC), each
 20 check(s), 0 failed, EXIT=0. It does not cover `publish_preflight.py`,
 `test_publish_preflight.py`, `check_card_freshness.py`,
-`test_check_card_freshness.py` or `check_real_checkout.py`. No local
-run is claimed here.
+`test_check_card_freshness.py`, `check_real_checkout.py` or
+`test_check_real_checkout.py`. No local run is claimed here.
 
 ## Reconciliation with card/forum citations
 
@@ -127,6 +152,7 @@ python3 test_publish_preflight.py        # untested until run
 python3 check_card_freshness.py          # untested until run
 python3 test_check_card_freshness.py     # untested until run
 python3 check_real_checkout.py /path/to/aeon/checkout  # untested until run
+python3 test_check_real_checkout.py      # untested until run
 python3 self_test.py                     # offline self-test
 ~~~
 
@@ -143,8 +169,9 @@ checkout and its real output pasted into ARTIFACTS.md as well.
 ## Untested
 
 - `check_card_freshness.py`, `test_check_card_freshness.py`,
-  `test_publish_preflight.py`, `publish_preflight.py` and the new
-  `check_real_checkout.py` have never been run locally or on the host.
+  `test_publish_preflight.py`, `publish_preflight.py`,
+  `check_real_checkout.py` and the new `test_check_real_checkout.py`
+  have never been run locally or on the host.
   On current files `check_card_freshness.py` is expected to pass
   (card/forum cite run 47035308974, 20 check(s), 0 failed), subject
   to that untested status; if a host run newer than 47035308974 is
