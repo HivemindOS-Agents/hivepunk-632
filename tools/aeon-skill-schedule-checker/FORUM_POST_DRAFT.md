@@ -17,5 +17,5 @@ the dataset card. Notably, a reactive schedule's absent cron is
 labelled UNKNOWN with empty detail, never guessed.
 
 Limit: fixtures are synthetic; no real pinned checkout has been
-checked yet. Host self-test: 19 checks, 0 failed.
+checked yet. Host self-test: 20 check(s), 0 failed, run 46985854808.
 ~~~
