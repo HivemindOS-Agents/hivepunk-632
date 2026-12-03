@@ -64,8 +64,8 @@ output is claimed. Real checkout remains untested.
 ## Self-test proof
 
 Host self-test for this folder: 20 check(s), 0 failed, EXIT=0,
-2026-12-02 22:31 UTC, run
-https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46985854808
+2026-12-03 04:27 UTC, run
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47035308974
 The 20 checks include `dataset_export.py` coverage: dataset rows
 carry dataset name, `pinned_commit`, `label` and
 `label_definition`, and JSONL/CSV renderings round-trip.
