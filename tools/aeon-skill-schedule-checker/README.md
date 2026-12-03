@@ -32,6 +32,31 @@ FORUM_POST_DRAFT.md carry the pinned commit, labels, limits, passing
 self-test statement, dataset link and draft wording.
 `test_publish_preflight.py` is its separate standalone test.
 
+`run_standalone_checks.py` (stdlib only, runs alone, no network)
+aggregates the standalone checkers/tests:
+
+~~~
+python3 run_standalone_checks.py   # untested until run
+python3 run_standalone_checks.py test_check_real_checkout.py  # subset
+~~~
+
+With no arguments it runs each no-argument standalone checker/test
+in this folder via subprocess (`sys.executable`, this folder as the
+working directory, 60s timeout per script): `check_card_freshness.py`,
+`publish_preflight.py`, `test_check_card_freshness.py`,
+`test_check_real_checkout.py`, `test_publish_preflight.py` and
+`test_publish_preflight_fixtures.py`. It deliberately excludes
+`self_test.py` (the host self-test), `check_real_checkout.py` (it
+needs a checkout-path argument; it is covered through
+`test_check_real_checkout.py`), and the main checker/report/export
+scripts. Optional arguments name a subset of the listed scripts.
+For each script it prints `PASS`/`FAIL` with the exit code and the
+last output lines, then a summary; it exits 0 only if every script
+exits 0, 1 if any script fails, and 2 on usage errors or a missing
+script. **UNTESTED**: it has not been run locally or by the host;
+the host self-test only runs `self_test.py`. No aggregate result is
+claimed for it.
+
 `test_publish_preflight_fixtures.py` (stdlib only, runs alone, no
 network) is a separate fixture-only standalone test for
 `publish_preflight.py`:
@@ -155,8 +180,9 @@ not run this file. No result is claimed for it.
 20 check(s), 0 failed, EXIT=0. It does not cover `publish_preflight.py`,
 `test_publish_preflight.py`, `test_publish_preflight_fixtures.py`,
 `check_card_freshness.py`,
-`test_check_card_freshness.py`, `check_real_checkout.py` or
-`test_check_real_checkout.py`. No local run is claimed here.
+`test_check_card_freshness.py`, `check_real_checkout.py`,
+`test_check_real_checkout.py` or `run_standalone_checks.py`. No local
+run is claimed here.
 
 ## Reconciliation with card/forum citations
 
@@ -183,6 +209,7 @@ python3 check_card_freshness.py          # untested until run
 python3 test_check_card_freshness.py     # untested until run
 python3 check_real_checkout.py /path/to/aeon/checkout  # untested until run
 python3 test_check_real_checkout.py      # untested until run
+python3 run_standalone_checks.py         # untested until run
 python3 self_test.py                     # offline self-test
 ~~~
 
@@ -200,7 +227,7 @@ checkout and its real output pasted into ARTIFACTS.md as well.
 
 - `check_card_freshness.py`, `test_check_card_freshness.py`,
   `test_publish_preflight.py`, `test_publish_preflight_fixtures.py`,
-  `publish_preflight.py`,
+  `publish_preflight.py`, `run_standalone_checks.py`,
   `check_real_checkout.py` and the new `test_check_real_checkout.py`
   have never been run locally or on the host.
   On current files `check_card_freshness.py` is expected to pass
