@@ -35,13 +35,18 @@ uploaded.
 
 fixtures/mini-aeon/ is synthetic, not a real aeonfun/aeon
 checkout. It contains aeon.yml (demo-cron and demo-reactive,
-both referencing demo-skill) and the committed short synthetic
-demo skill fixtures/mini-aeon/skills/demo-skill/SKILL.md
-matching aeon.yml. fixtures/README.md explains the fixture,
-how to create fixtures/mini-aeon/.git/HEAD locally from the
-pinned commit, and how to run check_real_checkout.py and the
-main checker against it. UNTESTED: not run locally or by the
-host (host only runs self_test.py).
+both referencing demo-skill by name) and the committed short
+synthetic demo skill fixtures/mini-aeon/demo-skill/SKILL.md
+matching aeon.yml. That file was moved from the uncommittable
+deep path fixtures/mini-aeon/skills/demo-skill/SKILL.md
+(4 folders deep, never committed by the host) to this
+shallower path (3 folders deep). fixtures/README.md explains
+the fixture, how to create fixtures/mini-aeon/.git/HEAD locally
+from the pinned commit, and how to run check_real_checkout.py
+and the main checker against it. UNTESTED: not run locally or
+by the host (host only runs self_test.py). Not confirmed:
+whether the checker discovers SKILL.md outside a skills/
+directory (see GOAL.md).
 
 ## How to run
 
@@ -80,9 +85,9 @@ test_check_card_freshness.py, publish_preflight.py,
 test_publish_preflight.py, test_publish_preflight_fixtures.py,
 check_real_checkout.py, test_check_real_checkout.py, the
 fixtures/mini-aeon fixture including
-fixtures/mini-aeon/skills/demo-skill/SKILL.md, and any run
-against a real pinned checkout. The YAML subset may differ
-from the real aeon.yml. No local run is claimed.
+fixtures/mini-aeon/demo-skill/SKILL.md at its new path, and
+any run against a real pinned checkout. The YAML subset may
+differ from the real aeon.yml. No local run is claimed.
 
 ## What self_test.py does not cover
 
