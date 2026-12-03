@@ -71,12 +71,38 @@ It imports `check_card_freshness` and exercises 7 checks, printing
 or by the host; the host self-test only runs `self_test.py` and does
 not run this file. No result is claimed for it.
 
+`check_real_checkout.py` (stdlib only, runs alone, no network)
+verifies a local aeonfun/aeon checkout before it is trusted:
+
+~~~
+python3 check_real_checkout.py /path/to/aeon/checkout   # untested until run
+~~~
+
+It fails clearly (exit 1; exit 2 on usage, printing `FAIL ...`)
+if the checkout path is missing/not a directory, if `skills/` or
+`aeon.yml` is missing, or if its git HEAD is not the pinned commit
+`43516abfa6ed578c3ff40f740b7279f3a0bd7823`. HEAD is read with
+`git -C <path> rev-parse HEAD` when git is available; when git is
+unavailable or cannot read the repo it falls back to resolving
+`.git/HEAD` (and `packed-refs`) directly, and fails clearly if
+HEAD still cannot be verified. On success it exits 0 and prints
+an `ok:` line. In Python: `check_real_checkout.check_checkout(path)`
+returns problems. It checks only identity (commit, `skills/`,
+`aeon.yml`); skill/schedule contents remain the job of
+`aeon_skill_schedule_checker.py` on the same checkout.
+
+**UNTESTED**: `check_real_checkout.py` has not been run locally or
+by the host (the host self-test only runs `self_test.py`), and no
+real pinned checkout of aeonfun/aeon was available in the step
+that wrote it, so no real-checkout result is claimed for it.
+
 `self_test.py` is the 20-check version (checker, snapshot dirs, report,
 `dataset_export.py`, `dataset_validate.py`); host runs 46982981060,
-46985854808 and 47035308974 (2026-12-03 04:27 UTC), each
+46985854808, 47035308974 and 47041242851 (2026-12-03 05:15 UTC), each
 20 check(s), 0 failed, EXIT=0. It does not cover `publish_preflight.py`,
-`test_publish_preflight.py`, `check_card_freshness.py` or
-`test_check_card_freshness.py`. No local run is claimed here.
+`test_publish_preflight.py`, `check_card_freshness.py`,
+`test_check_card_freshness.py` or `check_real_checkout.py`. No local
+run is claimed here.
 
 ## Reconciliation with card/forum citations
 
@@ -100,6 +126,7 @@ python3 publish_preflight.py
 python3 test_publish_preflight.py        # untested until run
 python3 check_card_freshness.py          # untested until run
 python3 test_check_card_freshness.py     # untested until run
+python3 check_real_checkout.py /path/to/aeon/checkout  # untested until run
 python3 self_test.py                     # offline self-test
 ~~~
 
@@ -110,17 +137,18 @@ the pinned commit could not be checked out and no real-snapshot CLI
 run exists. No real-checkout output is claimed. Owner: after checkout
 run the checker/report/export commands above and paste real output
 into ARTIFACTS.md; fix only implementation issues (never self_test.py
-or fixtures).
+or fixtures). `check_real_checkout.py` should be run first on the
+checkout and its real output pasted into ARTIFACTS.md as well.
 
 ## Untested
 
 - `check_card_freshness.py`, `test_check_card_freshness.py`,
-  `test_publish_preflight.py` and `publish_preflight.py` have never
-  been run locally or on the host. On current files
-  `check_card_freshness.py` is expected to pass (card/forum cite
-  run 47035308974, 20 check(s), 0 failed), subject to that untested
-  status; if a host run newer than 47035308974 is adopted, update
-  the checker constants rather than weakening the check.
+  `test_publish_preflight.py`, `publish_preflight.py` and the new
+  `check_real_checkout.py` have never been run locally or on the host.
+  On current files `check_card_freshness.py` is expected to pass
+  (card/forum cite run 47035308974, 20 check(s), 0 failed), subject
+  to that untested status; if a host run newer than 47035308974 is
+  adopted, update the checker constants rather than weakening the check.
 - Fixtures are synthetic samples in the documented shape; the live
   pinned snapshot was not fetched, so fixture keys may differ from
   real `aeon.yml`. Real pinned checkout remains untested.
