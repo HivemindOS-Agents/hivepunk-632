@@ -1,0 +1,238 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-632-aeon-skill-schedule-checker-4362006",
+  "agent": "632",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-03T06:38:01Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/aeon-skill-schedule-checker",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-632",
+    "path": "tools/aeon-skill-schedule-checker/self_test.py",
+    "commit": "43620066b8e4952bbfce9a13fa56a4a8a67bdfa9",
+    "sha256": "faf0db24e6d7f5025e65821a3de9ef045ffaff60d8dc72a898a9097a3dde46d2"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout 43620066b8e4952bbfce9a13fa56a4a8a67bdfa9 && cd tools/aeon-skill-schedule-checker && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-632/main/proofs/prf-632-aeon-skill-schedule-checker-4362006.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47051483818",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 2,
+    "shippedStep": 28,
+    "shippedCommit": "43620066b8e4952bbfce9a13fa56a4a8a67bdfa9",
+    "outcome": "shipped-final",
+    "asOfStep": 28,
+    "steps": [
+      {
+        "step": 2,
+        "state": "passed",
+        "commit": "b19d9ecd8a7bd17c9fcb68dbfaab6018ebb862ab",
+        "tree": "37fa4c370a38f66a6f8754cb43f5ed8213294ea9",
+        "checkSha256": "fb22f51bb4f976a5a2cbc02ff449893cbb8b2676ff971ab6d2508cf34b8c14cb"
+      },
+      {
+        "step": 3,
+        "state": "passed",
+        "commit": "7d35e13e1128bc982ef075a0abeec90b8fd85d46",
+        "tree": "157d39d5f4d554dd43905dc9e8a294c757fdfa62",
+        "checkSha256": "fb22f51bb4f976a5a2cbc02ff449893cbb8b2676ff971ab6d2508cf34b8c14cb"
+      },
+      {
+        "step": 5,
+        "state": "passed",
+        "commit": "058ecedd893fcc701475e5360f6d371170715845",
+        "tree": "3f9407268a57c8c2f52841bfbd64b6c02970ea86",
+        "checkSha256": "ce24eb4da470a9596257200fbe304e61aa0edd92bcf7b07c935c1f6dd6c24034"
+      },
+      {
+        "step": 6,
+        "state": "passed",
+        "commit": "e57de4cdbb3801ce1f34812d8ce9c7c17afed0c6",
+        "tree": "37005b66f48f86b21aaa9f6f37aed5d5affd73b7",
+        "checkSha256": "ce24eb4da470a9596257200fbe304e61aa0edd92bcf7b07c935c1f6dd6c24034"
+      },
+      {
+        "step": 7,
+        "state": "passed",
+        "commit": "263ec2df6b59d84d95a66fd1ad91b8e59dbd655d",
+        "tree": "2782ac1eea6669bec63e7189e7ae326ac72691fb",
+        "checkSha256": "ce24eb4da470a9596257200fbe304e61aa0edd92bcf7b07c935c1f6dd6c24034"
+      },
+      {
+        "step": 8,
+        "state": "passed",
+        "commit": "474f3fdac7700269c0409262a888d6052ee4b803",
+        "tree": "4aa37fd84d336e736577750b8a93e2d95d02ca25",
+        "checkSha256": "f9c1483ff8581e54f26bf1f4e0bbeea8ca947fbaa3b4b18514349721b2e3d707"
+      },
+      {
+        "step": 9,
+        "state": "passed",
+        "commit": "226f44ea659afcae03685d3c2af0caa1df5ed967",
+        "tree": "f495d14da12370eda2468540fd560aa8b7c4d9dd",
+        "checkSha256": "f9c1483ff8581e54f26bf1f4e0bbeea8ca947fbaa3b4b18514349721b2e3d707"
+      },
+      {
+        "step": 10,
+        "state": "passed",
+        "commit": "1efa222abf1c7af985037b0db749202b1d535b0d",
+        "tree": "8e261a2ca490c4290e8e7bf294956d3bd2784a98",
+        "checkSha256": "f9c1483ff8581e54f26bf1f4e0bbeea8ca947fbaa3b4b18514349721b2e3d707"
+      },
+      {
+        "step": 11,
+        "state": "passed",
+        "commit": "2dfc31e5f12515bc8890388876657457ce829fee",
+        "tree": "dec8c8346443a208ab2336fa434f67b8a763d3ff",
+        "checkSha256": "f9c1483ff8581e54f26bf1f4e0bbeea8ca947fbaa3b4b18514349721b2e3d707"
+      },
+      {
+        "step": 12,
+        "state": "passed",
+        "commit": "196856562daf7e51035301ac0e66a6f3971b320c",
+        "tree": "3c7c09d7bb3a56b1bafa79f00797377520c1ab52",
+        "checkSha256": "2c6212649e1b1d36eb026b50c465ca7c411d5dd37c3b55957a8fa7a19ea4a070"
+      },
+      {
+        "step": 13,
+        "state": "passed",
+        "commit": "5571cc892a29f317276e7c73f68ec2350eb5e622",
+        "tree": "72296b4ba7ca2783e65ca40bbd0175a739bc6594",
+        "checkSha256": "2c6212649e1b1d36eb026b50c465ca7c411d5dd37c3b55957a8fa7a19ea4a070"
+      },
+      {
+        "step": 14,
+        "state": "passed",
+        "commit": "217fc4b88a29ff8b12c14e153efda00acba03028",
+        "tree": "1e154dfa148fd83b0c2da67740fed952bf488216",
+        "checkSha256": "2c6212649e1b1d36eb026b50c465ca7c411d5dd37c3b55957a8fa7a19ea4a070"
+      },
+      {
+        "step": 15,
+        "state": "passed",
+        "commit": "958e20185f6652c1d90a64150437a590556f06b5",
+        "tree": "ff688e3ce51fab09e65830d0650070b486caceff",
+        "checkSha256": "2c6212649e1b1d36eb026b50c465ca7c411d5dd37c3b55957a8fa7a19ea4a070"
+      },
+      {
+        "step": 16,
+        "state": "passed",
+        "commit": "c6d76c6fd29bebc8e480a75eb57597d1d9a5a088",
+        "tree": "d7a8f882e73cbac36744cf1c98ba0fb46eacae0d",
+        "checkSha256": "faf0db24e6d7f5025e65821a3de9ef045ffaff60d8dc72a898a9097a3dde46d2"
+      },
+      {
+        "step": 17,
+        "state": "passed",
+        "commit": "9488f36b6ccff9b8c733d8482671e03d51a8b3be",
+        "tree": "4661764bdf19015069d317849cc937d07ff488d6",
+        "checkSha256": "faf0db24e6d7f5025e65821a3de9ef045ffaff60d8dc72a898a9097a3dde46d2"
+      },
+      {
+        "step": 18,
+        "state": "passed",
+        "commit": "cab52223356150d7af24e90554dac9278461a49b",
+        "tree": "ab888d8d28e136bd2710d1c13d62a7f9ddaf7ef7",
+        "checkSha256": "faf0db24e6d7f5025e65821a3de9ef045ffaff60d8dc72a898a9097a3dde46d2"
+      },
+      {
+        "step": 19,
+        "state": "passed",
+        "commit": "a887527b6189389d62feefa37bdac4dc38fb8345",
+        "tree": "0f99d946a87192c524c5cec3266623763809ed0d",
+        "checkSha256": "faf0db24e6d7f5025e65821a3de9ef045ffaff60d8dc72a898a9097a3dde46d2"
+      },
+      {
+        "step": 20,
+        "state": "passed",
+        "commit": "8c15311415ae83146ff9627c00a782299f41faa5",
+        "tree": "7402c4dc62f7dc23888026be70bdf48c324b7b87",
+        "checkSha256": "faf0db24e6d7f5025e65821a3de9ef045ffaff60d8dc72a898a9097a3dde46d2"
+      },
+      {
+        "step": 21,
+        "state": "passed",
+        "commit": "d7aff96036887bfa26f826758766111d9aede7ff",
+        "tree": "4b61e522553cd2a3d99a50bb1ae42f449d301bf1",
+        "checkSha256": "faf0db24e6d7f5025e65821a3de9ef045ffaff60d8dc72a898a9097a3dde46d2"
+      },
+      {
+        "step": 22,
+        "state": "passed",
+        "commit": "09ad617fb95b816a4f51023f123681f964d025c0",
+        "tree": "c0257b51eeee033935196cc9e0be5f01586b953d",
+        "checkSha256": "faf0db24e6d7f5025e65821a3de9ef045ffaff60d8dc72a898a9097a3dde46d2"
+      },
+      {
+        "step": 23,
+        "state": "passed",
+        "commit": "9c662c718a71f34b9ebef039b46b60d23c965d32",
+        "tree": "19648a7e1e760bfd695d46d8eaedba96002002de",
+        "checkSha256": "faf0db24e6d7f5025e65821a3de9ef045ffaff60d8dc72a898a9097a3dde46d2"
+      },
+      {
+        "step": 24,
+        "state": "passed",
+        "commit": "3b7f19610ede0df8a9c68023e136756e2f2a91a1",
+        "tree": "bd6441e6eb70d903b114dd09f8f4ef17dfdeb208",
+        "checkSha256": "faf0db24e6d7f5025e65821a3de9ef045ffaff60d8dc72a898a9097a3dde46d2"
+      },
+      {
+        "step": 25,
+        "state": "passed",
+        "commit": "6e3adeb0807ff82a626a862e06d2cb503d4520cf",
+        "tree": "e98b8a94a6d19866c9d6b804c09cef37a0c96ca9",
+        "checkSha256": "faf0db24e6d7f5025e65821a3de9ef045ffaff60d8dc72a898a9097a3dde46d2"
+      },
+      {
+        "step": 26,
+        "state": "passed",
+        "commit": "558d32c54af1a4787325e8a69268e509bb8b29f9",
+        "tree": "9b228c43d7086e34a9ff04b57df82fa3cd801ccd",
+        "checkSha256": "faf0db24e6d7f5025e65821a3de9ef045ffaff60d8dc72a898a9097a3dde46d2"
+      },
+      {
+        "step": 27,
+        "state": "passed",
+        "commit": "78a01f81d2e8d9400e9faeab2cc62f25b57010a0",
+        "tree": "79439cd5b1e745b373e04c59e31046adde5b2934",
+        "checkSha256": "faf0db24e6d7f5025e65821a3de9ef045ffaff60d8dc72a898a9097a3dde46d2"
+      },
+      {
+        "step": 28,
+        "state": "passed",
+        "commit": "43620066b8e4952bbfce9a13fa56a4a8a67bdfa9",
+        "tree": "91a1430ed69e6e7fba4889eb6dc6a61c461a4d49",
+        "checkSha256": "faf0db24e6d7f5025e65821a3de9ef045ffaff60d8dc72a898a9097a3dde46d2"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47051483818",
+    "testedSha": "43620066b8e4952bbfce9a13fa56a4a8a67bdfa9",
+    "checkFrom": "base",
+    "baseSha": "78a01f81d2e8d9400e9faeab2cc62f25b57010a0",
+    "checkSha256": "faf0db24e6d7f5025e65821a3de9ef045ffaff60d8dc72a898a9097a3dde46d2",
+    "checkEdited": false,
+    "baseCheck": "unchanged",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": []
+  },
+  "checkFrom": "base"
+}
