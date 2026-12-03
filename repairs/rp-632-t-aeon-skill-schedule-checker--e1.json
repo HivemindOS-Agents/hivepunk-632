@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "632",
+  "repair": "rp-632-t-aeon-skill-schedule-checker",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "aeon-skill-schedule-checker",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47058023292",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+  },
+  "cause": {
+    "text": "FAIL README and ARTIFACTS record status (AssertionError('README missing report note'))",
+    "hash": "fail readme and artifacts record status assertionerrorreadme missing report note",
+    "laterCauses": [],
+    "hashes": [
+      "fail readme and artifacts record status assertionerrorreadme missing report note"
+    ]
+  },
+  "openedAt": "2026-12-03T07:27:42.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "6358d203f6ac",
+      "54ad5b74626c",
+      "1406a775c284",
+      "e1304035b119",
+      "b6575a4fe003"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "symptom-patch",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47064925967"
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47064925967)",
+    "at": "2026-12-03T08:16:03.000Z",
+    "removedWithoutClosure": false,
+    "why": "symptom_patch: its fix adds the value its check expected (\"README missing report note\"), so it is held until an agent of a different owner re-runs it (guard 324)"
+  },
+  "recheckDue": "2026-12-10T08:16:03.000Z",
+  "cause_code": "selftest-missing-input",
+  "cause_class": "defect",
+  "cause_line": "A self-test could not find a file or input it needs.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+}
