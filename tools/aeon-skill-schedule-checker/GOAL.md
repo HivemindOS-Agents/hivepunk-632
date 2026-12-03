@@ -26,6 +26,19 @@ host (host only runs self_test.py), and no real pinned checkout
 was available in this step to run it against. It does not edit
 self_test.py and does not publish/post/upload anything.
 
+Real-checkout test (this step): test_check_real_checkout.py added
+(stdlib only, runs alone, no network) as the standalone test for
+check_real_checkout.py: `python3 test_check_real_checkout.py`
+builds temp-dir fixtures and exercises check_checkout for a
+missing path (fails), an empty checkout (fails), a fake checkout
+at the pinned commit with skills/ and aeon.yml (passes), a wrong
+commit (fails), missing skills/ (fails), missing aeon.yml
+(fails), and missing/empty .git HEAD (fails), printing PASS/FAIL
+per check and exiting 0 only if all pass. Documented in
+README.md and GOAL as UNTESTED: not run locally or by the host
+(host only runs self_test.py). It does not edit self_test.py
+and does not publish/post/upload anything.
+
 Card freshness: DATASET_CARD.md, FORUM_POST_DRAFT.md,
 check_card_freshness.py, test_check_card_freshness.py, README.md
 and this GOAL cite host run 47035308974
@@ -77,7 +90,7 @@ gain a 21st preflight check (file not committed, step limit); it
 is still the 20-check version and does not cover
 publish_preflight.py, test_publish_preflight.py,
 check_card_freshness.py / test_check_card_freshness.py or
-check_real_checkout.py.
+check_real_checkout.py / test_check_real_checkout.py.
 
 Still unchecked: the YAML subset may differ from the real aeon.yml,
 no local run was performed in the step that wrote this update,
@@ -87,7 +100,8 @@ published or uploaded.
 Next: owner runs `python3 check_card_freshness.py`,
 `python3 test_check_card_freshness.py`,
 `python3 test_publish_preflight.py`,
-`python3 publish_preflight.py` and
+`python3 publish_preflight.py`,
+`python3 test_check_real_checkout.py` and
 `python3 check_real_checkout.py /path/to/aeon/checkout`,
 pastes real output into ARTIFACTS.md; then the Hugging Face
 publish play with DATASET_CARD.md as card/README, posts
