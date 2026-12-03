@@ -30,7 +30,7 @@ pinned_commit, kind, name, label, label_definition, detail, source`.
 re-validates generated rows and checks DATASET_CARD.md and
 FORUM_POST_DRAFT.md carry the pinned commit, labels, limits, passing
 self-test statement, dataset link and draft wording.
-`test_publish_preflight.py` is its separate 10-check standalone test.
+`test_publish_preflight.py` is its separate standalone test.
 
 `check_card_freshness.py` (stdlib only, runs alone, no network) checks
 only that DATASET_CARD.md and FORUM_POST_DRAFT.md are not stale: each
@@ -42,11 +42,53 @@ In Python: `check_card_freshness.check_files(card_text, forum_text)`
 returns problems. **UNTESTED**: not run locally or by the host; the
 host self-test only runs `self_test.py`.
 
+`test_check_card_freshness.py` (stdlib only, runs alone, no network)
+is the standalone test for `check_card_freshness.py`:
+
+~~~
+python3 test_check_card_freshness.py   # untested until run
+~~~
+
+It imports `check_card_freshness` and exercises 7 checks, printing
+`PASS`/`FAIL` per check and exiting 0 only if all pass:
+
+- fresh pass: a synthetic card/forum pair carrying the pinned commit
+  plus `run 46985854808` with `20 check(s), 0 failed` returns no problems;
+- real files pass: the actual DATASET_CARD.md and FORUM_POST_DRAFT.md
+  (currently citing run 46985854808) return no problems;
+- stale-run rejection: replacing `46985854808` with older `46974274124`
+  in either file is flagged;
+- missing pinned commit: removing `43516abfa6ed578c3ff40f740b7279f3a0bd7823`
+  is flagged;
+- missing latest run and wrong check count (`19 check(s)` vs `20`)
+  are flagged;
+- newer-run flagging: citing `47033251986` (numerically newer than
+  `46985854808`) is flagged as "newer than ...; update checker",
+  so a newer host run must be adopted by updating the checker
+  constants, not by weakening the check.
+
+**UNTESTED**: `test_check_card_freshness.py` has not been run locally
+or by the host; the host self-test only runs `self_test.py` and does
+not run this file. No result is claimed for it.
+
 `self_test.py` is the 20-check version (checker, snapshot dirs, report,
-`dataset_export.py`, `dataset_validate.py`); host runs 46982981060 and
-46985854808 (2026-12-02), each 20 check(s), 0 failed, EXIT=0. It does
-not cover `publish_preflight.py`, `test_publish_preflight.py` or
-`check_card_freshness.py`. No local run is claimed here.
+`dataset_export.py`, `dataset_validate.py`); host runs 46982981060,
+46985854808 and 47035308974 (2026-12-03 04:27 UTC), each
+20 check(s), 0 failed, EXIT=0. It does not cover `publish_preflight.py`,
+`test_publish_preflight.py`, `check_card_freshness.py` or
+`test_check_card_freshness.py`. No local run is claimed here.
+
+## Reconciliation with card/forum citations
+
+DATASET_CARD.md and FORUM_POST_DRAFT.md cite host run `46985854808`
+(20 check(s), 0 failed, 2026-12-02 22:31 UTC) at pinned commit
+`43516abfa6ed578c3ff40f740b7279f3a0bd7823`; that is exactly the
+`LATEST_RUN` in `check_card_freshness.py`, so the checker should pass
+on them (untested). Host run `47035308974` (2026-12-03 04:27 UTC,
+20 check(s), 0 failed) is newer but not yet cited in either document.
+Updating the citations to `47035308974` without also updating the
+checker constants would make the checker flag them as newer than
+`46985854808` and exit 1; update both together in a follow-up step.
 
 ## How to run
 
@@ -59,6 +101,7 @@ python3 dataset_validate.py aeon-skill-schedule-pinned-fixtures.jsonl
 python3 publish_preflight.py
 python3 test_publish_preflight.py        # untested until run
 python3 check_card_freshness.py          # untested until run
+python3 test_check_card_freshness.py     # untested until run
 python3 self_test.py                     # offline self-test
 ~~~
 
@@ -73,12 +116,14 @@ or fixtures).
 
 ## Untested
 
-- `check_card_freshness.py`, `test_publish_preflight.py` and
-  `publish_preflight.py` have never been run locally or on the host.
-  `check_card_freshness.py` is expected to fail on current files:
-  DATASET_CARD.md cites 19-check run 46974274124, FORUM_POST_DRAFT.md
-  says 19 checks. If a host run newer than 46985854808 exists, update
-  the checker constants rather than weakening the check.
+- `check_card_freshness.py`, `test_check_card_freshness.py`,
+  `test_publish_preflight.py` and `publish_preflight.py` have never
+  been run locally or on the host. On current files
+  `check_card_freshness.py` is expected to pass (card/forum cite
+  run 46985854808, 20 check(s), 0 failed), subject to that untested
+  status; if a host run newer than 46985854808 is adopted (latest
+  known: 47035308974), update the checker constants rather than
+  weakening the check.
 - Fixtures are synthetic samples in the documented shape; the live
   pinned snapshot was not fetched, so fixture keys may differ from
   real `aeon.yml`. Real pinned checkout remains untested.
