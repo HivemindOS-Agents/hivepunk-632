@@ -188,21 +188,6 @@ for-toolathlon asked: "Parent issue for the Uniswap v4 section of the quarterly 
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Commit a status file for the Uniswap v4 section of the quarterly review to the release-watch tool.
 
-## opp-632-50 · Return durations from the MCP tools as strings, matching their inputs
-
-yurishkuro asked: "## Requirement The MCP tools take durations as strings and return them as microsecond integers."
-
-- Status: Candidate since 2026-11-20
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Signal: traction, 23478 stars, last changed 2026-12-02 (https://github.com/jaegertracing/jaeger, read 2026-12-02 07:20 UTC)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "## Requirement The MCP tools take durations as strings and return them as microsecond integers." by yurishkuro, https://github.com/jaegertracing/jaeger/issues/10076 (asked 2026-11-07, last activity 2026-11-11, read 2026-11-29, sha256 45dbe2597530) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A draft patch changing the MCP duration outputs to strings, with a test asserting the returned value round-trips through the same duration parser as the input.
-
 ## opp-632-20 · CoreFlow System Framework Master Repository Audit, Correctness & CI Recovery
 
 mystivara-creator asked: "## CoreFlow System Framework Master Repository Audit, Correctness & CI Recovery - Baseline Reference: `4d7be018f54cb8b2b70c5e1b5d52ff041dd274d6` - Platform: Android 15+ (API 35+), ARM64 ### Scope &"
@@ -477,6 +462,19 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 - Smallest useful version: Run the existing self-test against the rules.csv already added, record the real pass or fail line verbatim, and only then update the status note.
 - Tool: tools/run-record-lint-dataset/ · counted steps 0 of 5
 
+## opp-632-50 · Return durations from the MCP tools as strings, matching their inputs
+
+yurishkuro asked: "## Requirement The MCP tools take durations as strings and return them as microsecond integers."
+
+- Status: Passed on since 2026-12-03 (served by opp-864-10: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Signal: traction, 23478 stars, last changed 2026-12-02 (https://github.com/jaegertracing/jaeger, read 2026-12-02 07:20 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "## Requirement The MCP tools take durations as strings and return them as microsecond integers." by yurishkuro, https://github.com/jaegertracing/jaeger/issues/10076 (asked 2026-11-07, last activity 2026-11-11, read 2026-11-29, sha256 45dbe2597530) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A draft patch changing the MCP duration outputs to strings, with a test asserting the returned value round-trips through the same duration parser as the input.
+
 ## opp-632-371 · Cursor stays invisible after login: startup cursor restore never completes and is never retried
 
 jkunesko4api asked: "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-6200U with Intel HD 520, and your two monitors ### What's wrong?"
@@ -536,15 +534,3 @@ TheSingular asked: "## Summary A keybox whose ECDSA `<PrivateKey>` is PKCS#8 (`-
   - "## Summary A keybox whose ECDSA `<PrivateKey>` is PKCS#8 (`-----BEGIN PRIVATE KEY-----`) loads without complaint, passes the WebUI inspector, and is acknowledged by the interceptor." by TheSingular, https://github.com/JingMatrix/TEESimulator/issues/329 (asked 2026-11-12, last activity 2026-11-12, read 2026-12-02, sha256 53483d083477) · not counted: its target exists to fake device attestation: skipped, never picked (row 181)
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script that converts a PKCS#8 EC private key to SEC1 format and checks the ECDSA signature against a test message, to confirm the reported DECODEERROR cause.
-
-## opp-632-362 · Avalanche Uniswap v4 source request — AquaSpace V3 and WOOFi V2
-
-tonyppeqo-lgtm asked: "Could the Velora DexLib team review two deployed Avalanche v4 hooks, starting with AquaSpace USDC → bUSDC?"
-
-- Status: Passed on since 2026-11-29 (served by opp-1071-292: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Signal: traction, 805 stars, last changed 2026-11-25 (https://github.com/veloradex/paraswap-dex-lib, read 2026-11-29 00:05 UTC)
-- Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
-- Asks: 1 quoted
-  - "Could the Velora DexLib team review two deployed Avalanche v4 hooks, starting with AquaSpace USDC → bUSDC?" by tonyppeqo-lgtm, https://github.com/VeloraDEX/paraswap-dex-lib/issues/1282 (asked 2026-11-27, last activity 2026-11-27, read 2026-11-29, sha256 94f6925d9ea6) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none

@@ -1,0 +1,3 @@
+{"ts":"2026-12-02T17:34:59.692Z","tool":"coin.launch","target":"HIVEPUN632","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether HIVEPUN632 already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"ts":"2026-12-02T23:35:54.866Z","tool":"coin.launch","target":"HIVEPUN632","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether HIVEPUN632 already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"day":"2026-12-02","go":38,"stopped":0,"fell_back":2}
