@@ -1,0 +1,11 @@
+# SYNTHETIC fixture - not the real aeonfun/aeon aeon.yml.
+# Hand-written sample in the documented schedules subset only.
+# Pinned commit this fixture claims: 43516abfa6ed578c3ff40f740b7279f3a0bd7823
+schedules:
+  - name: demo-cron
+    skill: demo-skill
+    cron: "0 9 * * *"
+  - name: demo-reactive
+    skill: demo-skill
+    reactive:
+      events: [demo.event]
