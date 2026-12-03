@@ -10,9 +10,10 @@ Verifies, without running the full aggregation (never calls
 runner.main() with no arguments): the expected script list is
 a list of .py names, every listed script exists in this folder,
 the expected list exactly matches the standalone scripts
-present, self_test.py and check_real_checkout.py are excluded,
-a missing listed script fails (runner.run_one returns 2), and
-an unknown script name is rejected (runner.main returns 2).
+present (now including this test itself), self_test.py and
+check_real_checkout.py are excluded, a missing listed script
+fails (runner.run_one returns 2), and an unknown script name is
+rejected (runner.main returns 2).
 """
 import sys
 from pathlib import Path
@@ -24,6 +25,8 @@ import run_standalone_checks as runner  # noqa: E402
 SELF = Path(__file__).name
 # Standalone candidates present in this folder: every test_*.py
 # except this test, plus the two no-argument standalone checkers.
+# This test itself is now also in runner.SCRIPTS, so comparisons
+# union SELF into the present set.
 NON_TEST_STANDALONE = {"check_card_freshness.py", "publish_preflight.py"}
 
 
@@ -50,8 +53,12 @@ def t_listed_scripts_exist():
 
 
 def t_list_matches_present_standalone():
-    present = present_standalone()
+    present = present_standalone() | {SELF}
     assert set(runner.SCRIPTS) == present, (sorted(runner.SCRIPTS), sorted(present))
+
+
+def t_includes_this_test():
+    assert SELF in runner.SCRIPTS, runner.SCRIPTS
 
 
 def t_excludes_self_test_and_check_real_checkout():
@@ -71,7 +78,7 @@ def t_unknown_script_rejected():
 
 
 TESTS = [t_scripts_is_py_name_list, t_listed_scripts_exist,
-         t_list_matches_present_standalone,
+         t_list_matches_present_standalone, t_includes_this_test,
          t_excludes_self_test_and_check_real_checkout,
          t_missing_script_fails, t_unknown_script_rejected]
 
