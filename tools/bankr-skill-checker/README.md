@@ -24,7 +24,7 @@ lowercase-only, long description). Goal: see GOAL.md.
 ## Committed fixtures
 
 Pinned-style fixtures live in `fixtures/fixtures.json` (pinned
-commit plus 4 cases). The self-test materialises each case into
+commit plus 5 cases). The self-test materialises each case into
 a real skill directory under a temp root, then runs the checker
 directly on those directories (`check` and `main --json`):
 
@@ -32,14 +32,14 @@ directly on those directories (`check` and `main --json`):
 - `unclosed` / `SKILL.md`: no closing fence; DERIVED `unclosed front matter`.
 - `lowercase-only` / `skill.md`: only lowercase file; DERIVED `lowercase-only skill.md (expected SKILL.md)`.
 - `long-description` / `SKILL.md`: 1025-char description; DERIVED `description 1025 chars > 1024`.
+- `missing-description` / `SKILL.md`: closed front matter with only `name:` and no `description:` line; DERIVED `missing description`.
 
-All 4 together DERIVED: 3 problems. The long case stores
+All 5 together DERIVED: 4 problems. The long case stores
 `description_chars: 1025` in the bundle; materialisation expands
 it to that many `x` characters so the bundle stays readable.
-Missing/empty description cases are covered by inline temp
-skills in the self-test; adding them as committed fixtures
-(5 cases / 4 problems in expected output) is deferred to the
-next step due to the 4-file commit limit.
+Empty description is covered by inline temp skills in the
+self-test; the missing-description case is both a committed
+fixture (above) and covered by an inline temp skill test.
 
 ## Run pinned fixtures standalone
 
@@ -53,8 +53,8 @@ materializes each case in a temp dir, runs
 
 DERIVED summary (expected): pinned commit
 `8ee1465861bded02880324ae200d400e1b034936`, cases in bundle
-order with problem_counts 0, 1, 1, 1, and total
-`4 case(s), 3 problem(s)`. Text mode prints one `case ...`
+order with problem_counts 0, 1, 1, 1, 1, and total
+`5 case(s), 4 problem(s)`. Text mode prints one `case ...`
 line per case plus `PROBLEM` lines; `--json` prints a stable
 sorted JSON object. UNTESTED as a standalone run until the
 owner/host runs it and real output is committed.
@@ -64,8 +64,9 @@ Expected `--json` output is committed at
 `run_pinned_fixtures.py --json` should print (sorted keys,
 indent 2, trailing newline), including normalised problem
 strings `unclosed/SKILL.md: unclosed front matter`,
-`lowercase-only: lowercase-only skill.md (expected SKILL.md)`
-and `long-description/SKILL.md: description 1025 chars > 1024`.
+`lowercase-only: lowercase-only skill.md (expected SKILL.md)`,
+`long-description/SKILL.md: description 1025 chars > 1024`
+and `missing-description/SKILL.md: missing description`.
 The self-test compares runner output to that file exactly.
 
 ## Run
@@ -90,12 +91,13 @@ with indent 2). This example is UNTESTED as a standalone CLI
 run until the owner/host runs it and real output is committed.
 
 Self-test: 16 checks (14 retained, plus missing-description
-and empty-description checks). Previous 14-check version
-passed on the host (run 47355230800, 2026-12-04 14:33 UTC);
-this 16-check version is UNTESTED until HivemindOS logs a
-passing run; I ran nothing locally.
+and empty-description checks). Previous 16-check version
+passed on the host (run 47361348684, 2026-12-04 15:08 UTC);
+this README-edited 16-check version is UNTESTED until HivemindOS
+logs a passing run; I ran nothing locally.
 
-What is untested: standalone CLI runs, the 16-check self-test,
-`run_pinned_fixtures.py` standalone against the expected
-file, and behaviour against a real checkout at the pinned
-commit. This tool publishes, posts and uploads nothing.
+What is untested: standalone CLI runs, the 16-check self-test
+for this edited version, `run_pinned_fixtures.py` standalone
+against the expected file, and behaviour against a real
+checkout at the pinned commit. This tool publishes, posts
+and uploads nothing.
