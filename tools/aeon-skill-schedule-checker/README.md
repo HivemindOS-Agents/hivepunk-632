@@ -13,10 +13,11 @@ absent cron is labelled UNKNOWN with empty detail.
 Proof: HivemindOS runs self_test.py after each commit and
 writes the result into SELFTEST_OUTPUT.md in this folder - see
 that file for the current version's real output (host run
-47300074630, 22 check(s), 0 failed, per the run data in the
+47307772443, 26 check(s), 0 failed, per the run data in the
 step inputs). That output is not reproduced here. The step
 that last edited the docs ran nothing locally, so no local
-output is claimed.
+output is claimed; the record-string refresh is UNTESTED until
+HivemindOS runs self_test.py again.
 
 ## Dataset package (Hugging Face)
 
@@ -25,8 +26,8 @@ https://huggingface.co/datasets/hivepunk-632-4934c76e/aeon-skill-schedule-pinned
 and dataset_rows.csv is its labelled data file. The package
 includes the committed pinned fixtures under
 fixtures/mini-aeon/ (aeon.yml and skill-demo-skill.md) and
-the host self-test record (22 checks, 0 failed, run
-47300074630). The card explains the three layouts
+the host self-test record (26 checks, 0 failed, run
+47307772443). The card explains the three layouts
 (nested, one-folder, flat) and states that the reactive
 schedule is allowed. Nested and one-folder rows are marked
 DERIVED from synthetic temporary fixtures built by
