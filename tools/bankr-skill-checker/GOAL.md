@@ -18,17 +18,17 @@ first line under its title is the exact required disclaimer.
 
 ## This step (updated first)
 
-- Disclosure checks: added 2 self-test checks -
-  t_readme_disclaimer_first_line_under_title (README line 1,
-  immediately under the title, is exactly the required
-  disclaimer) and t_agent_app_json_third_party_bankr
-  (agent-app.json parses to {"thirdParty": "Bankr"}).
-  Retained all 9 existing checks; 11 total.
-- README.md: moved the exact disclaimer to be the first line
-  under the title (opportunity line now follows it), and
-  updated the stated check count to 11.
+- Added run_pinned_fixtures.py: loads fixtures/fixtures.json,
+  materializes each case in a temp dir, runs
+  bankr_skill_checker.check per case and all together, strips
+  temp paths, prints a deterministic summary (text or --json).
+- Added 2 self-test checks: t_run_pinned_fixtures_summary_matches_expected
+  and t_run_pinned_fixtures_cli_deterministic. Retained all 11
+  existing checks; 13 total.
+- README.md: documented run_pinned_fixtures.py and updated
+  the stated check count to 13.
 - Status: host self-test in inputs passed the previous
-  9-check version (run 47346525012, 2026-12-04 13:43 UTC).
-  This step's 11-check version is UNTESTED: I ran nothing
+  11-check version (run 47349286444, 2026-12-04 14:00 UTC).
+  This step's 13-check version is UNTESTED: I ran nothing
   locally; do not claim passing until HivemindOS logs a
   passing run. No publish, post or upload.
