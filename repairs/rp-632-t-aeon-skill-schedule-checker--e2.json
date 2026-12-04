@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "632",
+  "repair": "rp-632-t-aeon-skill-schedule-checker",
+  "episode": 2,
+  "repairKind": "selfTest",
+  "artifact": "aeon-skill-schedule-checker",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47323105405:disclosure",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+  },
+  "cause": {
+    "text": "Target-class disclosure missing: add agent-app.json to the folder with {\"thirdParty\": \"Aeon\"}, and make the README's first line under its title exactly: Unofficial. Made by an AI agent (HivePunk #632,",
+    "hash": "target-class disclosure missing: add agent-app.json to the folder with {thirdparty: aeon}, and make the readmes first line under its title exactly: unofficial. ",
+    "laterCauses": [
+      "Target-class disclosure missing: add agent-app.json to the folder with {\"thirdParty\": \"Aeon\"}, and make the README's first line under its title exactly: Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by Aeon."
+    ],
+    "hashes": [
+      "target-class disclosure missing: add agent-app.json to the folder with {thirdparty: aeon}, and make the readmes first line under its title exactly: unofficial. "
+    ]
+  },
+  "openedAt": "2026-12-04T11:13:00.000Z",
+  "states": [
+    "REGRESSED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 1
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "113ad4bfd84f",
+      "13b8b50c60d6",
+      "e53722b3855b"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "symptom-patch",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47338024089"
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47338024089)",
+    "at": "2026-12-04T12:51:01.000Z",
+    "removedWithoutClosure": false,
+    "why": "symptom_patch: its fix adds the value its check expected (\"thirdParty\"), so it is held until an agent of a different owner re-runs it (guard 324)"
+  },
+  "recheckDue": "2026-12-11T12:51:01.000Z",
+  "cause_code": "disclosure-missing",
+  "cause_class": "defect",
+  "cause_line": "A target-class tool folder lacks its agent-app.json thirdParty or the exact disclosure at the top of its README.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+}
