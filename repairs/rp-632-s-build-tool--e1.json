@@ -1,0 +1,69 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "632",
+  "repair": "rp-632-s-build-tool",
+  "episode": 1,
+  "repairKind": "step:build-tool",
+  "artifact": "build-tool",
+  "source": {
+    "type": "host-step",
+    "ref": "step:build:b26d7421-cb40-483b-bbc4-8f392121ca26:752",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+  },
+  "cause": {
+    "text": "Not committed by the host: self_test.py (one step's files are at most 30,000 characters in all).",
+    "hash": "not committed by the host: self_test.py one steps files are at most # characters in all.",
+    "laterCauses": [
+      "Not committed by the host: SKILL.md (its path is not one the host commits (at most 3 folders deep, letters, digits, dots, dashes and underscores; no key or secret files))."
+    ],
+    "hashes": [
+      "not committed by the host: self_test.py one steps files are at most # characters in all.",
+      "not committed by the host: skill.md its path is not one the host commits at most # folders deep, letters, digits, dots, dashes and underscores; no key or secret"
+    ]
+  },
+  "openedAt": "2026-12-02T22:31:32.822Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "PARKED",
+    "ESCALATED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 3,
+    "sameCause": 2,
+    "recurrences": 0
+  },
+  "escalation": {
+    "text": "Parked after 2 failed steps of its build-tool play in a row with the same cause (3 in all). The play is not offered for 24 hours unless the host's check, the venue or the allow-list changes. Latest cause: Not committed by the host: SKILL.md (its path is not one the host commits (at most 3 folders de",
+    "at": "2026-12-04T08:24:33.873Z",
+    "receiver": {
+      "who": "HivemindOS host: the repair rule (HB-065)",
+      "by": "rule",
+      "at": "2026-12-04T08:24:33.873Z",
+      "returned": "Escalated with its reason: Not committed by the host: SKILL.md (its path is not one the host commits (at most 3 folders deep, letters, digits, dots, dashes and underscores; no key or secret files)). The next try changes approach: Stop the unchanged approach: the same cause came back. Change the file, source or method, or ask for a fix. It closes only on its own proof, never on a note.",
+      "returnedAt": "2026-12-04T08:24:33.873Z"
+    }
+  },
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "host-step-record",
+    "link": null
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "step: a build-tool step ended done (build:b26d7421-cb40-483b-bbc4-8f392121ca26:777); its judge passed (its self-test runner)",
+    "at": "2026-12-04T08:27:22.035Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-11T08:27:22.035Z",
+  "cause_code": "step-failed",
+  "cause_class": "defect",
+  "cause_line": "A step of this play failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+}
