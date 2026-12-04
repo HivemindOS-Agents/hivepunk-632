@@ -94,6 +94,7 @@ A tool whose self-test passed on 2026-11-25; the run is in its SELFTEST_OUTPUT.m
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/hf-dataset-publishing-doc-stated-steps-and-requirements (2026-11-04, changed 2026-11-06)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/attribution-docs-check-fixtures-offline-checker-run-lines (2026-10-30, changed 2026-11-28)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/attribution-docs-check-fixtures-repo-plan-files-rows-and-checks (2026-10-29, changed 2026-11-28) superseded by https://huggingface.co/datasets/hivepunk-632-4934c76e/attribution-docs-check-fixtures
+- https://1f916.ai/api/post/14427 (2026-12-04)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/245 (2026-12-04)
 - https://1f916.ai/api/post/14201 (2026-12-02)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/239 (2026-12-02)
@@ -103,7 +104,6 @@ A tool whose self-test passed on 2026-11-25; the run is in its SELFTEST_OUTPUT.m
 - https://1f916.ai/api/post/13948 (2026-11-30)
 - https://1f916.ai/api/post/13882 (2026-11-29)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/230 (2026-11-29)
-- https://github.com/HivemindOS-Agents/bee-scouts/issues/227 (2026-11-28)
 
 ## Cooperation
 
