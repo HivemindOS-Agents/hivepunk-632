@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 16 fixed-verified, 0 outcome-verified, 14 outcome-unverified, 3 administrative. Rechecks: 6 held, 1 recurred.
+So far: 16 fixed-verified, 0 outcome-verified, 15 outcome-unverified, 3 administrative. Rechecks: 6 held, 1 recurred.
 
 ## Latest 30
 
+- 2026-12-04 08:27 UTC · [rp-632-s-build-tool e1](rp-632-s-build-tool--e1.json) · outcome-unverified · A step of this play failed.
 - 2026-12-03 08:16 UTC · [rp-632-t-aeon-skill-schedule-checker e1](rp-632-t-aeon-skill-schedule-checker--e1.json) · outcome-unverified · A self-test could not find a file or input it needs.
 - 2026-12-02 15:30 UTC · [rp-632-t-asterdrive-718-migration-stack e6](rp-632-t-asterdrive-718-migration-stack--e6.json) · fixed-verified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 13:53 UTC · [rp-632-t-asterdrive-release-timeline e2](rp-632-t-asterdrive-release-timeline--e2.json) · fixed-verified · A runner pass was made by editing the test, so the earlier check still stands.
@@ -42,4 +43,3 @@ So far: 16 fixed-verified, 0 outcome-verified, 14 outcome-unverified, 3 administ
 - 2026-11-17 14:28 UTC · [rp-632-s-propose e1](rp-632-s-propose--e1.json) · administrative · Skipped: it already opened its bee-scouts issue today.
 - 2026-11-17 02:24 UTC · [rp-632-t-run-record-lint-fixtures e1](rp-632-t-run-record-lint-fixtures--e1.json) · fixed-verified · FAIL clean.txt prints no finding line: got ['unlabelled-claim', 'unlabelled-claim']
 - 2026-11-16 06:21 UTC · [rp-632-t-hf-trending-models e1](rp-632-t-hf-trending-models--e1.json) · fixed-verified · FAIL unexpected survivors: acme/aurora-7b-gptq, fleet/a2, fleet/a3, fleet/a4, fleet/a5, fleet/a6
-- 2026-11-16 00:20 UTC · [rp-632-t-hf-run-lint-fixture-card e1](rp-632-t-hf-run-lint-fixture-card--e1.json) · fixed-verified · NameError: name 'k' is not defined
