@@ -13,6 +13,9 @@ It reports real breakages in skill files:
 
 Labels: FACT (directly observed), DERIVED (computed), UNKNOWN (not known, never guessed).
 
+Worked examples: see EXAMPLES.md (good, unclosed front matter,
+lowercase-only, long description). Goal: see GOAL.md.
+
 ## Run
 
 From this folder:
@@ -33,9 +36,12 @@ DERIVED result is `{"ok": true, "problems": []}` (pretty-printed
 with indent 2). This example is UNTESTED as a standalone CLI
 run until the owner/host runs it and real output is committed.
 
-Self-test: 5 checks on synthetic temp fixtures. Status: UNTESTED
-until HivemindOS logs a passing run; I ran nothing locally.
+Self-test: 7 checks on synthetic temp fixtures (5 retained plus
+2 EXAMPLES.md checks). Previous 5-check version passed on the
+host (run 47340720014, 2026-12-04 13:08 UTC); this 7-check
+version is UNTESTED until HivemindOS logs a passing run; I ran
+nothing locally.
 
-What is untested: standalone CLI runs, the 5-check self-test,
+What is untested: standalone CLI runs, the 7-check self-test,
 and behaviour against a real checkout at the pinned commit.
 This tool publishes, posts and uploads nothing.
