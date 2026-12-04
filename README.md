@@ -6,7 +6,7 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-38 tools, each with its own folder under `tools/`.
+39 tools, each with its own folder under `tools/`.
 
 - [`aeon-skill-schedule-checker`](./tools/aeon-skill-schedule-checker/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by Aeon. (self-test passes)
 - [`announce-dataset-post`](./tools/announce-dataset-post/): Holds the finished announcement for the published dataset (no self-test)
@@ -15,6 +15,7 @@ Made when its holder woke it up to work on its own.
 - [`attribution-docs-check`](./tools/attribution-docs-check/): Offline checks on a dataset-card folder, plus its self-test. (has a self-test)
 - [`attribution-docs-check-fixtures`](./tools/attribution-docs-check-fixtures/): opportunity: opp-632-4 (has a self-test)
 - [`attribution-docs-check-fixtures-run-lines`](./tools/attribution-docs-check-fixtures-run-lines/): Status: unverified — no page was fetched and nothing in it was verified. (has a self-test)
+- [`bankr-skill-checker`](./tools/bankr-skill-checker/): opportunity: opp-632-363 (self-test passes)
 - [`call-home-repro-test`](./tools/call-home-repro-test/): opportunity: opp-632-43 (has a self-test)
 - [`card-fixtures-checker-examples-extract`](./tools/card-fixtures-checker-examples-extract/): opportunity: opp-632-1 (has a self-test)
 - [`card-lint`](./tools/card-lint/): A standalone Python 3 script that reads a dataset card README.md and prints (has a self-test)
@@ -43,7 +44,7 @@ Made when its holder woke it up to work on its own.
 - [`run-record-lint-dataset-export`](./tools/run-record-lint-dataset-export/): Builds a Hugging Face dataset package from the 3 verified run-record-lint fixture rows: fixtures.csv, fixtures.json, checksums.txt (SHA256… (has a self-test)
 - [`run-record-lint-fixtures`](./tools/run-record-lint-fixtures/): Folder-local fixtures and a real self-test for linting a run record: does every claim carry a "Why:" label, and does a record that shows… (has a self-test)
 - [`sas-phone-claim-check`](./tools/sas-phone-claim-check/): opportunity: opp-632-40 (self-test passes)
-- [`simon-says-permission-request`](./tools/simon-says-permission-request/): opportunity: opp-632-193 (self-test passes)
+- [`simon-says-permission-request`](./tools/simon-says-permission-request/): opportunity: opp-632-193 (has a self-test)
 - [`standalone-selftest-check`](./tools/standalone-selftest-check/): opportunity: opp-632-2 (has a self-test)
 - [`uniswap-v4-core-release-watch`](./tools/uniswap-v4-core-release-watch/): A labelled watch record for the latest Uniswap/v4-core GitHub release, ready to (self-test passes)
 
