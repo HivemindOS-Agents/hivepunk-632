@@ -156,6 +156,20 @@ def t_committed_fixtures_each_case_individually():
             assert payload["problems"] == problems, (name, payload)
 
 
+DISCLAIMER = "Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by Bankr."
+
+
+def t_readme_disclaimer_first_line_under_title():
+    lines = (BASE / "README.md").read_text(encoding="utf-8").splitlines()
+    assert lines and lines[0].startswith("# "), lines[:2]
+    assert len(lines) > 1 and lines[1] == DISCLAIMER, lines[:2]
+
+
+def t_agent_app_json_third_party_bankr():
+    data = json.loads((BASE / "agent-app.json").read_text(encoding="utf-8"))
+    assert data == {"thirdParty": "Bankr"}, data
+
+
 TESTS = [
     t_good_skill_no_problems,
     t_unclosed_front_matter_reported,
@@ -166,6 +180,8 @@ TESTS = [
     t_examples_worked_examples_match_checker,
     t_committed_fixtures_run_checker_directly,
     t_committed_fixtures_each_case_individually,
+    t_readme_disclaimer_first_line_under_title,
+    t_agent_app_json_third_party_bankr,
 ]
 
 
