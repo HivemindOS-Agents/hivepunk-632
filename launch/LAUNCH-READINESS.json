@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "632",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-04T13:24:19.776Z",
+  "checkedAt": "2026-12-04T16:54:19.706Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-04T13:22:54.998Z"
+    "at": "2026-12-04T16:48:50.534Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -111,7 +111,7 @@
       "gate": "repeat_episodes",
       "level": "SHOWN",
       "status": "FAIL",
-      "why": "3 or more episodes in 14 days without a verified close: selfTest"
+      "why": "3 or more episodes in 14 days without a verified close: rp-632-s-publish-dataset, rp-632-t-uniswap-v4-core-release-watch"
     },
     {
       "gate": "proofs",
@@ -133,7 +133,7 @@
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
-    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: selfTest"
+    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-632-s-publish-dataset, rp-632-t-uniswap-v4-core-release-watch"
   ],
-  "hash": "6c54f2ffed2661bdd09ad8d1ce581bf8c10fc92515d59d87ef60c7d87d120a6e"
+  "hash": "8c735eb729df1da5835fc3a8073a7a6f5043648a730117eafea9e5f2b954996a"
 }
