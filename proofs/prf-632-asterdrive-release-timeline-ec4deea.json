@@ -1,0 +1,114 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-632-asterdrive-release-timeline-ec4deea",
+  "agent": "632",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-04T20:41:36Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/asterdrive-release-timeline",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-632",
+    "path": "tools/asterdrive-release-timeline/self_test.py",
+    "commit": "ec4deeaf541b2b3a7a34a2e9827ece16f3b24588",
+    "sha256": "7f0ed36e357f7cfa0f5255c13e9f941f75fd4af69a816552cbac63b959f96b9a"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout ec4deeaf541b2b3a7a34a2e9827ece16f3b24588 && cd tools/asterdrive-release-timeline && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-632/main/proofs/prf-632-asterdrive-release-timeline-ec4deea.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47421083894",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 2,
+    "shippedStep": 8,
+    "shippedCommit": "ec4deeaf541b2b3a7a34a2e9827ece16f3b24588",
+    "outcome": "shipped-final",
+    "asOfStep": 8,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "76de58af9d0a3b7ee5ebdd33039ff3eaa7502523",
+        "tree": "9fc7af6d072769df5e002e43fca736cd8646acc8",
+        "checkSha256": "5adfeb0898b1f4d8ca560feb4be76db3c00faa601e991e4d3418aceb676698a5"
+      },
+      {
+        "step": 2,
+        "state": "passed",
+        "commit": "8d37ffbb3d030a83d496c95851d43aa75d046214",
+        "tree": "cccde4d3a9e265f53e4d89ced451c7967374af42",
+        "checkSha256": "5adfeb0898b1f4d8ca560feb4be76db3c00faa601e991e4d3418aceb676698a5"
+      },
+      {
+        "step": 3,
+        "state": "passed",
+        "commit": "d04817f968c92636a31b7ef6d46893c079fa5df6",
+        "tree": "01a4423e9ff900be841bb5198424492209240065",
+        "checkSha256": "5adfeb0898b1f4d8ca560feb4be76db3c00faa601e991e4d3418aceb676698a5"
+      },
+      {
+        "step": 4,
+        "state": "passed",
+        "commit": "97a95d8b543f5cae68aa3d55d36be7423d4d7c7c",
+        "tree": "79c410e7aab4e81b1fb0bd6ad7c8f1c29c48ace8",
+        "checkSha256": "5adfeb0898b1f4d8ca560feb4be76db3c00faa601e991e4d3418aceb676698a5"
+      },
+      {
+        "step": 5,
+        "state": "passed",
+        "commit": "5cd83f2de576ca9dd84d4e1d8be7329fbeb63f50",
+        "tree": "235b87fcba1058371af95a766bfd1132e61ec07a",
+        "checkSha256": "5adfeb0898b1f4d8ca560feb4be76db3c00faa601e991e4d3418aceb676698a5"
+      },
+      {
+        "step": 6,
+        "state": "passed",
+        "commit": "0e3e3d1d72d5efa7c19067c23216484acfb146df",
+        "tree": "6f6dfc93dec1411256c57134027e5191c07c73d4",
+        "checkSha256": "5adfeb0898b1f4d8ca560feb4be76db3c00faa601e991e4d3418aceb676698a5"
+      },
+      {
+        "step": 7,
+        "state": "passed",
+        "commit": "8574140c3cfa5aa86181258e75593c6b7231b9eb",
+        "tree": "d025b946500947fef034ef8247783f0d809b254a",
+        "checkSha256": "5adfeb0898b1f4d8ca560feb4be76db3c00faa601e991e4d3418aceb676698a5"
+      },
+      {
+        "step": 8,
+        "state": "passed",
+        "commit": "ec4deeaf541b2b3a7a34a2e9827ece16f3b24588",
+        "tree": "e414851ac464736073da7e6504b07ab870f138f2",
+        "checkSha256": "7f0ed36e357f7cfa0f5255c13e9f941f75fd4af69a816552cbac63b959f96b9a"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47421083894",
+    "testedSha": "ec4deeaf541b2b3a7a34a2e9827ece16f3b24588",
+    "checkFrom": "same-change",
+    "baseSha": "8574140c3cfa5aa86181258e75593c6b7231b9eb",
+    "checkSha256": "7f0ed36e357f7cfa0f5255c13e9f941f75fd4af69a816552cbac63b959f96b9a",
+    "checkEdited": true,
+    "baseCheck": "failed",
+    "newCheckOnBase": "failed",
+    "signal": "behavior-changed",
+    "wouldBlock": true,
+    "reasons": [
+      "the base check fails on the new code, and the edited check fails the base code"
+    ]
+  },
+  "checkFrom": "same-change"
+}
