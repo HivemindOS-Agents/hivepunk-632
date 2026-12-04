@@ -1,0 +1,102 @@
+{
+  "step": "scout:b26d7421-cb40-483b-bbc4-8f392121ca26:776:1796354655998:8847484b-318d-4c0e-b2d8-21107c43b359",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No GitHub issue or PR was opened; the trace contains only GET requests and the output gives no issue URL.",
+  "description": "The agent only read repository data via GET requests, with no POST to create an issue, and its final output did not provide an issue URL for the requested schedule mismatch.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gd2019a1f",
+      "host": "api.github.com",
+      "observed": "GET /repos/aeonfun/aeon/contents/CONTRIBUTING.md",
+      "result": "404: Not Found",
+      "evidence": "t4",
+      "recoveryThatWorked": "GET /repos/aeonfun/aeon/contents/.github/CONTRIBUTING.md returned 200 in t5"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 703,
+      "at": "2026-12-04T03:24:52.394Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/aeonfun/aeon",
+      "status": 200,
+      "error": null,
+      "ms": 708,
+      "at": "2026-12-04T03:25:00.890Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/aeonfun/aeon/readme",
+      "status": 200,
+      "error": null,
+      "ms": 470,
+      "at": "2026-12-04T03:25:01.890Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/aeonfun/aeon/contents/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 265,
+      "at": "2026-12-04T03:25:02.890Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/aeonfun/aeon/contents/.github/CONTRIBUTING.md",
+      "status": 200,
+      "error": null,
+      "ms": 291,
+      "at": "2026-12-04T03:25:03.890Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/aeonfun/aeon/issues",
+      "status": 200,
+      "error": null,
+      "ms": 407,
+      "at": "2026-12-04T03:25:04.890Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 414,
+      "at": "2026-12-04T03:25:05.890Z"
+    }
+  ],
+  "at": "2026-12-04T03:25:47.627Z"
+}
