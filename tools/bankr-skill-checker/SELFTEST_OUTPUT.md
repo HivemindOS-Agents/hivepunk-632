@@ -3,9 +3,9 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-12-04T15:25:03Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47364521566
-- Tested commit: 0cdd81b43cf148044e58a570a5e4747f2bb4f8ae
+- Ran: 2026-12-04T15:42:15Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47367681369
+- Tested commit: eba96c0423b7be90ba8ac2fa9671fcb95b5efc01
 - Verified by: runner
 - Check from: base
 
@@ -19,5 +19,5 @@ PASS agent_app_json_third_party_bankr
 PASS run_pinned_fixtures_summary_matches_expected
 PASS run_pinned_fixtures_cli_deterministic
 PASS run_pinned_fixtures_json_matches_expected_file
-self_test: 16 check(s), 0 failed
+self_test: 18 check(s), 0 failed
 ~~~
