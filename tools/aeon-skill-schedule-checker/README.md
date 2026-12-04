@@ -10,12 +10,13 @@ UNKNOWN (not known, never guessed). The documented reactive
 schedule (events without cron) is allowed; a reactive schedule's
 absent cron is labelled UNKNOWN with empty detail.
 
-Proof: the host self-test output in the inputs (20 check(s),
-0 failed, EXIT=0, run 47297684678, 2026-12-04 08:27 UTC) covers
-the previous version only. UNTESTED: the new checker and
-self_test.py in this step have never been run; no local or
-host run is claimed for them until the host runs the new
-self_test.py and that output is committed (see GOAL.md).
+Proof: HivemindOS runs self_test.py after each commit and
+writes the result into SELFTEST_OUTPUT.md in this folder - see
+that file for the current version's real output (host run
+47300074630, 2026-12-04 08:44 UTC, 22 check(s), 0 failed, per
+the run data in this step's inputs). That output is not
+reproduced here. The step that last edited the docs ran
+nothing locally, so no local output is claimed.
 
 Publish package: DATASET_CARD.md is the card for
 https://huggingface.co/datasets/hivepunk-632-4934c76e/aeon-skill-schedule-pinned-fixtures
@@ -32,7 +33,7 @@ both referencing demo-skill by name) and the flat synthetic
 demo skill fixtures/mini-aeon/skill-demo-skill.md (name
 demo-skill, letters/digits/dots/dashes only).
 
-## Skill layouts (wired in, UNTESTED)
+## Skill layouts
 
 aeon_skill_schedule_checker.py imports
 flat_layout_loader.find_skill and accepts all three layouts:
@@ -61,17 +62,18 @@ python3 check_real_checkout.py fixtures/mini-aeon
 python3 run_standalone_checks.py
 ~~~
 
-## Untested (not run locally or by the host)
+## Untested (not run locally)
 
 UNTESTED until the owner runs them and pastes real output into
-ARTIFACTS.md: the new aeon_skill_schedule_checker.py, the new
-self_test.py, flat_layout_loader.py, the flat fixture, and any
-run against a real pinned checkout. Plainly stated: the old
-checker/self_test contents were not in this step's inputs, so
-they were rebuilt to the documented behaviour; snapshot_report,
-dataset_export and dataset_validate were not in the inputs and
-the new self_test does not import them. The YAML subset may
-differ from the real aeon.yml. No local run is claimed.
+ARTIFACTS.md: standalone CLI runs of the checker, loader and
+real-checkout scripts, and any run against a real pinned
+checkout. The host self-test covers self_test.py (which
+internally calls the checker and loader on
+fixtures/mini-aeon) but is not a standalone CLI run. Plainly
+stated: snapshot_report, dataset_export and dataset_validate
+were not in the last step's inputs and self_test.py does not
+import them. The YAML subset may differ from the real
+aeon.yml. No local run is claimed.
 
 See GOAL.md for status, next steps and limits. Never edit
 self_test.py or the pinned fixtures to make a check pass.
