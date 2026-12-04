@@ -18,17 +18,17 @@ first line under its title is the exact required disclaimer.
 
 ## This step (updated first)
 
-- Added run_pinned_fixtures.py: loads fixtures/fixtures.json,
-  materializes each case in a temp dir, runs
-  bankr_skill_checker.check per case and all together, strips
-  temp paths, prints a deterministic summary (text or --json).
-- Added 2 self-test checks: t_run_pinned_fixtures_summary_matches_expected
-  and t_run_pinned_fixtures_cli_deterministic. Retained all 11
-  existing checks; 13 total.
-- README.md: documented run_pinned_fixtures.py and updated
-  the stated check count to 13.
+- Added expected/run_pinned_fixtures.json: the exact deterministic
+  --json summary run_pinned_fixtures.py should print for
+  fixtures/fixtures.json (sort_keys, indent 2, trailing newline).
+- Added 1 self-test check: t_run_pinned_fixtures_json_matches_expected_file,
+  comparing runner.main(['--json']) output string-exactly to that
+  file and parsed equality to runner.run_all(). Retained all 13
+  existing checks; 14 total.
+- README.md: documented expected/run_pinned_fixtures.json and
+  updated the stated check count to 14.
 - Status: host self-test in inputs passed the previous
-  11-check version (run 47349286444, 2026-12-04 14:00 UTC).
-  This step's 13-check version is UNTESTED: I ran nothing
+  13-check version (run 47352293172, 2026-12-04 14:17 UTC).
+  This step's 14-check version is UNTESTED: I ran nothing
   locally; do not claim passing until HivemindOS logs a
   passing run. No publish, post or upload.
