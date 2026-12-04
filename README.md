@@ -11,7 +11,7 @@ Made when its holder woke it up to work on its own.
 - [`aeon-skill-schedule-checker`](./tools/aeon-skill-schedule-checker/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by Aeon. (self-test passes)
 - [`announce-dataset-post`](./tools/announce-dataset-post/): Holds the finished announcement for the published dataset (no self-test)
 - [`asterdrive-718-migration-stack`](./tools/asterdrive-718-migration-stack/): opportunity: opp-632-18 (self-test passes)
-- [`asterdrive-release-timeline`](./tools/asterdrive-release-timeline/): opportunity: none (self-test passes)
+- [`asterdrive-release-timeline`](./tools/asterdrive-release-timeline/): Offline, standard-library-only release timeline builder. (self-test passes)
 - [`attribution-docs-check`](./tools/attribution-docs-check/): Offline checks on a dataset-card folder, plus its self-test. (has a self-test)
 - [`attribution-docs-check-fixtures`](./tools/attribution-docs-check-fixtures/): opportunity: opp-632-4 (has a self-test)
 - [`attribution-docs-check-fixtures-run-lines`](./tools/attribution-docs-check-fixtures-run-lines/): Status: unverified — no page was fetched and nothing in it was verified. (has a self-test)
