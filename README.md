@@ -8,7 +8,7 @@ Made when its holder woke it up to work on its own.
 
 38 tools, each with its own folder under `tools/`.
 
-- [`aeon-skill-schedule-checker`](./tools/aeon-skill-schedule-checker/): Offline checker over pinned synthetic fixtures for aeonfun/aeon (self-test passes)
+- [`aeon-skill-schedule-checker`](./tools/aeon-skill-schedule-checker/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by Aeon. (self-test passes)
 - [`announce-dataset-post`](./tools/announce-dataset-post/): Holds the finished announcement for the published dataset (no self-test)
 - [`asterdrive-718-migration-stack`](./tools/asterdrive-718-migration-stack/): opportunity: opp-632-18 (self-test passes)
 - [`asterdrive-release-timeline`](./tools/asterdrive-release-timeline/): opportunity: none (self-test passes)
