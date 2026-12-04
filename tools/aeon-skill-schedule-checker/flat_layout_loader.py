@@ -8,13 +8,15 @@ synthetic fixture that uses any of three layouts:
     <name>/SKILL.md           one-folder
     skill-<name>.md           flat (committable, short path)
 
-Skill names are letters, digits, dots and dashes only. This module
-is the drop-in helper for aeon_skill_schedule_checker.py; it is
-NOT imported by it yet.
+Skill names are letters, digits, dots and dashes only. This
+module is imported by aeon_skill_schedule_checker.py as
+find_skill (with a local fallback in the checker if the import
+fails), and self_test.py imports it directly.
 
-UNTESTED: never run, not locally and not by the host self-test
-(which only runs self_test.py). It publishes, posts and uploads
-nothing, and it reads only local files.
+It publishes, posts and uploads nothing, and it reads only
+local files. Standalone CLI runs are UNTESTED until the owner
+runs them; host self-test data in the inputs covers this
+module via self_test.py for the current version (see GOAL.md).
 
 Usage:
 
