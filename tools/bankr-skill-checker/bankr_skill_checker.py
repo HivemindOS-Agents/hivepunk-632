@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Offline checker for pinned BankrBot/skills snapshots (stdlib only).
 
-Reports: unclosed front matter, lowercase-only skill.md, and
-description over 1024 characters. Usage:
+Reports: unclosed front matter, lowercase-only skill.md,
+description over 1024 characters, and missing/empty description
+in closed front matter. Usage:
   python3 bankr_skill_checker.py [--json] <skills-dir>
 Exit 0 ok, 1 problems/missing dir, 2 no argument.
 """
@@ -50,9 +51,14 @@ def check_skill_dir(skill_dir):
         problems.append("%s/SKILL.md: unclosed front matter" % d)
     elif state == "missing":
         problems.append("%s/SKILL.md: missing front matter" % d)
-    desc = _description(lines)
-    if desc is not None and len(desc) > MAX_DESCRIPTION:
-        problems.append("%s/SKILL.md: description %d chars > %d" % (d, len(desc), MAX_DESCRIPTION))
+    if state == "closed":
+        desc = _description(lines)
+        if desc is None:
+            problems.append("%s/SKILL.md: missing description" % d)
+        elif desc == "":
+            problems.append("%s/SKILL.md: empty description" % d)
+        elif len(desc) > MAX_DESCRIPTION:
+            problems.append("%s/SKILL.md: description %d chars > %d" % (d, len(desc), MAX_DESCRIPTION))
     return problems
 
 
