@@ -2,8 +2,8 @@
 """Offline checker for pinned BankrBot/skills snapshots (stdlib only).
 
 Reports: unclosed front matter, lowercase-only skill.md,
-description over 1024 characters, and missing/empty description
-in closed front matter. Usage:
+description over 1024 characters, missing/empty description
+and missing/empty name in closed front matter. Usage:
   python3 bankr_skill_checker.py [--json] <skills-dir>
 Exit 0 ok, 1 problems/missing dir, 2 no argument.
 """
@@ -26,12 +26,20 @@ def _front_matter(path):
     return None, "unclosed"
 
 
-def _description(lines):
+def _field(lines, key):
     for line in lines or []:
         s = line.strip()
-        if s.startswith("description:"):
+        if s.startswith(key + ":"):
             return s.split(":", 1)[1].strip().strip('"').strip("'")
     return None
+
+
+def _description(lines):
+    return _field(lines, "description")
+
+
+def _name(lines):
+    return _field(lines, "name")
 
 
 def check_skill_dir(skill_dir):
@@ -52,6 +60,11 @@ def check_skill_dir(skill_dir):
     elif state == "missing":
         problems.append("%s/SKILL.md: missing front matter" % d)
     if state == "closed":
+        name = _name(lines)
+        if name is None:
+            problems.append("%s/SKILL.md: missing name" % d)
+        elif name == "":
+            problems.append("%s/SKILL.md: empty name" % d)
         desc = _description(lines)
         if desc is None:
             problems.append("%s/SKILL.md: missing description" % d)
