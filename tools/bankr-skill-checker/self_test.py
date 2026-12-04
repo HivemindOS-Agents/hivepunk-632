@@ -183,7 +183,6 @@ def t_run_pinned_fixtures_summary_matches_expected():
     flat = [p for c in summary["cases"] for p in c["problems"]]
     for needle in needles:
         assert any(needle in p for p in flat), (needle, flat)
-    # Deterministic: no temp path leaks into output.
     assert "/tmp" not in json.dumps(summary), summary
     text = runner.format_summary(summary)
     assert "total: 4 case(s), 3 problem(s)" in text, text
@@ -207,6 +206,20 @@ def t_run_pinned_fixtures_cli_deterministic():
     assert "pinned_commit: 8ee1465861bded02880324ae200d400e1b034936" in buf.getvalue()
 
 
+def t_run_pinned_fixtures_json_matches_expected_file():
+    expected_text = (BASE / "expected" / "run_pinned_fixtures.json").read_text(encoding="utf-8")
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        code = runner.main(["--json"])
+    assert code == 0, code
+    assert buf.getvalue() == expected_text, buf.getvalue()
+    payload = json.loads(buf.getvalue())
+    assert payload == runner.run_all(), payload
+    assert json.loads(expected_text) == payload, expected_text
+    assert payload["pinned_commit"] == checker.PINNED_COMMIT, payload
+    assert payload["total_cases"] == 4 and payload["total_problems"] == 3, payload
+
+
 TESTS = [
     t_good_skill_no_problems,
     t_unclosed_front_matter_reported,
@@ -221,6 +234,7 @@ TESTS = [
     t_agent_app_json_third_party_bankr,
     t_run_pinned_fixtures_summary_matches_expected,
     t_run_pinned_fixtures_cli_deterministic,
+    t_run_pinned_fixtures_json_matches_expected_file,
 ]
 
 
