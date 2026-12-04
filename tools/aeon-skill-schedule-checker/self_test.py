@@ -262,7 +262,7 @@ def t_dataset_rows_cover_all_layouts():
 
 def t_dataset_card_states_record_and_reactive_allowed():
     text = (BASE / "DATASET_CARD.md").read_text(encoding="utf-8")
-    assert "26 check(s), 0 failed, run 47307772443" in text, text
+    assert "27 check(s), 0 failed, run 47312873413" in text, text
     assert PINNED in text, text
     assert "reactive" in text.lower() and "allowed" in text.lower(), text
     for layout in ("nested", "one-folder", "flat"):
