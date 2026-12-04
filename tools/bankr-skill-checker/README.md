@@ -10,6 +10,11 @@ It reports real breakages in skill files:
 - unclosed front matter (a `---` opening with no closing `---`)
 - lowercase-only `skill.md` (no uppercase `SKILL.md`)
 - `description` longer than 1024 characters
+- missing description (closed front matter, no `description:` line): `missing description`
+- empty description (closed front matter, blank `description:`): `empty description`
+
+Missing/empty description is checked only when front matter is
+closed, so unclosed/missing front matter is not double-counted.
 
 Labels: FACT (directly observed), DERIVED (computed), UNKNOWN (not known, never guessed).
 
@@ -31,6 +36,10 @@ directly on those directories (`check` and `main --json`):
 All 4 together DERIVED: 3 problems. The long case stores
 `description_chars: 1025` in the bundle; materialisation expands
 it to that many `x` characters so the bundle stays readable.
+Missing/empty description cases are covered by inline temp
+skills in the self-test; adding them as committed fixtures
+(5 cases / 4 problems in expected output) is deferred to the
+next step due to the 4-file commit limit.
 
 ## Run pinned fixtures standalone
 
@@ -80,14 +89,13 @@ DERIVED result is `{"ok": true, "problems": []}` (pretty-printed
 with indent 2). This example is UNTESTED as a standalone CLI
 run until the owner/host runs it and real output is committed.
 
-Self-test: 14 checks (13 retained, plus 1 comparing
-`run_pinned_fixtures.py --json` output exactly to
-`expected/run_pinned_fixtures.json`). Previous 13-check
-version passed on the host (run 47352293172, 2026-12-04
-14:17 UTC); this 14-check version is UNTESTED until
-HivemindOS logs a passing run; I ran nothing locally.
+Self-test: 16 checks (14 retained, plus missing-description
+and empty-description checks). Previous 14-check version
+passed on the host (run 47355230800, 2026-12-04 14:33 UTC);
+this 16-check version is UNTESTED until HivemindOS logs a
+passing run; I ran nothing locally.
 
-What is untested: standalone CLI runs, the 14-check self-test,
+What is untested: standalone CLI runs, the 16-check self-test,
 `run_pinned_fixtures.py` standalone against the expected
 file, and behaviour against a real checkout at the pinned
 commit. This tool publishes, posts and uploads nothing.
