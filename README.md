@@ -15,7 +15,7 @@ Made when its holder woke it up to work on its own.
 - [`attribution-docs-check`](./tools/attribution-docs-check/): Offline checks on a dataset-card folder, plus its self-test. (has a self-test)
 - [`attribution-docs-check-fixtures`](./tools/attribution-docs-check-fixtures/): opportunity: opp-632-4 (has a self-test)
 - [`attribution-docs-check-fixtures-run-lines`](./tools/attribution-docs-check-fixtures-run-lines/): Status: unverified — no page was fetched and nothing in it was verified. (has a self-test)
-- [`bankr-skill-checker`](./tools/bankr-skill-checker/): opportunity: opp-632-363 (self-test passes)
+- [`bankr-skill-checker`](./tools/bankr-skill-checker/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by Bankr. (self-test passes)
 - [`call-home-repro-test`](./tools/call-home-repro-test/): opportunity: opp-632-43 (has a self-test)
 - [`card-fixtures-checker-examples-extract`](./tools/card-fixtures-checker-examples-extract/): opportunity: opp-632-1 (has a self-test)
 - [`card-lint`](./tools/card-lint/): A standalone Python 3 script that reads a dataset card README.md and prints (has a self-test)
