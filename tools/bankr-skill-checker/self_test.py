@@ -131,7 +131,7 @@ def load_fixtures():
     bundle = json.loads((BASE / "fixtures" / "fixtures.json").read_text(encoding="utf-8"))
     assert bundle["pinned_commit"] == checker.PINNED_COMMIT, bundle
     cases = {c["name"]: c for c in bundle["cases"]}
-    assert set(cases) == {"good", "unclosed", "lowercase-only", "long-description"}, set(cases)
+    assert set(cases) == {"good", "unclosed", "lowercase-only", "long-description", "missing-description"}, set(cases)
     return cases
 
 
@@ -155,9 +155,9 @@ def t_committed_fixtures_run_checker_directly():
     with tempfile.TemporaryDirectory() as tmp:
         materialise(cases, tmp)
         problems = checker.check(tmp)
-        assert len(problems) == 3, problems
+        assert len(problems) == 4, problems
         for needle in ("unclosed front matter", "lowercase-only skill.md (expected SKILL.md)",
-                       "description 1025 chars > 1024"):
+                       "description 1025 chars > 1024", "missing description"):
             assert any(needle in p for p in problems), (needle, problems)
         buf = io.StringIO()
         with redirect_stdout(buf):
@@ -169,7 +169,7 @@ def t_committed_fixtures_run_checker_directly():
 
 def t_committed_fixtures_each_case_individually():
     cases = load_fixtures()
-    expected = {"good": 0, "unclosed": 1, "lowercase-only": 1, "long-description": 1}
+    expected = {"good": 0, "unclosed": 1, "lowercase-only": 1, "long-description": 1, "missing-description": 1}
     for name, count in expected.items():
         with tempfile.TemporaryDirectory() as tmp:
             materialise(cases, tmp, names={name})
@@ -200,18 +200,19 @@ def t_agent_app_json_third_party_bankr():
 def t_run_pinned_fixtures_summary_matches_expected():
     summary = runner.run_all()
     assert summary["pinned_commit"] == checker.PINNED_COMMIT, summary
-    assert summary["total_cases"] == 4 and summary["total_problems"] == 3, summary
+    assert summary["total_cases"] == 5 and summary["total_problems"] == 4, summary
     got = [(c["name"], c["filename"], c["problem_count"]) for c in summary["cases"]]
     assert got == [("good", "SKILL.md", 0), ("unclosed", "SKILL.md", 1),
-                   ("lowercase-only", "skill.md", 1), ("long-description", "SKILL.md", 1)], got
+                   ("lowercase-only", "skill.md", 1), ("long-description", "SKILL.md", 1),
+                   ("missing-description", "SKILL.md", 1)], got
     needles = ["unclosed front matter", "lowercase-only skill.md (expected SKILL.md)",
-               "description 1025 chars > 1024"]
+               "description 1025 chars > 1024", "missing description"]
     flat = [p for c in summary["cases"] for p in c["problems"]]
     for needle in needles:
         assert any(needle in p for p in flat), (needle, flat)
     assert "/tmp" not in json.dumps(summary), summary
     text = runner.format_summary(summary)
-    assert "total: 4 case(s), 3 problem(s)" in text, text
+    assert "total: 5 case(s), 4 problem(s)" in text, text
 
 
 def t_run_pinned_fixtures_cli_deterministic():
@@ -225,7 +226,7 @@ def t_run_pinned_fixtures_cli_deterministic():
     assert outputs[0] == outputs[1] and outputs[0], outputs
     payload = json.loads(outputs[0])
     assert payload == runner.run_all(), payload
-    assert payload["total_cases"] == 4 and payload["total_problems"] == 3, payload
+    assert payload["total_cases"] == 5 and payload["total_problems"] == 4, payload
     buf = io.StringIO()
     with redirect_stdout(buf):
         assert runner.main([]) == 0
@@ -243,7 +244,7 @@ def t_run_pinned_fixtures_json_matches_expected_file():
     assert payload == runner.run_all(), payload
     assert json.loads(expected_text) == payload, expected_text
     assert payload["pinned_commit"] == checker.PINNED_COMMIT, payload
-    assert payload["total_cases"] == 4 and payload["total_problems"] == 3, payload
+    assert payload["total_cases"] == 5 and payload["total_problems"] == 4, payload
 
 
 TESTS = [
