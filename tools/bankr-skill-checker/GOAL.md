@@ -10,6 +10,8 @@ reports real breakages in skill files:
 - unclosed front matter (opening `---` with no closing `---`)
 - lowercase-only `skill.md` (no uppercase `SKILL.md`)
 - `description` longer than 1024 characters
+- missing description (closed front matter, no `description:` line)
+- empty description (closed front matter, blank `description:`)
 
 Labels: FACT (directly observed), DERIVED (computed), UNKNOWN (never guessed).
 
@@ -18,17 +20,22 @@ first line under its title is the exact required disclaimer.
 
 ## This step (updated first)
 
-- Added expected/run_pinned_fixtures.json: the exact deterministic
-  --json summary run_pinned_fixtures.py should print for
-  fixtures/fixtures.json (sort_keys, indent 2, trailing newline).
-- Added 1 self-test check: t_run_pinned_fixtures_json_matches_expected_file,
-  comparing runner.main(['--json']) output string-exactly to that
-  file and parsed equality to runner.run_all(). Retained all 13
-  existing checks; 14 total.
-- README.md: documented expected/run_pinned_fixtures.json and
-  updated the stated check count to 14.
+- bankr_skill_checker.py: added missing/empty description
+  detection for closed front matter only (unclosed/missing
+  front matter behaviour unchanged, no double-counting).
+- self_test.py: added 2 checks (t_missing_description_reported,
+  t_empty_description_reported) using inline temp skills,
+  retaining all 14 existing checks; 16 total. Existing
+  committed fixtures still yield 4 cases / 3 problems.
+- README.md: documented missing/empty description rules and
+  updated check count to 16.
+- Deferred (4-file commit limit): adding missing-description
+  case to fixtures/fixtures.json and updating
+  expected/run_pinned_fixtures.json to 5 cases / 4 problems;
+  next step, since changing fixtures without expected would
+  break the retained expected-file check.
 - Status: host self-test in inputs passed the previous
-  13-check version (run 47352293172, 2026-12-04 14:17 UTC).
-  This step's 14-check version is UNTESTED: I ran nothing
+  14-check version (run 47355230800, 2026-12-04 14:33 UTC).
+  This step's 16-check version is UNTESTED: I ran nothing
   locally; do not claim passing until HivemindOS logs a
   passing run. No publish, post or upload.
