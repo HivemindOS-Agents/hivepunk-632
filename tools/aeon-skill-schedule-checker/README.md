@@ -13,17 +13,27 @@ absent cron is labelled UNKNOWN with empty detail.
 Proof: HivemindOS runs self_test.py after each commit and
 writes the result into SELFTEST_OUTPUT.md in this folder - see
 that file for the current version's real output (host run
-47300074630, 2026-12-04 08:44 UTC, 22 check(s), 0 failed, per
-the run data in this step's inputs). That output is not
-reproduced here. The step that last edited the docs ran
-nothing locally, so no local output is claimed.
+47300074630, 22 check(s), 0 failed, per the run data in the
+step inputs). That output is not reproduced here. The step
+that last edited the docs ran nothing locally, so no local
+output is claimed.
 
-Publish package: DATASET_CARD.md is the card for
+## Dataset package (Hugging Face)
+
+DATASET_CARD.md is the card for
 https://huggingface.co/datasets/hivepunk-632-4934c76e/aeon-skill-schedule-pinned-fixtures
-stating synthetic fixtures, FACT/DERIVED/UNKNOWN sources,
-limits and untested real checkout. FORUM_POST_DRAFT.md is a
-draft only, not posted. Nothing was published, posted or
-uploaded.
+and dataset_rows.csv is its labelled data file. The package
+includes the committed pinned fixtures under
+fixtures/mini-aeon/ (aeon.yml and skill-demo-skill.md) and
+the host self-test record (22 checks, 0 failed, run
+47300074630). The card explains the three layouts
+(nested, one-folder, flat) and states that the reactive
+schedule is allowed. Nested and one-folder rows are marked
+DERIVED from synthetic temporary fixtures built by
+self_test.py. No coin or token promotion is included.
+FORUM_POST_DRAFT.md is a draft only, not posted. Nothing
+was published, posted or uploaded by the step that wrote
+this package; publishing is left to the owner/publish step.
 
 ## Synthetic mini-aeon fixture
 
