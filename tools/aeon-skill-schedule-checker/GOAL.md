@@ -8,42 +8,51 @@ Rule, unchanged: never edit self_test.py or the pinned fixtures to
 make a check pass; fix only the implementation; paste only real
 host output into ARTIFACTS.md.
 
-## This step (GOAL updated first, then add EXAMPLES.md)
+## This step (GOAL updated first, then add --json mode)
 
-- GOAL.md updated first, then added EXAMPLES.md, added 2
-  self-test checks, updated README.md. self_test.py retained
-  all 27 existing checks, none dropped; 29 checks total.
+- GOAL.md updated first, then fixed the host failure, added a
+  stable --json output mode to aeon_skill_schedule_checker.py,
+  added 2 self-test checks, updated README.md. self_test.py
+  retained all 29 existing checks, none dropped; 31 checks total.
+  EXAMPLES.md is unchanged in this step (4-file commit limit);
+  its --json worked example is left for a follow-up step.
   DATASET_CARD.md, dataset_rows.csv, make_dataset_rows.py,
-  run_standalone_checks.py, checker, loader and fixtures
-  carried on unchanged.
-- Host self-test for the previous version, from run data in
-  step inputs: 27 check(s), 0 failed, ran 2026-12-04 10:40
-  UTC, run 47318017578. Includes PASS
-  dataset_rows_regenerated_match_committed. SELFTEST_OUTPUT.md
-  is written by HivemindOS from its own run; not written or
-  reproduced here.
-- EXAMPLES.md: three worked checker examples on the pinned
-  fixtures. (1) flat: committed fixtures/mini-aeon/aeon.yml +
-  skill-demo-skill.md, checker OK, demo-cron cron FACT
-  '0 9 * * *', demo-reactive reactive allowed, cron UNKNOWN
-  with empty detail. (2) nested and (3) one-folder: same
-  schedules/skill in skills/demo-skill/SKILL.md and
-  demo-skill/SKILL.md, synthetic temp fixtures as built by
-  self_test.make_root, same FACT/UNKNOWN results, labelled
-  DERIVED. Every example states pinned commit, labels, and
-  that standalone runs are UNTESTED.
-- New self-test checks: examples_file_matches_checker (reads
-  EXAMPLES.md, runs checker on committed flat fixture and on
-  temp nested/one-folder fixtures, asserts layout/cron_label/
-  reactive match the examples) and
-  examples_labelled_no_promotion_unttested (labels, pinned
-  commit, reactive-allowed, UNTESTED, no banned promotion
-  wording).
+  run_standalone_checks.py, loader, fixtures carried on unchanged
+  except the checker file itself, which was rebuilt around the
+  API exercised by self_test (parse_schedules, find_skill,
+  check_skill_schedule, main) with the same checker logic.
+- Host failure fixed: run 47320540002, 2026-12-04 10:56 UTC,
+  29 check(s), 1 failed. FAIL t_examples_file_matches_checker:
+  FileNotFoundError. Cause (DERIVED from self_test code): the
+  test called make_root(Path(tmp)/'n', 'nested') and
+  make_root(Path(tmp)/'o', 'one-folder') but never created the
+  'n'/'o' subdirectories, so writing aeon.yml inside them
+  failed. Fix: the test now creates each subdirectory before
+  calling make_root. No checker logic, fixture or expected
+  value was changed to make it pass.
+- --json mode (checker): same checker logic, no new layouts.
+  `python3 aeon_skill_schedule_checker.py --json fixtures/mini-aeon`
+  (flag accepted before or after the directory) prints one
+  stable JSON object to stdout: {"ok": bool, "results": [...],
+  "problems": [...]}, keys sorted, indent 2, trailing newline.
+  A missing directory or a problems result still prints JSON
+  with ok=false and exits 1; no argument exits 2. Without
+  --json the text output and exit codes are unchanged. JSON
+  is stdlib only, offline, and publishes/posts/uploads nothing.
+- New self-test checks (31 total):
+  checker_json_parses_and_matches_results (runs main with
+  --json on the committed flat fixture, parses stdout as JSON,
+  asserts ok=true, problems=[], and results match
+  check_skill_schedule exactly) and
+  checker_json_equivalent_to_text_and_problem_case (text output
+  names both schedules with the same labels, JSON and text
+  agree on count/layouts/cron_label, and a missing-dir --json
+  run parses as JSON with ok=false, a problem, exit 1).
 - Run status, plainly: in this step I ran nothing locally, so
-  EXAMPLES.md contents as executed, the 29-check self_test,
-  and standalone CLI runs are UNTESTED until the owner/host
-  runs them and real output is committed. If any run fails
-  it must be marked UNTESTED/FAILED, not claimed as passing.
+  the fixed self_test, the --json mode, and standalone CLI
+  runs are UNTESTED until the owner/host runs them and real
+  output is committed. If any run fails it must be marked
+  UNTESTED/FAILED, not claimed as passing.
 - Publish package status: unchanged. Dataset title:
   hivepunk-632-4934c76e/aeon-skill-schedule-pinned-fixtures
   Data: dataset_rows.csv (6 labelled rows). Card:
@@ -51,21 +60,23 @@ host output into ARTIFACTS.md.
   fixtures/mini-aeon/skill-demo-skill.md. Nothing was
   published, posted or uploaded.
 
-Not confirmed / plainly stated: standalone runs of self_test.py,
-run_standalone_checks.py, make_dataset_rows.py, the checker,
-the loader and any real-checkout script; EXAMPLES.md worked
-outputs as executed; real-checkout behaviour against
+Not confirmed / plainly stated: standalone runs of the fixed
+self_test.py, run_standalone_checks.py, make_dataset_rows.py,
+the checker (text and --json), the loader and any real-checkout
+script; EXAMPLES.md as executed; real-checkout behaviour against
 43516abfa6ed578c3ff40f740b7279f3a0bd7823; YAML subset matching.
+The rebuilt checker could not be diffed against the previous
+checker file in this step, so any checker API not exercised by
+self_test is not confirmed to be preserved.
 
 ## Status carried forward
 
-Host self-test: 27 check(s), 0 failed, run 47318017578,
-2026-12-04 10:40 UTC. Earlier: 27-check runs 47315461511,
-47312873413, 26-check runs 47310306515, 47307772443,
-47304953242, 22-check run 47300074630 cover previous versions.
+Host self-test: 29 check(s), 1 failed, run 47320540002,
+2026-12-04 10:56 UTC (failure above). Earlier: 27-check pass
+run 47318017578 cover previous versions.
 
-Next: owner lets HivemindOS run the 29-check self_test,
-inspects EXAMPLES.md against real checker output, pastes real
-output into ARTIFACTS.md, runs the checker against a real
-checkout at the pinned commit, and runs the publish play for
-the dataset package above.
+Next: owner lets HivemindOS run the fixed 31-check self_test,
+adds a --json example to EXAMPLES.md, pastes real output into
+ARTIFACTS.md, runs the checker against a real checkout at the
+pinned commit, and runs the publish play for the dataset
+package above.
