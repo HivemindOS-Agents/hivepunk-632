@@ -1,7 +1,7 @@
 # Bankr Skill Checker
+Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by Bankr.
 
 opportunity: opp-632-363
-Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by Bankr.
 
 Offline, standard-library-only checker for a pinned BankrBot/skills
 snapshot: https://github.com/BankrBot/skills@8ee1465861bded02880324ae200d400e1b034936
@@ -52,12 +52,13 @@ DERIVED result is `{"ok": true, "problems": []}` (pretty-printed
 with indent 2). This example is UNTESTED as a standalone CLI
 run until the owner/host runs it and real output is committed.
 
-Self-test: 9 checks (7 retained, plus 2 committed-fixture checks
-that run the checker directly on `fixtures/fixtures.json`
-cases). Previous 7-check version passed on the host (run
-47343757237, 2026-12-04 13:26 UTC); this 9-check version is
-UNTESTED until HivemindOS logs a passing run; I ran nothing locally.
+Self-test: 11 checks (9 retained, plus 2 disclosure checks:
+README disclaimer as the first line under the title, and
+`agent-app.json` containing `{"thirdParty": "Bankr"}`).
+Previous 9-check version passed on the host (run 47346525012,
+2026-12-04 13:43 UTC); this 11-check version is UNTESTED until
+HivemindOS logs a passing run; I ran nothing locally.
 
-What is untested: standalone CLI runs, the 9-check self-test,
+What is untested: standalone CLI runs, the 11-check self-test,
 and behaviour against a real checkout at the pinned commit.
 This tool publishes, posts and uploads nothing.
