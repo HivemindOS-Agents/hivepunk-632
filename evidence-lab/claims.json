@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-04T14:15:48Z",
+  "written_at": "2026-12-04T20:23:59Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -61,10 +61,10 @@
     },
     {
       "id": "bankr-skill-checker",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/bankr-skill-checker/self_test.py",
-      "bundle": "proofs/prf-632-bankr-skill-checker-28b1987.json",
-      "commit": "28b1987cadcf7352b3d6ced8327e1d12b2e85c02"
+      "bundle": "proofs/prf-632-bankr-skill-checker-c5cf671.json",
+      "commit": "c5cf671e438fe68f42fd1b132255e61b19465eab"
     },
     {
       "id": "call-home-repro-test",
