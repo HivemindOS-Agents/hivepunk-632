@@ -282,6 +282,52 @@ def t_dataset_rows_regenerated_match_committed():
     assert generator.rows_to_csv_text(generated) == (BASE / "dataset_rows.csv").read_text(encoding="utf-8")
 
 
+def _examples_text():
+    path = BASE / "EXAMPLES.md"
+    assert path.is_file(), path
+    return path.read_text(encoding="utf-8")
+
+
+def _assert_example_results(results, problems, layout):
+    assert problems == [], problems
+    assert len(results) == 2, results
+    by_name = {r["schedule"]: r for r in results}
+    cron = by_name["demo-cron"]
+    reactive = by_name["demo-reactive"]
+    assert cron["layout"] == layout and cron["cron"] == "0 9 * * *", cron
+    assert cron["cron_label"] == "FACT" and not cron["reactive"], cron
+    assert reactive["layout"] == layout and reactive["cron"] is None, reactive
+    assert reactive["cron_label"] == "UNKNOWN" and reactive["reactive"], reactive
+    assert reactive["events"] == ["demo.event"], reactive
+
+
+def t_examples_file_matches_checker():
+    text = _examples_text()
+    for token in (PINNED, "demo-cron", "demo-reactive", "0 9 * * *",
+                  "demo.event", "FACT", "UNKNOWN", "flat", "nested",
+                  "one-folder", "reactive"):
+        assert token in text, token
+    results, problems = checker.check_skill_schedule(BASE / "fixtures" / "mini-aeon")
+    _assert_example_results(results, problems, "flat")
+    with tempfile.TemporaryDirectory() as tmp:
+        root = make_root(Path(tmp) / "n", "nested")
+        _assert_example_results(*checker.check_skill_schedule(root), "nested")
+    with tempfile.TemporaryDirectory() as tmp:
+        root = make_root(Path(tmp) / "o", "one-folder")
+        _assert_example_results(*checker.check_skill_schedule(root), "one-folder")
+
+
+def t_examples_labelled_no_promotion_unttested():
+    text = _examples_text()
+    lowered = text.lower()
+    assert "reactive" in lowered and "allowed" in lowered, text
+    assert "UNTESTED" in text, text
+    assert "FACT" in text and "DERIVED" in text and "UNKNOWN" in text, text
+    assert PINNED in text, text
+    for banned in ("airdrop", "buy now", "mint:", "presale"):
+        assert banned not in lowered, banned
+
+
 TESTS = [
     t_parse_cron_and_reactive,
     t_nested_layout_accepted,
@@ -310,6 +356,8 @@ TESTS = [
     t_dataset_card_states_record_and_reactive_allowed,
     t_dataset_card_has_no_promotion_wording,
     t_dataset_rows_regenerated_match_committed,
+    t_examples_file_matches_checker,
+    t_examples_labelled_no_promotion_unttested,
 ]
 
 
