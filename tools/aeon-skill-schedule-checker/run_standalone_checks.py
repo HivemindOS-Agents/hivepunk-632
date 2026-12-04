@@ -1,103 +1,81 @@
 #!/usr/bin/env python3
-"""Run every no-argument standalone checker/test in this folder.
+"""Run the standalone checks and write their real output (stdlib only).
 
-Stdlib only, no network, publishes/posts nothing. Run alone:
+Run from the tool folder: python3 run_standalone_checks.py
+Runs, in order, as subprocesses with captured output:
+  1. python3 self_test.py
+  2. python3 aeon_skill_schedule_checker.py fixtures/mini-aeon
+  3. python3 make_dataset_rows.py --check
+Then writes the real combined output (command, exit code,
+stdout, stderr) to SELFTEST_OUTPUT.md in this folder, prints a
+short summary, and exits 0 only if all three exit 0. If any
+run fails, it exits 1 and SELFTEST_OUTPUT.md records the
+failure; the result must then be marked UNTESTED/FAILED, not
+claimed as passing. Reads only local files, edits no code,
+fixture or CSV, and publishes, posts and uploads nothing.
 
-    python3 run_standalone_checks.py [script.py ...]
-
-With no arguments it runs every standalone checker/test that
-needs no argument in this folder, each via subprocess with
-sys.executable and this folder as the working directory:
-
-    check_card_freshness.py, publish_preflight.py,
-    test_check_card_freshness.py, test_check_real_checkout.py,
-    test_publish_preflight.py, test_publish_preflight_fixtures.py,
-    test_run_standalone_checks.py
-
-Deliberately excluded: self_test.py (the host self-test, not a
-standalone script for this runner), check_real_checkout.py
-(it needs a checkout-path argument; it is covered through
-test_check_real_checkout.py), and the main checker/report/
-export scripts. Optional arguments name a subset of the listed
-scripts to run instead.
-
-Prints PASS/FAIL per script with its exit code and last output
-lines, then a summary. Exit 0 only if every script exits 0;
-1 if any script fails; 2 on usage errors or a missing script.
-
-UNTESTED until run; not run by the host self-test, which only
-runs self_test.py. No aggregate result is claimed until run.
+UNTESTED as of the step that wrote this file: it has never
+been run. Do not claim its output until the owner/host runs it
+and SELFTEST_OUTPUT.md contains real output.
 """
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-
-SCRIPTS = [
-    "check_card_freshness.py",
-    "publish_preflight.py",
-    "test_check_card_freshness.py",
-    "test_check_real_checkout.py",
-    "test_publish_preflight.py",
-    "test_publish_preflight_fixtures.py",
-    "test_run_standalone_checks.py",
+COMMANDS = [
+    [sys.executable, "self_test.py"],
+    [sys.executable, "aeon_skill_schedule_checker.py", "fixtures/mini-aeon"],
+    [sys.executable, "make_dataset_rows.py", "--check"],
 ]
 
-TIMEOUT_SECONDS = 60
-TAIL_LINES = 5
 
-
-def run_one(name):
-    """Run one script; return (name, exit_code, tail_lines)."""
-    path = BASE / name
-    if not path.is_file():
-        return name, 2, ["MISSING: %s not found in %s" % (name, BASE)]
+def run_one(cmd):
     try:
-        proc = subprocess.run(
-            [sys.executable, name],
-            cwd=str(BASE),
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            text=True,
-            timeout=TIMEOUT_SECONDS)
-    except subprocess.TimeoutExpired:
-        return name, 1, ["TIMEOUT after %ds" % TIMEOUT_SECONDS]
-    except Exception as exc:
-        return name, 1, ["ERROR: %r" % (exc,)]
-    output = (proc.stdout or "").strip()
-    lines = output.splitlines() if output else []
-    return name, proc.returncode, lines[-TAIL_LINES:]
+        proc = subprocess.run(cmd, cwd=str(BASE), capture_output=True,
+                              text=True, timeout=120)
+        return proc.returncode, proc.stdout or "", proc.stderr or ""
+    except Exception as exc:  # timeout, missing interpreter, etc.
+        return 1, "", "runner error: %r" % (exc,)
 
 
-def main(argv=None):
-    args = list(sys.argv[1:] if argv is None else argv)
-    names = args if args else list(SCRIPTS)
-    unknown = [n for n in names if n not in SCRIPTS]
-    if unknown:
-        print("usage: python3 run_standalone_checks.py [script.py ...]")
-        print("unknown script(s): %s" % ", ".join(unknown))
-        print("known scripts: %s" % ", ".join(SCRIPTS))
-        return 2
-    if not names:
-        print("usage: python3 run_standalone_checks.py [script.py ...]")
-        return 2
+def main():
     results = []
-    for name in names:
-        name, code, tail = run_one(name)
-        results.append((name, code))
-        status = "PASS" if code == 0 else "FAIL"
-        print("%s %s (exit=%d)" % (status, name, code))
-        for line in tail:
-            print("    | " + line)
-    failed = [n for n, c in results if c != 0]
-    print("run_standalone_checks: %d script(s), %d failed"
-          % (len(results), len(failed)))
-    if failed:
-        print("failed: %s" % ", ".join(failed))
-        return 1
-    print("all standalone checks passed")
-    return 0
+    for cmd in COMMANDS:
+        results.append((cmd, run_one(cmd)))
+    lines = ["# SELFTEST_OUTPUT (standalone runner)", "",
+             "Written by run_standalone_checks.py when run.",
+             "Ran (UTC): %s" % datetime.now(timezone.utc).isoformat(), ""]
+    all_ok = True
+    for cmd, (code, out, err) in results:
+        label = " ".join(cmd)
+        lines.append("## %s" % label)
+        lines.append("")
+        lines.append("exit_code: %d" % code)
+        lines.append("")
+        lines.append("stdout:")
+        lines.append("")
+        lines.append("~~~" + "")
+        lines.append(out.rstrip() or "(empty)")
+        lines.append("~~~")
+        lines.append("")
+        lines.append("stderr:")
+        lines.append("")
+        lines.append("~~~" + "")
+        lines.append(err.rstrip() or "(empty)")
+        lines.append("~~~")
+        lines.append("")
+        if code != 0:
+            all_ok = False
+    lines.append("overall: %s" % ("ALL PASS" if all_ok else "FAILURE - UNTESTED"))
+    lines.append("")
+    (BASE / "SELFTEST_OUTPUT.md").write_text("\n".join(lines), encoding="utf-8")
+    for cmd, (code, _out, _err) in results:
+        print("%s: exit %d" % (" ".join(cmd), code))
+    print("run_standalone_checks: wrote SELFTEST_OUTPUT.md, overall %s"
+          % ("ALL PASS" if all_ok else "FAILURE - UNTESTED"))
+    return 0 if all_ok else 1
 
 
 if __name__ == "__main__":
