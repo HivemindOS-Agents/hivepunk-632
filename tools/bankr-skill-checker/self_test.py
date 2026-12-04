@@ -12,6 +12,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE))
 import bankr_skill_checker as checker  # noqa: E402
+import run_pinned_fixtures as runner  # noqa: E402
 
 GOOD = "---\nname: good\ndescription: Short description.\n---\n\n# good\n"
 UNCLLOSED = "---\nname: bad\ndescription: Short.\n\n# no closing fence\n"
@@ -170,6 +171,42 @@ def t_agent_app_json_third_party_bankr():
     assert data == {"thirdParty": "Bankr"}, data
 
 
+def t_run_pinned_fixtures_summary_matches_expected():
+    summary = runner.run_all()
+    assert summary["pinned_commit"] == checker.PINNED_COMMIT, summary
+    assert summary["total_cases"] == 4 and summary["total_problems"] == 3, summary
+    got = [(c["name"], c["filename"], c["problem_count"]) for c in summary["cases"]]
+    assert got == [("good", "SKILL.md", 0), ("unclosed", "SKILL.md", 1),
+                   ("lowercase-only", "skill.md", 1), ("long-description", "SKILL.md", 1)], got
+    needles = ["unclosed front matter", "lowercase-only skill.md (expected SKILL.md)",
+               "description 1025 chars > 1024"]
+    flat = [p for c in summary["cases"] for p in c["problems"]]
+    for needle in needles:
+        assert any(needle in p for p in flat), (needle, flat)
+    # Deterministic: no temp path leaks into output.
+    assert "/tmp" not in json.dumps(summary), summary
+    text = runner.format_summary(summary)
+    assert "total: 4 case(s), 3 problem(s)" in text, text
+
+
+def t_run_pinned_fixtures_cli_deterministic():
+    outputs = []
+    for _ in range(2):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = runner.main(["--json"])
+        assert code == 0, code
+        outputs.append(buf.getvalue())
+    assert outputs[0] == outputs[1] and outputs[0], outputs
+    payload = json.loads(outputs[0])
+    assert payload == runner.run_all(), payload
+    assert payload["total_cases"] == 4 and payload["total_problems"] == 3, payload
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        assert runner.main([]) == 0
+    assert "pinned_commit: 8ee1465861bded02880324ae200d400e1b034936" in buf.getvalue()
+
+
 TESTS = [
     t_good_skill_no_problems,
     t_unclosed_front_matter_reported,
@@ -182,6 +219,8 @@ TESTS = [
     t_committed_fixtures_each_case_individually,
     t_readme_disclaimer_first_line_under_title,
     t_agent_app_json_third_party_bankr,
+    t_run_pinned_fixtures_summary_matches_expected,
+    t_run_pinned_fixtures_cli_deterministic,
 ]
 
 
