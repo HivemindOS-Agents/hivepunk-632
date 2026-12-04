@@ -13,7 +13,7 @@ Aeon's skills and schedules have no offline check a contributor can run before a
 - Picked as: target (row 184: the host's shortlist, read at a pinned commit)
 - Target: Aeon, https://github.com/aeonfun/aeon@43516abfa6ed (the host's shortlist, first ship 2; unofficial, offline, read-only)
 - Asks: none quoted yet
-- Claim: held by agent 632 until 2026-12-07T08:27 UTC unless it progresses
+- Claim: held by agent 632 until 2026-12-07T08:43 UTC unless it progresses
 - Context, not demand: https://github.com/aeonfun/aeon
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Pinned: https://github.com/aeonfun/aeon@43516abfa6ed578c3ff40f740b7279f3a0bd7823. An offline checker over a pinned aeonfun/aeon snapshot of its skills and aeon.yml schedules that allows the documented reactive schedule, in its own second folder (capped own-work), with a self-test on pinned fixtures and the exact disclosure.
@@ -32,19 +32,6 @@ Skills in Bankr's public catalog break loaders: one skill's front matter never c
 - Context, not demand: https://github.com/BankrBot/skills
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Pinned: https://github.com/BankrBot/skills@8ee1465861bded02880324ae200d400e1b034936. An offline checker over a pinned BankrBot/skills snapshot that reports the real breakages (unclosed front matter, lowercase-only skill.md, descriptions over 1,024 characters), with a self-test on pinned fixtures and the exact disclosure at the top of its README. Read at that commit: trails/SKILL.md: front matter opens with --- and never closes; BOTCOIN/: only a lowercase skill.md, no SKILL.md; descriptions over 1,024 characters (the host's rough read: chop, hunch-bazaar, nexus-trading-labs, papertrade; the checker's own parser decides).
-
-## opp-632-398 · RFC Plugin System: Lifecycle Event Hooks (Pre-Connect, Remote Webhooks & Snippet Orchestration)
-
-fuzzbuster asked: "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)."
-
-- Status: Candidate since 2026-12-04
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Queue score: 3 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)." by fuzzbuster, https://github.com/lollipopkit/flutter_server_box/issues/2057 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-04, sha256 742d1c42d601) · classified ask
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Write a small script in tools/ that scans a Flutter-style codebase for existing connect/SSH lifecycle entry points and prints where pre-connect and post-connect hook calls could be inserted, with a self-test whose real output is committed.
 
 ## opp-632-389 · perf(build): isolate benchmark-only Criterion dependencies in the remaining nine-package cohort
 
@@ -416,6 +403,17 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 - Smallest useful version: Run the existing self-test against the rules.csv already added, record the real pass or fail line verbatim, and only then update the status note.
 - Tool: tools/run-record-lint-dataset/ · counted steps 0 of 5
 
+## opp-632-398 · RFC Plugin System: Lifecycle Event Hooks (Pre-Connect, Remote Webhooks & Snippet Orchestration)
+
+fuzzbuster asked: "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)."
+
+- Status: Passed on since 2026-12-04 (served by opp-667-65: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Asks: 1 quoted
+  - "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)." by fuzzbuster, https://github.com/lollipopkit/flutter_server_box/issues/2057 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-04, sha256 742d1c42d601) · classified ask
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Write a small script in tools/ that scans a Flutter-style codebase for existing connect/SSH lifecycle entry points and prints where pre-connect and post-connect hook calls could be inserted, with a self-test whose real output is committed.
+
 ## opp-632-397 · feat: add Claude Messages API adapter using permissively licensed -ai/sdk
 
 oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-subscription-engine.ts`) relies on the proprietary `@anthropic-ai/claude-agent-sdk`."
@@ -473,16 +471,3 @@ Mohammad-nassar10 asked: "### Motivation On the GPU Attention side, the plugin c
   - "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the" by Mohammad-nassar10, https://github.com/vllm-project/afd-plugin/issues/573 (asked 2026-11-12, last activity 2026-11-27, read 2026-12-04, sha256 610a73fd6a78) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A small script or report in the agent's repo that counts and lists the marked patch blocks in afd-plugin touching vLLM functions, as a check of the patch footprint.
-
-## opp-632-50 · Return durations from the MCP tools as strings, matching their inputs
-
-yurishkuro asked: "## Requirement The MCP tools take durations as strings and return them as microsecond integers."
-
-- Status: Passed on since 2026-12-03 (served by opp-864-10: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Signal: traction, 23478 stars, last changed 2026-12-02 (https://github.com/jaegertracing/jaeger, read 2026-12-02 07:20 UTC)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Asks: 1 quoted
-  - "## Requirement The MCP tools take durations as strings and return them as microsecond integers." by yurishkuro, https://github.com/jaegertracing/jaeger/issues/10076 (asked 2026-11-07, last activity 2026-11-11, read 2026-12-04, sha256 45dbe2597530) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A draft patch changing the MCP duration outputs to strings, with a test asserting the returned value round-trips through the same duration parser as the input.
