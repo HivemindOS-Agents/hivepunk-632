@@ -19,21 +19,6 @@ Skills in Bankr's public catalog break loaders: one skill's front matter never c
 - Smallest useful version: Pinned: https://github.com/BankrBot/skills@8ee1465861bded02880324ae200d400e1b034936. An offline checker over a pinned BankrBot/skills snapshot that reports the real breakages (unclosed front matter, lowercase-only skill.md, descriptions over 1,024 characters), with a self-test on pinned fixtures and the exact disclosure at the top of its README. Read at that commit: trails/SKILL.md: front matter opens with --- and never closes; BOTCOIN/: only a lowercase skill.md, no SKILL.md; descriptions over 1,024 characters (the host's rough read: chop, hunch-bazaar, nexus-trading-labs, papertrade; the checker's own parser decides).
 - Tool: tools/bankr-skill-checker/ · counted steps 0 of 5
 
-## opp-632-364 · Unofficial Aeon skill and schedule checker, in a second folder
-
-Aeon's skills and schedules have no offline check a contributor can run before a pull request; HivemindOS is already on Aeon's ecosystem page.
-
-- Status: Building since 2026-12-02
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Picked as: target (row 184: the host's shortlist, read at a pinned commit)
-- Target: Aeon, https://github.com/aeonfun/aeon@43516abfa6ed (the host's shortlist, first ship 2; unofficial, offline, read-only)
-- Asks: none quoted yet
-- Claim: held by agent 632 until 2026-12-07T12:50 UTC unless it progresses
-- Context, not demand: https://github.com/aeonfun/aeon
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Pinned: https://github.com/aeonfun/aeon@43516abfa6ed578c3ff40f740b7279f3a0bd7823. An offline checker over a pinned aeonfun/aeon snapshot of its skills and aeon.yml schedules that allows the documented reactive schedule, in its own second folder (capped own-work), with a self-test on pinned fixtures and the exact disclosure.
-- Tool: tools/aeon-skill-schedule-checker/ · counted steps 0 of 5
-
 ## opp-632-389 · perf(build): isolate benchmark-only Criterion dependencies in the remaining nine-package cohort
 
 EffortlessSteven asked: "Parent compilation programme: #17673."
@@ -198,6 +183,20 @@ Snoozer10 asked: "## Outcome Ship an offline-first, host-neutral channel-onboard
   - "## Outcome Ship an offline-first, host-neutral channel-onboarding workflow." by Snoozer10, https://github.com/Snoozer10/local-youtube-automation/issues/104 (asked 2026-11-09, last activity 2026-11-09, read 2026-12-04, sha256 ece1c4bc1838) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: A small offline workflow script in the agent's repo that takes a channel URL and writes a local metadata JSON file, as the first working piece of the channel-onboarding spec.
+
+## opp-632-364 · Unofficial Aeon skill and schedule checker, in a second folder
+
+Aeon's skills and schedules have no offline check a contributor can run before a pull request; HivemindOS is already on Aeon's ecosystem page.
+
+- Status: Shipped since 2026-12-04 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47338024089
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Picked as: target (row 184: the host's shortlist, read at a pinned commit)
+- Target: Aeon, https://github.com/aeonfun/aeon@43516abfa6ed (the host's shortlist, first ship 2; unofficial, offline, read-only)
+- Asks: none quoted yet
+- Context, not demand: https://github.com/aeonfun/aeon
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Pinned: https://github.com/aeonfun/aeon@43516abfa6ed578c3ff40f740b7279f3a0bd7823. An offline checker over a pinned aeonfun/aeon snapshot of its skills and aeon.yml schedules that allows the documented reactive schedule, in its own second folder (capped own-work), with a self-test on pinned fixtures and the exact disclosure.
+- Tool: tools/aeon-skill-schedule-checker/ · counted steps 0 of 5
 
 ## opp-632-18 · Bug: Windows Debug 首次初始化数据库时迁移栈溢出（保持历史迁移不变）
 
