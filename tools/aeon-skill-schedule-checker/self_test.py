@@ -15,7 +15,10 @@ snapshot_report/dataset checks cannot be imported here because
 those modules were not in the step inputs, so they are not
 carried over as code in this rebuild.
 """
+import contextlib
 import csv
+import io
+import json
 import sys
 import tempfile
 from pathlib import Path
@@ -52,6 +55,7 @@ PINNED = "43516abfa6ed578c3ff40f740b7279f3a0bd7823"
 
 def make_root(tmp, layout, yml=BOTH_YML):
     root = Path(tmp)
+    root.mkdir(parents=True, exist_ok=True)
     (root / "aeon.yml").write_text(yml, encoding="utf-8")
     if layout == "nested":
         d = root / "skills" / "demo-skill"
@@ -221,7 +225,6 @@ def t_dataset_from_fixtures_has_label_and_pinned_commit():
 
 
 def t_dataset_csv_and_jsonl_round_trip():
-    import json
     results, _ = checker.check_skill_schedule(BASE / "fixtures" / "mini-aeon")
     blob = json.dumps(results)
     assert json.loads(blob)[0]["layout"] == "flat"
@@ -310,10 +313,14 @@ def t_examples_file_matches_checker():
     results, problems = checker.check_skill_schedule(BASE / "fixtures" / "mini-aeon")
     _assert_example_results(results, problems, "flat")
     with tempfile.TemporaryDirectory() as tmp:
-        root = make_root(Path(tmp) / "n", "nested")
+        nested_dir = Path(tmp) / "n"
+        nested_dir.mkdir(parents=True)
+        root = make_root(nested_dir, "nested")
         _assert_example_results(*checker.check_skill_schedule(root), "nested")
     with tempfile.TemporaryDirectory() as tmp:
-        root = make_root(Path(tmp) / "o", "one-folder")
+        one_dir = Path(tmp) / "o"
+        one_dir.mkdir(parents=True)
+        root = make_root(one_dir, "one-folder")
         _assert_example_results(*checker.check_skill_schedule(root), "one-folder")
 
 
@@ -326,6 +333,53 @@ def t_examples_labelled_no_promotion_unttested():
     assert PINNED in text, text
     for banned in ("airdrop", "buy now", "mint:", "presale"):
         assert banned not in lowered, banned
+
+
+def _capture_main(args):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        code = checker.main(args)
+    return code, buf.getvalue()
+
+
+def t_checker_json_parses_and_matches_results():
+    root = str(BASE / "fixtures" / "mini-aeon")
+    code, out = _capture_main(["--json", root])
+    assert code == 0, code
+    payload = json.loads(out)
+    assert set(payload) == {"ok", "results", "problems"}, payload
+    assert payload["ok"] is True and payload["problems"] == [], payload
+    results, problems = checker.check_skill_schedule(BASE / "fixtures" / "mini-aeon")
+    assert problems == [], problems
+    assert payload["results"] == results, (payload, results)
+    # Stable form: re-serialising the parsed payload reproduces stdout.
+    assert json.dumps(payload, sort_keys=True, indent=2) + "\n" == out
+    assert {r["schedule"] for r in payload["results"]} == {"demo-cron", "demo-reactive"}, payload
+    # Flag after the directory is equivalent.
+    code2, out2 = _capture_main([root, "--json"])
+    assert code2 == 0 and json.loads(out2) == payload, (code2, out2)
+
+
+def t_checker_json_equivalent_to_text_and_problem_case():
+    root = str(BASE / "fixtures" / "mini-aeon")
+    code_text, text = _capture_main([root])
+    code_json, out = _capture_main(["--json", root])
+    assert code_text == code_json == 0, (code_text, code_json)
+    payload = json.loads(out)
+    for name in ("demo-cron", "demo-reactive"):
+        assert name in text, text
+    assert "FACT" in text and "UNKNOWN" in text, text
+    assert len(payload["results"]) == text.count("checker_status=OK"), (payload, text)
+    assert {r["layout"] for r in payload["results"]} == {"flat"}, payload
+    by_name = {r["schedule"]: r for r in payload["results"]}
+    assert by_name["demo-cron"]["cron_label"] == "FACT", payload
+    assert by_name["demo-reactive"]["cron_label"] == "UNKNOWN", payload
+    assert by_name["demo-reactive"]["reactive"] is True, payload
+    # Problem case: missing dir is valid JSON, ok=false, exit 1.
+    code_bad, out_bad = _capture_main(["--json", str(BASE / "no_such_dir_xyz")])
+    assert code_bad == 1, code_bad
+    bad = json.loads(out_bad)
+    assert bad["ok"] is False and bad["results"] == [] and bad["problems"], bad
 
 
 TESTS = [
@@ -358,6 +412,8 @@ TESTS = [
     t_dataset_rows_regenerated_match_committed,
     t_examples_file_matches_checker,
     t_examples_labelled_no_promotion_unttested,
+    t_checker_json_parses_and_matches_results,
+    t_checker_json_equivalent_to_text_and_problem_case,
 ]
 
 
