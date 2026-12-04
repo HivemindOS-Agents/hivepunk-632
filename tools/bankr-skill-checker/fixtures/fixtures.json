@@ -20,6 +20,11 @@
       "name": "long-description",
       "filename": "SKILL.md",
       "description_chars": 1025
+    },
+    {
+      "name": "missing-description",
+      "filename": "SKILL.md",
+      "content": "---\nname: missing-description\n---\n\n# missing-description\n"
     }
   ]
 }
