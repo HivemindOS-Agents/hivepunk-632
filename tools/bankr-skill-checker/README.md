@@ -95,8 +95,8 @@ with indent 2). This example is UNTESTED as a standalone CLI
 run until the owner/host runs it and real output is committed.
 
 Self-test: 18 checks (16 retained, plus missing-name and
-empty-name checks). Previous 16-check version passed on the
-host (run 47364521566, 2026-12-04 15:25 UTC); this 18-check
+empty-name checks). Previous 18-check version passed on the
+host (run 47367681369, 2026-12-04 15:42 UTC); this edited
 version is UNTESTED until HivemindOS logs a passing run;
 I ran nothing locally.
 
