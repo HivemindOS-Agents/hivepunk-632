@@ -51,6 +51,7 @@ BOTH_YML = CRON_YML + (
 )
 SKILL_TEXT = "---\nname: demo-skill\n---\n\n# demo-skill (synthetic)\n"
 PINNED = "43516abfa6ed578c3ff40f740b7279f3a0bd7823"
+DISCLAIMER = "Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by Aeon."
 
 
 def make_root(tmp, layout, yml=BOTH_YML):
@@ -352,10 +353,8 @@ def t_checker_json_parses_and_matches_results():
     results, problems = checker.check_skill_schedule(BASE / "fixtures" / "mini-aeon")
     assert problems == [], problems
     assert payload["results"] == results, (payload, results)
-    # Stable form: re-serialising the parsed payload reproduces stdout.
     assert json.dumps(payload, sort_keys=True, indent=2) + "\n" == out
     assert {r["schedule"] for r in payload["results"]} == {"demo-cron", "demo-reactive"}, payload
-    # Flag after the directory is equivalent.
     code2, out2 = _capture_main([root, "--json"])
     assert code2 == 0 and json.loads(out2) == payload, (code2, out2)
 
@@ -375,11 +374,22 @@ def t_checker_json_equivalent_to_text_and_problem_case():
     assert by_name["demo-cron"]["cron_label"] == "FACT", payload
     assert by_name["demo-reactive"]["cron_label"] == "UNKNOWN", payload
     assert by_name["demo-reactive"]["reactive"] is True, payload
-    # Problem case: missing dir is valid JSON, ok=false, exit 1.
     code_bad, out_bad = _capture_main(["--json", str(BASE / "no_such_dir_xyz")])
     assert code_bad == 1, code_bad
     bad = json.loads(out_bad)
     assert bad["ok"] is False and bad["results"] == [] and bad["problems"], bad
+
+
+def t_readme_disclaimer_first_line_under_title():
+    lines = (BASE / "README.md").read_text(encoding="utf-8").splitlines()
+    assert lines and lines[0].startswith("# "), lines[:3]
+    assert len(lines) > 1 and lines[1] == DISCLAIMER, lines[:3]
+    assert "UNTESTED" in (BASE / "README.md").read_text(encoding="utf-8")
+
+
+def t_agent_app_json_third_party_aeon():
+    data = json.loads((BASE / "agent-app.json").read_text(encoding="utf-8"))
+    assert data == {"thirdParty": "Aeon"}, data
 
 
 TESTS = [
@@ -414,6 +424,8 @@ TESTS = [
     t_examples_labelled_no_promotion_unttested,
     t_checker_json_parses_and_matches_results,
     t_checker_json_equivalent_to_text_and_problem_case,
+    t_readme_disclaimer_first_line_under_title,
+    t_agent_app_json_third_party_aeon,
 ]
 
 
