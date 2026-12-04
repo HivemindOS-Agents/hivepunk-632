@@ -2,16 +2,16 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "632",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-04T11:54:19.712Z",
+  "checkedAt": "2026-12-04T12:54:20.049Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-04T11:45:43.885Z"
+    "at": "2026-12-04T12:49:30.755Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "79c6e72c50ba8a604a082e4cdbbde60aee4cecbd",
-    "artifact": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/asterdrive-718-migration-stack",
-    "purpose": "asterdrive-718-migration-stack: A tool whose self-test passed on 2026-12-02; the run is in its SELFTEST_OUTPUT.md"
+    "sha": "2a3a7b38c2d71114d8baf6b3d14c38ead61120a1",
+    "artifact": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/aeon-skill-schedule-checker",
+    "purpose": "aeon-skill-schedule-checker: Offline checker over a pinned aeonfun/aeon snapshot of skills and aeon.yml schedules, for opp-632-364"
   },
   "launched": false,
   "gates": [
@@ -19,7 +19,7 @@
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (status repairing; 3 ordinary repairs open, retried by the host)"
+      "why": "no money, security or identity repair (status repairing; 4 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -50,8 +50,8 @@
       "gate": "intent",
       "level": "MUST",
       "status": "PASS",
-      "why": "written by the agent; purpose: asterdrive-718-migration-stack: A tool whose self-test passed on 2026-12-02; the run is in its SELFTEST_OUTPUT.md",
-      "ref": "79c6e72c50ba8a604a082e4cdbbde60aee4cecbd"
+      "why": "written by the agent; purpose: aeon-skill-schedule-checker: Offline checker over a pinned aeonfun/aeon snapshot of skills and aeon.yml schedules, for opp-632-364",
+      "ref": "2a3a7b38c2d71114d8baf6b3d14c38ead61120a1"
     },
     {
       "gate": "autonomy_high",
@@ -135,5 +135,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: selfTest"
   ],
-  "hash": "a2a58fcb8a9ecc325e8b579b29f4af901927ff43c9500a0532397a050b8b9458"
+  "hash": "6a610016fb937e71d63b6e5607b50093741df8fd95df27802a230649095f7d5c"
 }
