@@ -15,7 +15,6 @@ import bankr_skill_checker as checker  # noqa: E402
 
 GOOD = "---\nname: good\ndescription: Short description.\n---\n\n# good\n"
 UNCLLOSED = "---\nname: bad\ndescription: Short.\n\n# no closing fence\n"
-GOOD_LINES = GOOD.splitlines()
 
 
 def make_skill(root, name, filename, text):
@@ -67,12 +66,48 @@ def t_json_mode_matches_checker_and_pinned():
         assert json.dumps(payload, sort_keys=True, indent=2) + "\n" == buf.getvalue()
 
 
+def t_examples_file_documents_all_worked_examples():
+    text = (BASE / "EXAMPLES.md").read_text(encoding="utf-8")
+    for token in ("8ee1465861bded02880324ae200d400e1b034936", "Good", "Unclosed front matter",
+                  "Lowercase-only", "Long description", "1025", "> 1024", "FACT", "DERIVED",
+                  "UNTESTED", "unclosed front matter", "lowercase-only skill.md"):
+        assert token in text, token
+    readme = (BASE / "README.md").read_text(encoding="utf-8")
+    assert "EXAMPLES.md" in readme, readme
+    assert "UNTESTED" in readme, readme
+
+
+def t_examples_worked_examples_match_checker():
+    long_text = "---\nname: long\ndescription: " + ("x" * 1025) + "\n---\n"
+    cases = [
+        ("good", "SKILL.md", GOOD, []),
+        ("bad", "SKILL.md", UNCLLOSED, ["unclosed front matter"]),
+        ("lower", "skill.md", GOOD, ["lowercase-only skill.md (expected SKILL.md)"]),
+        ("long", "SKILL.md", long_text, ["description 1025 chars > 1024"]),
+    ]
+    for name, filename, text, needles in cases:
+        with tempfile.TemporaryDirectory() as tmp:
+            make_skill(tmp, name, filename, text)
+            problems = checker.check(tmp)
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                code = checker.main(["--json", tmp])
+            payload = json.loads(buf.getvalue())
+            assert code == (0 if not needles else 1), (name, code)
+            assert payload["ok"] == (not needles), (name, payload)
+            for needle in needles:
+                assert any(needle in p for p in problems), (name, problems)
+                assert any(needle in p for p in payload["problems"]), (name, payload)
+
+
 TESTS = [
     t_good_skill_no_problems,
     t_unclosed_front_matter_reported,
     t_lowercase_only_skill_md_reported,
     t_long_description_reported_and_short_ok,
     t_json_mode_matches_checker_and_pinned,
+    t_examples_file_documents_all_worked_examples,
+    t_examples_worked_examples_match_checker,
 ]
 
 
