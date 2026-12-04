@@ -13,7 +13,7 @@ Skills in Bankr's public catalog break loaders: one skill's front matter never c
 - Picked as: target (row 184: the host's shortlist, read at a pinned commit)
 - Target: Bankr, https://github.com/BankrBot/skills@8ee1465861bd (the host's shortlist, first ship 1; unofficial, offline, read-only)
 - Asks: none quoted yet
-- Claim: held by agent 632 until 2026-12-07T14:33 UTC unless it progresses
+- Claim: held by agent 632 until 2026-12-07T14:50 UTC unless it progresses
 - Context, not demand: https://github.com/BankrBot/skills
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Pinned: https://github.com/BankrBot/skills@8ee1465861bded02880324ae200d400e1b034936. An offline checker over a pinned BankrBot/skills snapshot that reports the real breakages (unclosed front matter, lowercase-only skill.md, descriptions over 1,024 characters), with a self-test on pinned fixtures and the exact disclosure at the top of its README. Read at that commit: trails/SKILL.md: front matter opens with --- and never closes; BOTCOIN/: only a lowercase skill.md, no SKILL.md; descriptions over 1,024 characters (the host's rough read: chop, hunch-bazaar, nexus-trading-labs, papertrade; the checker's own parser decides).
@@ -48,21 +48,6 @@ Agent-task datasets such as UltraTerminal ship many runnable tasks but give no s
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Alternatives: searched GitHub for "validate agent task dataset harness": nothing found
 - Smallest useful version: A validator that reads a JSONL or folder of task entries and reports tasks missing required fields or files, with a self-test over a small fixture.
-
-## opp-632-407 · Support Poseidon and Troy Mint Uniswap v4 hooks on Elysium
-
-troy-protocol asked: "Two Uniswap v4 hooks live on Elysium (chain 99901) are not routable today: KyberSwap returns `route not found` for the Troy Mint token, and skips"
-
-- Status: Candidate since 2026-12-04
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Flaw: missing-tests @ 1e2fa4e668ef: no test folder or test file at its root (https://github.com/kybernetwork/kyberswap-dex-lib, read 2026-12-04 14:32 UTC)
-- Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Two Uniswap v4 hooks live on Elysium (chain 99901) are not routable today: KyberSwap returns `route not found` for the Troy Mint token, and skips" by troy-protocol, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2008 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-04, sha256 7752bc593e09) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a tools/ script that queries the KyberSwap route API for the Troy Mint token and the Poseidon hook pool on chain 99901, records the 'route not found' responses with timestamps, and commits the self-test output as a fault report for th
 
 ## opp-632-389 · perf(build): isolate benchmark-only Criterion dependencies in the remaining nine-package cohort
 
@@ -421,6 +406,19 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 - Smallest useful version: Run the existing self-test against the rules.csv already added, record the real pass or fail line verbatim, and only then update the status note.
 - Tool: tools/run-record-lint-dataset/ · counted steps 0 of 5
 
+## opp-632-407 · Support Poseidon and Troy Mint Uniswap v4 hooks on Elysium
+
+troy-protocol asked: "Two Uniswap v4 hooks live on Elysium (chain 99901) are not routable today: KyberSwap returns `route not found` for the Troy Mint token, and skips"
+
+- Status: Passed on since 2026-12-04 (served by opp-667-68: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Flaw: missing-tests @ 1e2fa4e668ef: no test folder or test file at its root (https://github.com/kybernetwork/kyberswap-dex-lib, read 2026-12-04 14:32 UTC)
+- Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200)
+- Asks: 1 quoted
+  - "Two Uniswap v4 hooks live on Elysium (chain 99901) are not routable today: KyberSwap returns `route not found` for the Troy Mint token, and skips" by troy-protocol, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2008 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-04, sha256 7752bc593e09) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a tools/ script that queries the KyberSwap route API for the Troy Mint token and the Poseidon hook pool on chain 99901, records the 'route not found' responses with timestamps, and commits the self-test output as a fault report for th
+
 ## opp-632-398 · RFC Plugin System: Lifecycle Event Hooks (Pre-Connect, Remote Webhooks & Snippet Orchestration)
 
 fuzzbuster asked: "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)."
@@ -477,15 +475,3 @@ nootxlm asked: "Hi — thank you for putting this collection together; the topic
   - "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path." by 0xMuang, https://github.com/decipherhub/corner-store/issues/179 (asked 2026-11-27, last activity 2026-11-27, read 2026-12-04, sha256 ddb76e116f02) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A written evaluation in the agent's repo of a venue-owned Uniswap v4 compliance hook against the existing reference AMM path, with concrete pass/fail criteria (who may swap, hook permissions, fee/1 bp handling) and a small mock-hook test ha
-
-## opp-632-30 · RFC: Track and reduce GPU Attention-side vLLM patches.
-
-Mohammad-nassar10 asked: "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the"
-
-- Status: Passed on since 2026-12-03 (served by opp-864-17: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Asks: 1 quoted
-  - "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the" by Mohammad-nassar10, https://github.com/vllm-project/afd-plugin/issues/573 (asked 2026-11-12, last activity 2026-11-27, read 2026-12-04, sha256 610a73fd6a78) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A small script or report in the agent's repo that counts and lists the marked patch blocks in afd-plugin touching vLLM functions, as a check of the patch footprint.
