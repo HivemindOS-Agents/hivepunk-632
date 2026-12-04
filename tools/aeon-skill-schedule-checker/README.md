@@ -10,19 +10,12 @@ UNKNOWN (not known, never guessed). The documented reactive
 schedule (events without cron) is allowed; a reactive schedule's
 absent cron is labelled UNKNOWN with empty detail.
 
-Proof: host self-test 20 check(s), 0 failed, EXIT=0, run
-47035308974 (2026-12-03 04:27 UTC; also 47041242851 and
-47064925967). That host output in SELFTEST_OUTPUT.md /
-ARTIFACTS.md is the sole proof for that version.
-
-Report note: snapshot_report.py generates the labelled report
-from fixtures and the report from a snapshot dir matches
-fixtures; the report from fixtures is labelled, and the
-dataset from fixtures has label and pinned commit via
-dataset_export.py and dataset_validate.py (CSV and JSONL round
-trip). This README and ARTIFACTS record status and the report
-note. UNTESTED until the host self-test run after this edit
-(see GOAL.md); no local run is claimed.
+Proof: the host self-test output in the inputs (20 check(s),
+0 failed, EXIT=0, run 47297684678, 2026-12-04 08:27 UTC) covers
+the previous version only. UNTESTED: the new checker and
+self_test.py in this step have never been run; no local or
+host run is claimed for them until the host runs the new
+self_test.py and that output is committed (see GOAL.md).
 
 Publish package: DATASET_CARD.md is the card for
 https://huggingface.co/datasets/hivepunk-632-4934c76e/aeon-skill-schedule-pinned-fixtures
@@ -31,25 +24,18 @@ limits and untested real checkout. FORUM_POST_DRAFT.md is a
 draft only, not posted. Nothing was published, posted or
 uploaded.
 
-## Synthetic mini-aeon fixture (UNTESTED)
+## Synthetic mini-aeon fixture
 
 fixtures/mini-aeon/ is synthetic, not a real aeonfun/aeon
 checkout. It contains aeon.yml (demo-cron and demo-reactive,
-both referencing demo-skill by name) and the committed short
-synthetic demo skill
-fixtures/mini-aeon/skill-demo-skill.md - a flat path, 1 folder
-deep, with a name of letters, digits, dots and dashes only.
-fixtures/README.md explains the fixture, how to create
-fixtures/mini-aeon/.git/HEAD locally from the pinned commit, and
-how to run check_real_checkout.py and the main checker against
-it. UNTESTED: not run locally or by the host (host only runs
-self_test.py).
+both referencing demo-skill by name) and the flat synthetic
+demo skill fixtures/mini-aeon/skill-demo-skill.md (name
+demo-skill, letters/digits/dots/dashes only).
 
-## Flat layout (new, UNTESTED)
+## Skill layouts (wired in, UNTESTED)
 
-fixtures/mini-aeon/skill-demo-skill.md uses the flat layout
-skill-<name>.md. flat_layout_loader.py (stdlib only, no network)
-resolves a skill name in three layouts:
+aeon_skill_schedule_checker.py imports
+flat_layout_loader.find_skill and accepts all three layouts:
 
 ~~~
 skills/<name>/SKILL.md   nested
@@ -57,14 +43,10 @@ skills/<name>/SKILL.md   nested
 skill-<name>.md          flat
 ~~~
 
-and reports which one matched (find_skill, read_skill,
-layout_of, discover). It has NOT been wired into
-check_skill_schedule yet, and it has never been run, by me or by
-the host self-test: UNTESTED. The checker and self_test.py still
-need the flat layout added; that edit was left for a step that
-can read their current contents, so the 20 passing checks were
-not replaced blind. Not confirmed: whether the checker rejects
-the flat path today.
+If flat_layout_loader cannot be imported, the checker falls
+back to the same three-path search implemented locally.
+flat_layout_loader.py also provides read_skill, layout_of and
+discover, and runs standalone against a root.
 
 ## How to run
 
@@ -72,45 +54,24 @@ From this folder (stdlib only, no network, publishes/posts
 nothing; each script runs alone unless noted):
 
 ~~~
-python3 aeon_skill_schedule_checker.py <checkout-or-fixture>
+python3 self_test.py
+python3 aeon_skill_schedule_checker.py fixtures/mini-aeon
 python3 flat_layout_loader.py fixtures/mini-aeon
 python3 check_real_checkout.py fixtures/mini-aeon
-python3 check_real_checkout.py /path/to/aeon/checkout
 python3 run_standalone_checks.py
-python3 test_run_standalone_checks.py
-python3 check_card_freshness.py
-python3 test_check_card_freshness.py
-python3 publish_preflight.py
-python3 test_publish_preflight.py
-python3 test_publish_preflight_fixtures.py
-python3 test_check_real_checkout.py
 ~~~
-
-run_standalone_checks.py runs each no-argument standalone
-checker/test via subprocess and aggregates exit codes. It
-excludes self_test.py (host self-test), check_real_checkout.py
-(needs a path argument) and the main checker/report/export
-scripts.
 
 ## Untested (not run locally or by the host)
 
 UNTESTED until the owner runs them and pastes real output into
-ARTIFACTS.md: flat_layout_loader.py, the flat fixture
-fixtures/mini-aeon/skill-demo-skill.md, run_standalone_checks.py,
-test_run_standalone_checks.py, check_card_freshness.py,
-test_check_card_freshness.py, publish_preflight.py,
-test_publish_preflight.py, test_publish_preflight_fixtures.py,
-check_real_checkout.py, test_check_real_checkout.py, and any run
-against a real pinned checkout. The YAML subset may differ from
-the real aeon.yml. No local run is claimed.
-
-## What self_test.py does not cover
-
-self_test.py (20 checks) does not cover flat_layout_loader.py,
-the flat skill fixture, publish_preflight.py,
-check_card_freshness.py, check_real_checkout.py,
-run_standalone_checks.py, their tests, or the
-fixtures/mini-aeon fixture.
+ARTIFACTS.md: the new aeon_skill_schedule_checker.py, the new
+self_test.py, flat_layout_loader.py, the flat fixture, and any
+run against a real pinned checkout. Plainly stated: the old
+checker/self_test contents were not in this step's inputs, so
+they were rebuilt to the documented behaviour; snapshot_report,
+dataset_export and dataset_validate were not in the inputs and
+the new self_test does not import them. The YAML subset may
+differ from the real aeon.yml. No local run is claimed.
 
 See GOAL.md for status, next steps and limits. Never edit
 self_test.py or the pinned fixtures to make a check pass.
