@@ -12,9 +12,12 @@ It reports real breakages in skill files:
 - `description` longer than 1024 characters
 - missing description (closed front matter, no `description:` line): `missing description`
 - empty description (closed front matter, blank `description:`): `empty description`
+- missing name (closed front matter, no `name:` line): `missing name`
+- empty name (closed front matter, blank `name:`): `empty name`
 
-Missing/empty description is checked only when front matter is
-closed, so unclosed/missing front matter is not double-counted.
+Missing/empty name and description are checked only when front
+matter is closed, so unclosed/missing front matter is not
+double-counted.
 
 Labels: FACT (directly observed), DERIVED (computed), UNKNOWN (not known, never guessed).
 
@@ -37,9 +40,10 @@ directly on those directories (`check` and `main --json`):
 All 5 together DERIVED: 4 problems. The long case stores
 `description_chars: 1025` in the bundle; materialisation expands
 it to that many `x` characters so the bundle stays readable.
-Empty description is covered by inline temp skills in the
-self-test; the missing-description case is both a committed
-fixture (above) and covered by an inline temp skill test.
+Empty description and missing/empty name are covered by inline
+temp skills in the self-test; the missing-description case is
+both a committed fixture (above) and covered by an inline temp
+skill test.
 
 ## Run pinned fixtures standalone
 
@@ -90,14 +94,14 @@ DERIVED result is `{"ok": true, "problems": []}` (pretty-printed
 with indent 2). This example is UNTESTED as a standalone CLI
 run until the owner/host runs it and real output is committed.
 
-Self-test: 16 checks (14 retained, plus missing-description
-and empty-description checks). Previous 16-check version
-passed on the host (run 47361348684, 2026-12-04 15:08 UTC);
-this README-edited 16-check version is UNTESTED until HivemindOS
-logs a passing run; I ran nothing locally.
+Self-test: 18 checks (16 retained, plus missing-name and
+empty-name checks). Previous 16-check version passed on the
+host (run 47364521566, 2026-12-04 15:25 UTC); this 18-check
+version is UNTESTED until HivemindOS logs a passing run;
+I ran nothing locally.
 
-What is untested: standalone CLI runs, the 16-check self-test
-for this edited version, `run_pinned_fixtures.py` standalone
-against the expected file, and behaviour against a real
-checkout at the pinned commit. This tool publishes, posts
-and uploads nothing.
+What is untested: standalone CLI runs, the 18-check self-test
+for this version, `run_pinned_fixtures.py` standalone against
+the expected file, and behaviour against a real checkout at
+the pinned commit. This tool publishes, posts and uploads
+nothing.
