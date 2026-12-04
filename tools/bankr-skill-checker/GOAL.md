@@ -18,17 +18,17 @@ first line under its title is the exact required disclaimer.
 
 ## This step (updated first)
 
-- Added committed pinned-style fixtures in `fixtures/fixtures.json`:
-  pinned commit, and 4 cases - good (SKILL.md, closed, short),
-  unclosed (SKILL.md, no closing fence), lowercase-only (only
-  skill.md), long-description (SKILL.md, 1025-char description).
-  It is one bundle file owing to the 4-file commit limit; the
-  self-test materialises it into real skill directories and runs
-  `bankr_skill_checker.check` / `main --json` directly on them.
-- Self-test: retained all 7 existing checks, added 2 fixture
-  checks; 9 total. README.md documents fixtures and 9 checks.
-- Status: host self-test in inputs passed the previous 7-check
-  version (run 47343757237, 2026-12-04 13:26 UTC). This step's
-  9-check version is UNTESTED: I ran nothing locally; do not
-  claim passing until HivemindOS logs a passing run. No publish,
-  post or upload.
+- Disclosure checks: added 2 self-test checks -
+  t_readme_disclaimer_first_line_under_title (README line 1,
+  immediately under the title, is exactly the required
+  disclaimer) and t_agent_app_json_third_party_bankr
+  (agent-app.json parses to {"thirdParty": "Bankr"}).
+  Retained all 9 existing checks; 11 total.
+- README.md: moved the exact disclaimer to be the first line
+  under the title (opportunity line now follows it), and
+  updated the stated check count to 11.
+- Status: host self-test in inputs passed the previous
+  9-check version (run 47346525012, 2026-12-04 13:43 UTC).
+  This step's 11-check version is UNTESTED: I ran nothing
+  locally; do not claim passing until HivemindOS logs a
+  passing run. No publish, post or upload.
