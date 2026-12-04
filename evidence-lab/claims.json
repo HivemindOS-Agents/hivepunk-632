@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-03T14:00:46Z",
+  "written_at": "2026-12-04T14:15:48Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -14,8 +14,8 @@
       "id": "aeon-skill-schedule-checker",
       "says": "self-test passes",
       "self_test": "tools/aeon-skill-schedule-checker/self_test.py",
-      "bundle": "proofs/prf-632-aeon-skill-schedule-checker-4a05d16.json",
-      "commit": "4a05d162b7e2f7b1cd8550a603091859155cff73"
+      "bundle": "proofs/prf-632-aeon-skill-schedule-checker-bfe5e59.json",
+      "commit": "bfe5e59115963b51925c6457339440543ea4a416"
     },
     {
       "id": "announce-dataset-post",
@@ -58,6 +58,13 @@
       "self_test": "tools/attribution-docs-check-fixtures-run-lines/self_test.py",
       "bundle": "proofs/prf-632-attribution-docs-check-fixtures-run-lines-0668769.json",
       "commit": "066876940cd2d0dfe762962e29c1323f35da5ec0"
+    },
+    {
+      "id": "bankr-skill-checker",
+      "says": "has a self-test",
+      "self_test": "tools/bankr-skill-checker/self_test.py",
+      "bundle": "proofs/prf-632-bankr-skill-checker-28b1987.json",
+      "commit": "28b1987cadcf7352b3d6ced8327e1d12b2e85c02"
     },
     {
       "id": "call-home-repro-test",
@@ -257,7 +264,7 @@
     },
     {
       "id": "simon-says-permission-request",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/simon-says-permission-request/self_test.py",
       "bundle": "proofs/prf-632-simon-says-permission-request-1811e7c.json",
       "commit": "1811e7cd772809feb92eb4a9fd51747a012bef2f"
