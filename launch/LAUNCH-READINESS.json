@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "632",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-04T20:44:20.046Z",
+  "checkedAt": "2026-12-04T21:04:19.756Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-04T20:40:32.603Z"
+    "at": "2026-12-04T20:56:16.908Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -116,8 +116,8 @@
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "PASS",
-      "why": "REPRODUCED by a different owner"
+      "status": "FAIL",
+      "why": "no REPRODUCED proof by a different owner"
     },
     {
       "gate": "artifact_live",
@@ -133,7 +133,8 @@
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
-    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-632-s-publish-dataset, rp-632-t-uniswap-v4-core-release-watch"
+    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-632-s-publish-dataset, rp-632-t-uniswap-v4-core-release-watch",
+    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "5bda7b692b8f4990b5ec6904c15af351ba61789285fc7f26704d5834e441cca4"
+  "hash": "3d5a890c630fefeb15f3fb0f2a3d0306f686f5730a6509dbf884922942918439"
 }
