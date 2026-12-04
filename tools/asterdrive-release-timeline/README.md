@@ -1,43 +1,54 @@
-# AsterDrive release timeline
+# asterdrive-release-timeline
 
-opportunity: none
+Offline, standard-library-only release timeline builder.
+It reads a pinned local JSON fixture, validates releases,
+and renders a dated timeline with FACT / DERIVED / UNKNOWN labels.
+This tool publishes, posts and uploads nothing.
 
-## GOAL
+## Run
 
-Generate a small, offline release-timeline table for AsterDrive releases
-from checked-in sample data, with every cell labelled FACT, DERIVED or
-UNKNOWN so a missing date is never invented as 0 or a guessed day.
+From this folder:
 
-## What it does
+    python3 self_test.py
+    python3 asterdrive_release_timeline.py fixtures.json
+    python3 asterdrive_release_timeline.py --json fixtures.json
 
-`release_timeline.py` validates release records (`tag`, `date`, `notes`,
-`source`), sorts them by version, computes days between consecutive
-dated releases, and renders a Markdown table. Embedded sample data
-covers v0.6.0, v0.6.1, v0.7.0 and v0.7.3 (the tags in the earlier
-research note at https://github.com/AsterCommunity/AsterDrive/releases).
-Those sample records have no dates, so their date/gap cells are
-UNKNOWN, not 0.
+- self_test.py: standalone, no network, no arguments. It creates
+  pinned local fixtures in temp directories, imports the tool,
+  runs 10 checks, prints PASS/FAIL per check, and exits 0 only
+  when every check passes.
+- asterdrive_release_timeline.py fixtures.json: prints the
+  rendered timeline to stdout. Exit 0 on success, 1 on a
+  validation or JSON error, 2 on no argument.
+- --json prints a stable sorted JSON object {releases, gaps}.
 
-Labels: FACT = copied from the source record; DERIVED = computed from
-FACT values (days since previous dated release); UNKNOWN = not proven
-(stored empty / None, never 0 and never "safe").
+## Fixture format (FACT)
 
-## How to run
+A JSON object with a releases array. Each release:
 
-~~~
-python3 release_timeline.py   # prints the sample timeline table
-python3 self_test.py          # offline self-test, no arguments, no network
-~~~
+    {"tag": "v1.0.0", "date": "2024-01-01", "source": "local fixture"}
 
-To use your own data, pass a JSON list of records to
-`release_timeline.load_releases()` / `build_timeline()` in Python.
+- tag: vMAJOR.MINOR.PATCH
+- date: YYYY-MM-DD, real calendar date
+- source: non-empty string, where the release was observed
 
-## Untested
+Releases may be given in any order; the timeline sorts by date.
+Duplicate tags are rejected. Gap days are DERIVED: whole days
+between consecutive sorted dates. Anything not in the fixture
+is UNKNOWN and is not invented.
 
-- Exact release dates for the sample tags were not fetched in this step;
-  they remain UNKNOWN by design.
-- The live GitHub releases page was not re-fetched while writing this tool;
-  sample tags/sources rest on the earlier research note.
-- `python3 self_test.py` was not run by the writing step; the host run
-  writes its result to SELFTEST_OUTPUT.md in this folder.
-- Nothing was posted, published or uploaded.
+## Worked example (DERIVED)
+
+Pinned local fixture used by the self-test:
+v1.0.0 on 2024-01-01 and v1.1.0 on 2024-01-31, both source
+"pinned local fixture". DERIVED gap: 30 days.
+
+## What is untested
+
+UNTESTED: this rebuild has not been run locally by the agent.
+Standalone CLI runs, the 10-check self-test for this version,
+and behaviour against any real upstream release data are all
+untested until HivemindOS logs a passing run in
+SELFTEST_OUTPUT.md. Previous 9-check version passed on the
+host (run 46955457151, 2026-12-02 19:45 UTC); that does not
+cover this version.
