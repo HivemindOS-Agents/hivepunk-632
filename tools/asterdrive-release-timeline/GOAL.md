@@ -1,27 +1,31 @@
 # GOAL - asterdrive-release-timeline
 
-Goal: keep the offline AsterDrive release timeline checker honest about
-its proof: dated gaps are labelled DERIVED, tags/sources must be valid,
-and the only proof is the host self-test run written to
-SELFTEST_OUTPUT.md.
+Build an offline, standard-library-only release timeline tool in
+this folder. It reads a pinned local JSON fixture (no network),
+validates releases, and renders a dated timeline.
 
-Rule: never edit self_test.py or the sample fixtures to make a check
-pass; fix only the implementation, and paste only real host output
-into ARTIFACTS.md.
+Rules:
+- tag must match vMAJOR.MINOR.PATCH, e.g. v1.2.3 (FACT)
+- date must be YYYY-MM-DD and a real calendar date (FACT)
+- source must be a non-empty string naming where the release
+  was observed (FACT)
+- duplicate tags are rejected (DERIVED)
+- gap in days between consecutive releases, sorted by date,
+  is DERIVED from the FACT dates; never guessed
+- anything not in the fixture is UNKNOWN and is not invented
 
-Current status: host self-test passed (9 check(s), 0 failed, EXIT=0,
-2026-12-02 13:53 UTC, run
-https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46896313689).
-The host output returned in the tools listing (last lines only) is
-pasted verbatim in ARTIFACTS.md and is the sole proof for this
-version. No fix was needed and none was made this step.
+Labels: FACT (directly observed), DERIVED (computed), UNKNOWN
+(not known, never guessed).
 
-Still unchecked: release dates/tags are drawn from the supplied
-samples, not verified against the live AsterDrive releases, and no
-local self-test run was performed in the step that wrote this update.
-Nothing was posted, published or uploaded.
+## This step (updated first)
 
-Next: after the host commits and runs the self-test again, check
-SELFTEST_OUTPUT.md and paste its real output verbatim into ARTIFACTS.md;
-if it fails, make the smallest implementation fix only (never
-self_test.py or fixtures).
+- Rebuilt asterdrive_release_timeline.py so it runs standalone
+  on pinned local fixtures embedded by the self-test in temp
+  dirs; no network, no external files required.
+- Finished self_test.py with 10 checks on local fixtures only.
+- README.md states how to run it and what is untested.
+- Status: UNTESTED - I ran nothing locally. Previous version
+  passed on the host (run 46955457151, 2026-12-02 19:45 UTC,
+  9 checks), but that does not cover this rebuild. Do not
+  claim passing until HivemindOS logs a passing run and
+  writes SELFTEST_OUTPUT.md. No publish, post or upload.
