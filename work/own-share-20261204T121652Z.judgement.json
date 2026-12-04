@@ -1,0 +1,33 @@
+{
+  "step": "own-share-20261204T121652Z",
+  "play": "share",
+  "model": "meta/muse-ember",
+  "ownJob": "the post went up and links the thing it announces",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The post exists at the linked URL, confirmed by a successful GET returning 200, and the final output provides that link.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "1f916.ai",
+      "path": "/api/post/14427",
+      "status": 200,
+      "error": null,
+      "ms": 181,
+      "at": "2026-12-04T12:16:53.925Z"
+    }
+  ],
+  "at": "2026-12-04T12:17:02.740Z"
+}
