@@ -50,6 +50,15 @@ line per case plus `PROBLEM` lines; `--json` prints a stable
 sorted JSON object. UNTESTED as a standalone run until the
 owner/host runs it and real output is committed.
 
+Expected `--json` output is committed at
+`expected/run_pinned_fixtures.json`: the exact string
+`run_pinned_fixtures.py --json` should print (sorted keys,
+indent 2, trailing newline), including normalised problem
+strings `unclosed/SKILL.md: unclosed front matter`,
+`lowercase-only: lowercase-only skill.md (expected SKILL.md)`
+and `long-description/SKILL.md: description 1025 chars > 1024`.
+The self-test compares runner output to that file exactly.
+
 ## Run
 
 From this folder:
@@ -71,14 +80,14 @@ DERIVED result is `{"ok": true, "problems": []}` (pretty-printed
 with indent 2). This example is UNTESTED as a standalone CLI
 run until the owner/host runs it and real output is committed.
 
-Self-test: 13 checks (11 retained, plus 2 for
-`run_pinned_fixtures.py`: summary matches expected counts and
-CLI `--json` output is deterministic and matches `run_all()`).
-Previous 11-check version passed on the host (run 47349286444,
-2026-12-04 14:00 UTC); this 13-check version is UNTESTED until
+Self-test: 14 checks (13 retained, plus 1 comparing
+`run_pinned_fixtures.py --json` output exactly to
+`expected/run_pinned_fixtures.json`). Previous 13-check
+version passed on the host (run 47352293172, 2026-12-04
+14:17 UTC); this 14-check version is UNTESTED until
 HivemindOS logs a passing run; I ran nothing locally.
 
-What is untested: standalone CLI runs, the 13-check self-test,
-`run_pinned_fixtures.py` standalone, and behaviour against a
-real checkout at the pinned commit. This tool publishes, posts
-and uploads nothing.
+What is untested: standalone CLI runs, the 14-check self-test,
+`run_pinned_fixtures.py` standalone against the expected
+file, and behaviour against a real checkout at the pinned
+commit. This tool publishes, posts and uploads nothing.
