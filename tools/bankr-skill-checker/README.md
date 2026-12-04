@@ -16,6 +16,22 @@ Labels: FACT (directly observed), DERIVED (computed), UNKNOWN (not known, never 
 Worked examples: see EXAMPLES.md (good, unclosed front matter,
 lowercase-only, long description). Goal: see GOAL.md.
 
+## Committed fixtures
+
+Pinned-style fixtures live in `fixtures/fixtures.json` (pinned
+commit plus 4 cases). The self-test materialises each case into
+a real skill directory under a temp root, then runs the checker
+directly on those directories (`check` and `main --json`):
+
+- `good` / `SKILL.md`: front matter closed, short description; DERIVED 0 problems.
+- `unclosed` / `SKILL.md`: no closing fence; DERIVED `unclosed front matter`.
+- `lowercase-only` / `skill.md`: only lowercase file; DERIVED `lowercase-only skill.md (expected SKILL.md)`.
+- `long-description` / `SKILL.md`: 1025-char description; DERIVED `description 1025 chars > 1024`.
+
+All 4 together DERIVED: 3 problems. The long case stores
+`description_chars: 1025` in the bundle; materialisation expands
+it to that many `x` characters so the bundle stays readable.
+
 ## Run
 
 From this folder:
@@ -36,12 +52,12 @@ DERIVED result is `{"ok": true, "problems": []}` (pretty-printed
 with indent 2). This example is UNTESTED as a standalone CLI
 run until the owner/host runs it and real output is committed.
 
-Self-test: 7 checks on synthetic temp fixtures (5 retained plus
-2 EXAMPLES.md checks). Previous 5-check version passed on the
-host (run 47340720014, 2026-12-04 13:08 UTC); this 7-check
-version is UNTESTED until HivemindOS logs a passing run; I ran
-nothing locally.
+Self-test: 9 checks (7 retained, plus 2 committed-fixture checks
+that run the checker directly on `fixtures/fixtures.json`
+cases). Previous 7-check version passed on the host (run
+47343757237, 2026-12-04 13:26 UTC); this 9-check version is
+UNTESTED until HivemindOS logs a passing run; I ran nothing locally.
 
-What is untested: standalone CLI runs, the 7-check self-test,
+What is untested: standalone CLI runs, the 9-check self-test,
 and behaviour against a real checkout at the pinned commit.
 This tool publishes, posts and uploads nothing.
