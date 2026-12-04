@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "fixtures": [],
+  "handwritten": [
+    "fixtures.json"
+  ],
+  "note": "Recorded by HivemindOS (row 186, guard 412). fixtures.json holds hand-written SKILL.md test cases (good, unclosed, lowercase-only, long-description, missing-description); none is a copy of someone else's public data, so none is pinned."
+}
