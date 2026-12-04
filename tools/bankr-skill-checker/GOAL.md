@@ -12,6 +12,8 @@ reports real breakages in skill files:
 - `description` longer than 1024 characters
 - missing description (closed front matter, no `description:` line)
 - empty description (closed front matter, blank `description:`)
+- missing name (closed front matter, no `name:` line)
+- empty name (closed front matter, blank `name:`)
 
 Labels: FACT (directly observed), DERIVED (computed), UNKNOWN (never guessed).
 
@@ -20,13 +22,17 @@ first line under its title is the exact required disclaimer.
 
 ## This step (updated first)
 
-- README.md: documented missing/empty description rule,
-  missing-description committed fixture, 5 cases / 4 problems
-  totals in fixtures, run_pinned_fixtures and expected-file
-  sections; removed deferred-next-step language.
-- self_test.py: unchanged; all 16 checks retained.
+- bankr_skill_checker.py: added missing/empty name detection
+  in closed front matter (no `name:` line -> `missing name`,
+  blank `name:` -> `empty name`), checked before description.
+- self_test.py: added 2 inline checks (missing name, empty
+  name), retaining all 16 existing checks for 18 total.
+  Existing fixtures all have name, so 5 cases / 4 problems
+  totals unchanged.
+- README.md: documented missing/empty name rule and
+  18-check count.
 - Status: host self-test in inputs passed the previous
-  16-check version (run 47361348684, 2026-12-04 15:08 UTC).
-  This step's README-edited 16-check version is UNTESTED: I ran
+  16-check version (run 47364521566, 2026-12-04 15:25 UTC).
+  This step's 18-check version is UNTESTED: I ran
   nothing locally; do not claim passing until HivemindOS
   logs a passing run. No publish, post or upload.
