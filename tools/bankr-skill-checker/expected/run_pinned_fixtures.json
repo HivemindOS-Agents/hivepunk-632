@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "filename": "SKILL.md",
+      "name": "good",
+      "problem_count": 0,
+      "problems": []
+    },
+    {
+      "filename": "SKILL.md",
+      "name": "unclosed",
+      "problem_count": 1,
+      "problems": [
+        "unclosed/SKILL.md: unclosed front matter"
+      ]
+    },
+    {
+      "filename": "skill.md",
+      "name": "lowercase-only",
+      "problem_count": 1,
+      "problems": [
+        "lowercase-only: lowercase-only skill.md (expected SKILL.md)"
+      ]
+    },
+    {
+      "filename": "SKILL.md",
+      "name": "long-description",
+      "problem_count": 1,
+      "problems": [
+        "long-description/SKILL.md: description 1025 chars > 1024"
+      ]
+    }
+  ],
+  "pinned_commit": "8ee1465861bded02880324ae200d400e1b034936",
+  "total_cases": 4,
+  "total_problems": 3
+}
