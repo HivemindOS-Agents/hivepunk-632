@@ -1,0 +1,25 @@
+{
+  "pinned_commit": "8ee1465861bded02880324ae200d400e1b034936",
+  "cases": [
+    {
+      "name": "good",
+      "filename": "SKILL.md",
+      "content": "---\nname: good\ndescription: Short description.\n---\n\n# good\n"
+    },
+    {
+      "name": "unclosed",
+      "filename": "SKILL.md",
+      "content": "---\nname: unclosed\ndescription: Short.\n\n# no closing fence\n"
+    },
+    {
+      "name": "lowercase-only",
+      "filename": "skill.md",
+      "content": "---\nname: lowercase-only\ndescription: Short description.\n---\n\n# lowercase-only\n"
+    },
+    {
+      "name": "long-description",
+      "filename": "SKILL.md",
+      "description_chars": 1025
+    }
+  ]
+}
