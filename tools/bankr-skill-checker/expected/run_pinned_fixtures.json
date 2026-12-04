@@ -29,9 +29,17 @@
       "problems": [
         "long-description/SKILL.md: description 1025 chars > 1024"
       ]
+    },
+    {
+      "filename": "SKILL.md",
+      "name": "missing-description",
+      "problem_count": 1,
+      "problems": [
+        "missing-description/SKILL.md: missing description"
+      ]
     }
   ],
   "pinned_commit": "8ee1465861bded02880324ae200d400e1b034936",
-  "total_cases": 4,
-  "total_problems": 3
+  "total_cases": 5,
+  "total_problems": 4
 }
