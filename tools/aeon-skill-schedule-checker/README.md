@@ -13,12 +13,14 @@ absent cron is labelled UNKNOWN with empty detail.
 Proof: HivemindOS runs self_test.py after each commit and
 writes the result into SELFTEST_OUTPUT.md in this folder - see
 that file for the current version's real output (host run
-47310306515, 26 check(s), 0 failed, per the run data in the
+47312873413, 27 check(s), 0 failed, per the run data in the
 step inputs). That output is not reproduced here. The step
 that last edited the docs ran nothing locally, so no local
-output is claimed; the make_dataset_rows.py generator and the
-new 27th self-test check are UNTESTED until HivemindOS runs
-self_test.py again.
+output is claimed; standalone runs of self_test.py and
+make_dataset_rows.py remain UNTESTED until the owner runs
+them. The host run included
+PASS dataset_rows_regenerated_match_committed, confirming
+the generator reproduces the committed dataset_rows.csv.
 
 ## Dataset package (Hugging Face)
 
@@ -27,8 +29,8 @@ https://huggingface.co/datasets/hivepunk-632-4934c76e/aeon-skill-schedule-pinned
 and dataset_rows.csv is its labelled data file. The package
 includes the committed pinned fixtures under
 fixtures/mini-aeon/ (aeon.yml and skill-demo-skill.md) and
-the host self-test record (26 checks, 0 failed, run
-47310306515). The card explains the three layouts
+the host self-test record (27 checks, 0 failed, run
+47312873413). The card explains the three layouts
 (nested, one-folder, flat) and states that the reactive
 schedule is allowed. Nested and one-folder rows are marked
 DERIVED from synthetic temporary fixtures built by
@@ -43,7 +45,7 @@ and the pinned commit. FACT rows come from the flat fixture;
 DERIVED rows cover the nested and one-folder layouts from the
 same schedules; the reactive schedule keeps cron UNKNOWN.
 self_test.py checks that regenerated rows match the committed
-CSV exactly.
+CSV exactly, and the host run confirmed that check passes.
 
 ## Synthetic mini-aeon fixture
 
@@ -90,11 +92,11 @@ the committed fixtures; do not hand-edit the CSV.
 ## Untested (not run locally)
 
 UNTESTED until the owner runs them and pastes real output into
-ARTIFACTS.md: make_dataset_rows.py (and its --check mode),
-standalone CLI runs of the checker, loader and
-real-checkout scripts, and any run against a real pinned
-checkout. The host self-test covers self_test.py (which
-internally calls the checker and loader on
+ARTIFACTS.md: standalone runs of self_test.py,
+make_dataset_rows.py (and its --check mode), the checker,
+loader and real-checkout scripts, and any run against a real
+pinned checkout. The host self-test imports the checker,
+loader and generator inside self_test.py (which runs against
 fixtures/mini-aeon) but is not a standalone CLI run. Plainly
 stated: snapshot_report, dataset_export and dataset_validate
 were not in the last step's inputs and self_test.py does not
