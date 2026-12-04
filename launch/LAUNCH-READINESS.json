@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "632",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-04T08:34:19.776Z",
+  "checkedAt": "2026-12-04T09:34:19.752Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-04T08:24:34.823Z"
+    "at": "2026-12-04T09:33:26.790Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -18,8 +18,8 @@
     {
       "gate": "health",
       "level": "MUST",
-      "status": "FAIL",
-      "why": "an open money, security or identity repair: rp-632-s-build-tool"
+      "status": "PASS",
+      "why": "no money, security or identity repair (status repairing; 2 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -128,7 +128,6 @@
   ],
   "ready": false,
   "mustFailing": [
-    "health",
     "kill_switch"
   ],
   "receiptWarnings": [
@@ -136,5 +135,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: selfTest"
   ],
-  "hash": "7f5bb9663d7a11941b5d4ced8279280a8540c56f0067dfd0d8bda8fe77d90a98"
+  "hash": "e7c6d455d026517e6a39f7f5c9ce0a333c0e5c820b83e023a9bfb4b01dc7906d"
 }
