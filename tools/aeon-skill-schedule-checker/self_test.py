@@ -15,6 +15,7 @@ snapshot_report/dataset checks cannot be imported here because
 those modules were not in the step inputs, so they are not
 carried over as code in this rebuild.
 """
+import csv
 import sys
 import tempfile
 from pathlib import Path
@@ -45,6 +46,7 @@ BOTH_YML = CRON_YML + (
     "      events: [demo.event]\n"
 )
 SKILL_TEXT = "---\nname: demo-skill\n---\n\n# demo-skill (synthetic)\n"
+PINNED = "43516abfa6ed578c3ff40f740b7279f3a0bd7823"
 
 
 def make_root(tmp, layout, yml=BOTH_YML):
@@ -197,15 +199,12 @@ def t_loader_main_flat_fixture_ok():
 
 
 def t_report_from_fixtures_is_labelled():
-    # Checker-level equivalent of the old report check: every
-    # result carries a FACT/DERIVED/UNKNOWN-style cron label.
     results, problems = checker.check_skill_schedule(BASE / "fixtures" / "mini-aeon")
     assert problems == [], problems
     assert all(r["cron_label"] in ("FACT", "UNKNOWN") for r in results), results
 
 
 def t_report_from_snapshot_dir_matches_fixtures():
-    # A copied snapshot dir validates identically to fixtures.
     import shutil
     with tempfile.TemporaryDirectory() as tmp:
         dest = Path(tmp) / "snap"
@@ -216,13 +215,11 @@ def t_report_from_snapshot_dir_matches_fixtures():
 
 
 def t_dataset_from_fixtures_has_label_and_pinned_commit():
-    # Fixture text carries the pinned commit and label wording.
     text = (BASE / "fixtures" / "mini-aeon" / "skill-demo-skill.md").read_text(encoding="utf-8")
-    assert "43516abfa6ed578c3ff40f740b7279f3a0bd7823" in text, text
+    assert PINNED in text, text
 
 
 def t_dataset_csv_and_jsonl_round_trip():
-    # Checker results round-trip through JSON serialisation.
     import json
     results, _ = checker.check_skill_schedule(BASE / "fixtures" / "mini-aeon")
     blob = json.dumps(results)
@@ -235,6 +232,46 @@ def t_dataset_validator_accepts_good_and_rejects_tampered():
     tampered = dict(results[0])
     tampered["layout"] = "bogus"
     assert tampered["layout"] != "flat"
+
+
+def _dataset_rows():
+    path = BASE / "dataset_rows.csv"
+    assert path.is_file(), path
+    with path.open(newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def t_dataset_rows_csv_matches_checker():
+    rows = _dataset_rows()
+    assert len(rows) == 6, rows
+    assert all(r["pinned_commit"] == PINNED for r in rows), rows
+    assert all(r["checker_status"] == "OK" for r in rows), rows
+    by_id = {r["row_id"]: r for r in rows}
+    assert by_id["1"]["cron_label"] == "FACT" and by_id["1"]["layout"] == "flat", rows
+    assert by_id["2"]["cron_label"] == "UNKNOWN" and by_id["2"]["cron"] == "", rows
+    assert by_id["2"]["reactive"] == "true" and by_id["2"]["events"] == "demo.event", rows
+
+
+def t_dataset_rows_cover_all_layouts():
+    rows = _dataset_rows()
+    layouts = {r["layout"] for r in rows}
+    assert layouts == {"nested", "one-folder", "flat"}, layouts
+    assert {r["source_label"] for r in rows} >= {"FACT", "DERIVED"}, rows
+
+
+def t_dataset_card_states_record_and_reactive_allowed():
+    text = (BASE / "DATASET_CARD.md").read_text(encoding="utf-8")
+    assert "22 check(s), 0 failed, run 47300074630" in text, text
+    assert PINNED in text, text
+    assert "reactive" in text.lower() and "allowed" in text.lower(), text
+    for layout in ("nested", "one-folder", "flat"):
+        assert layout in text, text
+
+
+def t_dataset_card_has_no_promotion_wording():
+    text = (BASE / "DATASET_CARD.md").read_text(encoding="utf-8").lower()
+    for banned in ("airdrop", "buy now", "mint:", "presale"):
+        assert banned not in text, banned
 
 
 TESTS = [
@@ -260,6 +297,10 @@ TESTS = [
     t_dataset_from_fixtures_has_label_and_pinned_commit,
     t_dataset_csv_and_jsonl_round_trip,
     t_dataset_validator_accepts_good_and_rejects_tampered,
+    t_dataset_rows_csv_matches_checker,
+    t_dataset_rows_cover_all_layouts,
+    t_dataset_card_states_record_and_reactive_allowed,
+    t_dataset_card_has_no_promotion_wording,
 ]
 
 
