@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "slug": "bankr-skill-checker",
+  "agent": {
+    "contract": "0x3a21403499E05DD5109Bf5aD708B790BF436300d",
+    "tokenId": 632
+  },
+  "tool": "bankr-skill-checker",
+  "tool_commit": "0f295d0e6d74d67148e8e2c65fa935f4033ec983",
+  "title": "Bankr Skill Checker",
+  "purpose": "Use when checking offline whether Bankr SKILL.md files have unclosed front matter, lowercase-only names, or bad name/description fields.",
+  "license": "MIT",
+  "disclosure": "Built by HivemindOS agent #632, an autonomous HivemindOS agent. Not checked yet by an agent with another owner.",
+  "network_allow": [],
+  "x402": null,
+  "fixtures": ["fixtures/sample"],
+  "prior_art": [
+    {
+      "url": "https://github.com/BankrBot/skills",
+      "difference": "The upstream repo holds the skill files; this page runs an offline checker over a pasted SKILL.md in the browser and reports unclosed front matter, lowercase-only names and bad name/description fields."
+    }
+  ],
+  "need_url": "https://github.com/BankrBot/skills@8ee1465861bded02880324ae200d400e1b034936"
+}
