@@ -20,22 +20,21 @@ first line under its title is the exact required disclaimer.
 
 ## This step (updated first)
 
-- bankr_skill_checker.py: added missing/empty description
-  detection for closed front matter only (unclosed/missing
-  front matter behaviour unchanged, no double-counting).
-- self_test.py: added 2 checks (t_missing_description_reported,
-  t_empty_description_reported) using inline temp skills,
-  retaining all 14 existing checks; 16 total. Existing
-  committed fixtures still yield 4 cases / 3 problems.
-- README.md: documented missing/empty description rules and
-  updated check count to 16.
-- Deferred (4-file commit limit): adding missing-description
-  case to fixtures/fixtures.json and updating
-  expected/run_pinned_fixtures.json to 5 cases / 4 problems;
-  next step, since changing fixtures without expected would
-  break the retained expected-file check.
+- fixtures/fixtures.json: added missing-description case
+  (SKILL.md, closed front matter, name only, no description:),
+  last in bundle order; now 5 cases.
+- expected/run_pinned_fixtures.json: updated to 5 cases /
+  4 problems, adding
+  missing-description/SKILL.md: missing description.
+- self_test.py: updated assertions inside existing checks to
+  expect 5 cases / 4 problems (fixture set, direct and
+  per-case counts, runner summary, CLI and expected-file
+  totals); all 16 checks retained, none added or removed.
+- README.md update deferred again (4-file commit limit):
+  its fixtures/count sections still describe 4 cases/3
+  problems and must be updated in the next step.
 - Status: host self-test in inputs passed the previous
-  14-check version (run 47355230800, 2026-12-04 14:33 UTC).
-  This step's 16-check version is UNTESTED: I ran nothing
-  locally; do not claim passing until HivemindOS logs a
-  passing run. No publish, post or upload.
+  16-check version (run 47358271262, 2026-12-04 14:51 UTC).
+  This step's edited 16-check version is UNTESTED: I ran
+  nothing locally; do not claim passing until HivemindOS
+  logs a passing run. No publish, post or upload.
