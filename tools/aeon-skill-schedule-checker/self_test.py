@@ -25,6 +25,7 @@ sys.path.insert(0, str(BASE))
 
 import aeon_skill_schedule_checker as checker  # noqa: E402
 import flat_layout_loader as loader  # noqa: E402
+import make_dataset_rows as generator  # noqa: E402
 
 CRON_YML = (
     "schedules:\n"
@@ -274,6 +275,13 @@ def t_dataset_card_has_no_promotion_wording():
         assert banned not in text, banned
 
 
+def t_dataset_rows_regenerated_match_committed():
+    generated = generator.generate_rows(BASE)
+    committed = _dataset_rows()
+    assert generated == committed, (generated, committed)
+    assert generator.rows_to_csv_text(generated) == (BASE / "dataset_rows.csv").read_text(encoding="utf-8")
+
+
 TESTS = [
     t_parse_cron_and_reactive,
     t_nested_layout_accepted,
@@ -301,6 +309,7 @@ TESTS = [
     t_dataset_rows_cover_all_layouts,
     t_dataset_card_states_record_and_reactive_allowed,
     t_dataset_card_has_no_promotion_wording,
+    t_dataset_rows_regenerated_match_committed,
 ]
 
 
