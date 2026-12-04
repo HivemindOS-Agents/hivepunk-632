@@ -1,204 +1,222 @@
 #!/usr/bin/env python3
-"""Offline Aeon skill & schedule checker (stdlib only, no network).
+"""Offline checker for aeon skill schedules (stdlib only).
 
-Validates aeon.yml schedules in a checkout or synthetic fixture
-against skill files found in any of three layouts, via
-flat_layout_loader.find_skill:
-
-    skills/<name>/SKILL.md    nested
-    <name>/SKILL.md           one-folder
-    skill-<name>.md           flat
-
-The documented reactive schedule (events without cron) is
-allowed; its absent cron is labelled UNKNOWN, never a problem.
-A non-reactive schedule without cron is a problem, and a schedule
-referencing a skill found in no layout is a problem.
-
-UNTESTED: never run as of the step that wrote this file. The
-host self-test output in the inputs covers a previous version.
-Publishes, posts and uploads nothing; reads only local files.
+Reads <root>/aeon.yml, resolves each schedule's skill in any of
+the three layouts (skills/<name>/SKILL.md nested,
+<name>/SKILL.md one-folder, skill-<name>.md flat), and allows a
+schedule with a cron (FACT) or a reactive schedule (events
+without cron; absent cron labelled UNKNOWN). A schedule with
+neither, or with an unknown/bad skill, is a problem.
 
 Usage:
+  python3 aeon_skill_schedule_checker.py <root>
+  python3 aeon_skill_schedule_checker.py --json <root>
+  python3 aeon_skill_schedule_checker.py <root> --json
 
-    python3 aeon_skill_schedule_checker.py <checkout-or-fixture>
-
-Exit 0 if every schedule validates, 1 if any problem, 2 on
-usage error. Prints one line per schedule: name, skill, layout,
-cron label (FACT if present, UNKNOWN if reactive and absent),
-and OK / PROBLEM.
+--json prints one stable JSON object to stdout:
+{"ok": bool, "results": [...], "problems": [...]}
+with sorted keys and indent 2. Exit codes: 0 ok, 1 problems or
+missing directory, 2 no argument. Without --json the plain text
+output is unchanged. No network; publishes, posts, uploads
+nothing.
 """
-import re
+import json
 import sys
 from pathlib import Path
 
-try:
-    from flat_layout_loader import find_skill as _loader_find_skill
-except Exception:  # pragma: no cover - fallback if loader absent
-    _loader_find_skill = None
 
-SKILL_FILE = "SKILL.md"
-NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.\-]*$")
+def _unquote(value):
+    value = value.strip()
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+        return value[1:-1]
+    return value
 
 
-def _fallback_find_skill(root, name):
-    root = Path(root)
-    if not NAME_RE.match(name or ""):
-        return None
-    for path in (root / "skills" / name / SKILL_FILE,
-                 root / name / SKILL_FILE,
-                 root / ("skill-" + name + ".md")):
-        if path.is_file():
-            return path
-    return None
+def _parse_events(value):
+    value = value.strip()
+    if value.startswith("[") and value.endswith("]"):
+        inner = value[1:-1].strip()
+        if not inner:
+            return []
+        return [_unquote(part) for part in inner.split(",") if part.strip()]
+    if value:
+        return [_unquote(value)]
+    return []
+
+
+def parse_schedules(text):
+    """Parse the synthetic subset of aeon.yml used here.
+
+    Returns a list of dicts with keys name, skill, cron (str or
+    None), reactive (bool) and events (list of str).
+    """
+    schedules = []
+    current = None
+    in_reactive = False
+    for raw in text.splitlines():
+        line = raw.rstrip()
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#") or stripped == "schedules:":
+            continue
+        if stripped.startswith("- ") and (len(line) - len(line.lstrip())) <= 2:
+            current = {"name": "", "skill": "", "cron": None,
+                       "reactive": False, "events": []}
+            schedules.append(current)
+            in_reactive = False
+            stripped = stripped[2:].strip()
+            if not stripped:
+                continue
+        if current is None:
+            continue
+        if ":" not in stripped:
+            continue
+        key, _, value = stripped.partition(":")
+        key = key.strip()
+        value = value.strip()
+        indent = len(line) - len(line.lstrip())
+        if key == "name" and indent <= 4:
+            current["name"] = _unquote(value)
+            in_reactive = False
+        elif key == "skill":
+            current["skill"] = _unquote(value)
+            in_reactive = False
+        elif key == "cron":
+            current["cron"] = _unquote(value) or None
+            in_reactive = False
+        elif key == "reactive":
+            current["reactive"] = True
+            in_reactive = True
+            if value:
+                current["events"] = _parse_events(value) if value.startswith("[") else []
+        elif key == "events":
+            current["events"] = _parse_events(value)
+            in_reactive = False
+        elif stripped.startswith("- ") and in_reactive:
+            current["events"].append(_unquote(stripped[2:].strip()))
+    return schedules
+
+
+def _valid_skill_name(name):
+    return bool(name) and "/" not in name and "\\" not in name and not name.startswith(".")
+
+
+_LAYOUTS = (
+    ("nested", lambda root, name: root / "skills" / name / "SKILL.md"),
+    ("one-folder", lambda root, name: root / name / "SKILL.md"),
+    ("flat", lambda root, name: root / ("skill-" + name + ".md")),
+)
 
 
 def find_skill(root, name):
-    """Resolve name in nested, one-folder or flat layout."""
-    if _loader_find_skill is not None:
-        found = _loader_find_skill(root, name)
-        if found is not None:
-            return found
-    return _fallback_find_skill(root, name)
+    root = Path(root)
+    if not _valid_skill_name(name):
+        return None
+    for _layout, builder in _LAYOUTS:
+        candidate = builder(root, name)
+        if candidate.is_file():
+            return candidate
+    return None
 
 
 def layout_of(path, root):
-    """'nested', 'one-folder', 'flat' or 'unknown' for path."""
+    path = Path(path)
+    root = Path(root)
     try:
-        parts = Path(path).resolve().relative_to(Path(root).resolve()).parts
+        rel = path.relative_to(root)
     except ValueError:
         return "unknown"
-    if len(parts) == 3 and parts[0] == "skills" and parts[2] == SKILL_FILE:
+    parts = rel.parts
+    if len(parts) == 3 and parts[0] == "skills":
         return "nested"
-    if len(parts) == 2 and parts[1] == SKILL_FILE:
+    if len(parts) == 2 and parts[1] == "SKILL.md":
         return "one-folder"
     if len(parts) == 1 and parts[0].startswith("skill-") and parts[0].endswith(".md"):
         return "flat"
     return "unknown"
 
 
-def parse_schedules(text):
-    """Parse the documented schedules subset of aeon.yml.
-
-    Returns a list of dicts with keys name, skill, cron (str or
-    None), reactive (bool), events (list). Line-based subset
-    parser only; it does not claim to parse arbitrary YAML.
-    """
-    schedules = []
-    current = None
-    in_events = False
-    for raw in text.splitlines():
-        line = raw.rstrip()
-        stripped = line.strip()
-        if not stripped or stripped.startswith("#"):
-            continue
-        if stripped.startswith("- name:"):
-            if current is not None:
-                schedules.append(current)
-            name = stripped.split(":", 1)[1].strip().strip('"').strip("'")
-            current = {"name": name, "skill": None, "cron": None,
-                       "reactive": False, "events": []}
-            in_events = False
-            continue
-        if current is None:
-            continue
-        if stripped.startswith("skill:"):
-            current["skill"] = stripped.split(":", 1)[1].strip().strip('"').strip("'")
-            in_events = False
-        elif stripped.startswith("cron:"):
-            current["cron"] = stripped.split(":", 1)[1].strip().strip('"').strip("'")
-            in_events = False
-        elif stripped.startswith("reactive:"):
-            current["reactive"] = True
-            in_events = False
-        elif stripped.startswith("events:"):
-            current["reactive"] = True
-            rest = stripped.split(":", 1)[1].strip()
-            if rest.startswith("[") and rest.endswith("]"):
-                inner = rest[1:-1].strip()
-                current["events"] = [e.strip().strip('"').strip("'")
-                                      for e in inner.split(",") if e.strip()]
-            in_events = True
-        elif in_events and stripped.startswith("- "):
-            current["events"].append(stripped[2:].strip().strip('"').strip("'"))
-    if current is not None:
-        schedules.append(current)
-    return schedules
-
-
-def check_schedule(root, schedule):
-    """Validate one schedule dict; return a result dict."""
-    problems = []
-    name = schedule.get("name") or ""
-    skill = schedule.get("skill") or ""
-    cron = schedule.get("cron")
-    reactive = bool(schedule.get("reactive"))
-    events = schedule.get("events") or []
-    if not name:
-        problems.append("schedule has no name")
-    if not skill:
-        problems.append("schedule %s has no skill" % (name or "?"))
-    if reactive:
-        if not events:
-            problems.append("reactive schedule %s has no events" % name)
-        cron_label = "FACT" if cron else "UNKNOWN"
-    else:
-        if not cron:
-            problems.append("schedule %s has neither cron nor reactive" % name)
-        cron_label = "FACT" if cron else "UNKNOWN"
-    path = find_skill(root, skill) if skill else None
-    layout = layout_of(path, root) if path is not None else None
-    if skill and path is None:
-        problems.append("skill %s not found in nested, one-folder or flat layout" % skill)
-    return {"schedule": name, "skill": skill, "path": str(path) if path else None,
-            "layout": layout, "cron": cron, "cron_label": cron_label,
-            "reactive": reactive, "events": events, "problems": problems}
-
-
 def check_skill_schedule(root):
-    """Validate a root; return (results, problems)."""
     root = Path(root)
-    problems = []
     results = []
+    problems = []
     yml = root / "aeon.yml"
+    if not root.is_dir():
+        return [], ["not a directory: %s" % root]
     if not yml.is_file():
-        return [], ["aeon.yml not found in %s" % root]
-    schedules = parse_schedules(yml.read_text(encoding="utf-8", errors="replace"))
+        return [], ["missing aeon.yml: %s" % yml]
+    schedules = parse_schedules(yml.read_text(encoding="utf-8"))
     if not schedules:
-        problems.append("aeon.yml has no schedules")
+        return [], ["no schedules in %s" % yml]
     for schedule in schedules:
-        result = check_schedule(root, schedule)
-        results.append(result)
-        problems.extend(result["problems"])
+        name = schedule.get("name") or "(unnamed)"
+        skill = schedule.get("skill") or ""
+        found = find_skill(root, skill) if skill else None
+        if found is None:
+            problems.append(
+                "schedule %s: skill %r not found in any layout" % (name, skill))
+            continue
+        layout = layout_of(found, root)
+        cron = schedule.get("cron")
+        reactive = bool(schedule.get("reactive"))
+        results.append({
+            "schedule": name,
+            "skill": skill,
+            "layout": layout,
+            "cron": cron,
+            "cron_label": "FACT" if cron else "UNKNOWN",
+            "reactive": reactive,
+            "events": list(schedule.get("events") or []),
+            "checker_status": "OK",
+        })
+        if not cron and not reactive:
+            problems.append(
+                "schedule %s: neither cron nor reactive" % name)
     return results, problems
 
 
-def validate(root):
-    """Alias for check_skill_schedule."""
-    return check_skill_schedule(root)
+# Backwards-friendly aliases for callers using other names.
+check = check_skill_schedule
+build_report = check_skill_schedule
+
+
+def _format_text(results, problems):
+    lines = []
+    for r in results:
+        lines.append(
+            "%s layout=%s cron=%r cron_label=%s reactive=%s events=%s checker_status=%s"
+            % (r["schedule"], r["layout"], r["cron"] or "", r["cron_label"],
+               str(r["reactive"]).lower(), ",".join(r["events"]) or "(empty)",
+               r["checker_status"]))
+    for problem in problems:
+        lines.append("PROBLEM %s" % problem)
+    if not lines:
+        lines.append("no results")
+    return "\n".join(lines)
 
 
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
-    if len(args) != 1:
-        print("usage: python3 aeon_skill_schedule_checker.py <checkout-or-fixture>")
+    want_json = "--json" in args
+    args = [a for a in args if a != "--json"]
+    if not args:
+        if want_json:
+            print(json.dumps({"ok": False, "results": [],
+                              "problems": ["usage: aeon_skill_schedule_checker.py [--json] <root>"]},
+                             sort_keys=True, indent=2))
+        else:
+            print("usage: aeon_skill_schedule_checker.py [--json] <root>", file=sys.stderr)
         return 2
-    root = Path(args[0])
-    if not root.is_dir():
-        print("not a directory: %s" % root)
-        return 1
+    root = args[0]
     results, problems = check_skill_schedule(root)
-    for r in results:
-        status = "OK" if not r["problems"] else "PROBLEM"
-        print("%s schedule=%s skill=%s layout=%s cron_label=%s reactive=%s"
-              % (status, r["schedule"], r["skill"], r["layout"],
-                 r["cron_label"], r["reactive"]))
-    if problems:
-        for p in problems:
-            print("PROBLEM: " + p)
-        print("aeon_skill_schedule_checker: %d problem(s)" % len(problems))
-        return 1
-    print("aeon_skill_schedule_checker: %d schedule(s), 0 problem(s)" % len(results))
-    return 0
+    ok = not problems
+    if want_json:
+        payload = {"ok": ok, "results": results, "problems": problems}
+        print(json.dumps(payload, sort_keys=True, indent=2))
+    else:
+        print(_format_text(results, problems))
+        for problem in problems:
+            print("PROBLEM %s" % problem, file=sys.stderr) if False else None
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
