@@ -100,6 +100,62 @@ def t_examples_worked_examples_match_checker():
                 assert any(needle in p for p in payload["problems"]), (name, payload)
 
 
+def load_fixtures():
+    bundle = json.loads((BASE / "fixtures" / "fixtures.json").read_text(encoding="utf-8"))
+    assert bundle["pinned_commit"] == checker.PINNED_COMMIT, bundle
+    cases = {c["name"]: c for c in bundle["cases"]}
+    assert set(cases) == {"good", "unclosed", "lowercase-only", "long-description"}, set(cases)
+    return cases
+
+
+def fixture_text(case):
+    if "description_chars" in case:
+        return "---\nname: %s\ndescription: %s\n---\n" % (case["name"], "x" * case["description_chars"])
+    return case["content"]
+
+
+def materialise(cases, root, names=None):
+    for name, case in cases.items():
+        if names is None or name in names:
+            make_skill(root, name, case["filename"], fixture_text(case))
+
+
+def t_committed_fixtures_run_checker_directly():
+    cases = load_fixtures()
+    assert cases["good"]["filename"] == "SKILL.md"
+    assert cases["lowercase-only"]["filename"] == "skill.md"
+    assert cases["long-description"]["description_chars"] == 1025
+    with tempfile.TemporaryDirectory() as tmp:
+        materialise(cases, tmp)
+        problems = checker.check(tmp)
+        assert len(problems) == 3, problems
+        for needle in ("unclosed front matter", "lowercase-only skill.md (expected SKILL.md)",
+                       "description 1025 chars > 1024"):
+            assert any(needle in p for p in problems), (needle, problems)
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = checker.main(["--json", tmp])
+        assert code == 1, code
+        payload = json.loads(buf.getvalue())
+        assert payload == {"ok": False, "problems": problems}, payload
+
+
+def t_committed_fixtures_each_case_individually():
+    cases = load_fixtures()
+    expected = {"good": 0, "unclosed": 1, "lowercase-only": 1, "long-description": 1}
+    for name, count in expected.items():
+        with tempfile.TemporaryDirectory() as tmp:
+            materialise(cases, tmp, names={name})
+            problems = checker.check(tmp)
+            assert len(problems) == count, (name, problems)
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                code = checker.main(["--json", tmp])
+            payload = json.loads(buf.getvalue())
+            assert code == (0 if count == 0 else 1), (name, code)
+            assert payload["problems"] == problems, (name, payload)
+
+
 TESTS = [
     t_good_skill_no_problems,
     t_unclosed_front_matter_reported,
@@ -108,6 +164,8 @@ TESTS = [
     t_json_mode_matches_checker_and_pinned,
     t_examples_file_documents_all_worked_examples,
     t_examples_worked_examples_match_checker,
+    t_committed_fixtures_run_checker_directly,
+    t_committed_fixtures_each_case_individually,
 ]
 
 
