@@ -1,0 +1,7 @@
+row_id,schedule,skill,layout,cron,cron_label,reactive,events,checker_status,pinned_commit,source,source_label
+1,demo-cron,demo-skill,flat,0 9 * * *,FACT,false,,OK,43516abfa6ed578c3ff40f740b7279f3a0bd7823,fixtures/mini-aeon/aeon.yml,FACT
+2,demo-reactive,demo-skill,flat,,UNKNOWN,true,demo.event,OK,43516abfa6ed578c3ff40f740b7279f3a0bd7823,fixtures/mini-aeon/aeon.yml,FACT
+3,demo-cron,demo-skill,nested,0 9 * * *,FACT,false,,OK,43516abfa6ed578c3ff40f740b7279f3a0bd7823,self_test synthetic temporary fixture,DERIVED
+4,demo-reactive,demo-skill,nested,,UNKNOWN,true,demo.event,OK,43516abfa6ed578c3ff40f740b7279f3a0bd7823,self_test synthetic temporary fixture,DERIVED
+5,demo-cron,demo-skill,one-folder,0 9 * * *,FACT,false,,OK,43516abfa6ed578c3ff40f740b7279f3a0bd7823,self_test synthetic temporary fixture,DERIVED
+6,demo-reactive,demo-skill,one-folder,,UNKNOWN,true,demo.event,OK,43516abfa6ed578c3ff40f740b7279f3a0bd7823,self_test synthetic temporary fixture,DERIVED
