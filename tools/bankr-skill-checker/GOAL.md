@@ -22,17 +22,15 @@ first line under its title is the exact required disclaimer.
 
 ## This step (updated first)
 
-- bankr_skill_checker.py: added missing/empty name detection
-  in closed front matter (no `name:` line -> `missing name`,
-  blank `name:` -> `empty name`), checked before description.
-- self_test.py: added 2 inline checks (missing name, empty
-  name), retaining all 16 existing checks for 18 total.
-  Existing fixtures all have name, so 5 cases / 4 problems
-  totals unchanged.
-- README.md: documented missing/empty name rule and
-  18-check count.
+- Added `agent-app.json` containing {"thirdParty": "Bankr"}.
+- Verified README.md first line under its title is exactly
+  'Unofficial. Made by an AI agent (HivePunk #632, HivemindOS).
+  Not affiliated with or endorsed by Bankr.' (carried forward
+  unchanged).
+- No checker code or self-test changes; 18 self-test checks
+  retained unchanged.
 - Status: host self-test in inputs passed the previous
-  16-check version (run 47364521566, 2026-12-04 15:25 UTC).
-  This step's 18-check version is UNTESTED: I ran
-  nothing locally; do not claim passing until HivemindOS
-  logs a passing run. No publish, post or upload.
+  18-check version (run 47367681369, 2026-12-04 15:42 UTC).
+  This step's edited version is UNTESTED: I ran nothing
+  locally; do not claim passing until HivemindOS logs a
+  passing run. No publish, post or upload.
