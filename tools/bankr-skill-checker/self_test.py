@@ -54,6 +54,32 @@ def t_long_description_reported_and_short_ok():
         assert len(problems) == 1 and "1025" in problems[0] and "> 1024" in problems[0], problems
 
 
+def t_missing_description_reported():
+    text = "---\nname: nodesc\n---\n\n# nodesc\n"
+    with tempfile.TemporaryDirectory() as tmp:
+        make_skill(tmp, "nodesc", "SKILL.md", text)
+        problems = checker.check(tmp)
+        assert problems == ["%s/nodesc/SKILL.md: missing description" % tmp], problems
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = checker.main(["--json", tmp])
+        assert code == 1, code
+        assert json.loads(buf.getvalue()) == {"ok": False, "problems": problems}
+
+
+def t_empty_description_reported():
+    for text in ("---\nname: empty\ndescription:\n---\n", "---\nname: empty\ndescription:   \n---\n"):
+        with tempfile.TemporaryDirectory() as tmp:
+            make_skill(tmp, "empty", "SKILL.md", text)
+            problems = checker.check(tmp)
+            assert problems == ["%s/empty/SKILL.md: empty description" % tmp], problems
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                code = checker.main(["--json", tmp])
+            assert code == 1, code
+            assert json.loads(buf.getvalue())["problems"] == problems
+
+
 def t_json_mode_matches_checker_and_pinned():
     assert checker.PINNED_COMMIT == "8ee1465861bded02880324ae200d400e1b034936"
     with tempfile.TemporaryDirectory() as tmp:
@@ -225,6 +251,8 @@ TESTS = [
     t_unclosed_front_matter_reported,
     t_lowercase_only_skill_md_reported,
     t_long_description_reported_and_short_ok,
+    t_missing_description_reported,
+    t_empty_description_reported,
     t_json_mode_matches_checker_and_pinned,
     t_examples_file_documents_all_worked_examples,
     t_examples_worked_examples_match_checker,
