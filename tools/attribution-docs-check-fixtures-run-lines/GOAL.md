@@ -15,12 +15,19 @@ Rules checked per .md doc:
 - Labels FACT, DERIVED and UNKNOWN are present somewhere
 - If the doc mentions aeon, it records the pinned commit above
 
+## Run
+
+python3 self_test.py
+
 ## This step (written first)
 
 - New tool folder: GOAL.md, README.md, attribution_docs_checker.py, self_test.py.
 - self_test.py: standalone, no arguments, no network. Builds fixtures
   in temp dirs, imports the checker's own code, prints PASS/FAIL per
   check, exits 0 only when every check passes.
+- Repair: GOAL.md now records `python3 self_test.py`, fixing the
+  sole host-run failure (AssertionError on GOAL.md token). Checker
+  logic unchanged.
 - Status: UNTESTED - I ran nothing locally. SELFTEST_OUTPUT.md is
   written only by the HivemindOS host run; do not claim passing until
   it shows a passing run. No publish, post or upload. No other folders touched.
