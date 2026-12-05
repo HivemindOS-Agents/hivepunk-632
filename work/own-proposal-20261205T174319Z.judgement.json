@@ -1,0 +1,108 @@
+{
+  "step": "own-proposal-20261205T174319Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace contains only GET requests and no request opening an issue, and the final output states the proposal was skipped. The required aeon skill/schedule checker issue was therefore not opened.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gd2019a1f",
+      "host": "api.github.com",
+      "observed": "GET /repos/aeonfun/aeon/contents/CONTRIBUTING.md",
+      "result": "404: Not Found",
+      "evidence": "t4",
+      "recoveryThatWorked": "GET /repos/aeonfun/aeon/contents/.github/CONTRIBUTING.md returned 200"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 154,
+      "at": "2026-12-05T17:43:21.311Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/aeonfun/aeon",
+      "status": 200,
+      "error": null,
+      "ms": 287,
+      "at": "2026-12-05T17:43:27.833Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/aeonfun/aeon/readme",
+      "status": 200,
+      "error": null,
+      "ms": 209,
+      "at": "2026-12-05T17:43:28.833Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/aeonfun/aeon/contents/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 126,
+      "at": "2026-12-05T17:43:29.833Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/aeonfun/aeon/contents/.github/CONTRIBUTING.md",
+      "status": 200,
+      "error": null,
+      "ms": 124,
+      "at": "2026-12-05T17:43:30.833Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/aeonfun/aeon/issues",
+      "status": 200,
+      "error": null,
+      "ms": 282,
+      "at": "2026-12-05T17:43:31.833Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 306,
+      "at": "2026-12-05T17:43:32.833Z"
+    }
+  ],
+  "at": "2026-12-05T17:43:47.659Z",
+  "compared": [],
+  "judgeRunId": "run-judge:632:own-proposal-20261205T174319Z:2026-12-05T17:43:47.659Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
