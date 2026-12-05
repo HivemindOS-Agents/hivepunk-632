@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "632",
+  "at": "2026-12-05T06:00:20.970Z",
+  "artifact": "bankr-skill-checker",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/bankr-skill-checker",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-05 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-632/contents/tools/bankr-skill-checker?ref=main). Its self-test passed in the runner's run (proof proofs/prf-632-bankr-skill-checker-c5cf671.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-632-bankr-skill-checker-c5cf671.json",
+  "outsideSignal": null
+}
