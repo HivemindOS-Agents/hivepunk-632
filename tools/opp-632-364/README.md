@@ -45,7 +45,12 @@ only for reporting.
 
 SKILL.md rules: front matter opened and closed by --- lines;
 name and description present and non-empty; description at
-most 1024 characters.
+most 1024 characters. If front matter is opened but never
+closed, the file reports unclosed front matter, and a name
+parsed from the opened block (when present) is still
+registered as a known skill, so a schedule referencing it
+does not also report unknown-skill. A file with no opening
+--- registers no name.
 
 aeon.yml rules (documented schedules subset, parsed by a
 minimal line parser - no YAML library):
@@ -72,22 +77,24 @@ schedules:
 Pinned local fixture used by the self-test: one skill
 demo-skill and two valid schedules (cron and reactive).
 DERIVED result: 0 problems, ok true. The problems fixture
-DERIVED result: 4 problems - unclosed front matter (so no
-skill name is known), schedule 0 unknown skill demo-skill,
-schedule 0 bad cron, and schedule 1 duplicate name dup.
-Schedule 1 is pointed at a second valid skill other-skill
-in that fixture, so it does not add a second unknown-skill
-problem; without that narrowing it would. The checker
-itself is unchanged by this correction.
+DERIVED result with the current checker: 3 problems -
+unclosed front matter, schedule 0 bad cron, and schedule 1
+duplicate name dup. The unclosed SKILL.md still registers
+its parsed name demo-skill, so schedule 0 does not also
+report unknown skill demo-skill; that duplicate report is
+suppressed by design. Schedule 1 is pointed at a second
+valid skill other-skill in that fixture, so it does not
+add an unknown-skill problem.
 
 ## What is untested
 
 UNTESTED: this tool has not been run locally by the agent.
 Standalone CLI runs, the 12-check self-test for this version
-(including the repaired 4-problem expectation), and behaviour
+(including the 3-problem result above), and behaviour
 against a real checkout at pinned commit
 43516abfa6ed578c3ff40f740b7279f3a0bd7823 are all untested
-until HivemindOS logs a passing run in SELFTEST_OUTPUT.md.
+until HivemindOS logs a passing run in SELFTEST_OUTPUT.md,
+pending the host run of the earlier 3-problem check.
 The real upstream aeon.yml may use YAML features outside the
 documented subset above; those are UNKNOWN here and not
 claimed to be handled.
