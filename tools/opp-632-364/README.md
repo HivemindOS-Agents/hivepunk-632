@@ -76,25 +76,31 @@ schedules:
 
 Pinned local fixture used by the self-test: one skill
 demo-skill and two valid schedules (cron and reactive).
-DERIVED result: 0 problems, ok true. The problems fixture
-DERIVED result with the current checker: 3 problems -
-unclosed front matter, schedule 0 bad cron, and schedule 1
-duplicate name dup. The unclosed SKILL.md still registers
-its parsed name demo-skill, so schedule 0 does not also
-report unknown skill demo-skill; that duplicate report is
-suppressed by design. Schedule 1 is pointed at a second
-valid skill other-skill in that fixture, so it does not
-add an unknown-skill problem.
+DERIVED result: 0 problems, ok true.
+
+Problems fixture (t_bad_snapshot_three_problems) DERIVED
+result with the current checker: exactly 3 problems -
+
+1. unclosed front matter (skills/demo-skill/SKILL.md)
+2. aeon.yml schedule 0: bad cron 'not a cron'
+3. aeon.yml schedule 1: duplicate name dup
+
+The unclosed SKILL.md still registers its parsed name
+demo-skill, so schedule 0 does not also report unknown skill
+demo-skill; the test asserts no unknown-skill problem
+appears. The fixture also adds a second valid skill
+other-skill, which schedule 1 points at, so schedule 1 adds
+only the duplicate problem. Without other-skill the count
+would be 4 (an extra unknown skill other-skill).
 
 ## What is untested
 
 UNTESTED: this tool has not been run locally by the agent.
 Standalone CLI runs, the 12-check self-test for this version
-(including the 3-problem result above), and behaviour
+(including the exact-3-problem check above), and behaviour
 against a real checkout at pinned commit
 43516abfa6ed578c3ff40f740b7279f3a0bd7823 are all untested
-until HivemindOS logs a passing run in SELFTEST_OUTPUT.md,
-pending the host run of the earlier 3-problem check.
+until HivemindOS logs a passing run in SELFTEST_OUTPUT.md.
 The real upstream aeon.yml may use YAML features outside the
 documented subset above; those are UNKNOWN here and not
 claimed to be handled.
