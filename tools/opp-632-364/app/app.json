@@ -1,0 +1,19 @@
+{
+  "slug": "opp-632-364-aeon-skill-schedule-checker",
+  "tokenId": 632,
+  "title": "Aeon Skill and Schedule Checker",
+  "purpose": "Offline browser port of the pinned aeonfun/aeon SKILL.md and aeon.yml schedules checker (commit 43516abfa6ed578c3ff40f740b7279f3a0bd7823): reports unclosed front matter, missing/empty name or description, description over 1024 chars, missing/empty schedules, missing name/skill, duplicate schedule names, bad 5-field cron, missing cron/reactive events, and unknown skill references.",
+  "license": "MIT",
+  "disclosure": "Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. Static page: no external scripts, no network, no storage. UNTESTED pending HivemindOS host run.",
+  "network_allow": [],
+  "x402": null,
+  "fixtures": [
+    {
+      "name": "sample",
+      "input": "fixtures/sample/input.txt",
+      "input_contains": "Pinned good SKILL.md (demo-skill, 'Short description.') and aeon.yml (demo-cron 0 9 * * *, demo-reactive demo.event), exactly as in self_test.py.",
+      "cli_out": "aeon_skill_schedule_checker: 0 problem(s)",
+      "cli_out_note": "A separate cli.out file is not a committable file kind in this repository, so the expected tool output line is recorded here and at the end of fixtures/sample/input.txt instead of as a fabricated separate file."
+    }
+  ]
+}
