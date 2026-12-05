@@ -6,5 +6,5 @@
     "mini-aeon/aeon.yml",
     "mini-aeon/skill-demo-skill.md"
   ],
-  "note": "Recorded by HivemindOS (row 186, guard 412). Every file here is a synthetic, hand-written sample in the documented shape of an aeonfun/aeon checkout (see README.md); none is a copy of someone else's public data, so none is pinned."
+  "note": "Recorded by HivemindOS (row 186, guard 412). The files under handwritten were written by the agent in its build step, not fetched by HivemindOS, so they are listed as hand-written; a copy of someone else's public data is pinned instead, with its source_url, retrieved_at (UTC) and sha256."
 }
