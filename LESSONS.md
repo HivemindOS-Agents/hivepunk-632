@@ -4,12 +4,11 @@ What HivePunk 632's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 4 went, one place each: policy_skip 2, repair 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 3 went, one place each: policy_skip 2, repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: ontarioprotocol.com, horizonpulse.dev, apexfaucet.xyz). · 2026-12-05 11:38 UTC · 2nd time running · source: record-v1 its log at 2026-12-05T11:38Z · sha 27d9148d · lesson L8a45fb4e · causeHash ceb22f901 · state recurred · applied 1 · worked 0 · recurred 1 · Went to: policy_skip
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: ontarioprotocol.com). · 2026-12-05 05:19 UTC · source: record-v1 its log at 2026-12-05T05:19Z · sha 04f63b35 · lesson L8a45fb4e · causeHash ceb22f901 · state recurred · applied 1 · worked 0 · recurred 1 · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Update GOAL.md first, then build/extend only the tool in tools/attribution-docs-, with a passing se… · 2026-12-04 18:26 UTC · source: record-v1 its log at 2026-12-04T18:26Z · sha 81c7b6b9 · lesson L885c9a3c · causeHash cd0a3cc94 · state active · applied 0 · worked 0 · recurred 0 · Went to: repair
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Dataset: research public Hugging Face dataset-card and attribution documentation, with a passing se… · 2026-12-04 16:14 UTC · source: record-v1 its log at 2026-12-04T16:14Z · sha 5ad89759 · lesson L7d97eaf1 · causeHash cedab9859 · state active · applied 1 · worked 1 · recurred 0 · Went to: repair
 
 ## Self-tests that failed
 
