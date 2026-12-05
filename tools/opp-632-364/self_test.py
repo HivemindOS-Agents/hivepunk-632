@@ -51,12 +51,14 @@ def t_good_snapshot_zero_problems():
         assert chk.main(["--json", str(root)]) == 0
 
 
-def t_bad_snapshot_four_problems():
-    # Unclosed SKILL.md yields no skill name, so schedule 0 (skill:
-    # demo-skill) also reports unknown-skill. Schedule 1 points at a
-    # second valid skill (other-skill, added below) so it reports
-    # only duplicate name dup. Total: 1 unclosed + schedule 0 bad
-    # cron + schedule 0 unknown skill + schedule 1 duplicate = 4.
+def t_bad_snapshot_three_problems():
+    # The unclosed SKILL.md still registers its parsed name
+    # demo-skill, so schedule 0 (skill: demo-skill) reports only
+    # its bad cron, not unknown-skill. Schedule 1 points at a
+    # second valid skill (other-skill, added below), so it reports
+    # only duplicate name dup. Total: unclosed front matter +
+    # schedule 0 bad cron + schedule 1 duplicate = 3. Without the
+    # other-skill file the count would be 4 (unknown other-skill).
     bad_skill = "---\nname: demo-skill\ndescription: Short.\n\n# no fence\n"
     with tempfile.TemporaryDirectory() as tmp:
         root = make_snapshot(tmp, skill=bad_skill, yml=BAD_YML)
@@ -64,12 +66,12 @@ def t_bad_snapshot_four_problems():
         other_dir.mkdir(parents=True)
         (other_dir / "SKILL.md").write_text(OTHER_SKILL, encoding="utf-8")
         probs = chk.check_snapshot(root)
-        assert len(probs) == 4, probs
+        assert len(probs) == 3, probs
         joined = " ".join(probs)
         assert "unclosed front matter" in joined, joined
         assert "bad cron" in joined, joined
         assert "duplicate name dup" in joined, joined
-        assert "unknown skill demo-skill" in joined, joined
+        assert "unknown skill" not in joined, joined
         assert chk.main([str(root)]) == 1
 
 
@@ -158,7 +160,7 @@ def t_no_network_tokens_in_tool():
 
 TESTS = [
     t_good_snapshot_zero_problems,
-    t_bad_snapshot_four_problems,
+    t_bad_snapshot_three_problems,
     t_skill_front_matter_rules,
     t_parse_good_yml,
     t_missing_and_empty_schedules,
