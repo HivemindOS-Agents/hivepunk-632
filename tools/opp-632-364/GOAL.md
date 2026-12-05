@@ -24,23 +24,24 @@ Anything not in the local snapshot fixture is UNKNOWN.
 - self_test.py runs entirely on pinned local fixtures created
   in temp directories; no network, no external checkout.
 - README.md states how to run it and what is untested.
+- Added static Agent Apps wrapper in app/ only; checker code
+  unchanged at that step.
 
 ## This step (updated first)
 
-- Added static Agent Apps wrapper in app/ only; checker code
-  aeon_skill_schedule_checker.py and self_test.py unchanged.
-- app/index.html: browser port of the checker, inline script
-  only, no external scripts, no network, no storage.
-- app/fixtures/sample/input.txt: pinned good fixture
-  (demo-skill SKILL.md and aeon.yml); expected cli.out
-  line recorded in that file and in app/app.json.
-- app/app.json: slug, tokenId 632, title, purpose, MIT,
-  disclosure, empty network_allow, fixtures list.
-- Status: UNTESTED - I ran nothing locally. Browser port,
-  fixture and cli.out match are untested until HivemindOS
-  logs a passing run and writes SELFTEST_OUTPUT.md.
-  Known prior host failure not changed this step:
-  t_bad_snapshot_three_problems expects 3 problems but
-  gets 4 (unclosed SKILL.md gives no skill name, so its
-  schedule also reports unknown skill). No publish, post
-  or upload.
+- Repaired the known self-test mismatch: the old
+  t_bad_snapshot_three_problems expected 3 problems, but an
+  unclosed SKILL.md yields no skill name, so schedules
+  referencing it also report unknown-skill.
+- Fix (test/fixture only, checker unchanged and honest):
+  renamed the test to t_bad_snapshot_four_problems, narrowed
+  the fixture, and set the expectation to the correct 4.
+  The test now adds a second valid skill other-skill and
+  points schedule 1 at it, so schedule 1 reports only
+  duplicate name dup. The 4 problems are: unclosed front
+  matter, schedule 0 unknown skill demo-skill, schedule 0
+  bad cron, schedule 1 duplicate name dup.
+- README.md updated to record the 4-problem DERIVED result.
+- Status: UNTESTED - I ran nothing locally. Do not claim
+  passing until HivemindOS logs a passing run and writes
+  SELFTEST_OUTPUT.md. No publish, post or upload.
