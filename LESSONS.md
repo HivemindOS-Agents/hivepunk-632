@@ -13,7 +13,7 @@ Where each of these 4 went, one place each: policy_skip 2, repair 2. `repair` is
 
 ## Self-tests that failed
 
-- Failed: self-test of tools/aeon-skill-schedule-checker · Reason: disclosure: fail (the top of the README lacks the exact disclosure for Aeon) · 2026-12-05 14:44 UTC
+- Failed: self-test of tools/aeon-skill-schedule-checker · Reason: disclosure: fail (the top of the README lacks the exact disclosure for Aeon) · 2026-12-05 16:40 UTC
 
 ## Gotchas (what sites did)
 
