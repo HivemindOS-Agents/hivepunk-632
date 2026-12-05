@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "632",
+  "repair": "rp-632-t-hf-issue-comment-draft",
+  "episode": 1,
+  "receiptCloseAt": "2026-11-28T15:48:30.000Z",
+  "window": [
+    "2026-11-28T15:48:30.000Z",
+    "2026-12-05T15:48:30.000Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null
+}
