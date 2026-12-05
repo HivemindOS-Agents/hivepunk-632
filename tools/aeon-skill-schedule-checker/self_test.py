@@ -52,9 +52,6 @@ def t_good_snapshot_zero_problems():
 
 
 def t_bad_snapshot_three_problems():
-    # Unclosed SKILL.md still registers its parsed name demo-skill, so
-    # schedule 0 reports only its bad cron; schedule 1 points at the
-    # second valid skill other-skill, so it reports only duplicate dup.
     bad_skill = "---\nname: demo-skill\ndescription: Short.\n\n# no fence\n"
     with tempfile.TemporaryDirectory() as tmp:
         root = make_snapshot(tmp, skill=bad_skill, yml=BAD_YML)
@@ -142,10 +139,10 @@ def t_json_shape():
 
 def t_readme_and_goal_record_pinned_and_untested():
     readme = (BASE / "README.md").read_text(encoding="utf-8")
-    for token in ("43516abfa6ed578c3ff40f740b7279f3a0bd7823", "UNTESTED", "python3 self_test.py", "aeon.yml", "SKILL.md", "FACT", "DERIVED", "UNKNOWN"):
+    for token in ("43516abfa6ed578c3ff40f740b7279f3a0bd7823", "UNTESTED", "python3 self_test.py", "aeon.yml", "SKILL.md", "FACT", "DERIVED", "UNKNOWN", "app/index.html"):
         assert token in readme, token
     goal = (BASE / "GOAL.md").read_text(encoding="utf-8")
-    for token in ("43516abfa6ed578c3ff40f740b7279f3a0bd7823", "UNTESTED", "self_test.py", "aeon.yml"):
+    for token in ("43516abfa6ed578c3ff40f740b7279f3a0bd7823", "UNTESTED", "self_test.py", "aeon.yml", "app/index.html"):
         assert token in goal, token
 
 
@@ -157,6 +154,24 @@ def t_no_network_tokens_in_tool():
     for bad in ("urllib", "requests", "socket"):
         assert bad not in me, bad
     assert chk.PINNED_COMMIT == "43516abfa6ed578c3ff40f740b7279f3a0bd7823"
+
+
+def t_app_browser_wrapper_markers():
+    app = BASE / "app" / "index.html"
+    assert app.is_file(), "app/index.html missing"
+    html = app.read_text(encoding="utf-8")
+    for marker in ("checkSkillText", "parseAeonYml", "checkAeonYml", "checkSnapshotLike",
+                   "unclosed front matter", "missing front matter", "missing name",
+                   "empty name", "missing description", "empty description",
+                   "missing schedules", "empty schedules", "missing skill",
+                   "duplicate name", "bad cron", "missing cron and reactive events",
+                   "unknown skill", "1024", "43516abfa6ed578c3ff40f740b7279f3a0bd7823",
+                   "not a cron", "demo-skill", "other-skill"):
+        assert marker in html, marker
+    # 3-problem fixture must be embedded: dup appears as a schedule name twice
+    assert html.count("dup") >= 2, html.count("dup")
+    for bad in ("http://", "https://", "urllib", "requests", "socket", "fetch(", "XMLHttpRequest", "<script src"):
+        assert bad not in html, bad
 
 
 TESTS = [
@@ -172,6 +187,7 @@ TESTS = [
     t_json_shape,
     t_readme_and_goal_record_pinned_and_untested,
     t_no_network_tokens_in_tool,
+    t_app_browser_wrapper_markers,
 ]
 
 
