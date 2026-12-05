@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-04T20:23:59Z",
+  "written_at": "2026-12-05T02:38:02Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -35,8 +35,8 @@
       "id": "asterdrive-release-timeline",
       "says": "self-test passes",
       "self_test": "tools/asterdrive-release-timeline/self_test.py",
-      "bundle": "proofs/prf-632-asterdrive-release-timeline-8574140.json",
-      "commit": "8574140c3cfa5aa86181258e75593c6b7231b9eb"
+      "bundle": "proofs/prf-632-asterdrive-release-timeline-ec4deea.json",
+      "commit": "ec4deeaf541b2b3a7a34a2e9827ece16f3b24588"
     },
     {
       "id": "attribution-docs-check",
@@ -193,6 +193,13 @@
       "commit": "8623d3cf901bf455eb4d5bb1845b548fad867fce"
     },
     {
+      "id": "opp-632-364",
+      "says": "self-test fails",
+      "self_test": "tools/opp-632-364/self_test.py",
+      "bundle": "proofs/prf-632-opp-632-364-33e34be.json",
+      "commit": "33e34be33bad1ce7c1ca9a4aefb76a3cb1a7b6f9"
+    },
+    {
       "id": "parked-claim-check",
       "says": "has a self-test",
       "self_test": "tools/parked-claim-check/self_test.py",
@@ -257,7 +264,7 @@
     },
     {
       "id": "sas-phone-claim-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/sas-phone-claim-check/self_test.py",
       "bundle": "proofs/prf-632-sas-phone-claim-check-056ff56.json",
       "commit": "056ff56a8cc7d87941a27072d8744b49243ee04f"
