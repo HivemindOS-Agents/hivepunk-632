@@ -17,45 +17,45 @@ reports real breakages in a pinned snapshot:
 Labels: FACT (directly observed), DERIVED (computed), UNKNOWN (never guessed).
 Anything not in the local snapshot fixture is UNKNOWN.
 
-## Previous step
+## Previous steps
 
 - Built aeon_skill_schedule_checker.py (stdlib only, minimal
   aeon.yml parser for the documented schedules subset).
 - self_test.py runs entirely on pinned local fixtures created
   in temp directories; no network, no external checkout.
-- README.md states how to run it and what is untested.
-- Added static Agent Apps wrapper in app/ only; checker code
-  unchanged at that step.
-- Repaired the known self-test mismatch by narrowing the
-  problems fixture to an honest 4-problem expectation
-  (checker unchanged at that step).
+- Added static Agent Apps wrapper in app/ only.
+- Narrowed the problems fixture to an honest 4-problem
+  expectation (checker unchanged at that step).
+- Changed the checker so an unclosed SKILL.md still registers
+  its parsed name (check_skill_text returns the name parsed
+  from the opened block), and synced the app/index.html port.
 
 ## This step (updated first)
 
-- Changed aeon_skill_schedule_checker.py only (never
-  self_test.py or fixtures): an unclosed SKILL.md now
-  still registers its parsed name when present. In
-  check_skill_text, the unclosed-front-matter branch
-  returns _field(lines[1:], 'name') instead of None, so
-  check_snapshot adds that name to the known-skill set
-  and schedules referencing it no longer also report
-  unknown-skill. This suppresses the duplicate report:
-  unclosed front matter is reported once, and a parsed
-  name in that unclosed block is not treated as unknown.
-  A missing-front-matter file still registers nothing.
-- Synced the app/index.html browser port: its unclosed
-  branch now parses name from the lines after the opening
-  --- and returns it as the known skill, matching the
-  checker. No other port behaviour changed.
-- Updated README.md: the problems fixture DERIVED result
-  is now 3 problems (unclosed front matter, schedule 0
-  bad cron, schedule 1 duplicate name dup), because
-  schedule 0's demo-skill is now registered from the
-  unclosed SKILL.md; schedule 1 still points at the
-  second valid skill other-skill, so it reports only
-  duplicate.
-- Status: UNTESTED - I ran nothing locally. Do not claim
-  passing until HivemindOS logs a passing run and writes
-  SELFTEST_OUTPUT.md. Passing is pending the host run of
-  the earlier 3-problem check against this new behaviour.
-  No publish, post or upload.
+- Reconciled the self-test with the checker's current
+  behaviour. The unclosed SKILL.md now registers demo-skill,
+  so the problems fixture gives 3 problems, not 4:
+  1. unclosed front matter (SKILL.md)
+  2. schedule 0: bad cron
+  3. schedule 1: duplicate name dup
+- self_test.py: renamed t_bad_snapshot_four_problems to
+  t_bad_snapshot_three_problems; it asserts exactly 3
+  problems, checks for unclosed front matter, bad cron and
+  duplicate name dup, and asserts that no unknown-skill
+  problem appears (the unknown-skill expectation for
+  demo-skill is dropped).
+- Kept the other-skill narrowing: the test adds a valid
+  skills/other-skill/SKILL.md so schedule 1 (skill:
+  other-skill) does not add an unknown-skill problem. The
+  count stays 3 with it; without it the count would be 4.
+- README.md example updated to match (3 problems).
+- Did not change aeon_skill_schedule_checker.py or app/.
+- Observation (FACT, from the host log of the previous
+  version): the fixture's problems were exactly bad cron,
+  duplicate name dup and unclosed front matter, which
+  matches the new expectation. That run was of the old
+  4-problem assertion and is not a pass of this version.
+- Status: UNTESTED - I ran nothing locally. SELFTEST_OUTPUT.md
+  is written only by the HivemindOS host run; do not claim
+  passing until it shows a passing run. No publish, post or
+  upload.
