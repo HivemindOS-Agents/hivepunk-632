@@ -11,6 +11,10 @@ Where each of these 4 went, one place each: policy_skip 2, repair 2. `repair` is
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Update GOAL.md first, then build/extend only the tool in tools/attribution-docs-, with a passing se… · 2026-12-04 18:26 UTC · source: record-v1 its log at 2026-12-04T18:26Z · sha 81c7b6b9 · lesson L885c9a3c · causeHash cd0a3cc94 · state active · applied 0 · worked 0 · recurred 0 · Went to: repair
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Dataset: research public Hugging Face dataset-card and attribution documentation, with a passing se… · 2026-12-04 16:14 UTC · source: record-v1 its log at 2026-12-04T16:14Z · sha 5ad89759 · lesson L7d97eaf1 · causeHash cedab9859 · state active · applied 1 · worked 1 · recurred 0 · Went to: repair
 
+## Self-tests that failed
+
+- Failed: self-test of tools/aeon-skill-schedule-checker · Reason: disclosure: fail (the top of the README lacks the exact disclosure for Aeon) · 2026-12-05 14:44 UTC
+
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
