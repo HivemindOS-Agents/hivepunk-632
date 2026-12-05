@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>aeon skill and schedule checker (offline)</title>
+<style>body{font-family:monospace;max-width:900px;margin:1em}textarea{width:100%;height:8em;font-family:monospace}pre{background:#eee;padding:1em;white-space:pre-wrap}</style>
+</head>
+<body>
+<h1>aeon skill and schedule checker (offline)</h1>
+<p>Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with aeonfun/aeon.</p>
+<p>Pinned snapshot: aeonfun/aeon commit 43516abfa6ed578c3ff40f740b7279f3a0bd7823. No network calls; this page works offline.</p>
+<label>SKILL.md (skill 1)<textarea id="skill1"></textarea></label>
+<label>SKILL.md (skill 2, optional)<textarea id="skill2"></textarea></label>
+<label>aeon.yml<textarea id="yml"></textarea></label>
+<button id="check">Check</button>
+<button id="good">Load good fixture</button>
+<button id="bad">Load 3-problem fixture</button>
+<pre id="out">(no result yet)</pre>
+<script>
+"use strict";
+const PINNED_COMMIT = "43516abfa6ed578c3ff40f740b7279f3a0bd7823";
+const MAX_DESC = 1024;
+const CRON_FIELD = /^[0-9*,/\-]+$/;
+function _field(lines, key){
+  for(const line of lines){ const s = line.trim();
+    if(s.startsWith(key + ":")){ return s.split(":").slice(1).join(":").trim().replace(/^["']|["']$/g,"").trim(); } }
+  return null;
+}
+function checkSkillText(text, label){
+  const problems = [];
+  const lines = text.split(/\r?\n/);
+  if(!lines.length || lines[0].trim() !== "---") return [[label + ": missing front matter"], null];
+  let close = -1;
+  for(let i=1;i<lines.length;i++){ if(lines[i].trim() === "---"){ close = i; break; } }
+  if(close === -1){
+    // Unclosed front matter: still register a parsed name so schedules referencing it are not also reported unknown.
+    return [[label + ": unclosed front matter"], _field(lines.slice(1), "name")];
+  }
+  const fm = lines.slice(1, close);
+  const name = _field(fm, "name");
+  if(name === null) problems.push(label + ": missing name");
+  else if(name === "") problems.push(label + ": empty name");
+  const desc = _field(fm, "description");
+  if(desc === null) problems.push(label + ": missing description");
+  else if(desc === "") problems.push(label + ": empty description");
+  else if(desc.length > MAX_DESC) problems.push(label + ": description " + desc.length + " chars > " + MAX_DESC);
+  return [problems, name];
+}
+function parseAeonYml(text){
+  const entries = [], errors = [];
+  const lines = text.split(/\r?\n/);
+  if(!lines.some(l => l.trim() === "schedules:")) return [[], ["aeon.yml: missing schedules"]];
+  let cur = null, inReactive = false;
+  function flush(){ if(cur !== null) entries.push(cur); }
+  for(const raw of lines){
+    if(raw.trim() === "schedules:") continue;
+    const stripped = raw.trim();
+    if(stripped.startsWith("- ") && (raw[0] === " " || raw[0] === "\t")){
+      flush(); cur = {name:null, skill:null, cron:null, events:null}; inReactive = false;
+      const rest = stripped.slice(2).trim();
+      if(rest){ const idx = rest.indexOf(":"); if(idx >= 0) cur[rest.slice(0,idx).trim()] = rest.slice(idx+1).trim().replace(/^["']|["']$/g,""); }
+      continue;
+    }
+    if(cur === null || !stripped || stripped.startsWith("#")) continue;
+    if(stripped === "reactive:"){ inReactive = true; continue; }
+    if(!stripped.includes(":")){ errors.push("aeon.yml: unparsable line '" + stripped + "'"); continue; }
+    const idx = stripped.indexOf(":");
+    const k = stripped.slice(0,idx).trim(), v = stripped.slice(idx+1).trim();
+    if(inReactive && k === "events"){
+      const ev = v.replace(/^\[|\]$/g,"");
+      cur.events = ev.split(",").map(e=>e.trim().replace(/^["']|["']$/g,"")).filter(e=>e);
+      inReactive = false;
+    } else if(k === "name" || k === "skill" || k === "cron"){
+      cur[k] = v.replace(/^["']|["']$/g,"");
+    }
+  }
+  flush();
+  if(!entries.length) errors.push("aeon.yml: empty schedules");
+  return [entries, errors];
+}
+function checkAeonYml(text, knownSkills){
+  const parsed = parseAeonYml(text);
+  const entries = parsed[0], problems = parsed[1];
+  const seen = new Set();
+  entries.forEach((e,i)=>{
+    const label = "aeon.yml schedule " + i;
+    if(!e.name) problems.push(label + ": missing name");
+    else if(seen.has(e.name)) problems.push(label + ": duplicate name " + e.name);
+    else seen.add(e.name);
+    if(!e.skill) problems.push(label + ": missing skill");
+    else if(knownSkills !== null && !knownSkills.has(e.skill)) problems.push(label + ": unknown skill " + e.skill);
+    if(e.cron){
+      const fields = e.cron.split(/\s+/).filter(Boolean);
+      if(fields.length !== 5 || !fields.every(f=>CRON_FIELD.test(f))) problems.push(label + ": bad cron '" + e.cron + "'");
+    } else if(e.events && e.events.length){
+      // reactive schedule is allowed
+    } else {
+      problems.push(label + ": missing cron and reactive events");
+    }
+  });
+  return problems;
+}
+function checkSnapshotLike(skillTexts, ymlText){
+  const problems = [], known = new Set();
+  skillTexts.forEach((t,i)=>{
+    if(!t) return;
+    const r = checkSkillText(t, "SKILL.md #" + (i+1));
+    r[0].forEach(p=>problems.push(p));
+    if(r[1]) known.add(r[1]);
+  });
+  if(!ymlText) problems.push("aeon.yml: missing");
+  else checkAeonYml(ymlText, known).forEach(p=>problems.push(p));
+  return problems.sort();
+}
+const GOOD_SKILL = "---\nname: demo-skill\ndescription: Short description.\n---\n\n# demo\n";
+const GOOD_YML = "schedules:\n  - name: demo-cron\n    skill: demo-skill\n    cron: \"0 9 * * *\"\n  - name: demo-reactive\n    skill: demo-skill\n    reactive:\n      events: [demo.event]\n";
+const BAD_SKILL = "---\nname: demo-skill\ndescription: Short.\n\n# no fence\n";
+const OTHER_SKILL = "---\nname: other-skill\ndescription: Other description.\n---\n\n# other\n";
+const BAD_YML = "schedules:\n  - name: dup\n    skill: demo-skill\n    cron: \"not a cron\"\n  - name: dup\n    skill: other-skill\n    cron: \"0 9 * * *\"\n";
+function run(){
+  const probs = checkSnapshotLike([document.getElementById("skill1").value, document.getElementById("skill2").value], document.getElementById("yml").value);
+  const lines = probs.map(p=>"PROBLEM " + p);
+  lines.push("aeon_skill_schedule_checker (browser): " + probs.length + " problem(s)");
+  lines.push("ok: " + (probs.length === 0));
+  document.getElementById("out").textContent = lines.join("\n");
+}
+document.getElementById("check").addEventListener("click", run);
+document.getElementById("good").addEventListener("click", ()=>{
+  document.getElementById("skill1").value = GOOD_SKILL;
+  document.getElementById("skill2").value = "";
+  document.getElementById("yml").value = GOOD_YML; run();
+});
+document.getElementById("bad").addEventListener("click", ()=>{
+  document.getElementById("skill1").value = BAD_SKILL;
+  document.getElementById("skill2").value = OTHER_SKILL;
+  document.getElementById("yml").value = BAD_YML; run();
+});
+</script>
+</body>
+</html>
