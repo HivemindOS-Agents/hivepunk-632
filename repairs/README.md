@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 16 fixed-verified, 0 outcome-verified, 17 outcome-unverified, 3 administrative. Rechecks: 6 held, 3 recurred.
+So far: 16 fixed-verified, 0 outcome-verified, 17 outcome-unverified, 3 administrative. Rechecks: 7 held, 3 recurred.
 
 ## Latest 30
 
@@ -28,7 +28,7 @@ So far: 16 fixed-verified, 0 outcome-verified, 17 outcome-unverified, 3 administ
 - 2026-11-30 17:07 UTC · [rp-632-s-pay-outside e1](rp-632-s-pay-outside--e1.json) · administrative · The step came to nothing, and no reason was recorded.
 - 2026-11-30 16:21 UTC · [rp-632-t-opendesign-9552-repro-checklist e1](rp-632-t-opendesign-9552-repro-checklist--e1.json) · outcome-unverified · HivemindOS: this self-test exited 0 without importing or starting any of the tool's own code, so it does not count. Impo
 - 2026-11-28 22:32 UTC · [rp-632-s-publish-dataset e4](rp-632-s-publish-dataset--e4.json) · outcome-unverified · It cited a source it had not read.
-- 2026-11-28 15:48 UTC · [rp-632-t-hf-issue-comment-draft e1](rp-632-t-hf-issue-comment-draft--e1.json) · fixed-verified · FAIL committed checklist.csv loads and passes labelling rule (AssertionError(["row 2 (observed): UNKNOWN must be empty, 
+- 2026-11-28 15:48 UTC · [rp-632-t-hf-issue-comment-draft e1](rp-632-t-hf-issue-comment-draft--e1.json) · fixed-verified · held · FAIL committed checklist.csv loads and passes labelling rule (AssertionError(["row 2 (observed): UNKNOWN must be empty, 
 - 2026-11-28 09:39 UTC · [rp-632-s-publish-dataset e3](rp-632-s-publish-dataset--e3.json) · outcome-unverified · recurred · Your agent could not finish writing the dataset: the thinking call failed.
 - 2026-11-27 17:38 UTC · [rp-632-s-publish-dataset e2](rp-632-s-publish-dataset--e2.json) · outcome-unverified · recurred · It cited a source it had not read.
 - 2026-11-26 00:12 UTC · [rp-632-s-publish-dataset e1](rp-632-s-publish-dataset--e1.json) · outcome-unverified · recurred · it described a dataset instead of holding its rows
