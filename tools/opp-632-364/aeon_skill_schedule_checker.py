@@ -31,7 +31,9 @@ def check_skill_text(text, label):
         return [label + ": missing front matter"], None
     close = next((i for i in range(1, len(lines)) if lines[i].strip() == "---"), None)
     if close is None:
-        return [label + ": unclosed front matter"], None
+        # Unclosed front matter: still register a parsed name so
+        # schedules referencing it are not also reported unknown.
+        return [label + ": unclosed front matter"], _field(lines[1:], "name")
     fm = lines[1:close]
     name = _field(fm, "name")
     if name is None:
