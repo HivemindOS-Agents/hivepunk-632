@@ -1,0 +1,24 @@
+PINNED FIXTURE - aeonfun/aeon commit 43516abfa6ed578c3ff40f740b7279f3a0bd7823
+Source: GOOD_SKILL and GOOD_YML in self_test.py of this tool.
+This file bundles the two snapshot files the checker reads.
+
+=== FILE: skills/demo-skill/SKILL.md ===
+---
+name: demo-skill
+description: Short description.
+---
+
+# demo
+
+=== FILE: aeon.yml ===
+schedules:
+  - name: demo-cron
+    skill: demo-skill
+    cron: "0 9 * * *"
+  - name: demo-reactive
+    skill: demo-skill
+    reactive:
+      events: [demo.event]
+
+=== EXPECTED cli.out (exact tool text output on this fixture) ===
+aeon_skill_schedule_checker: 0 problem(s)
