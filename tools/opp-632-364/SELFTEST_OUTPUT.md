@@ -2,17 +2,17 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **failed**
-- Ran: 2026-12-05T07:17:03Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47493222339
-- Tested commit: 1e6e1f2047c6d848a201eab6eb0f8d438db54a50
-- Verified by: none
-- Check from: none
+- Result: **passed**
+- Ran: 2026-12-05T10:34:54Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47510057538
+- Tested commit: 185e481dc910130b8639f772e27b80087aa16158
+- Verified by: runner
+- Check from: same-change
+- Note: This pass rests on a check that the same change edited: the check from before this change fails on the new code. The edited check fails the code from before the change, so the behaviour it checks was changed. Observe mode: the pass counts, and it is logged.
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-FAIL t_bad_snapshot_four_problems: AssertionError(["aeon.yml schedule 0: bad cron 'not a cron'", 'aeon.yml schedule 1: duplicate name dup', 'skills/demo-skill/SKILL.md: unclosed front matter'])
 PASS missing_name_skill_and_trigger
 PASS unknown_skill_rejected
 PASS cron_validation
@@ -20,5 +20,5 @@ PASS cli_errors
 PASS json_shape
 PASS readme_and_goal_record_pinned_and_untested
 PASS no_network_tokens_in_tool
-self_test: 12 check(s), 1 failed
+self_test: 12 check(s), 0 failed
 ~~~
