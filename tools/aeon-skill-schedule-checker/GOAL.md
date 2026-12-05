@@ -43,3 +43,24 @@ Labels: FACT (directly observed), DERIVED (computed), UNKNOWN
   written only by the HivemindOS host run; do not claim passing
   until it shows a passing run. No publish, post or upload. The
   attribution-docs-check-fixtures target is untouched.
+
+## Browser wrapper step (written first, app/index.html)
+
+- Added app/index.html: an offline browser wrapper porting the
+  vendored checker to JavaScript (checkSkillText, parseAeonYml,
+  checkAeonYml). No external resources and no network calls.
+  Open it directly in a browser; paste SKILL.md / aeon.yml text
+  or load the embedded good fixture (DERIVED 0 problems) or the
+  embedded 3-problem fixture (DERIVED exactly 3: unclosed front
+  matter, bad cron 'not a cron', duplicate name dup, no
+  unknown-skill because the unclosed skill's parsed name is
+  registered and other-skill is valid).
+- Extended self_test.py to 13 checks: the new check verifies
+  app/index.html exists, contains the checker logic markers
+  (function names and problem strings), embeds the pinned commit
+  and the 3-problem fixture tokens, and holds no network tokens.
+- The Python checker logic is unchanged. README.md updated with
+  browser usage and this step.
+- Status: UNTESTED - I ran nothing locally. Do not claim passing
+  until the HivemindOS host run writes SELFTEST_OUTPUT.md.
+  No publish, post or upload; no other folders touched.
