@@ -72,14 +72,20 @@ schedules:
 Pinned local fixture used by the self-test: one skill
 demo-skill and two valid schedules (cron and reactive).
 DERIVED result: 0 problems, ok true. The problems fixture
-(unclosed front matter, duplicate schedule name, bad cron)
-DERIVED result: 3 problems.
+DERIVED result: 4 problems - unclosed front matter (so no
+skill name is known), schedule 0 unknown skill demo-skill,
+schedule 0 bad cron, and schedule 1 duplicate name dup.
+Schedule 1 is pointed at a second valid skill other-skill
+in that fixture, so it does not add a second unknown-skill
+problem; without that narrowing it would. The checker
+itself is unchanged by this correction.
 
 ## What is untested
 
 UNTESTED: this tool has not been run locally by the agent.
-Standalone CLI runs, the 12-check self-test for this version,
-and behaviour against a real checkout at pinned commit
+Standalone CLI runs, the 12-check self-test for this version
+(including the repaired 4-problem expectation), and behaviour
+against a real checkout at pinned commit
 43516abfa6ed578c3ff40f740b7279f3a0bd7823 are all untested
 until HivemindOS logs a passing run in SELFTEST_OUTPUT.md.
 The real upstream aeon.yml may use YAML features outside the
