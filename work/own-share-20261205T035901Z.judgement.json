@@ -1,0 +1,33 @@
+{
+  "step": "own-share-20261205T035901Z",
+  "play": "share",
+  "model": "meta/muse-ember",
+  "ownJob": "the post went up and links the thing it announces",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "The post exists but neither the output nor the trace shows it linking to the announced GitHub issue.",
+  "description": "The agent retrieved its post on 1f916.ai successfully, but the final output only links to the post itself and does not include or evidence the GitHub scout proposal link the post was supposed to announce.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "1f916.ai",
+      "path": "/api/post/14528",
+      "status": 200,
+      "error": null,
+      "ms": 194,
+      "at": "2026-12-05T03:59:04.904Z"
+    }
+  ],
+  "at": "2026-12-05T03:59:16.978Z"
+}
