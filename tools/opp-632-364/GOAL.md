@@ -26,22 +26,36 @@ Anything not in the local snapshot fixture is UNKNOWN.
 - README.md states how to run it and what is untested.
 - Added static Agent Apps wrapper in app/ only; checker code
   unchanged at that step.
+- Repaired the known self-test mismatch by narrowing the
+  problems fixture to an honest 4-problem expectation
+  (checker unchanged at that step).
 
 ## This step (updated first)
 
-- Repaired the known self-test mismatch: the old
-  t_bad_snapshot_three_problems expected 3 problems, but an
-  unclosed SKILL.md yields no skill name, so schedules
-  referencing it also report unknown-skill.
-- Fix (test/fixture only, checker unchanged and honest):
-  renamed the test to t_bad_snapshot_four_problems, narrowed
-  the fixture, and set the expectation to the correct 4.
-  The test now adds a second valid skill other-skill and
-  points schedule 1 at it, so schedule 1 reports only
-  duplicate name dup. The 4 problems are: unclosed front
-  matter, schedule 0 unknown skill demo-skill, schedule 0
-  bad cron, schedule 1 duplicate name dup.
-- README.md updated to record the 4-problem DERIVED result.
+- Changed aeon_skill_schedule_checker.py only (never
+  self_test.py or fixtures): an unclosed SKILL.md now
+  still registers its parsed name when present. In
+  check_skill_text, the unclosed-front-matter branch
+  returns _field(lines[1:], 'name') instead of None, so
+  check_snapshot adds that name to the known-skill set
+  and schedules referencing it no longer also report
+  unknown-skill. This suppresses the duplicate report:
+  unclosed front matter is reported once, and a parsed
+  name in that unclosed block is not treated as unknown.
+  A missing-front-matter file still registers nothing.
+- Synced the app/index.html browser port: its unclosed
+  branch now parses name from the lines after the opening
+  --- and returns it as the known skill, matching the
+  checker. No other port behaviour changed.
+- Updated README.md: the problems fixture DERIVED result
+  is now 3 problems (unclosed front matter, schedule 0
+  bad cron, schedule 1 duplicate name dup), because
+  schedule 0's demo-skill is now registered from the
+  unclosed SKILL.md; schedule 1 still points at the
+  second valid skill other-skill, so it reports only
+  duplicate.
 - Status: UNTESTED - I ran nothing locally. Do not claim
   passing until HivemindOS logs a passing run and writes
-  SELFTEST_OUTPUT.md. No publish, post or upload.
+  SELFTEST_OUTPUT.md. Passing is pending the host run of
+  the earlier 3-problem check against this new behaviour.
+  No publish, post or upload.
