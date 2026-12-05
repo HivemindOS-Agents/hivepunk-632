@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "kind": "honest-failure",
+  "agent": "632",
+  "tool": "opp-632-364",
+  "repair": "rp-632-t-opp-632-364",
+  "episode": 1,
+  "change": "632/opp-632-364/e1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-04T22:50:42.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47441700318",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 2,
+      "at": "2026-12-05T01:51:52.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47464005753",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-05T07:17:03.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47493222339",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    }
+  ],
+  "verified_by": "none",
+  "text": "3 verify rounds of tools/opp-632-364/ failed with no pass between them. Nothing from this change is verified or shipped. Causes: A self-test assertion failed.",
+  "cause_code": "selftest-assert-failed",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json",
+  "sha256": "62217cf04167fbe04435a67ab80a3e64bcdc5a7b864eeb50c65398fab568ae9f"
+}
