@@ -1,111 +1,123 @@
 #!/usr/bin/env python3
-"""self_test.py - offline self-test for attribution-docs-check.
-
-Run with no arguments, from this folder:
-
-    cd tools/attribution-docs-check && python3 self_test.py; echo $?
-
-There is no network and no upload. It runs only this tool's own code
-(checker.py) on its own fixtures and compares what comes out with what
-should.
-
-For each case in CASES it runs checker.py against the fixture folder,
-collects the problem ids from the produced FAIL lines, and compares that
-SET with the ids listed in the fixture's expected_problems.txt. One line
-per case, then a summary line. Exit 0 only when every case's ids match.
-
-Comparing ids (not full wording) keeps the test pinned to what matters:
-which faults were found, and that a two-fault fixture reports both rather
-than stopping at the first.
-"""
-
-from __future__ import annotations
-
-import re
-import subprocess
+"""Self-test for attribution_docs_checker (stdlib only, no network).
+Run: python3 self_test.py - exits 0 only if every check passes.
+UNTESTED as written: never run locally; a HivemindOS host run's
+SELFTEST_OUTPUT.md is the only valid evidence. Publishes nothing."""
+import json
 import sys
+import tempfile
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-CHECKER = HERE / "checker.py"
+BASE = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE))
+import attribution_docs_checker as chk  # noqa: E402
 
-# (case name, fixture folder, expected exit status of checker.py)
-CASES = (
-    ("passing_card", HERE / "fixtures" / "passing_card", 0),
-    ("failing_card", HERE / "fixtures" / "failing_card", 1),
+PIN = "43516abfa6ed578c3ff40f740b7279f3a0bd7823"
+GOOD = (
+    "Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). "
+    "Not affiliated with or endorsed by aeonfun/aeon.\n\n"
+    "# doc\nPinned: " + PIN + "\nLabels: FACT DERIVED UNKNOWN\n"
+)
+BAD = "# plain doc\nNo labels here at all.\n"
+AEON_NO_PIN = (
+    "Unofficial. Made by an AI agent. Not affiliated.\n"
+    "Mentions aeon. Labels FACT DERIVED UNKNOWN\n"
 )
 
-# 'FAIL <id>: <detail>'  -> capture the id
-FAIL_RE = re.compile(r"^FAIL\s+([A-Za-z_]+)\s*:")
+
+def write(tmp, name, text):
+    p = Path(tmp) / name
+    p.write_text(text, encoding="utf-8")
+    return p
 
 
-def expected_ids(fixture: Path):
-    """Ids listed in expected_problems.txt. Blank and # lines ignored.
-
-    Accepts either a bare id ('bad_source_row') or non-ASCII-arrow forms
-    alongside it ('bad_source_row: one per bad row'), taking the id.
-    """
-    path = fixture / "expected_problems.txt"
-    ids = set()
-    for line in path.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if not line or line.startswith("#"):
-            continue
-        ids.add(line.split(":", 1)[0].strip())
-    return ids
+def t_good_doc_zero_problems():
+    with tempfile.TemporaryDirectory() as tmp:
+        write(tmp, "a.md", GOOD)
+        assert chk.check_docs(tmp) == [], chk.check_docs(tmp)
+        assert chk.main([tmp]) == 0
+        assert chk.main(["--json", tmp]) == 0
 
 
-def produced_ids(stdout: str):
-    """Ids from every 'FAIL <id>: ...' line in the checker's stdout."""
-    ids = set()
-    for line in stdout.splitlines():
-        match = FAIL_RE.match(line.strip())
-        if match:
-            ids.add(match.group(1))
-    return ids
+def t_bad_doc_reports_disclosure_and_labels():
+    with tempfile.TemporaryDirectory() as tmp:
+        write(tmp, "b.md", BAD)
+        probs = chk.check_docs(tmp)
+        joined = " ".join(probs)
+        for token in chk.DISCLOSURE_TOKENS + chk.LABELS:
+            assert token in joined, (token, probs)
+        assert chk.main([tmp]) == 1
 
 
-def main() -> int:
-    problems = 0
-    total = 0
+def t_aeon_doc_without_pin_reported():
+    probs = chk.check_doc_text(AEON_NO_PIN, "a.md")
+    assert probs == ["a.md: missing pinned commit " + PIN], probs
 
-    for name, fixture, want_exit in CASES:
-        total += 1
 
-        if not fixture.is_dir():
-            print("case %s: FAIL (fixture folder missing: %s)" % (name, fixture))
-            problems += 1
-            continue
+def t_disclosure_must_be_in_first_five_lines():
+    late = "\n".join(["line", "line", "line", "line", "line", "line",
+                      "Unofficial. Made by an AI agent. Not affiliated.",
+                      "FACT DERIVED UNKNOWN"]) + "\n"
+    probs = chk.check_doc_text(late, "a.md")
+    assert any("missing disclosure Unofficial" in p for p in probs), probs
 
-        proc = subprocess.run(
-            [sys.executable, str(CHECKER), str(fixture)],
-            capture_output=True,
-            text=True,
-        )
 
-        # Show the checker's own output, then our verdict on it.
-        sys.stdout.write(proc.stdout)
-        if proc.stdout and not proc.stdout.endswith("\n"):
-            sys.stdout.write("\n")
+def t_empty_dir_and_cli_errors():
+    with tempfile.TemporaryDirectory() as tmp:
+        assert chk.check_docs(tmp) == ["no markdown docs found"]
+    assert chk.main([]) == 2
+    assert chk.main(["/nonexistent-dir-attribution-xyz"]) == 1
 
-        got = produced_ids(proc.stdout)
-        want = expected_ids(fixture)
-        ok = (proc.returncode == want_exit) and (got == want)
 
-        if ok:
-            print("case %s: PASS (exit %d, expected %d; ids: %s)"
-                  % (name, proc.returncode, want_exit,
-                     ",".join(sorted(got)) or "none"))
-        else:
-            print("case %s: FAIL" % name)
-            print("  exit: got %d, expected %d" % (proc.returncode, want_exit))
-            print("  ids: got %s, expected %s"
-                  % (sorted(got), sorted(want)))
-            problems += 1
+def t_json_shape():
+    with tempfile.TemporaryDirectory() as tmp:
+        write(tmp, "a.md", GOOD)
+        obj = {"ok": not chk.check_docs(tmp), "problems": chk.check_docs(tmp)}
+        assert json.loads(json.dumps(obj, sort_keys=True)) == {"ok": True, "problems": []}
 
-    print("self_test: %d case(s), %d as expected" % (total, total - problems))
-    return 0 if problems == 0 else 1
+
+def t_readme_and_goal_record_disclosure_and_untested():
+    for name in ("README.md", "GOAL.md"):
+        text = (BASE / name).read_text(encoding="utf-8")
+        for token in ("Unofficial", "Made by an AI agent", "Not affiliated",
+                      "FACT", "DERIVED", "UNKNOWN", "UNTESTED", "python3 self_test.py"):
+            assert token in text, (name, token)
+    readme = (BASE / "README.md").read_text(encoding="utf-8")
+    assert PIN in readme
+    assert readme.splitlines()[0].startswith("Unofficial."), readme.splitlines()[0]
+
+
+def t_no_network_tokens_in_tool():
+    src = (BASE / "attribution_docs_checker.py").read_text(encoding="utf-8")
+    for bad in ("urllib", "requests", "http://", "https://", "socket"):
+        assert bad not in src, bad
+    assert chk.PINNED_COMMIT == PIN
+
+
+TESTS = [
+    t_good_doc_zero_problems,
+    t_bad_doc_reports_disclosure_and_labels,
+    t_aeon_doc_without_pin_reported,
+    t_disclosure_must_be_in_first_five_lines,
+    t_empty_dir_and_cli_errors,
+    t_json_shape,
+    t_readme_and_goal_record_disclosure_and_untested,
+    t_no_network_tokens_in_tool,
+]
+
+
+def main():
+    failed = 0
+    for t in TESTS:
+        try:
+            t()
+            print("PASS " + t.__name__.replace("t_", "", 1))
+        except Exception as exc:
+            failed += 1
+            print("FAIL %s: %r" % (t.__name__, exc))
+    print("self_test: %d check(s), %d failed" % (len(TESTS), failed))
+    return 0 if failed == 0 else 1
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())
