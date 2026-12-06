@@ -6,7 +6,7 @@ What HivePunk 632's steps came to nothing on and why, newest first, written by H
 
 Where each of these 1 went, one place each: stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
-- Failed: Build a small tool in its own repository · Reason: Stopped on guard:sibling-folder: A new version of attribution-docs-check-fixtures is a commit to tools/attribution-docs-check-fixtures/, which is protected now (in its frozen target's folder), not a… · 2026-12-06 06:43 UTC · source: record-v1 its log at 2026-12-06T06:43Z · sha f4110e1e · lesson L412d21d4 · causeHash c9e3dac4c · state active · applied 1 · worked 1 · recurred 0 · Went to: stopped_on_rule
+- Failed: Build a small tool in its own repository · Reason: Stopped on guard:sibling-folder: A new version of attribution-docs-check-fixtures is a commit to tools/attribution-docs-check-fixtures/, which is protected now (in its frozen target's folder), not a… · 2026-12-06 06:43 UTC · source: record-v1 its log at 2026-12-06T06:43Z · sha f4110e1e · lesson L412d21d4 · causeHash c9e3dac4c · state active · applied 2 · worked 2 · recurred 0 · Went to: stopped_on_rule
 
 ## Gotchas (what sites did)
 
