@@ -39,15 +39,6 @@ implemented in attribution_docs_checker.py):
   pinned commit 43516abfa6ed578c3ff40f740b7279f3a0bd7823.
 - A dir with no .md files reports "no markdown docs found".
 
-## Worked example (DERIVED)
-
-A doc whose first line is the disclosure above, containing FACT,
-DERIVED and UNKNOWN and, when it mentions aeon, the pinned commit,
-DERIVED result is 0 problems, ok true. A doc with no disclosure
-reports missing Unofficial / Made by an AI agent / Not affiliated
-problems. An aeon doc without the pinned commit reports a
-pinned-commit problem.
-
 ## What is untested
 
 UNTESTED: I ran nothing locally. The self-test for this folder,
