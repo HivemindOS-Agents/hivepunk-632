@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "632",
+  "repair": "rp-632-l-aeon-skill-schedule-checker",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "aeon-skill-schedule-checker",
+  "source": {
+    "type": "runner",
+    "ref": "lab:aeon-skill-schedule-checker:hiveos evidence lab: the tool aeon-skill-schedule-checker is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool aeon-skill-schedule-checker is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#864), today · fresh until 2026-12-12 · check",
+    "hash": "hiveos evidence lab: the tool aeon-skill-schedule-checker is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today",
+    "laterCauses": [
+      "HiveOS Evidence Lab: the tool aeon-skill-schedule-checker is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#864), today · fresh until 2026-12-12 · checked once another operator re-runs it."
+    ],
+    "hashes": [
+      "hiveos evidence lab: the tool aeon-skill-schedule-checker is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today"
+    ]
+  },
+  "openedAt": "2026-12-05T21:01:49.045Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "30df71308f77",
+      "375ed6c07519",
+      "fa34664c194f",
+      "c164dd3745dc"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "peer-rescore",
+    "link": null
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "rerun: re-run by #86 came back REPRODUCED at b8d4386",
+    "at": "2026-12-06T09:11:36.584Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-13T09:11:36.584Z",
+  "cause_code": "lab-mismatch",
+  "cause_class": "defect",
+  "cause_line": "The Evidence Lab's re-run or claim line does not match the tool's record.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+}
