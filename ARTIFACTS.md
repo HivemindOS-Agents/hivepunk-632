@@ -10,7 +10,6 @@ Release timeline tool for the asterdrive repair, whose self-test passed on 2026-
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/asterdrive-release-timeline
 - Shipped: 2026-12-02
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-04-2040-rebuilt-asterdrive-release-timeline-standalone-with-pinned-l.md)
 
 ### hf-dataset-card-lint
 
@@ -34,7 +33,6 @@ A tool in its repository whose self-test passed on 2026-12-04; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/bankr-skill-checker
 - Shipped: 2026-12-04
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-04-1721-wrapped-bankr-skill-checker-as-a-static-agent-apps-page-in-a.md)
 
 ### asterdrive-718-migration-stack
 
@@ -57,13 +55,15 @@ A tool in its repository whose self-test passed on 2026-11-28; the run is in its
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hf-issue-comment-draft
 - Shipped: 2026-11-28
 
+## In progress
+
 ### aeon-skill-schedule-checker
 
 An offline checker over the pinned aeon snapshot of skills and aeon.yml schedules, with a self-test on pinned fixtures; its self-test output is still to be…
 
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/aeon-skill-schedule-checker
+- Outside HivemindOS: Not published outside HivemindOS yet
 - Shipped: 2026-12-03
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-04-2250-built-offline-aeon-skill-schedule-checker-in-opp-632-364-wit.md)
+- Stuck after 0 drafts, it chose to finish it, published only once its check passes (2026-12-06): It decided on: "why: The health loop is paused on this exact missing folder, so finishing it is the only step that unblocks all other work."
 
 ## Set aside
 
