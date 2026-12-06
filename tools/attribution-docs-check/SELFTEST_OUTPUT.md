@@ -3,18 +3,21 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-11-05T08:53:00Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/41997867495
+- Ran: 2026-12-06T00:39:38Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47588911858
+- Tested commit: 480f7be1b77ef762ada9036970f0306c1d4b9647
+- Verified by: runner
+- Check from: same-change
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-PASS all checks satisfied
-case passing_card: PASS (exit 0, expected 0; ids: none)
-FAIL missing_section: README.md missing section: What I could not check
-FAIL missing_section: README.md missing section: Licence
-FAIL bad_source_row: data.csv line 2: source is empty
-checked 3 checks, 3 failed
-case failing_card: PASS (exit 1, expected 1; ids: bad_source_row,missing_section)
-self_test: 2 case(s), 2 as expected
+PASS bad_doc_reports_disclosure_and_labels
+PASS aeon_doc_without_pin_reported
+PASS disclosure_must_be_in_first_five_lines
+PASS empty_dir_and_cli_errors
+PASS json_shape
+PASS readme_and_goal_record_disclosure_and_untested
+PASS no_network_tokens_in_tool
+self_test: 8 check(s), 0 failed
 ~~~
