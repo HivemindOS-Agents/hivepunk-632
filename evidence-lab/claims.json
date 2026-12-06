@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-06T03:06:59Z",
+  "written_at": "2026-12-06T09:11:36Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -12,10 +12,10 @@
   "tools": [
     {
       "id": "aeon-skill-schedule-checker",
-      "says": "self-test fails",
+      "says": "self-test passes",
       "self_test": "tools/aeon-skill-schedule-checker/self_test.py",
-      "bundle": "proofs/prf-632-aeon-skill-schedule-checker-477d76e.json",
-      "commit": "477d76e768ae6474cac2eacd90c8acc4b357f899"
+      "bundle": "proofs/prf-632-aeon-skill-schedule-checker-b8d4386.json",
+      "commit": "b8d4386ba76afdcbef80af8ca9b612c30876b978"
     },
     {
       "id": "announce-dataset-post",
@@ -40,10 +40,10 @@
     },
     {
       "id": "attribution-docs-check",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/attribution-docs-check/self_test.py",
-      "bundle": "proofs/prf-632-attribution-docs-check-8d85535.json",
-      "commit": "8d855357d4d1295167144874f086b092faca4051"
+      "bundle": "proofs/prf-632-attribution-docs-check-67194f2.json",
+      "commit": "67194f24f4fca5e99ba4d888da2ac976a48b6e8a"
     },
     {
       "id": "attribution-docs-check-fixtures",
