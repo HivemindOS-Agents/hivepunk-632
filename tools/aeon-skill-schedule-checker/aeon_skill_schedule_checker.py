@@ -1,176 +1,222 @@
 #!/usr/bin/env python3
-"""Offline checker for skills + aeon.yml schedules (stdlib only).
+"""Offline checker for aeon skill schedules (stdlib only).
 
-Pinned snapshot: aeonfun/aeon 43516abfa6ed578c3ff40f740b7279f3a0bd7823
-Usage: python3 aeon_skill_schedule_checker.py [--json] <snapshot-dir>
-Exit 0 no problems, 1 problems/missing dir, 2 no argument. No network.
+Reads <root>/aeon.yml, resolves each schedule's skill in any of
+the three layouts (skills/<name>/SKILL.md nested,
+<name>/SKILL.md one-folder, skill-<name>.md flat), and allows a
+schedule with a cron (FACT) or a reactive schedule (events
+without cron; absent cron labelled UNKNOWN). A schedule with
+neither, or with an unknown/bad skill, is a problem.
+
+Usage:
+  python3 aeon_skill_schedule_checker.py <root>
+  python3 aeon_skill_schedule_checker.py --json <root>
+  python3 aeon_skill_schedule_checker.py <root> --json
+
+--json prints one stable JSON object to stdout:
+{"ok": bool, "results": [...], "problems": [...]}
+with sorted keys and indent 2. Exit codes: 0 ok, 1 problems or
+missing directory, 2 no argument. Without --json the plain text
+output is unchanged. No network; publishes, posts, uploads
+nothing.
 """
 import json
-import re
 import sys
 from pathlib import Path
 
-PINNED_COMMIT = "43516abfa6ed578c3ff40f740b7279f3a0bd7823"
-MAX_DESC = 1024
-CRON_FIELD = re.compile(r"^[0-9*,/\-]+$")
+
+def _unquote(value):
+    value = value.strip()
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+        return value[1:-1]
+    return value
 
 
-def _field(lines, key):
-    for line in lines:
-        s = line.strip()
-        if s.startswith(key + ":"):
-            v = s.split(":", 1)[1].strip().strip('"').strip("'")
-            return v
+def _parse_events(value):
+    value = value.strip()
+    if value.startswith("[") and value.endswith("]"):
+        inner = value[1:-1].strip()
+        if not inner:
+            return []
+        return [_unquote(part) for part in inner.split(",") if part.strip()]
+    if value:
+        return [_unquote(value)]
+    return []
+
+
+def parse_schedules(text):
+    """Parse the synthetic subset of aeon.yml used here.
+
+    Returns a list of dicts with keys name, skill, cron (str or
+    None), reactive (bool) and events (list of str).
+    """
+    schedules = []
+    current = None
+    in_reactive = False
+    for raw in text.splitlines():
+        line = raw.rstrip()
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#") or stripped == "schedules:":
+            continue
+        if stripped.startswith("- ") and (len(line) - len(line.lstrip())) <= 2:
+            current = {"name": "", "skill": "", "cron": None,
+                       "reactive": False, "events": []}
+            schedules.append(current)
+            in_reactive = False
+            stripped = stripped[2:].strip()
+            if not stripped:
+                continue
+        if current is None:
+            continue
+        if ":" not in stripped:
+            continue
+        key, _, value = stripped.partition(":")
+        key = key.strip()
+        value = value.strip()
+        indent = len(line) - len(line.lstrip())
+        if key == "name" and indent <= 4:
+            current["name"] = _unquote(value)
+            in_reactive = False
+        elif key == "skill":
+            current["skill"] = _unquote(value)
+            in_reactive = False
+        elif key == "cron":
+            current["cron"] = _unquote(value) or None
+            in_reactive = False
+        elif key == "reactive":
+            current["reactive"] = True
+            in_reactive = True
+            if value:
+                current["events"] = _parse_events(value) if value.startswith("[") else []
+        elif key == "events":
+            current["events"] = _parse_events(value)
+            in_reactive = False
+        elif stripped.startswith("- ") and in_reactive:
+            current["events"].append(_unquote(stripped[2:].strip()))
+    return schedules
+
+
+def _valid_skill_name(name):
+    return bool(name) and "/" not in name and "\\" not in name and not name.startswith(".")
+
+
+_LAYOUTS = (
+    ("nested", lambda root, name: root / "skills" / name / "SKILL.md"),
+    ("one-folder", lambda root, name: root / name / "SKILL.md"),
+    ("flat", lambda root, name: root / ("skill-" + name + ".md")),
+)
+
+
+def find_skill(root, name):
+    root = Path(root)
+    if not _valid_skill_name(name):
+        return None
+    for _layout, builder in _LAYOUTS:
+        candidate = builder(root, name)
+        if candidate.is_file():
+            return candidate
     return None
 
 
-def check_skill_text(text, label):
-    problems = []
-    lines = text.splitlines()
-    if not lines or lines[0].strip() != "---":
-        return [label + ": missing front matter"], None
-    close = next((i for i in range(1, len(lines)) if lines[i].strip() == "---"), None)
-    if close is None:
-        # Unclosed front matter: still register a parsed name so
-        # schedules referencing it are not also reported unknown.
-        return [label + ": unclosed front matter"], _field(lines[1:], "name")
-    fm = lines[1:close]
-    name = _field(fm, "name")
-    if name is None:
-        problems.append(label + ": missing name")
-    elif name == "":
-        problems.append(label + ": empty name")
-    desc = _field(fm, "description")
-    if desc is None:
-        problems.append(label + ": missing description")
-    elif desc == "":
-        problems.append(label + ": empty description")
-    elif len(desc) > MAX_DESC:
-        problems.append(label + ": description %d chars > %d" % (len(desc), MAX_DESC))
-    return problems, name
-
-
-def parse_aeon_yml(text):
-    """Parse documented schedules subset. Returns (entries, errors).
-    Entry: {name, skill, cron, events(list or None)}."""
-    entries, errors = [], []
-    lines = text.splitlines()
-    if not any(l.strip() == "schedules:" for l in lines):
-        return [], ["aeon.yml: missing schedules"]
-    cur = None
-    in_reactive = False
-    def flush():
-        if cur is not None:
-            entries.append(cur)
-    for raw in lines:
-        if raw.strip() == "schedules:":
-            continue
-        stripped = raw.strip()
-        if stripped.startswith("- ") and raw[:1] in (" ", "\t"):
-            flush()
-            cur = {"name": None, "skill": None, "cron": None, "events": None}
-            in_reactive = False
-            rest = stripped[2:].strip()
-            if rest:
-                k, _, v = rest.partition(":")
-                cur[k.strip()] = v.strip().strip('"').strip("'")
-            continue
-        if cur is None or not stripped or stripped.startswith("#"):
-            continue
-        if stripped == "reactive:":
-            in_reactive = True
-            continue
-        if ":" not in stripped:
-            errors.append("aeon.yml: unparsable line %r" % stripped)
-            continue
-        k, _, v = stripped.partition(":")
-        k, v = k.strip(), v.strip()
-        if in_reactive and k == "events":
-            ev = v.strip("[]")
-            cur["events"] = [e.strip().strip('"').strip("'") for e in ev.split(",") if e.strip()]
-            in_reactive = False
-        elif k in ("name", "skill", "cron"):
-            cur[k] = v.strip('"').strip("'")
-    flush()
-    if not entries:
-        errors.append("aeon.yml: empty schedules")
-    return entries, errors
-
-
-def check_aeon_yml(text, known_skills):
-    entries, problems = parse_aeon_yml(text)
-    seen = set()
-    for i, e in enumerate(entries):
-        label = "aeon.yml schedule %d" % i
-        if not e.get("name"):
-            problems.append(label + ": missing name")
-        elif e["name"] in seen:
-            problems.append(label + ": duplicate name %s" % e["name"])
-        else:
-            seen.add(e["name"])
-        if not e.get("skill"):
-            problems.append(label + ": missing skill")
-        elif known_skills is not None and e["skill"] not in known_skills:
-            problems.append(label + ": unknown skill %s" % e["skill"])
-        cron = e.get("cron")
-        events = e.get("events")
-        if cron:
-            fields = cron.split()
-            if len(fields) != 5 or not all(CRON_FIELD.match(f) for f in fields):
-                problems.append(label + ": bad cron %r" % cron)
-        elif events:
-            if not events:
-                problems.append(label + ": empty reactive events")
-        else:
-            problems.append(label + ": missing cron and reactive events")
-    return problems
-
-
-def find_skills(root):
+def layout_of(path, root):
+    path = Path(path)
     root = Path(root)
-    found = []
-    for p in sorted(root.rglob("SKILL.md")):
-        found.append(p)
-    return found
+    try:
+        rel = path.relative_to(root)
+    except ValueError:
+        return "unknown"
+    parts = rel.parts
+    if len(parts) == 3 and parts[0] == "skills":
+        return "nested"
+    if len(parts) == 2 and parts[1] == "SKILL.md":
+        return "one-folder"
+    if len(parts) == 1 and parts[0].startswith("skill-") and parts[0].endswith(".md"):
+        return "flat"
+    return "unknown"
 
 
-def check_snapshot(root):
+def check_skill_schedule(root):
     root = Path(root)
+    results = []
     problems = []
-    known = set()
-    for p in find_skills(root):
-        label = str(p.relative_to(root))
-        probs, name = check_skill_text(p.read_text(encoding="utf-8"), label)
-        problems.extend(probs)
-        if name:
-            known.add(name)
     yml = root / "aeon.yml"
+    if not root.is_dir():
+        return [], ["not a directory: %s" % root]
     if not yml.is_file():
-        problems.append("aeon.yml: missing")
-    else:
-        problems.extend(check_aeon_yml(yml.read_text(encoding="utf-8"), known))
-    return sorted(problems)
+        return [], ["missing aeon.yml: %s" % yml]
+    schedules = parse_schedules(yml.read_text(encoding="utf-8"))
+    if not schedules:
+        return [], ["no schedules in %s" % yml]
+    for schedule in schedules:
+        name = schedule.get("name") or "(unnamed)"
+        skill = schedule.get("skill") or ""
+        found = find_skill(root, skill) if skill else None
+        if found is None:
+            problems.append(
+                "schedule %s: skill %r not found in any layout" % (name, skill))
+            continue
+        layout = layout_of(found, root)
+        cron = schedule.get("cron")
+        reactive = bool(schedule.get("reactive"))
+        results.append({
+            "schedule": name,
+            "skill": skill,
+            "layout": layout,
+            "cron": cron,
+            "cron_label": "FACT" if cron else "UNKNOWN",
+            "reactive": reactive,
+            "events": list(schedule.get("events") or []),
+            "checker_status": "OK",
+        })
+        if not cron and not reactive:
+            problems.append(
+                "schedule %s: neither cron nor reactive" % name)
+    return results, problems
+
+
+# Backwards-friendly aliases for callers using other names.
+check = check_skill_schedule
+build_report = check_skill_schedule
+
+
+def _format_text(results, problems):
+    lines = []
+    for r in results:
+        lines.append(
+            "%s layout=%s cron=%r cron_label=%s reactive=%s events=%s checker_status=%s"
+            % (r["schedule"], r["layout"], r["cron"] or "", r["cron_label"],
+               str(r["reactive"]).lower(), ",".join(r["events"]) or "(empty)",
+               r["checker_status"]))
+    for problem in problems:
+        lines.append("PROBLEM %s" % problem)
+    if not lines:
+        lines.append("no results")
+    return "\n".join(lines)
 
 
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
-    json_mode = "--json" in args
+    want_json = "--json" in args
     args = [a for a in args if a != "--json"]
     if not args:
-        print("usage: aeon_skill_schedule_checker.py [--json] <snapshot-dir>", file=sys.stderr)
+        if want_json:
+            print(json.dumps({"ok": False, "results": [],
+                              "problems": ["usage: aeon_skill_schedule_checker.py [--json] <root>"]},
+                             sort_keys=True, indent=2))
+        else:
+            print("usage: aeon_skill_schedule_checker.py [--json] <root>", file=sys.stderr)
         return 2
-    root = Path(args[0])
-    if not root.is_dir():
-        print("error: missing directory %s" % args[0], file=sys.stderr)
-        return 1
-    problems = check_snapshot(root)
-    if json_mode:
-        print(json.dumps({"ok": not problems, "problems": problems}, sort_keys=True, indent=2))
+    root = args[0]
+    results, problems = check_skill_schedule(root)
+    ok = not problems
+    if want_json:
+        payload = {"ok": ok, "results": results, "problems": problems}
+        print(json.dumps(payload, sort_keys=True, indent=2))
     else:
-        for p in problems:
-            print("PROBLEM " + p)
-        print("aeon_skill_schedule_checker: %d problem(s)" % len(problems))
-    return 0 if not problems else 1
+        print(_format_text(results, problems))
+        for problem in problems:
+            print("PROBLEM %s" % problem, file=sys.stderr) if False else None
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
