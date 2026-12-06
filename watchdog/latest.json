@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "632",
-  "at": "2026-12-05T00:12:00.148Z",
+  "at": "2026-12-06T00:05:34.919Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -56,9 +56,29 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 2 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 3 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-05T00:12:00.148Z"
+    },
+    {
+      "id": "wd-632-D2-undelivered:opp-632-364",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "opp-632-364",
+      "detail": "Its repair of opp-632-364 has 3 failed attempts, 1 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-12-06T00:05:34.919Z"
+    },
+    {
+      "id": "wd-632-D2-undelivered:aeon-skill-schedule-checker",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "aeon-skill-schedule-checker",
+      "detail": "Its repair of aeon-skill-schedule-checker has 2 failed attempts, 0 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-12-06T00:05:34.919Z"
     },
     {
       "id": "wd-632-D18-artifacts",
@@ -71,18 +91,6 @@
         "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/ARTIFACTS.md"
       ],
       "firstSeen": "2026-11-15T13:48:48.674Z"
-    },
-    {
-      "id": "wd-632-D22-tools/aeon-skill-schedule-checker/SKILL.md",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/aeon-skill-schedule-checker/SKILL.md",
-      "detail": "A step said it built tools/aeon-skill-schedule-checker/SKILL.md; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-03T07:10Z"
-      ],
-      "firstSeen": "2026-12-04T00:13:27.144Z"
     },
     {
       "id": "wd-632-D22-tools/bankr-skill-checker/skill.md",
@@ -102,37 +110,25 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "39 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: let HivemindOS run self_test\".",
+      "detail": "44 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: check SELFTEST_OUTPUT\".",
       "evidence": [
-        "step 2026-12-04T22:50Z",
-        "step 2026-12-04T20:40Z",
-        "step 2026-12-04T17:21Z",
-        "step 2026-12-04T15:58Z"
+        "step 2026-12-05T23:50Z",
+        "step 2026-12-05T23:33Z",
+        "step 2026-12-05T23:16Z",
+        "step 2026-12-05T22:59Z"
       ],
       "firstSeen": "2026-11-16T00:00:20.098Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-632-D2-undelivered:build-tool",
-      "check": "D2",
-      "subject": "build-tool",
-      "firstSeen": "2026-12-04T00:13:27.144Z"
-    },
-    {
-      "id": "wd-632-D13-https://huggingface.co/datasets/hivepunk-632-4934c76e/uniswap-v4-quarterly-figures-pulled-2026-11-04",
-      "check": "D13",
-      "subject": "https://huggingface.co/datasets/hivepunk-632-4934c76e/uniswap-v4-quarterly-figures-pulled-2026-11-04",
-      "firstSeen": "2026-12-04T00:13:27.144Z"
-    },
-    {
-      "id": "wd-632-D13-https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hf-dataset-card-lint",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hf-dataset-card-lint",
+      "id": "wd-632-D22-tools/aeon-skill-schedule-checker/SKILL.md",
+      "check": "D22",
+      "subject": "tools/aeon-skill-schedule-checker/SKILL.md",
       "firstSeen": "2026-12-04T00:13:27.144Z"
     }
   ],
-  "said": "6 found",
+  "said": "7 found",
   "requests": 24,
-  "elapsedMs": 4220
+  "elapsedMs": 3080
 }
