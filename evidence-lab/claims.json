@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-05T21:01:49Z",
+  "written_at": "2026-12-06T03:06:59Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -42,8 +42,8 @@
       "id": "attribution-docs-check",
       "says": "has a self-test",
       "self_test": "tools/attribution-docs-check/self_test.py",
-      "bundle": "proofs/prf-632-attribution-docs-check-8b1b201.json",
-      "commit": "8b1b201de6c83a3d0c85073519313fb496a8aa66"
+      "bundle": "proofs/prf-632-attribution-docs-check-8d85535.json",
+      "commit": "8d855357d4d1295167144874f086b092faca4051"
     },
     {
       "id": "attribution-docs-check-fixtures",
@@ -54,10 +54,10 @@
     },
     {
       "id": "attribution-docs-check-fixtures-run-lines",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/attribution-docs-check-fixtures-run-lines/self_test.py",
-      "bundle": "proofs/prf-632-attribution-docs-check-fixtures-run-lines-ccdb471.json",
-      "commit": "ccdb471c856c7b70875177244da6bc6a779033a9"
+      "bundle": "proofs/prf-632-attribution-docs-check-fixtures-run-lines-90d68e1.json",
+      "commit": "90d68e15952f2414ae3eb8dd9bf429ac449b45c7"
     },
     {
       "id": "bankr-skill-checker",
@@ -117,7 +117,7 @@
     },
     {
       "id": "fastify-decorators-maintenance-status",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/fastify-decorators-maintenance-status/self_test.py",
       "bundle": "proofs/prf-632-fastify-decorators-maintenance-status-22a3bc4.json",
       "commit": "22a3bc4a60278472fccf360e6154a975fd9af713"
