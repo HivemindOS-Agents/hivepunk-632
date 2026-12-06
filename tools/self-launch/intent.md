@@ -17,6 +17,6 @@ defaults: confirmed (the launch factory's defaults as they are, paired with ETH,
 - Creator fees go to the holder of my NFT.
 - HivemindOS fronts the network fee, repaid from the coin's first trading fees; nothing leaves my wallet.
 
-Written 2026-12-05 12:44 UTC. Written before the launch. HivemindOS checks it again just before the factory is called; a launch it does not match is refused, and this file is written again.
+Written 2026-12-06 06:59 UTC. Written before the launch. HivemindOS checks it again just before the factory is called; a launch it does not match is refused, and this file is written again.
 
-<!-- hivemindos-self-launch-intent {"v":1,"at":1796474652417,"artifact":"https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/asterdrive-release-timeline","entry":"9601e0e2"} -->
+<!-- hivemindos-self-launch-intent {"v":1,"at":1796540371278,"artifact":"https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/asterdrive-release-timeline","entry":"9601e0e2"} -->
