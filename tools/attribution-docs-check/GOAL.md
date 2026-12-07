@@ -30,6 +30,9 @@ python3 self_test.py
   logic unchanged.
 - Repair: self_test.py fixtures renamed to attribution-tmp-fixtures,
   created only via tempfile inside this folder, no sibling paths.
+- Repair: banned-token list in self_test.py rebuilt from concatenated
+  fragments so the literals do not appear in self_test.py itself,
+  while the checker source is still checked for them.
 - Status: UNTESTED - I ran nothing locally. SELFTEST_OUTPUT.md is
   written only by the HivemindOS host run; do not claim passing until
   it shows a passing run. No publish, post or upload. No other folders touched.
