@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 18 fixed-verified, 0 outcome-verified, 17 outcome-unverified, 3 administrative. Rechecks: 8 held, 4 recurred.
+So far: 18 fixed-verified, 0 outcome-verified, 17 outcome-unverified, 3 administrative. Rechecks: 9 held, 4 recurred.
 
 ## Latest 30
 
@@ -27,7 +27,7 @@ So far: 18 fixed-verified, 0 outcome-verified, 17 outcome-unverified, 3 administ
 - 2026-12-02 09:16 UTC · [rp-632-t-asterdrive-718-migration-stack e3](rp-632-t-asterdrive-718-migration-stack--e3.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 06:48 UTC · [rp-632-t-asterdrive-718-migration-stack e2](rp-632-t-asterdrive-718-migration-stack--e2.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 03:40 UTC · [rp-632-t-asterdrive-718-migration-stack e1](rp-632-t-asterdrive-718-migration-stack--e1.json) · outcome-unverified · A self-test assertion failed.
-- 2026-11-30 17:07 UTC · [rp-632-s-pay-outside e1](rp-632-s-pay-outside--e1.json) · administrative · The step came to nothing, and no reason was recorded.
+- 2026-11-30 17:07 UTC · [rp-632-s-pay-outside e1](rp-632-s-pay-outside--e1.json) · administrative · held · The step came to nothing, and no reason was recorded.
 - 2026-11-30 16:21 UTC · [rp-632-t-opendesign-9552-repro-checklist e1](rp-632-t-opendesign-9552-repro-checklist--e1.json) · outcome-unverified · held · HivemindOS: this self-test exited 0 without importing or starting any of the tool's own code, so it does not count. Impo
 - 2026-11-28 22:32 UTC · [rp-632-s-publish-dataset e4](rp-632-s-publish-dataset--e4.json) · outcome-unverified · recurred · It cited a source it had not read.
 - 2026-11-28 15:48 UTC · [rp-632-t-hf-issue-comment-draft e1](rp-632-t-hf-issue-comment-draft--e1.json) · fixed-verified · held · FAIL committed checklist.csv loads and passes labelling rule (AssertionError(["row 2 (observed): UNKNOWN must be empty, 
