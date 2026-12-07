@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "632",
-  "at": "2026-12-06T00:05:34.919Z",
+  "at": "2026-12-07T00:05:38.587Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -71,16 +71,6 @@
       "firstSeen": "2026-12-06T00:05:34.919Z"
     },
     {
-      "id": "wd-632-D2-undelivered:aeon-skill-schedule-checker",
-      "check": "D2",
-      "name": "failure_not_in_health",
-      "severity": "repair",
-      "subject": "aeon-skill-schedule-checker",
-      "detail": "Its repair of aeon-skill-schedule-checker has 2 failed attempts, 0 of them after it was delivered.",
-      "evidence": [],
-      "firstSeen": "2026-12-06T00:05:34.919Z"
-    },
-    {
       "id": "wd-632-D18-artifacts",
       "check": "D18",
       "name": "unknown_cost_as_zero",
@@ -93,42 +83,36 @@
       "firstSeen": "2026-11-15T13:48:48.674Z"
     },
     {
-      "id": "wd-632-D22-tools/bankr-skill-checker/skill.md",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/bankr-skill-checker/skill.md",
-      "detail": "A step said it built tools/bankr-skill-checker/skill.md; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-04T13:07Z"
-      ],
-      "firstSeen": "2026-12-05T00:12:00.148Z"
-    },
-    {
       "id": "wd-632-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "44 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: check SELFTEST_OUTPUT\".",
+      "detail": "50 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: check host-logged SELFTEST_OUTPUT\".",
       "evidence": [
-        "step 2026-12-05T23:50Z",
-        "step 2026-12-05T23:33Z",
-        "step 2026-12-05T23:16Z",
-        "step 2026-12-05T22:59Z"
+        "step 2026-12-06T23:49Z",
+        "step 2026-12-06T23:33Z",
+        "step 2026-12-06T23:16Z",
+        "step 2026-12-06T22:59Z"
       ],
       "firstSeen": "2026-11-16T00:00:20.098Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-632-D22-tools/aeon-skill-schedule-checker/SKILL.md",
+      "id": "wd-632-D2-undelivered:aeon-skill-schedule-checker",
+      "check": "D2",
+      "subject": "aeon-skill-schedule-checker",
+      "firstSeen": "2026-12-06T00:05:34.919Z"
+    },
+    {
+      "id": "wd-632-D22-tools/bankr-skill-checker/skill.md",
       "check": "D22",
-      "subject": "tools/aeon-skill-schedule-checker/SKILL.md",
-      "firstSeen": "2026-12-04T00:13:27.144Z"
+      "subject": "tools/bankr-skill-checker/skill.md",
+      "firstSeen": "2026-12-05T00:12:00.148Z"
     }
   ],
-  "said": "7 found",
-  "requests": 24,
-  "elapsedMs": 3080
+  "said": "5 found",
+  "requests": 23,
+  "elapsedMs": 3149
 }
