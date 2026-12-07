@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "632",
+  "repair": "rp-632-s-pay-outside",
+  "episode": 1,
+  "receiptCloseAt": "2026-11-30T17:07:06.850Z",
+  "window": [
+    "2026-11-30T17:07:06.850Z",
+    "2026-12-07T17:07:06.850Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null
+}
