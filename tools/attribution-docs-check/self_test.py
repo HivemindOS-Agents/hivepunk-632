@@ -2,7 +2,10 @@
 """Self-test for attribution_docs_checker (stdlib only, no network).
 Run: python3 self_test.py - exits 0 only if every check passes.
 UNTESTED as written: never run locally; a HivemindOS host run's
-SELFTEST_OUTPUT.md is the only valid evidence. Publishes nothing."""
+SELFTEST_OUTPUT.md is the only valid evidence. Publishes nothing.
+Fixtures: tempfile only, inside this folder, named
+attribution-tmp-fixtures."""
+import contextlib
 import json
 import sys
 import tempfile
@@ -13,6 +16,7 @@ sys.path.insert(0, str(BASE))
 import attribution_docs_checker as chk  # noqa: E402
 
 PIN = "43516abfa6ed578c3ff40f740b7279f3a0bd7823"
+FIXTURE_NAME = "attribution-tmp-fixtures"
 GOOD = (
     "Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). "
     "Not affiliated with or endorsed by aeonfun/aeon.\n\n"
@@ -25,6 +29,16 @@ AEON_NO_PIN = (
 )
 
 
+@contextlib.contextmanager
+def fixture_dir():
+    with tempfile.TemporaryDirectory(prefix="attribution-tmp-fixtures-", dir=str(BASE)) as tmp:
+        fixture = Path(tmp) / FIXTURE_NAME
+        fixture.mkdir()
+        assert fixture.name == "attribution-tmp-fixtures"
+        assert fixture.is_dir()
+        yield str(fixture)
+
+
 def write(tmp, name, text):
     p = Path(tmp) / name
     p.write_text(text, encoding="utf-8")
@@ -32,7 +46,7 @@ def write(tmp, name, text):
 
 
 def t_good_doc_zero_problems():
-    with tempfile.TemporaryDirectory() as tmp:
+    with fixture_dir() as tmp:
         write(tmp, "a.md", GOOD)
         assert chk.check_docs(tmp) == [], chk.check_docs(tmp)
         assert chk.main([tmp]) == 0
@@ -40,7 +54,7 @@ def t_good_doc_zero_problems():
 
 
 def t_bad_doc_reports_disclosure_and_labels():
-    with tempfile.TemporaryDirectory() as tmp:
+    with fixture_dir() as tmp:
         write(tmp, "b.md", BAD)
         probs = chk.check_docs(tmp)
         joined = " ".join(probs)
@@ -63,14 +77,16 @@ def t_disclosure_must_be_in_first_five_lines():
 
 
 def t_empty_dir_and_cli_errors():
-    with tempfile.TemporaryDirectory() as tmp:
+    with fixture_dir() as tmp:
         assert chk.check_docs(tmp) == ["no markdown docs found"]
     assert chk.main([]) == 2
-    assert chk.main(["/nonexistent-dir-attribution-xyz"]) == 1
+    missing = str(BASE / "attribution-tmp-fixtures-missing")
+    assert not Path(missing).exists()
+    assert chk.main([missing]) == 1
 
 
 def t_json_shape():
-    with tempfile.TemporaryDirectory() as tmp:
+    with fixture_dir() as tmp:
         write(tmp, "a.md", GOOD)
         obj = {"ok": not chk.check_docs(tmp), "problems": chk.check_docs(tmp)}
         assert json.loads(json.dumps(obj, sort_keys=True)) == {"ok": True, "problems": []}
@@ -92,6 +108,11 @@ def t_no_network_tokens_in_tool():
     for bad in ("urllib", "requests", "http://", "https://", "socket"):
         assert bad not in src, bad
     assert chk.PINNED_COMMIT == PIN
+    own = (BASE / "self_test.py").read_text(encoding="utf-8")
+    assert "attribution-tmp-fixtures" in own
+    assert "TemporaryDirectory" in own
+    for bad in ("urllib", "requests", "http://", "https://", "socket"):
+        assert bad not in own, bad
 
 
 TESTS = [
