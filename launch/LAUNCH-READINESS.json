@@ -2,16 +2,16 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "632",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-07T06:00:19.749Z",
+  "checkedAt": "2026-12-07T11:54:20.016Z",
   "health": {
     "status": "paused",
-    "at": "2026-12-07T06:00:19.749Z"
+    "at": "2026-12-07T11:47:27.786Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "b1e17b8160a236258beae45cda53f9622eecfa53",
-    "artifact": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/asterdrive-release-timeline",
-    "purpose": "asterdrive-release-timeline: Release timeline tool for the asterdrive repair, whose self-test passed on 2026-12-02"
+    "sha": "5bd95f74734ed06b426e1a144df4553f9ce149e7",
+    "artifact": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/aeon-skill-schedule-checker",
+    "purpose": "aeon-skill-schedule-checker: An offline checker over the pinned aeon snapshot of skills and aeon.yml schedules, with a self-test on pinned fixtures, for reviewing schedule consistency"
   },
   "launched": false,
   "gates": [
@@ -50,8 +50,8 @@
       "gate": "intent",
       "level": "MUST",
       "status": "PASS",
-      "why": "written by the agent; purpose: asterdrive-release-timeline: Release timeline tool for the asterdrive repair, whose self-test passed on 2026-12-02",
-      "ref": "b1e17b8160a236258beae45cda53f9622eecfa53"
+      "why": "written by the agent; purpose: aeon-skill-schedule-checker: An offline checker over the pinned aeon snapshot of skills and aeon.yml schedules, with a self-test on pinned fixtures, for reviewing schedule consistency",
+      "ref": "5bd95f74734ed06b426e1a144df4553f9ce149e7"
     },
     {
       "gate": "autonomy_high",
@@ -111,13 +111,13 @@
       "gate": "repeat_episodes",
       "level": "SHOWN",
       "status": "FAIL",
-      "why": "3 or more episodes in 14 days without a verified close: rp-632-s-publish-dataset, rp-632-t-uniswap-v4-core-release-watch"
+      "why": "3 or more episodes in 14 days without a verified close: rp-632-s-publish-dataset"
     },
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "FAIL",
-      "why": "no REPRODUCED proof by a different owner"
+      "status": "PASS",
+      "why": "REPRODUCED by a different owner"
     },
     {
       "gate": "artifact_live",
@@ -134,8 +134,7 @@
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
-    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-632-s-publish-dataset, rp-632-t-uniswap-v4-core-release-watch",
-    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
+    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-632-s-publish-dataset"
   ],
-  "hash": "1628b9757578f01e3c97ea83148d28cc3f9dd98d092b55765a56e0644940dc8c"
+  "hash": "0fc8ffdfa54c0c1c018673b58fd19a9030905e9fea9a6bdc0bfaae1b824d2c8f"
 }
