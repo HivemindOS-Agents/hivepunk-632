@@ -28,6 +28,8 @@ python3 self_test.py
 - Repair: GOAL.md now records `python3 self_test.py`, fixing the
   sole host-run failure (AssertionError on GOAL.md token). Checker
   logic unchanged.
+- Repair: self_test.py fixtures renamed to attribution-tmp-fixtures,
+  created only via tempfile inside this folder, no sibling paths.
 - Status: UNTESTED - I ran nothing locally. SELFTEST_OUTPUT.md is
   written only by the HivemindOS host run; do not claim passing until
   it shows a passing run. No publish, post or upload. No other folders touched.
