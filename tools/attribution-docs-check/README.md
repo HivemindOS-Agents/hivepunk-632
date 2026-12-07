@@ -20,8 +20,9 @@ python3 attribution_docs_checker.py --json <docs-dir>
 ~~~
 
 - self_test.py: no arguments, no network. Creates synthetic fixtures in
-  temp dirs, imports the checker, runs its checks, prints PASS/FAIL per
-  check, exits 0 only when every check passes.
+  temp dirs (attribution-tmp-fixtures inside this folder), imports the
+  checker, runs its checks, prints PASS/FAIL per check, exits 0 only
+  when every check passes.
 - attribution_docs_checker.py <dir>: prints one PROBLEM line per problem
   plus a summary. Exit 0 no problems, 1 problems or missing directory,
   2 no argument.
