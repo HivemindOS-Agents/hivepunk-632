@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 18 fixed-verified, 0 outcome-verified, 17 outcome-unverified, 3 administrative. Rechecks: 9 held, 4 recurred.
+So far: 18 fixed-verified, 0 outcome-verified, 18 outcome-unverified, 3 administrative. Rechecks: 9 held, 4 recurred.
 
 ## Latest 30
 
+- 2026-12-07 23:17 UTC · [rp-632-t-attribution-docs-check e1](rp-632-t-attribution-docs-check--e1.json) · outcome-unverified · A self-test assertion failed.
 - 2026-12-06 09:11 UTC · [rp-632-l-aeon-skill-schedule-checker e1](rp-632-l-aeon-skill-schedule-checker--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-06 04:47 UTC · [rp-632-t-aeon-skill-schedule-checker e3](rp-632-t-aeon-skill-schedule-checker--e3.json) · fixed-verified · A target-class tool folder lacks its agent-app.json thirdParty or the exact disclosure at the top of its README.
 - 2026-12-04 12:51 UTC · [rp-632-t-aeon-skill-schedule-checker e2](rp-632-t-aeon-skill-schedule-checker--e2.json) · outcome-unverified · A target-class tool folder lacks its agent-app.json thirdParty or the exact disclosure at the top of its README.
@@ -42,4 +43,3 @@ So far: 18 fixed-verified, 0 outcome-verified, 17 outcome-unverified, 3 administ
 - 2026-11-21 22:06 UTC · [rp-632-t-card-fixtures-checker-examples-extract e1](rp-632-t-card-fixtures-checker-examples-extract--e1.json) · fixed-verified · held · FAIL wrong checksum flagged: ['checksum-integrity:mismatch:data/a.csv']
 - 2026-11-21 11:08 UTC · [rp-632-s-research e1](rp-632-s-research--e1.json) · outcome-unverified · Nothing came of it: it could read only 1 of the pages it found, too few to write from.
 - 2026-11-20 00:09 UTC · [rp-632-t-call-home-repro-test e1](rp-632-t-call-home-repro-test--e1.json) · fixed-verified · FAIL accept [redacted]: 'redacted' does not appear to be an IPv4 or IPv6 address
-- 2026-11-19 00:59 UTC · [rp-632-t-run-record-lint-dataset-export e1](rp-632-t-run-record-lint-dataset-export--e1.json) · fixed-verified · FAIL self_test.py source contains no network string: ['urllib', 'requests', 'socket']
