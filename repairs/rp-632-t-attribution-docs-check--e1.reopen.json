@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "kind": "repair-reopen",
+  "agent": "632",
+  "repair": "rp-632-t-attribution-docs-check",
+  "episode": 1,
+  "reason": "test-edit-only",
+  "closingStep": null,
+  "judgement": null,
+  "until": "the earlier failing check passes on the new code, or a check by a different owner passes",
+  "at": "2026-12-07T23:50:05.089Z"
+}
