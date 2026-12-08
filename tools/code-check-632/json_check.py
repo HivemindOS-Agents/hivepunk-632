@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
 """Offline JSON files validator (stdlib only, no network).
-Usage: python3 json_check.py [--json] <dir>
-Scans *.json recursively (sorted). Checks: parses with json;
-no duplicate keys at any object level; reports top-level type.
+Usage: python3 json_check.py [--json] [--explain] <dir>
+Scans *.json recursively (sorted).
+Checks: parses as JSON; no duplicate keys in any object; reports top-level type.
+--explain (opt-in): one-line explanation per reported problem; default output unchanged.
 Exit 0 clean, 1 problems or missing dir, 2 no argument/bad usage.
 """
 import json
 import sys
 from pathlib import Path
 
-
-class JsonError(ValueError):
-    pass
+EXT = ".json"
 
 
 def top_level_type(value):
@@ -27,46 +26,49 @@ def top_level_type(value):
         return "string"
     if isinstance(value, (int, float)):
         return "number"
-    return "unknown"
+    return "null"
 
 
-def _collect(pairs, dups):
-    obj = {}
-    for key, val in pairs:
-        if key in obj:
-            dups.append(key)
-        obj[key] = val
-    return obj
+def explain_problem(problem):
+    """Return one plain line explaining a single reported problem."""
+    if problem.startswith("duplicate-key:"):
+        key = problem.split(":", 1)[1].strip()
+        return "duplicate-key: key %s appears more than once in the same object, so a reader may silently keep only the last value." % key
+    if problem.startswith("parse:"):
+        return "parse: the file is not valid JSON, so it cannot be loaded as data."
+    if problem.startswith("file:"):
+        return "file: the file could not be read, so its contents could not be checked."
+    return "problem: " + problem
 
 
-def parse_json(text):
-    if not isinstance(text, str):
-        text = str(text)
+def _parse(text):
     dups = []
-    try:
-        value = json.loads(text, object_pairs_hook=lambda pairs: _collect(pairs, dups))
-    except Exception as exc:
-        raise JsonError(str(exc))
+    def hook(pairs):
+        obj = {}
+        for k, v in pairs:
+            if k in obj and k not in dups:
+                dups.append(k)
+            obj[k] = v
+        return obj
+    value = json.loads(text, object_pairs_hook=hook)
     return value, sorted(set(dups))
 
 
-def lint_text(text):
-    try:
-        value, dups = parse_json(text)
-    except JsonError as exc:
-        return ["parse: invalid JSON (%s)" % exc], None
-    problems = ["duplicate-key: '%s'" % k for k in dups]
-    return sorted(set(problems)), top_level_type(value)
-
-
 def check_text(text):
-    problems, top_type = lint_text(text)
-    return {"ok": not problems, "problems": problems, "top_level_type": top_type}
+    try:
+        value, dups = _parse(text)
+    except Exception as exc:
+        return {"ok": False, "problems": ["parse: invalid JSON (%s)" % type(exc).__name__], "top_level_type": None}
+    problems = sorted("duplicate-key: '%s'" % k for k in dups)
+    return {"ok": not problems, "problems": problems, "top_level_type": top_level_type(value)}
 
 
-def scan_dir(root):
+check = check_text
+
+
+def scan_dir(root, explain=False):
     root = Path(root)
-    paths = sorted(p for p in root.rglob("*.json") if p.is_file())
+    paths = sorted(p for p in root.rglob("*") if p.is_file() and p.suffix == EXT)
     files = []
     total = withp = 0
     for path in paths:
@@ -78,6 +80,8 @@ def scan_dir(root):
         else:
             r = check_text(text)
             entry = {"file": rel, "ok": r["ok"], "problems": r["problems"], "top_level_type": r["top_level_type"]}
+        if explain:
+            entry["explanations"] = [explain_problem(p) for p in entry["problems"]]
         files.append(entry)
         total += len(entry["problems"])
         if entry["problems"]:
@@ -88,15 +92,16 @@ def scan_dir(root):
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
     json_mode = "--json" in args
-    args = [a for a in args if a != "--json"]
+    explain = "--explain" in args
+    args = [a for a in args if a not in ("--json", "--explain")]
     if not args or len(args) > 1 or any(a.startswith("-") for a in args):
-        print("usage: json_check.py [--json] <dir>", file=sys.stderr)
+        print("usage: json_check.py [--json] [--explain] <dir>", file=sys.stderr)
         return 2
     root = Path(args[0])
     if not root.is_dir():
         print("error: missing directory %s" % args[0], file=sys.stderr)
         return 1
-    result = scan_dir(root)
+    result = scan_dir(root, explain=explain)
     if json_mode:
         print(json.dumps(result, sort_keys=True, indent=2))
     else:
@@ -105,6 +110,9 @@ def main(argv=None):
                 print("%s: ok top_level_type=%s" % (e["file"], e["top_level_type"]))
             else:
                 print("%s: %s" % (e["file"], "; ".join(e["problems"])))
+                if explain:
+                    for exp in e.get("explanations", []):
+                        print("explain: " + exp)
         t = result["totals"]
         print("json_check: files=%d clean=%d files_with_problems=%d problems=%d" % (t["files"], t["clean"], t["files_with_problems"], t["problems"]))
     return 0 if result["totals"]["problems"] == 0 else 1
