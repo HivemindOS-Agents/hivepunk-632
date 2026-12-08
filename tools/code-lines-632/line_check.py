@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Offline Python line checker (stdlib only, no network).
-Usage: python3 line_check.py [--json] [--summary] <dir>
+Usage: python3 line_check.py [--json] [--summary] [--only-errors] <dir>
 Scans *.py recursively (sorted).
 Checks: non-empty; trailing whitespace; line length >100; TODO/FIXME;
 tab indentation; missing final newline.
 Opt-in --summary: final totals line in text mode, summary field in --json.
-Default output unchanged when flag absent.
+Opt-in --only-errors: suppress/filter clean files, totals unchanged.
+Default output unchanged when flags absent.
 Exit 0 clean, 1 problems or missing dir, 2 no argument/bad usage.
 """
 import json
@@ -40,7 +41,7 @@ def summary_string(totals):
     return "files=%d clean=%d files_with_problems=%d problems=%d" % (totals["files"], totals["clean"], totals["files_with_problems"], totals["problems"])
 
 
-def scan_dir(root, summary=False):
+def scan_dir(root, summary=False, only_errors=False):
     root = Path(root)
     paths = sorted(p for p in root.rglob("*") if p.is_file() and p.suffix == ".py")
     files = []
@@ -59,6 +60,8 @@ def scan_dir(root, summary=False):
             withp += 1
         files.append(entry)
     totals = {"files": len(paths), "files_with_problems": withp, "problems": total, "clean": len(paths) - withp}
+    if only_errors:
+        files = [e for e in files if not e["ok"]]
     result = {"files": files, "totals": totals}
     if summary:
         result["summary"] = summary_string(totals)
@@ -69,19 +72,22 @@ def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
     json_mode = "--json" in args
     summary = "--summary" in args
-    args = [a for a in args if a not in ("--json", "--summary")]
+    only_errors = "--only-errors" in args
+    args = [a for a in args if a not in ("--json", "--summary", "--only-errors")]
     if not args or len(args) > 1 or any(a.startswith("-") for a in args):
-        print("usage: line_check.py [--json] [--summary] <dir>", file=sys.stderr)
+        print("usage: line_check.py [--json] [--summary] [--only-errors] <dir>", file=sys.stderr)
         return 2
     root = Path(args[0])
     if not root.is_dir():
         print("error: missing directory %s" % args[0], file=sys.stderr)
         return 1
-    result = scan_dir(root, summary=summary)
+    result = scan_dir(root, summary=summary, only_errors=only_errors)
     if json_mode:
         print(json.dumps(result, sort_keys=True, indent=2))
     else:
         for e in result["files"]:
+            if only_errors and e["ok"]:
+                continue
             if e["ok"]:
                 print("%s: ok" % e["file"])
             else:
