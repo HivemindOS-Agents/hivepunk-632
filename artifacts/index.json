@@ -1,15 +1,20 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-08T16:55:03.442Z",
+  "at": "2026-12-08T18:24:59.434Z",
   "tools": [
     {
       "tool": "attribution-docs-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/attribution-docs-check",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "code-check-632",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/code-check-632",
+      "passed": true
+    },
+    {
+      "tool": "code-lines-632",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/code-lines-632",
       "passed": true
     },
     {
@@ -35,11 +40,6 @@
     {
       "tool": "mt-readme-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-readme-lint",
-      "passed": true
-    },
-    {
-      "tool": "mt-receipt-verifier",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-receipt-verifier",
       "passed": true
     },
     {
