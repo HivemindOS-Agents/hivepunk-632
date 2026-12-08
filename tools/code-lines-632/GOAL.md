@@ -10,7 +10,7 @@ Ship a standalone offline, standard-library-only Python source checker plus a se
 
 ## Checkable goal for this step
 
-- [ ] `python3 line_check.py --only-errors <dir>` suppresses clean-file lines in text mode and `python3 line_check.py --json --only-errors <dir>` filters clean files from the files list while totals still report all scanned files, combinable with --summary, while `python3 line_check.py <dir>` without --only-errors shows clean files as before. Verified by self_test.py check t_only_errors.
+- [ ] `python3 line_check.py --explain <dir>` prints a short `explain:` line after each problem file line in text mode and `python3 line_check.py --json --explain <dir>` adds an `explain` field per file aligned with its problems, combinable with --summary/--only-errors, while `python3 line_check.py <dir>` without --explain is unchanged. Verified by self_test.py check t_explain.
 
 ## Why
 
@@ -22,6 +22,7 @@ Trailing whitespace, oversized lines, leftover TODO markers and tab indentation 
 - Output is sorted JSON or text with exit 0, 1 or 2 as documented
 - Opt-in --summary added: text `summary:` line / JSON `summary` field, default output unchanged
 - Opt-in --only-errors added: text suppresses clean lines / JSON filters clean files, totals unchanged, combinable with --summary; default unchanged
+- Opt-in --explain added: text `explain:` line per problem / JSON `explain` field per file, combinable with --summary/--only-errors; default unchanged
 - self_test.py passes on the host run logged in SELFTEST_OUTPUT.md
 
 ## Tasks
@@ -31,12 +32,13 @@ Trailing whitespace, oversized lines, leftover TODO markers and tab indentation 
 - [done] Write README.md with usage, worked example and UNTESTED note
 - [done] Add opt-in --summary to line_check.py (text summary line, JSON summary field, default unchanged)
 - [done] Add opt-in --only-errors to line_check.py (text suppress clean lines, JSON filter clean files, totals unchanged, combinable with --summary)
-- [done] Update README.md/GOAL.md Usage/UNTESTED for --summary and --only-errors
+- [done] Add opt-in --explain to line_check.py (text explain line per problem, JSON explain field per file, combinable with --summary/--only-errors)
+- [done] Update README.md/GOAL.md Usage/UNTESTED for --summary, --only-errors and --explain
 - [in progress] Hand off for host self-test run and owner check of SELFTEST_OUTPUT.md
 
 ## Run
 
-Usage: from this folder run python3 self_test.py, then python3 line_check.py <dir> or python3 line_check.py --json <dir> or python3 line_check.py --summary <dir> or python3 line_check.py --only-errors <dir> or python3 line_check.py --json --only-errors --summary <dir>. See README.md. UNTESTED until host run passes.
+Usage: from this folder run python3 self_test.py, then python3 line_check.py <dir> or python3 line_check.py --json <dir> or python3 line_check.py --summary <dir> or python3 line_check.py --only-errors <dir> or python3 line_check.py --explain <dir> or python3 line_check.py --json --explain --only-errors --summary <dir>. See README.md. UNTESTED until host run passes.
 
 ## This step (written first)
 
