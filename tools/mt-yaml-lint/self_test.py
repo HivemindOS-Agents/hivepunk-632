@@ -138,7 +138,7 @@ def t_readme_goal_and_no_network():
         text = (BASE / name).read_text(encoding="utf-8")
         for token in ("UNTESTED", "python3 self_test.py", "yaml_check.py", "Usage"):
             assert token in text, (name, token)
-    banned = ["url" + "lib", "requ" + "ests", "sock" + "et", "ht" + "tp.client", "yam" + "l"]
+    banned = ["url" + "lib", "requ" + "ests", "sock" + "et", "ht" + "tp.client", "import yam" + "l", "from yam" + "l"]
     for fname in ("yaml_check.py", "self_test.py"):
         src = (BASE / fname).read_text(encoding="utf-8")
         for bad in banned:
