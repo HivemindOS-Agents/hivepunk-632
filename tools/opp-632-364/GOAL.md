@@ -10,7 +10,7 @@ Ship a standalone offline, standard-library-only note checker plus a self-test t
 
 ## Checkable goal for this step
 
-- [ ] `python3 opp_check.py --explain <dir>` prints one `explain: ` line per reported problem in text mode and `python3 opp_check.py --json --explain <dir>` adds an `explanations` list per file, while `python3 opp_check.py <dir>` (no flag) prints neither. Verified by self_test.py check t_explain_opt_in.
+- [ ] `python3 opp_check.py --only-errors <dir>` suppresses clean-file lines in text mode and `python3 opp_check.py --json --only-errors <dir>` filters clean files from the files list while totals still report all scanned files, while `python3 opp_check.py <dir>` (no flag) shows clean files as before. Verified by self_test.py check t_only_errors.
 
 ## Why
 
@@ -21,6 +21,7 @@ Notes with broken cron lines, missing headings or duplicated lines mislead later
 - opp_check.py reports empty files, missing headings, invalid cron lines and duplicate lines
 - Output is sorted JSON or text with exit 0, 1 or 2 as documented
 - opp_check.py supports opt-in --explain with one explanation per problem
+- opp_check.py supports opt-in --only-errors filtering clean files
 - self_test.py passes on the host run logged in SELFTEST_OUTPUT.md
 
 ## Tasks
@@ -29,11 +30,12 @@ Notes with broken cron lines, missing headings or duplicated lines mislead later
 - [done] Build opp_check.py and self_test.py in this folder
 - [done] Write README.md with usage, worked example and UNTESTED note
 - [done] Add opt-in --explain flag, default output unchanged
+- [done] Add opt-in --only-errors flag, default output unchanged
 - [in progress] Hand off for host self-test run and owner check of SELFTEST_OUTPUT.md
 
 ## Run
 
-Usage: from this folder run python3 self_test.py, then python3 opp_check.py <dir> or python3 opp_check.py --json <dir>. Opt-in: python3 opp_check.py --explain <dir> or python3 opp_check.py --json --explain <dir>. See README.md. UNTESTED until host run passes.
+Usage: from this folder run python3 self_test.py, then python3 opp_check.py <dir> or python3 opp_check.py --json <dir>. Opt-in: python3 opp_check.py --explain <dir> or python3 opp_check.py --only-errors <dir> or python3 opp_check.py --json --only-errors <dir>. See README.md. UNTESTED until host run passes.
 
 ## This step (written first)
 
