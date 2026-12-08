@@ -33,6 +33,13 @@ python3 self_test.py
 - Repair: banned-token list in self_test.py rebuilt from concatenated
   fragments so the literals do not appear in self_test.py itself,
   while the checker source is still checked for them.
+- Repair (this step, implementation only): attribution_docs_checker.py
+  now reads docs as utf-8-sig and strips a leading BOM in
+  check_doc_text, so a BOM before "Unofficial" no longer hides the
+  disclosure; unreadable or non-UTF-8 docs are reported as a problem
+  instead of crashing check_docs. self_test.py, fixtures and
+  README.md unchanged; APIs, rules, sort order, JSON shape and
+  exit codes unchanged.
 - Status: UNTESTED - I ran nothing locally. SELFTEST_OUTPUT.md is
   written only by the HivemindOS host run; do not claim passing until
   it shows a passing run. No publish, post or upload. No other folders touched.
