@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Offline JSON files validator (stdlib only, no network).
-Usage: python3 json_check.py [--json] [--explain] <dir>
+Usage: python3 json_check.py [--json] [--explain] [--only-errors] <dir>
 Scans *.json recursively (sorted).
 Checks: parses as JSON; no duplicate keys in any object; reports top-level type.
 --explain (opt-in): one-line explanation per reported problem; default output unchanged.
+--only-errors (opt-in): suppress clean-file lines in text mode and filter clean files in --json mode; default output unchanged.
 Exit 0 clean, 1 problems or missing dir, 2 no argument/bad usage.
 """
 import json
@@ -66,7 +67,7 @@ def check_text(text):
 check = check_text
 
 
-def scan_dir(root, explain=False):
+def scan_dir(root, explain=False, only_errors=False):
     root = Path(root)
     paths = sorted(p for p in root.rglob("*") if p.is_file() and p.suffix == EXT)
     files = []
@@ -82,26 +83,29 @@ def scan_dir(root, explain=False):
             entry = {"file": rel, "ok": r["ok"], "problems": r["problems"], "top_level_type": r["top_level_type"]}
         if explain:
             entry["explanations"] = [explain_problem(p) for p in entry["problems"]]
-        files.append(entry)
         total += len(entry["problems"])
         if entry["problems"]:
             withp += 1
-    return {"files": files, "totals": {"files": len(files), "files_with_problems": withp, "problems": total, "clean": len(files) - withp}}
+        if only_errors and not entry["problems"]:
+            continue
+        files.append(entry)
+    return {"files": files, "totals": {"files": len(paths), "files_with_problems": withp, "problems": total, "clean": len(paths) - withp}}
 
 
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
     json_mode = "--json" in args
     explain = "--explain" in args
-    args = [a for a in args if a not in ("--json", "--explain")]
+    only_errors = "--only-errors" in args
+    args = [a for a in args if a not in ("--json", "--explain", "--only-errors")]
     if not args or len(args) > 1 or any(a.startswith("-") for a in args):
-        print("usage: json_check.py [--json] [--explain] <dir>", file=sys.stderr)
+        print("usage: json_check.py [--json] [--explain] [--only-errors] <dir>", file=sys.stderr)
         return 2
     root = Path(args[0])
     if not root.is_dir():
         print("error: missing directory %s" % args[0], file=sys.stderr)
         return 1
-    result = scan_dir(root, explain=explain)
+    result = scan_dir(root, explain=explain, only_errors=only_errors)
     if json_mode:
         print(json.dumps(result, sort_keys=True, indent=2))
     else:
