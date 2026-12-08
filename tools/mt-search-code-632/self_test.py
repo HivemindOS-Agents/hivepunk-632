@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Self-test for code_search (stdlib only, no network, no args).
+Run: python3 self_test.py - exits 0 only if every check passes.
+UNTESTED as written: never run locally; host SELFTEST_OUTPUT.md is sole proof.
+Fixtures: tempfile only, inside this folder."""
+import io
+import json
+import sys
+import tempfile
+from contextlib import redirect_stdout
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE))
+import code_search as cs  # noqa: E402
+
+A = "x = search_value\ny = Search_Value\nz = 1\n"
+B = "w = search_value + 1\n"
+C = "q = 42\n"
+
+
+def make_dir():
+    return tempfile.TemporaryDirectory(prefix="search-tmp-", dir=str(BASE))
+
+
+def write(tmp, rel, text):
+    p = Path(tmp, rel)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text, encoding="utf-8")
+    return p
+
+
+def capture(argv):
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        code = cs.main(argv)
+    return code, buf.getvalue()
+
+
+def fixture(tmp):
+    write(tmp, "a.py", A)
+    write(tmp, "sub/b.py", B)
+    write(tmp, "c.py", C)
+    write(tmp, "note.txt", "search_value in txt\n")
+
+
+def t_found():
+    with make_dir() as tmp:
+        fixture(tmp)
+        result = cs.search_dir(tmp, "search_value")
+        assert result["totals"] == {"files_searched": 3, "files_with_matches": 2, "matches": 2}, result
+        assert result["matches"] == [{"file": "a.py", "line": 1, "text": "x = search_value"}, {"file": "sub/b.py", "line": 1, "text": "w = search_value + 1"}], result
+        assert "summary" not in result
+        code, out = capture([tmp, "search_value"])
+        assert code == 0 and "a.py:1: x = search_value" in out and "txt" not in out, out
+        assert "summary:" not in out and "matches=" not in out, out
+        code, outj = capture(["--json", tmp, "search_value"])
+        obj = json.loads(outj)
+        assert code == 0 and obj["matches"][0]["line"] == 1 and "summary" not in obj, obj
+    with make_dir() as tmp:
+        fixture(tmp)
+        result = cs.search_dir(tmp, "Search_Value", ignore_case=True)
+        assert result["totals"]["matches"] == 3, result
+        assert cs.search_dir(tmp, "Search_Value")["totals"]["matches"] == 0
+        code, out = capture(["--ignore-case", tmp, "SEARCH_VALUE"])
+        assert code == 0 and out.count(":") >= 3, out
+
+
+def t_none_and_exits():
+    with make_dir() as tmp:
+        fixture(tmp)
+        code, out = capture([tmp, "absent_xyz"])
+        assert code == 1 and out == "", (code, out)
+        code, outj = capture(["--json", tmp, "absent_xyz"])
+        assert code == 1 and json.loads(outj)["matches"] == [], outj
+    assert cs.main([]) == 2 and cs.main(["onlydir"]) == 2 and cs.main(["a", "b", "c"]) == 2
+    assert cs.main([str(BASE / "search-tmp-missing-xyz"), "q"]) == 1
+
+
+def t_count_only_files_summary():
+    with make_dir() as tmp:
+        fixture(tmp)
+        full = cs.search_dir(tmp, "search_value")
+        counted = cs.search_dir(tmp, "search_value", count=True)
+        assert counted["matches"] == [{"file": "a.py", "count": 1}, {"file": "sub/b.py", "count": 1}], counted
+        assert counted["totals"] == full["totals"]
+        code, out = capture(["--count", tmp, "search_value"])
+        assert code == 0 and out.strip().splitlines() == ["a.py: matches=1", "sub/b.py: matches=1"], out
+        assert ":1:" not in out and "summary:" not in out, out
+        code, out = capture(["--only-files", tmp, "search_value"])
+        assert code == 0 and out.strip().splitlines() == ["a.py", "sub/b.py"], out
+        code, out = capture(["--summary", tmp, "search_value"])
+        assert code == 0 and out.strip().splitlines()[-1] == "summary: " + cs.summary_string(full["totals"]), out
+        code, outj = capture(["--json", "--count", "--only-files", "--summary", tmp, "search_value"])
+        obj = json.loads(outj)
+        assert code == 0 and obj["matches"] == [{"count": 1, "file": "a.py"}, {"count": 1, "file": "sub/b.py"}], obj
+        assert obj["summary"] == cs.summary_string(obj["totals"]) and obj["totals"]["files_searched"] == 3, obj
+        code, out = capture(["--count", "--summary", tmp, "absent_xyz"])
+        assert code == 1 and out.strip() == "summary: files_searched=3 files_with_matches=0 matches=0", out
+    with make_dir() as tmp:
+        write(tmp, "only.py", C)
+        code, out = capture(["--count", tmp, "q"])
+        assert code == 0 and out.strip() == "only.py: matches=1", out
+
+
+def t_json_shape_stable():
+    with make_dir() as tmp:
+        fixture(tmp)
+        assert cs.search_dir(tmp, "search_value") == cs.search_dir(tmp, "search_value")
+        obj = json.loads(json.dumps(cs.search_dir(tmp, "search_value", summary=True), sort_keys=True))
+        assert list(obj.keys()) == ["matches", "summary", "totals"], obj
+
+
+def t_readme_goal_and_no_network():
+    for name in ("README.md", "GOAL.md"):
+        text = (BASE / name).read_text(encoding="utf-8")
+        for token in ("UNTESTED", "python3 self_test.py", "code_search.py", "Usage", "--count", "--only-files", "--summary"):
+            assert token in text, (name, token)
+    banned = ["url" + "lib", "requ" + "ests", "sock" + "et", "ht" + "tp.client"]
+    for fname in ("code_search.py", "self_test.py"):
+        src = (BASE / fname).read_text(encoding="utf-8")
+        for bad in banned:
+            assert bad not in src, (fname, bad)
+
+
+TESTS = [t_found, t_none_and_exits, t_count_only_files_summary, t_json_shape_stable, t_readme_goal_and_no_network]
+
+
+def main():
+    failed = 0
+    for t in TESTS:
+        try:
+            t()
+            print("PASS " + t.__name__.replace("t_", "", 1))
+        except Exception as exc:
+            failed += 1
+            print("FAIL %s: %r" % (t.__name__, exc))
+    print("self_test: %d check(s), %d failed" % (len(TESTS), failed))
+    return 0 if failed == 0 else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
