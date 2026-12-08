@@ -33,25 +33,27 @@ def parse_artifacts(text):
     text = text.lstrip("\ufeff")
     sections = []
     entries = []
-    current = None
+    stack = []  # list of section dicts, ancestors of current position
     for lineno, line in enumerate(text.splitlines(), 1):
         heading = HEADING_RE.match(line)
         if heading:
-            current = heading.group(2).strip()
-            sections.append({"section": current, "line": lineno, "entries": 0})
+            level = len(heading.group(1))
+            sec = {"section": heading.group(2).strip(), "line": lineno,
+                   "level": level, "entries": 0}
+            sections.append(sec)
+            while stack and stack[-1]["level"] >= level:
+                stack.pop()
+            stack.append(sec)
             continue
         entry = ENTRY_RE.match(line)
         if entry:
             body = entry.group(1).strip()
             urls = extract_urls(body)
-            entries.append({"section": current if current is not None else "",
-                            "line": lineno, "text": body,
-                            "url": urls[0] if urls else None,
-                            "urls": urls})
-            if current is not None:
-                for s in sections:
-                    if s["section"] == current and s["line"] <= lineno:
-                        s["entries"] += 1
+            current = stack[-1]["section"] if stack else ""
+            entries.append({"section": current, "line": lineno, "text": body,
+                            "url": urls[0] if urls else None, "urls": urls})
+            for anc in stack:
+                anc["entries"] += 1
     return {"sections": sections, "entries": entries}
 
 
@@ -62,27 +64,22 @@ def lint_text(text):
         for url in entry["urls"]:
             counts[url] = counts.get(url, 0) + 1
     duplicate_urls = sorted(u for u, c in counts.items() if c > 1)
-    missing = sorted(
-        {"line": e["line"], "section": e["section"], "text": e["text"]}
-        for e in parsed["entries"] if not e["urls"]
-    )
-    # Stable sort for missing entries: by line then text.
+    missing = [{"line": e["line"], "section": e["section"], "text": e["text"]}
+               for e in parsed["entries"] if not e["urls"]]
     missing.sort(key=lambda x: (x["line"], x["text"]))
-    empty_sections = sorted(
-        {"section": s["section"], "line": s["line"]}
-        for s in parsed["sections"] if s["entries"] == 0
-    )
+    subsections = [s for s in parsed["sections"] if s["level"] >= 2]
+    empty_sections = [{"section": s["section"], "line": s["line"]}
+                      for s in subsections if s["entries"] == 0]
     empty_sections.sort(key=lambda x: (x["line"], x["section"]))
-    dup_detail = sorted(
-        {"url": u, "count": counts[u]} for u in duplicate_urls
-    )
+    dup_detail = sorted(({"url": u, "count": counts[u]} for u in duplicate_urls),
+                        key=lambda x: x["url"])
     return {
         "duplicate_urls": dup_detail,
         "entries_missing_url": missing,
         "empty_sections": empty_sections,
         "totals": {
             "entries": len(parsed["entries"]),
-            "sections": len(parsed["sections"]),
+            "sections": len(subsections),
             "duplicate_urls": len(duplicate_urls),
             "entries_missing_url": len(missing),
             "empty_sections": len(empty_sections),
@@ -104,7 +101,8 @@ def scan_file(path):
         return None, 1
     result = lint_text(text)
     result["file"] = str(path)
-    return result, (0 if not (result["duplicate_urls"] or result["entries_missing_url"] or result["empty_sections"]) else 1)
+    bad = bool(result["duplicate_urls"] or result["entries_missing_url"] or result["empty_sections"])
+    return result, (1 if bad else 0)
 
 
 def main(argv=None):
