@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Offline Python line checker (stdlib only, no network).
-Usage: python3 line_check.py [--json] [--summary] [--only-errors] <dir>
+Usage: python3 line_check.py [--json] [--summary] [--only-errors] [--explain] <dir>
 Scans *.py recursively (sorted).
 Checks: non-empty; trailing whitespace; line length >100; TODO/FIXME;
 tab indentation; missing final newline.
 Opt-in --summary: final totals line in text mode, summary field in --json.
 Opt-in --only-errors: suppress/filter clean files, totals unchanged.
+Opt-in --explain: explain line per problem in text, explain field in --json.
 Default output unchanged when flags absent.
 Exit 0 clean, 1 problems or missing dir, 2 no argument/bad usage.
 """
@@ -37,11 +38,29 @@ def check_text(text, suffix=".py"):
 check = check_text
 
 
+def explain_problem(problem):
+    if problem.startswith("empty:"):
+        return "empty: an empty file carries no code for a reader to run or review."
+    if problem.startswith("trailing-whitespace:"):
+        return "trailing-whitespace: invisible trailing spaces/tabs add diff noise and can hide real changes."
+    if problem.startswith("long-line:"):
+        return "long-line: an overlong line is hard to read and review on one screen."
+    if problem.startswith("todo-marker:"):
+        return "todo-marker: a TODO/FIXME marker signals unfinished work left in the source."
+    if problem.startswith("tab-indent:"):
+        return "tab-indent: tab indentation mixes with spaces and can break consistent indentation."
+    if problem.startswith("no-final-newline:"):
+        return "no-final-newline: a missing final newline makes diffs and tools treat the file oddly."
+    if problem.startswith("file:"):
+        return "file: the file could not be read, so its contents could not be checked."
+    return "problem: " + problem
+
+
 def summary_string(totals):
     return "files=%d clean=%d files_with_problems=%d problems=%d" % (totals["files"], totals["clean"], totals["files_with_problems"], totals["problems"])
 
 
-def scan_dir(root, summary=False, only_errors=False):
+def scan_dir(root, summary=False, only_errors=False, explain=False):
     root = Path(root)
     paths = sorted(p for p in root.rglob("*") if p.is_file() and p.suffix == ".py")
     files = []
@@ -55,6 +74,8 @@ def scan_dir(root, summary=False, only_errors=False):
         else:
             r = check_text(text, path.suffix)
             entry = {"file": rel, "ok": r["ok"], "problems": r["problems"]}
+        if explain:
+            entry["explain"] = [explain_problem(p) for p in entry["problems"]]
         total += len(entry["problems"])
         if entry["problems"]:
             withp += 1
@@ -73,15 +94,16 @@ def main(argv=None):
     json_mode = "--json" in args
     summary = "--summary" in args
     only_errors = "--only-errors" in args
-    args = [a for a in args if a not in ("--json", "--summary", "--only-errors")]
+    explain = "--explain" in args
+    args = [a for a in args if a not in ("--json", "--summary", "--only-errors", "--explain")]
     if not args or len(args) > 1 or any(a.startswith("-") for a in args):
-        print("usage: line_check.py [--json] [--summary] [--only-errors] <dir>", file=sys.stderr)
+        print("usage: line_check.py [--json] [--summary] [--only-errors] [--explain] <dir>", file=sys.stderr)
         return 2
     root = Path(args[0])
     if not root.is_dir():
         print("error: missing directory %s" % args[0], file=sys.stderr)
         return 1
-    result = scan_dir(root, summary=summary, only_errors=only_errors)
+    result = scan_dir(root, summary=summary, only_errors=only_errors, explain=explain)
     if json_mode:
         print(json.dumps(result, sort_keys=True, indent=2))
     else:
@@ -92,6 +114,9 @@ def main(argv=None):
                 print("%s: ok" % e["file"])
             else:
                 print("%s: %s" % (e["file"], "; ".join(e["problems"])))
+                if explain:
+                    for exp in e.get("explain", []):
+                        print("explain: " + exp)
         t = result["totals"]
         print("line_check: " + summary_string(t))
         if summary:
