@@ -102,7 +102,6 @@ def find_duplicates(text):
         if not m:
             continue
         key = _norm_key(m.group(1))
-        # duplicate keys inside inline tables on same line
         rest = line[m.end():]
         if '{' in rest and '}' in rest:
             inner = rest[rest.index('{') + 1:rest.rindex('}')]
