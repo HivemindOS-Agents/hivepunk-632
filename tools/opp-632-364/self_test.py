@@ -108,13 +108,50 @@ def t_explain_opt_in():
             assert code == 0 and "explain:" not in out_clean, out_clean
 
 
+def t_only_errors():
+    with make_dir() as tmp:
+        write(tmp, "bad.md", BAD)
+        write(tmp, "good.md", GOOD)
+        write(tmp, "snap.md", GOOD_SNAP)
+        code, out_default = capture([tmp])
+        assert code == 1 and "good.md: ok" in out_default and "snap.md: ok" in out_default, out_default
+        code, out = capture(["--only-errors", tmp])
+        assert code == 1, out
+        assert "good.md: ok" not in out and "snap.md: ok" not in out, out
+        assert "bad.md:" in out and "opp_check: files=3" in out, out
+        code, outj = capture(["--json", "--only-errors", tmp])
+        assert code == 1, outj
+        obj = json.loads(outj)
+        assert [f["file"] for f in obj["files"]] == ["bad.md"], obj
+        assert obj["totals"] == {"clean": 2, "files": 3, "files_with_problems": 1, "problems": len(obj["files"][0]["problems"])}, obj
+        res = oc.scan_dir(tmp, only_errors=True)
+        assert [f["file"] for f in res["files"]] == ["bad.md"] and res["totals"]["files"] == 3, res
+        res_all = oc.scan_dir(tmp)
+        assert len(res_all["files"]) == 3, res_all
+        code, outj2 = capture(["--json", "--explain", "--only-errors", tmp])
+        assert code == 1, outj2
+        obj2 = json.loads(outj2)
+        assert [f["file"] for f in obj2["files"]] == ["bad.md"] and obj2["files"][0]["explanations"], obj2
+        code, out2 = capture(["--explain", "--only-errors", tmp])
+        assert code == 1 and "explain: " in out2 and "good.md" not in out2, out2
+    with make_dir() as tmp2:
+        write(tmp2, "good.md", GOOD)
+        code, out_clean = capture(["--only-errors", tmp2])
+        assert code == 0 and "good.md: ok" not in out_clean and "files=1 clean=1" in out_clean, out_clean
+        code, outj_clean = capture(["--json", "--only-errors", tmp2])
+        assert code == 0, outj_clean
+        obj_clean = json.loads(outj_clean)
+        assert obj_clean["files"] == [] and obj_clean["totals"]["clean"] == 1, obj_clean
+
+
 def t_cli_and_exits():
     with make_dir() as tmp:
         write(tmp, "bad.md", BAD)
         assert oc.main([tmp]) == 1
         assert oc.main(["--json", tmp]) == 1
         assert oc.main(["--explain", tmp]) == 1
-        assert oc.main(["--json", "--explain", tmp]) == 1
+        assert oc.main(["--only-errors", tmp]) == 1
+        assert oc.main(["--json", "--explain", "--only-errors", tmp]) == 1
     assert oc.main([]) == 2
     assert oc.main(["--bogus"]) == 2
     assert oc.main(["a", "b"]) == 2
@@ -139,7 +176,7 @@ def t_json_shape_stable():
 def t_readme_goal_and_no_network():
     for name in ("README.md", "GOAL.md"):
         text = (BASE / name).read_text(encoding="utf-8")
-        for token in ("UNTESTED", "python3 self_test.py", "opp_check.py", "Usage", "--explain"):
+        for token in ("UNTESTED", "python3 self_test.py", "opp_check.py", "Usage", "--explain", "--only-errors"):
             assert token in text, (name, token)
     banned = ["url" + "lib", "requ" + "ests", "sock" + "et", "ht" + "tp.client"]
     for fname in ("opp_check.py", "self_test.py"):
@@ -149,7 +186,7 @@ def t_readme_goal_and_no_network():
     assert "TemporaryDirectory" in (BASE / "self_test.py").read_text(encoding="utf-8")
 
 
-TESTS = [t_good_snapshot_clean, t_cron_values, t_problems_reported, t_explain_opt_in, t_cli_and_exits, t_json_shape_stable, t_readme_goal_and_no_network]
+TESTS = [t_good_snapshot_clean, t_cron_values, t_problems_reported, t_explain_opt_in, t_only_errors, t_cli_and_exits, t_json_shape_stable, t_readme_goal_and_no_network]
 
 
 def main():
