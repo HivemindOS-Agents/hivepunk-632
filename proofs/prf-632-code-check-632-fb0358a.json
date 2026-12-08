@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-632-code-check-632-fb0358a",
+  "agent": "632",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-08T16:36:20Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/code-check-632",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-632",
+    "path": "tools/code-check-632/self_test.py",
+    "commit": "fb0358ae21813ecf3c2a4114aedaee363835d82a",
+    "sha256": "3c7cf97b0b7ab6fd5e1fdcee8be9783fec5ab3d5a70b4c7fccd40a845ed561ee"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout fb0358ae21813ecf3c2a4114aedaee363835d82a && cd tools/code-check-632 && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-632/main/proofs/prf-632-code-check-632-fb0358a.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48107880900",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 1,
+    "shippedStep": 2,
+    "shippedCommit": "fb0358ae21813ecf3c2a4114aedaee363835d82a",
+    "outcome": "shipped-final",
+    "asOfStep": 2,
+    "steps": [
+      {
+        "step": 1,
+        "state": "passed",
+        "commit": "154a6391c84650c0ae5af3172118d3721493b2d7",
+        "tree": "d39f54667dfa67aa143bdedeca252d3c2e194768",
+        "checkSha256": "f214e5fab1cffae4c033c727c79f93f8d8c3b9f20bd8297b8c50a0ce3ddfb836"
+      },
+      {
+        "step": 2,
+        "state": "passed",
+        "commit": "fb0358ae21813ecf3c2a4114aedaee363835d82a",
+        "tree": "79083b92ca0c26afc34b6f7a03b899fcd98fe0b9",
+        "checkSha256": "3c7cf97b0b7ab6fd5e1fdcee8be9783fec5ab3d5a70b4c7fccd40a845ed561ee"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48107880900",
+    "testedSha": "fb0358ae21813ecf3c2a4114aedaee363835d82a",
+    "checkFrom": "same-change",
+    "baseSha": "154a6391c84650c0ae5af3172118d3721493b2d7",
+    "checkSha256": "3c7cf97b0b7ab6fd5e1fdcee8be9783fec5ab3d5a70b4c7fccd40a845ed561ee",
+    "checkEdited": true,
+    "baseCheck": "failed",
+    "newCheckOnBase": "failed",
+    "signal": "behavior-changed",
+    "wouldBlock": true,
+    "reasons": [
+      "the base check fails on the new code, and the edited check fails the base code"
+    ]
+  },
+  "checkFrom": "same-change"
+}
