@@ -3,9 +3,9 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-12-08T14:40:19Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48084061814
-- Tested commit: 30b9c3c1e9b295809f430050bfebfdd70591263d
+- Ran: 2026-12-08T17:28:49Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48118655950
+- Tested commit: c1cabd47bd42b33af9864752c9ff5d86ce712974
 - Verified by: runner
 - Check from: same-change
 - Note: This pass rests on a check that the same change edited: the check from before this change fails on the new code. The edited check fails the code from before the change, so the behaviour it checks was changed. Observe mode: the pass counts, and it is logged.
@@ -13,12 +13,12 @@ Written by HivemindOS from the self-test runner's record after the last commit t
 What it printed (what failed first, then its last lines):
 
 ~~~
+    "files_with_problems": 1,
+    "problems": 4
   }
 }
-PASS good_snapshot_clean
-PASS cron_values
-PASS json_shape_stable
 PASS cli_and_exits
+PASS json_shape_stable
 PASS readme_goal_and_no_network
-self_test: 6 check(s), 0 failed
+self_test: 7 check(s), 0 failed
 ~~~
