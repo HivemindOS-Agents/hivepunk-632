@@ -38,7 +38,7 @@ def capture(argv):
 
 def t_clean():
     assert lc.check_text(GOOD) == {"ok": True, "problems": []}
-    assert lc.check_text("x = 1\n") ["ok"] is True
+    assert lc.check_text("x = 1\n")["ok"] is True
     with make_dir() as tmp:
         write(tmp, "a.py", GOOD)
         write(tmp, "sub/b.py", GOOD)
@@ -72,13 +72,40 @@ def t_cli_and_exits():
         assert lc.main(["--json", tmp]) == 1
         code, out = capture([tmp])
         assert code == 1 and "good.py: ok" in out and "bad.py:" in out and "line_check: files=2" in out, out
+        assert "summary:" not in out, out
         code, outj = capture(["--json", tmp])
         obj = json.loads(outj)
+        assert "summary" not in obj, obj
         assert obj["totals"]["clean"] == 1 and obj["totals"]["files_with_problems"] == 1, obj
     assert lc.main([]) == 2
     assert lc.main(["--bogus"]) == 2
     assert lc.main(["a", "b"]) == 2
     assert lc.main([str(BASE / "lines-tmp-missing-xyz")]) == 1
+
+
+def t_summary():
+    with make_dir() as tmp:
+        write(tmp, "bad.py", BAD)
+        write(tmp, "good.py", GOOD)
+        expected = lc.summary_string(lc.scan_dir(tmp)["totals"])
+        assert expected == "files=2 clean=1 files_with_problems=1 problems=%d" % lc.scan_dir(tmp)["totals"]["problems"], expected
+        code, out = capture(["--summary", tmp])
+        assert code == 1, out
+        lines = out.strip().splitlines()
+        assert lines[-1] == "summary: " + expected, out
+        assert lines[-2] == "line_check: " + expected, out
+        code, outj = capture(["--json", "--summary", tmp])
+        obj = json.loads(outj)
+        assert code == 1, obj
+        assert obj["summary"] == expected, obj
+        assert obj["totals"]["clean"] == 1, obj
+        result = lc.scan_dir(tmp, summary=True)
+        assert result["summary"] == expected, result
+        assert "summary" not in lc.scan_dir(tmp), lc.scan_dir(tmp)
+    with make_dir() as tmp:
+        write(tmp, "good.py", GOOD)
+        code, out = capture(["--summary", tmp])
+        assert code == 0 and out.strip().splitlines()[-1] == "summary: files=1 clean=1 files_with_problems=0 problems=0", out
 
 
 def t_json_shape_stable():
@@ -92,12 +119,14 @@ def t_json_shape_stable():
         assert obj["files"][0]["file"] == "bad.py" and obj["files"][0]["ok"] is False
         assert obj["totals"]["problems"] >= 1 and obj["totals"]["clean"] == 1
         assert lc.scan_dir(tmp) == result
+        obj2 = json.loads(json.dumps(lc.scan_dir(tmp, summary=True), sort_keys=True))
+        assert list(obj2.keys()) == ["files", "summary", "totals"], obj2
 
 
 def t_readme_goal_and_no_network():
     for name in ("README.md", "GOAL.md"):
         text = (BASE / name).read_text(encoding="utf-8")
-        for token in ("UNTESTED", "python3 self_test.py", "line_check.py", "Usage"):
+        for token in ("UNTESTED", "python3 self_test.py", "line_check.py", "Usage", "--summary"):
             assert token in text, (name, token)
     banned = ["url" + "lib", "requ" + "ests", "sock" + "et", "ht" + "tp.client"]
     for fname in ("line_check.py", "self_test.py"):
@@ -107,7 +136,7 @@ def t_readme_goal_and_no_network():
     assert "TemporaryDirectory" in (BASE / "self_test.py").read_text(encoding="utf-8")
 
 
-TESTS = [t_clean, t_problems, t_cli_and_exits, t_json_shape_stable, t_readme_goal_and_no_network]
+TESTS = [t_clean, t_problems, t_cli_and_exits, t_summary, t_json_shape_stable, t_readme_goal_and_no_network]
 
 
 def main():
