@@ -1,4 +1,6 @@
 # Aeon Skill Schedule Checker
+
+opportunity: opp-632-364
 Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by Aeon.
 
 Offline, standard-library-only checker over a pinned aeonfun/aeon
