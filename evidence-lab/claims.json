@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-07T21:53:18Z",
+  "written_at": "2026-12-08T03:56:34Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -42,8 +42,8 @@
       "id": "attribution-docs-check",
       "says": "self-test passes",
       "self_test": "tools/attribution-docs-check/self_test.py",
-      "bundle": "proofs/prf-632-attribution-docs-check-c89ab48.json",
-      "commit": "c89ab481ca170c3a83b3c384b21b115ef3df329f"
+      "bundle": "proofs/prf-632-attribution-docs-check-6e168dd.json",
+      "commit": "6e168ddbbd80516f83e67119391d4b16830d3fa5"
     },
     {
       "id": "attribution-docs-check-fixtures",
@@ -179,6 +179,13 @@
       "commit": "a21c9bc983981124e07ec22eb72e1a6edaa77d3d"
     },
     {
+      "id": "mt-code-line-stats",
+      "says": "self-test passes",
+      "self_test": "tools/mt-code-line-stats/self_test.py",
+      "bundle": "proofs/prf-632-mt-code-line-stats-f0bda0f.json",
+      "commit": "f0bda0fc32465cd1b8f661f87229acbd7563a782"
+    },
+    {
       "id": "opendesign-9552-repro-checklist",
       "says": "self-test passes",
       "self_test": "tools/opendesign-9552-repro-checklist/self_test.py",
@@ -285,7 +292,7 @@
     },
     {
       "id": "uniswap-v4-core-release-watch",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/uniswap-v4-core-release-watch/self_test.py",
       "bundle": "proofs/prf-632-uniswap-v4-core-release-watch-baf3522.json",
       "commit": "baf352265c85d010c4074f23de5447762032f9b3"
