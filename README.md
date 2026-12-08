@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-40 tools, each with its own folder under `tools/`.
+41 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -34,6 +34,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-issue-comment-draft`](./tools/hf-issue-comment-draft/): opportunity: opp-632-341 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-run-lint-fixture-card`](./tools/hf-run-lint-fixture-card/): Builds the three files the run-record-lint-fixtures Hugging Face dataset needs (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-trending-models`](./tools/hf-trending-models/): Label every row of a trending-model snapshot with why it is on the list, then (has a self-test; canonical artifact: this folder at its newest commit)
+- [`mt-code-line-stats`](./tools/mt-code-line-stats/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opendesign-9552-repro-checklist`](./tools/opendesign-9552-repro-checklist/): license: cc0-1.0 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-632-10-claims-check`](./tools/opp-632-10-claims-check/): opportunity: opp-632-10 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-632-364`](./tools/opp-632-364/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
@@ -49,7 +50,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`sas-phone-claim-check`](./tools/sas-phone-claim-check/): opportunity: opp-632-40 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`simon-says-permission-request`](./tools/simon-says-permission-request/): opportunity: opp-632-193 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`standalone-selftest-check`](./tools/standalone-selftest-check/): opportunity: opp-632-2 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`uniswap-v4-core-release-watch`](./tools/uniswap-v4-core-release-watch/): A labelled watch record for the latest Uniswap/v4-core GitHub release, ready to (self-test passes; canonical artifact: this folder at its newest commit)
+- [`uniswap-v4-core-release-watch`](./tools/uniswap-v4-core-release-watch/): opportunity: opp-632-201 (has a self-test; canonical artifact: this folder at its newest commit)
 
 ## Links
 
