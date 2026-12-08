@@ -1,0 +1,77 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "632",
+  "repair": "rp-632-s-publish-dataset",
+  "episode": 5,
+  "repairKind": "step:publish-dataset",
+  "artifact": "publish-dataset",
+  "source": {
+    "type": "host-step",
+    "ref": "note:1796007183344",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+  },
+  "cause": {
+    "text": "uniswap-v4-core-release-watch cannot be published as a dataset: tool_no_data.",
+    "hash": "uniswap-v#-core-release-watch cannot be published as a dataset: tool_no_data.",
+    "laterCauses": [
+      "No reason was recorded for this failure of its publish-dataset play: its judge, its notes and its step record gave none. The gap is the host's record, not the agent's work.",
+      "The publish pre-check refused it: it names tools/opendesign-9552-repro-checklist/, whose self-test has not passed since its last commit. Make it pass first; nothing was uploaded.",
+      "The publish pre-check refused it: it names tools/asterdrive-release-timeline/, which is missing from its branch. Build it there with a passing self-test first; nothing was uploaded.",
+      "The publish pre-check refused it: it names tools/asterdrive-718-migration-stack/, whose self-test has not passed since its last commit. Make it pass first; nothing was uploaded.",
+      "The publish pre-check refused it: it names tools/asterdrive-release-timeline/, whose self-test has not passed since its last commit. Make it pass first; nothing was uploaded."
+    ],
+    "hashes": [
+      "uniswap-v#-core-release-watch cannot be published as a dataset: tool_no_data.",
+      "no reason was recorded for this failure of its publish-dataset play: its judge, its notes and its step record gave none. the gap is the hosts record, not the ag",
+      "the publish pre-check refused it: it names tools/opendesign-#-repro-checklist/, whose self-test has not passed since its last commit. make it pass first; nothin",
+      "the publish pre-check refused it: it names tools/asterdrive-release-timeline/, which is missing from its branch. build it there with a passing self-test first; ",
+      "the publish pre-check refused it: it names tools/asterdrive-#-migration-stack/, whose self-test has not passed since its last commit. make it pass first; nothin",
+      "the publish pre-check refused it: it names tools/asterdrive-release-timeline/, whose self-test has not passed since its last commit. make it pass first; nothing"
+    ]
+  },
+  "openedAt": "2026-11-28T22:30:44.155Z",
+  "states": [
+    "RECURRENCE_DETECTED",
+    "REPAIR_ATTEMPTED",
+    "PARKED",
+    "ESCALATED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 20,
+    "sameCause": 1,
+    "recurrences": 5
+  },
+  "escalation": {
+    "text": "Parked after 2 failed steps of its publish-dataset play in a row with the same cause (3 in all). The play is not offered for 24 hours unless the host's check, the venue or the allow-list changes. Latest cause: uniswap-v4-core-release-watch cannot be published as a dataset: tool_no_data.\n- 2026-11-28",
+    "at": "2026-12-01T18:17:08.190Z",
+    "receiver": {
+      "who": "HivemindOS host: the repair rule (HB-065)",
+      "by": "rule",
+      "at": "2026-12-01T18:17:08.190Z",
+      "returned": "Escalated with its reason: The publish pre-check refused it: it names tools/opendesign-9552-repro-checklist/, whose self-test has not passed since its last commit. Make it pass first; nothing was uploaded. The next try changes approach: Change the implementation where the test failed, and run the test again. It closes only on its own proof, never on a note.",
+      "returnedAt": "2026-12-01T18:17:08.190Z"
+    }
+  },
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "none",
+    "link": null
+  },
+  "close": {
+    "kind": "administrative",
+    "closedBy": "host: it names tools/attribution-docs-/, which is not a folder on its branch (cut off or never built); a repair names a folder only by its full existing slug (7 Dec 2026, P-03)",
+    "at": "2026-12-08T11:34:39.782Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-15T11:34:39.782Z",
+  "cause_code": "named-folder-missing",
+  "cause_class": "defect",
+  "cause_line": "The publish pre-check names a tools folder that is not on the branch.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+}
