@@ -111,7 +111,6 @@ def t_readme_and_goal_record_disclosure_and_untested():
 
 def t_no_network_tokens_in_tool():
     banned = banned_tokens()
-    # Each reconstructed token is a non-trivial concatenation result.
     assert banned == ["url" + "lib", "requ" + "ests", "ht" + "tp://", "ht" + "tps://", "sock" + "et"]
     assert len(banned) == 5
     src = (BASE / "attribution_docs_checker.py").read_text(encoding="utf-8")
