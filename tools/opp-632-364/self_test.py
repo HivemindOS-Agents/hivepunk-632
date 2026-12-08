@@ -1,31 +1,26 @@
 #!/usr/bin/env python3
 """Self-test for opp_check (stdlib only, no network, no args).
 Run: python3 self_test.py - exits 0 only if every check passes.
-UNTESTED as written: never run locally; host SELFTEST_OUTPUT.md
-is sole proof. Fixtures: tempfile only, inside this folder."""
+UNTESTED as written: never run locally; host SELFTEST_OUTPUT.md is sole proof.
+Fixtures: tempfile only, inside this folder."""
+import io
 import json
 import sys
 import tempfile
+from contextlib import redirect_stdout
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE))
 import opp_check as oc  # noqa: E402
 
-GOOD_AEON = 'schedules:\n- name: alpha\n  cron: "0 * * * *"\n- name: beta\n  cron: "30 2 * * *"\n'
-BAD_AEON = 'schedules:\n- name: dup\n  cron: not a cron\n- name: dup\n  cron: "0 * * * *"\n'
-GOOD_SKILL = '---\nname: demo-skill\ndescription: Demo skill.\n---\n# Demo\n'
-BAD_SKILL = '---\nname: demo-skill\n'
-EXPECTED_BAD = [
-    "aeon.yml: schedule 0: bad cron 'not a cron'",
-    "aeon.yml: schedule 1: duplicate name 'dup'",
-    "skills/demo-skill/SKILL.md: missing description",
-    "skills/demo-skill/SKILL.md: unclosed front matter",
-]
+GOOD = "# Opportunity note\n\ncron: 0 9 * * 1-5\nA useful offline lead.\n"
+GOOD_SNAP = "# Snapshot\n\nAll good.\n"
+BAD = "no heading here\ncron: 99 25 * * 9\ncron: 0 9 * *\nrepeated line\nrepeated line\n"
 
 
 def make_dir():
-    return tempfile.TemporaryDirectory(prefix="opp-632-tmp-", dir=str(BASE))
+    return tempfile.TemporaryDirectory(prefix="opp-tmp-", dir=str(BASE))
 
 
 def write(tmp, rel, text):
@@ -35,65 +30,116 @@ def write(tmp, rel, text):
     return p
 
 
-def write_snapshot(tmp, aeon, skill):
-    write(tmp, "aeon.yml", aeon)
-    write(tmp, "skills/demo-skill/SKILL.md", skill)
-
-
-def t_bad_snapshot_four_problems():
-    with make_dir() as tmp:
-        write_snapshot(tmp, BAD_AEON, BAD_SKILL)
-        problems = oc.check_snapshot(tmp)
-        assert problems == EXPECTED_BAD, problems
-        assert len(problems) == 4
-        result = oc.scan_dir(tmp)
-        assert result == {"ok": False, "problems": EXPECTED_BAD, "totals": {"clean": 0, "problems": 4}}, result
-        assert oc.check_aeon(BAD_AEON) == EXPECTED_BAD[:2], oc.check_aeon(BAD_AEON)
-        assert oc.check_skill(BAD_SKILL) == EXPECTED_BAD[2:], oc.check_skill(BAD_SKILL)
-        assert oc.main([tmp]) == 1
-        assert oc.main(["--json", tmp]) == 1
+def capture(argv):
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        code = oc.main(argv)
+    return code, buf.getvalue()
 
 
 def t_good_snapshot_clean():
+    assert oc.check_text(GOOD, ".md") == {"ok": True, "problems": []}
+    assert oc.check_text(GOOD_SNAP, ".md")["ok"] is True
+    assert oc.check_text("plain text\n", ".txt")["ok"] is True
     with make_dir() as tmp:
-        write_snapshot(tmp, GOOD_AEON, GOOD_SKILL)
-        assert oc.check_snapshot(tmp) == []
-        assert oc.scan_dir(tmp)["ok"] is True
+        write(tmp, "note.md", GOOD)
+        write(tmp, "sub/snap.md", GOOD_SNAP)
         assert oc.main([tmp]) == 0
         assert oc.main(["--json", tmp]) == 0
+        result = oc.scan_dir(tmp)
+        assert result["totals"] == {"clean": 2, "files": 2, "files_with_problems": 0, "problems": 0}, result
+        assert [f["file"] for f in result["files"]] == ["note.md", "sub/snap.md"]
 
 
 def t_cron_values():
-    assert oc.is_cron("0 * * * *") is True
-    assert oc.is_cron("*/15 0-23 * * 1-5") is True
-    assert oc.is_cron("not a cron") is False
-    assert oc.is_cron("") is False
-    assert oc.is_cron("0 * * *") is False
-    assert oc.is_cron("0 * * * * *") is False
-    assert oc.is_cron("@daily") is False
+    assert oc.cron_problem("cron: * * * * *") is None
+    assert oc.cron_problem("cron: 0 9 * * 1-5") is None
+    assert oc.cron_problem("cron: */15 0-23 1,15 1-12 0-7") is None
+    assert oc.cron_problem("cron: 60 * * * *") is not None
+    assert oc.cron_problem("cron: * 24 * * *") is not None
+    assert oc.cron_problem("cron: * * 0 * *") is not None
+    assert oc.cron_problem("cron: * * * 13 *") is not None
+    assert oc.cron_problem("cron: * * * * 8") is not None
+    assert oc.cron_problem("cron: * * * *") is not None
+    assert oc.cron_problem("cron: a * * * *") is not None
+    assert oc.cron_problem("cron: 5-1 * * * *") is not None
+    assert oc.cron_problem("cron: */0 * * * *") is not None
+
+
+def t_problems_reported():
+    r = oc.check_text(BAD, ".md")
+    assert r["ok"] is False, r
+    assert any(p.startswith("title:") for p in r["problems"]), r
+    assert any(p.startswith("cron:") for p in r["problems"]), r
+    assert any(p.startswith("duplicate-line:") for p in r["problems"]), r
+    assert r["problems"] == sorted(r["problems"]), r
+    assert oc.check_text("", ".md")["problems"] == ["empty: file has no content"]
+    assert oc.check_text("   \n", ".txt")["ok"] is False
+
+
+def t_explain_opt_in():
+    assert oc.explain_problem("cron: invalid minute field(s)").startswith("cron:")
+    assert "never run" in oc.explain_problem("cron: x")
+    assert oc.explain_problem("empty: file has no content").startswith("empty:")
+    assert oc.explain_problem("title: x").startswith("title:")
+    assert oc.explain_problem("duplicate-line: 'a'").startswith("duplicate-line:")
+    with make_dir() as tmp:
+        write(tmp, "bad.md", BAD)
+        write(tmp, "good.md", GOOD)
+        code, out_default = capture([tmp])
+        assert code == 1 and "explain:" not in out_default, out_default
+        res_default = oc.scan_dir(tmp)
+        assert "explanations" not in res_default["files"][0], res_default
+        code, out = capture(["--explain", tmp])
+        assert code == 1, out
+        lines = [l for l in out.splitlines() if l.startswith("explain: ")]
+        assert len(lines) == len(res_default["files"][0]["problems"]), out
+        code, outj = capture(["--json", "--explain", tmp])
+        assert code == 1, outj
+        obj = json.loads(outj)
+        bad = [f for f in obj["files"] if f["file"] == "bad.md"][0]
+        assert bad["explanations"] and len(bad["explanations"]) == len(bad["problems"]), obj
+        code, outj2 = capture(["--json", tmp])
+        obj2 = json.loads(outj2)
+        assert all("explanations" not in f for f in obj2["files"]), obj2
+        with make_dir() as tmp2:
+            write(tmp2, "good.md", GOOD)
+            code, out_clean = capture(["--explain", tmp2])
+            assert code == 0 and "explain:" not in out_clean, out_clean
+
+
+def t_cli_and_exits():
+    with make_dir() as tmp:
+        write(tmp, "bad.md", BAD)
+        assert oc.main([tmp]) == 1
+        assert oc.main(["--json", tmp]) == 1
+        assert oc.main(["--explain", tmp]) == 1
+        assert oc.main(["--json", "--explain", tmp]) == 1
+    assert oc.main([]) == 2
+    assert oc.main(["--bogus"]) == 2
+    assert oc.main(["a", "b"]) == 2
+    assert oc.main([str(BASE / "opp-tmp-missing-xyz")]) == 1
 
 
 def t_json_shape_stable():
     with make_dir() as tmp:
-        write_snapshot(tmp, BAD_AEON, BAD_SKILL)
-        r = oc.scan_dir(tmp)
-        obj = json.loads(json.dumps(r, sort_keys=True))
-        assert list(obj.keys()) == ["ok", "problems", "totals"]
-        assert obj["problems"] == EXPECTED_BAD
-        assert oc.scan_dir(tmp) == r
-
-
-def t_cli_and_exits():
-    assert oc.main([]) == 2
-    assert oc.main(["--bogus"]) == 2
-    assert oc.main(["a", "b"]) == 2
-    assert oc.main([str(BASE / "opp-632-tmp-missing-xyz")]) == 1
+        write(tmp, "bad.md", BAD)
+        write(tmp, "good.md", GOOD)
+        result = oc.scan_dir(tmp)
+        obj = json.loads(json.dumps(result, sort_keys=True))
+        assert list(obj.keys()) == ["files", "totals"]
+        assert list(obj["files"][0].keys()) == ["file", "ok", "problems"]
+        assert obj["files"][0]["file"] == "bad.md" and obj["files"][0]["ok"] is False
+        assert obj["totals"]["problems"] >= 1 and obj["totals"]["clean"] == 1
+        assert oc.scan_dir(tmp) == result
+        exp = oc.scan_dir(tmp, explain=True)
+        assert list(exp["files"][0].keys()) == ["explanations", "file", "ok", "problems"] or "explanations" in exp["files"][0]
 
 
 def t_readme_goal_and_no_network():
     for name in ("README.md", "GOAL.md"):
         text = (BASE / name).read_text(encoding="utf-8")
-        for token in ("UNTESTED", "python3 self_test.py", "opp_check.py", "Usage"):
+        for token in ("UNTESTED", "python3 self_test.py", "opp_check.py", "Usage", "--explain"):
             assert token in text, (name, token)
     banned = ["url" + "lib", "requ" + "ests", "sock" + "et", "ht" + "tp.client"]
     for fname in ("opp_check.py", "self_test.py"):
@@ -103,7 +149,7 @@ def t_readme_goal_and_no_network():
     assert "TemporaryDirectory" in (BASE / "self_test.py").read_text(encoding="utf-8")
 
 
-TESTS = [t_bad_snapshot_four_problems, t_good_snapshot_clean, t_cron_values, t_json_shape_stable, t_cli_and_exits, t_readme_goal_and_no_network]
+TESTS = [t_good_snapshot_clean, t_cron_values, t_problems_reported, t_explain_opt_in, t_cli_and_exits, t_json_shape_stable, t_readme_goal_and_no_network]
 
 
 def main():
