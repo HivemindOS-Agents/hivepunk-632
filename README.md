@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-44 tools, each with its own folder under `tools/`.
+45 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -36,9 +36,10 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-trending-models`](./tools/hf-trending-models/): Label every row of a trending-model snapshot with why it is on the list, then (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-artifacts-lint`](./tools/mt-artifacts-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-code-line-stats`](./tools/mt-code-line-stats/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`mt-goal-lint`](./tools/mt-goal-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-receipt-verifier`](./tools/mt-receipt-verifier/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-skill-lint`](./tools/mt-skill-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (self-test passes; canonical artifact: this folder at its newest commit)
-- [`opendesign-9552-repro-checklist`](./tools/opendesign-9552-repro-checklist/): license: cc0-1.0 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`opendesign-9552-repro-checklist`](./tools/opendesign-9552-repro-checklist/): license: cc0-1.0 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-632-10-claims-check`](./tools/opp-632-10-claims-check/): opportunity: opp-632-10 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-632-364`](./tools/opp-632-364/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`parked-claim-check`](./tools/parked-claim-check/): Lists the claims in a tool folder that need a real run behind them, so a parked (has a self-test; canonical artifact: this folder at its newest commit)
