@@ -46,7 +46,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`mt-yaml-lint`](./tools/mt-yaml-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opendesign-9552-repro-checklist`](./tools/opendesign-9552-repro-checklist/): license: cc0-1.0 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-632-10-claims-check`](./tools/opp-632-10-claims-check/): opportunity: opp-632-10 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`opp-632-364`](./tools/opp-632-364/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`opp-632-364`](./tools/opp-632-364/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`parked-claim-check`](./tools/parked-claim-check/): Lists the claims in a tool folder that need a real run behind them, so a parked (has a self-test; canonical artifact: this folder at its newest commit)
 - [`publish-attribution-run-lines-package`](./tools/publish-attribution-run-lines-package/): The self-test for the attribution run-lines package. Offline, no arguments: (has a self-test; canonical artifact: this folder at its newest commit)
 - [`publish-preflight`](./tools/publish-preflight/): Static, offline checks on a dataset folder that is about to be published. (has a self-test; canonical artifact: this folder at its newest commit)
