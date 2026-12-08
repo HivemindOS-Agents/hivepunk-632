@@ -139,8 +139,8 @@ def t_readme_goal_and_no_network():
         for token in ("UNTESTED", "python3 self_test.py", "yaml_check.py", "Usage"):
             assert token in text, (name, token)
     # Ban network/third-party imports with word boundary after yaml so
-    # legitimate 'import yaml_check' (yaml + underscore) is allowed,
-    # while a real 'import yaml' / 'from yaml ...' is still forbidden.
+    # legitimate yaml_check import (yaml + underscore) is allowed,
+    # while a real third-party yaml import with a space is forbidden.
     # Built by concatenation so this source does not contain the banned text.
     banned = ["url" + "lib", "requ" + "ests", "sock" + "et", "ht" + "tp.client",
               "import yam" + "l ", "import yam" + "l\n", "import yam" + "l\t",
