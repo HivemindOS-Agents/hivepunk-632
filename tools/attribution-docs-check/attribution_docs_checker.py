@@ -16,6 +16,11 @@ LABELS = ("FACT", "DERIVED", "UNKNOWN")
 
 
 def check_doc_text(text, label):
+    if text is None:
+        text = ""
+    if not isinstance(text, str):
+        text = str(text)
+    text = text.lstrip("\ufeff")
     problems = []
     head = "\n".join(text.splitlines()[:5])
     for token in DISCLOSURE_TOKENS:
@@ -31,12 +36,19 @@ def check_doc_text(text, label):
 
 def check_docs(root):
     root = Path(root)
+    if not root.is_dir():
+        return ["missing directory: " + str(root)]
     docs = sorted(p for p in root.glob("*.md") if p.is_file())
     if not docs:
         return ["no markdown docs found"]
     problems = []
     for p in docs:
-        problems.extend(check_doc_text(p.read_text(encoding="utf-8"), p.name))
+        try:
+            text = p.read_text(encoding="utf-8-sig")
+        except (OSError, UnicodeDecodeError) as exc:
+            problems.append(p.name + ": unreadable file " + type(exc).__name__)
+            continue
+        problems.extend(check_doc_text(text, p.name))
     return sorted(problems)
 
 
