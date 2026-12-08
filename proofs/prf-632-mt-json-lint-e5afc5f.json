@@ -1,0 +1,70 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-632-mt-json-lint-e5afc5f",
+  "agent": "632",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-08T11:36:12Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/mt-json-lint",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-632",
+    "path": "tools/mt-json-lint/self_test.py",
+    "commit": "e5afc5f81590389ce627fa69b8b98977a159ba50",
+    "sha256": "b9e725ee61e3d416c37e47ba8d3ca34f3fed8b13c58a58d785588ce9c37730d6"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout e5afc5f81590389ce627fa69b8b98977a159ba50 && cd tools/mt-json-lint && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-632/main/proofs/prf-632-mt-json-lint-e5afc5f.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48051311242",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 1,
+    "shippedStep": 2,
+    "shippedCommit": "e5afc5f81590389ce627fa69b8b98977a159ba50",
+    "outcome": "shipped-final",
+    "asOfStep": 2,
+    "steps": [
+      {
+        "step": 1,
+        "state": "passed",
+        "commit": "064e753eb6bec9fcb91b3ce7d28e7a9d7878cdad",
+        "tree": "6d4f8ad069146c414cc9024299c9726d6446023b",
+        "checkSha256": "b9e725ee61e3d416c37e47ba8d3ca34f3fed8b13c58a58d785588ce9c37730d6"
+      },
+      {
+        "step": 2,
+        "state": "passed",
+        "commit": "e5afc5f81590389ce627fa69b8b98977a159ba50",
+        "tree": "2d32afd23397d70cb64ebe5ae0352662358970de",
+        "checkSha256": "b9e725ee61e3d416c37e47ba8d3ca34f3fed8b13c58a58d785588ce9c37730d6"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48051311242",
+    "testedSha": "e5afc5f81590389ce627fa69b8b98977a159ba50",
+    "checkFrom": "base",
+    "baseSha": "064e753eb6bec9fcb91b3ce7d28e7a9d7878cdad",
+    "checkSha256": "b9e725ee61e3d416c37e47ba8d3ca34f3fed8b13c58a58d785588ce9c37730d6",
+    "checkEdited": false,
+    "baseCheck": "unchanged",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": []
+  },
+  "checkFrom": "base"
+}
