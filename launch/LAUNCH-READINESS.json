@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "632",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-08T00:44:19.907Z",
+  "checkedAt": "2026-12-08T01:04:19.962Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-08T00:40:12.247Z"
+    "at": "2026-12-08T00:58:37.111Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -69,7 +69,7 @@
       "gate": "kill_switch",
       "level": "MUST",
       "status": "PASS",
-      "why": "wired (it reads intent) and its pause fixture passed on this deploy; launching still needs it on"
+      "why": "wired (it reads on) and its pause fixture passed on this deploy; launching still needs it on"
     },
     {
       "gate": "spend_cap",
@@ -116,8 +116,8 @@
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "FAIL",
-      "why": "no REPRODUCED proof by a different owner"
+      "status": "PASS",
+      "why": "REPRODUCED by a different owner"
     },
     {
       "gate": "artifact_live",
@@ -131,8 +131,7 @@
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
-    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-632-s-publish-dataset",
-    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
+    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-632-s-publish-dataset"
   ],
-  "hash": "bd504cc67539251f64671b4547a55b5908112450e5c7909cf39bc0d02f00d9d9"
+  "hash": "b79bee3fd85a824f626b62529221d069c351bbf7913b71ac3ad9deebfcbe100e"
 }
