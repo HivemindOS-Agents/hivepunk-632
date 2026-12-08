@@ -15,7 +15,7 @@ Lint rules implemented in artifacts_lint.py:
 - entries missing a URL: a list entry (bullet or numbered) that
   contains no http(s) URL
 - empty sections: a Markdown heading section containing no list
-  entries
+  entries (subsections at level 2+; the top title is not counted)
 
 ## Run
 
@@ -34,6 +34,12 @@ python3 artifacts_lint.py <dir>   # scans <dir>/ARTIFACTS.md
   fixtures in temp dirs inside this folder, imports the tool's own
   code, prints PASS/FAIL per check, exits 0 only when every check
   passes.
+- Repair (this step): fixed host self-test failures in
+  artifacts_lint.py — sections tracked by identity/level so
+  same-name headings are separate, top-level title excluded from
+  empty-section/totals counts, entries mark ancestors as filled,
+  sorted-dict TypeErrors removed for missing/empty lists.
+  self_test.py and README.md rules unchanged.
 - Status: UNTESTED - I ran nothing locally. SELFTEST_OUTPUT.md is
   written only by the HivemindOS host run; do not claim passing
   until it shows a passing run. No publish, post or upload.
