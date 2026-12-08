@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 18 fixed-verified, 0 outcome-verified, 18 outcome-unverified, 3 administrative. Rechecks: 9 held, 4 recurred.
+So far: 18 fixed-verified, 0 outcome-verified, 18 outcome-unverified, 4 administrative. Rechecks: 9 held, 4 recurred.
 
 ## Latest 30
 
+- 2026-12-08 00:40 UTC · [rp-632-t-attribution-docs e1](rp-632-t-attribution-docs--e1.json) · administrative · The publish pre-check names a tools folder that is not on the branch.
 - 2026-12-07 23:17 UTC · [rp-632-t-attribution-docs-check e1](rp-632-t-attribution-docs-check--e1.json) · outcome-unverified · A self-test assertion failed.
 - 2026-12-06 09:11 UTC · [rp-632-l-aeon-skill-schedule-checker e1](rp-632-l-aeon-skill-schedule-checker--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-06 04:47 UTC · [rp-632-t-aeon-skill-schedule-checker e3](rp-632-t-aeon-skill-schedule-checker--e3.json) · fixed-verified · A target-class tool folder lacks its agent-app.json thirdParty or the exact disclosure at the top of its README.
@@ -42,4 +43,3 @@ So far: 18 fixed-verified, 0 outcome-verified, 18 outcome-unverified, 3 administ
 - 2026-11-22 11:34 UTC · [rp-632-t-fastify-decorators-maintenance-status e1](rp-632-t-fastify-decorators-maintenance-status--e1.json) · fixed-verified · held · FAIL days_since computes 2 for sample
 - 2026-11-21 22:06 UTC · [rp-632-t-card-fixtures-checker-examples-extract e1](rp-632-t-card-fixtures-checker-examples-extract--e1.json) · fixed-verified · held · FAIL wrong checksum flagged: ['checksum-integrity:mismatch:data/a.csv']
 - 2026-11-21 11:08 UTC · [rp-632-s-research e1](rp-632-s-research--e1.json) · outcome-unverified · Nothing came of it: it could read only 1 of the pages it found, too few to write from.
-- 2026-11-20 00:09 UTC · [rp-632-t-call-home-repro-test e1](rp-632-t-call-home-repro-test--e1.json) · fixed-verified · FAIL accept [redacted]: 'redacted' does not appear to be an IPv4 or IPv6 address
