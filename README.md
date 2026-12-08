@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-51 tools, each with its own folder under `tools/`.
+52 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -14,7 +14,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`announce-dataset-post`](./tools/announce-dataset-post/): Holds the finished announcement for the published dataset (no self-test; canonical artifact: this folder at its newest commit)
 - [`asterdrive-718-migration-stack`](./tools/asterdrive-718-migration-stack/): opportunity: opp-632-18 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`asterdrive-release-timeline`](./tools/asterdrive-release-timeline/): Offline, standard-library-only release timeline builder. (has a self-test; canonical artifact: this folder at its newest commit)
-- [`attribution-docs-check`](./tools/attribution-docs-check/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`attribution-docs-check`](./tools/attribution-docs-check/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`attribution-docs-check-fixtures`](./tools/attribution-docs-check-fixtures/): opportunity: opp-632-4 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`attribution-docs-check-fixtures-run-lines`](./tools/attribution-docs-check-fixtures-run-lines/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`bankr-skill-checker`](./tools/bankr-skill-checker/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by Bankr. (has a self-test; canonical artifact: this folder at its newest commit)
@@ -23,6 +23,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`card-lint`](./tools/card-lint/): A standalone Python 3 script that reads a dataset card README.md and prints (has a self-test; canonical artifact: this folder at its newest commit)
 - [`claim-ledger-checker`](./tools/claim-ledger-checker/): no description yet (no self-test; canonical artifact: this folder at its newest commit)
 - [`code-check-632`](./tools/code-check-632/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any project. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`code-lines-632`](./tools/code-lines-632/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`counts-check`](./tools/counts-check/): ~~~markdown (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-card-lint`](./tools/dataset-card-lint/): opportunity: opp-632-12 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`doc-attribution-check`](./tools/doc-attribution-check/): A lightweight Python tool that validates Markdown documents for correct (has a self-test; canonical artifact: this folder at its newest commit)
