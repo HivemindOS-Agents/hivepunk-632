@@ -1,27 +1,28 @@
-# GOAL - mt-code-line-stats (offline Python source statistics)
+# GOAL - mt-code-todo-scan (offline TODO/FIXME scanner)
 
 Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon.
 
 Labels: FACT (directly observed), DERIVED (computed), UNKNOWN (never guessed).
 
 Goal: a standalone offline, standard-library-only code tool that
-reports line, function and class statistics for Python sources,
-plus a self-test that proves it on synthetic fixtures without network.
+scans text/code files for TODO/FIXME/XXX/HACK markers, plus a
+self-test that proves it on synthetic fixtures without network.
 
-Rules implemented in line_stats.py:
-- Per .py file (recursive, sorted): total, code, blank, comment lines
-- Functions and classes counted via ast; SyntaxError reported, not guessed
-- Comment lines are lines whose first non-space character is #
-- --json prints a stable sorted JSON object {files, totals}
+Rules implemented in todo_scan.py:
+- Scanned extensions: .py .md .txt .js .ts .sh, recursive, sorted
+- Tokens: TODO, FIXME, XXX, HACK (case-sensitive substring per line)
+- Output per finding: file, line number, token; totals per token
+- --json prints a stable sorted JSON object {files, findings, totals}
 
 ## Run
 
 python3 self_test.py
-python3 line_stats.py <dir>
+python3 todo_scan.py <dir>
+python3 todo_scan.py --json <dir>
 
 ## This step (written first)
 
-- New tool folder: GOAL.md, README.md, line_stats.py, self_test.py.
+- New tool folder: GOAL.md, README.md, todo_scan.py, self_test.py.
 - self_test.py: standalone, no arguments, no network. Builds fixtures
   in temp dirs inside this folder, imports the tool's own code, prints
   PASS/FAIL per check, exits 0 only when every check passes.
