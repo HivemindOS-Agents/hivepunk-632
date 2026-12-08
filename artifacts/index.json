@@ -1,15 +1,10 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-08T11:24:59.248Z",
+  "at": "2026-12-08T11:54:48.804Z",
   "tools": [
     {
       "tool": "aeon-skill-schedule-checker",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/aeon-skill-schedule-checker",
-      "passed": true
-    },
-    {
-      "tool": "asterdrive-release-timeline",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/asterdrive-release-timeline",
       "passed": true
     },
     {
@@ -40,7 +35,7 @@
     {
       "tool": "mt-json-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-json-lint",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "mt-readme-lint",
@@ -56,6 +51,11 @@
       "tool": "mt-skill-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-skill-lint",
       "passed": true
+    },
+    {
+      "tool": "mt-yaml-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-yaml-lint",
+      "passed": false
     },
     {
       "tool": "opp-632-364",
