@@ -1,106 +1,61 @@
-# Aeon Skill and Schedule Checker
+# opp-632-364 (snapshot checker)
 
 opportunity: none
 
-Offline, standard-library-only checker for a pinned aeonfun/aeon
-snapshot (commit 43516abfa6ed578c3ff40f740b7279f3a0bd7823).
-It validates SKILL.md files and aeon.yml schedules in a local
-directory. This tool publishes, posts and uploads nothing and
-makes no network calls.
+Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any project.
 
-Labels: FACT (directly observed), DERIVED (computed),
-UNKNOWN (not known, never guessed).
+Offline, standard-library-only snapshot checker. No network calls; publishes, posts and uploads nothing.
 
-## Run
+Labels: FACT (directly observed), DERIVED (computed), UNKNOWN (never guessed).
+
+## Usage
 
 From this folder:
 
 ~~~
 python3 self_test.py
-python3 aeon_skill_schedule_checker.py <snapshot-dir>
-python3 aeon_skill_schedule_checker.py --json <snapshot-dir>
+python3 opp_check.py <dir>
+python3 opp_check.py --json <dir>
 ~~~
 
-- self_test.py: standalone, no network, no arguments. It creates
-  pinned local fixtures in temp directories (good snapshot,
-  problems snapshot, bad aeon.yml variants), imports the tool,
-  runs 12 checks, prints PASS/FAIL per check, exits 0 only when
-  every check passes.
-- aeon_skill_schedule_checker.py <dir>: prints one PROBLEM line
-  per problem plus a summary. Exit 0 no problems, 1 problems
-  or missing directory, 2 no argument.
-- --json prints a stable sorted JSON object {ok, problems}.
+- self_test.py: no arguments, no network. Synthetic fixtures in temp dirs inside this folder, imports opp_check.py, prints PASS/FAIL, exits 0 only on full pass.
+- opp_check.py <dir>: checks aeon.yml and skills/*/SKILL.md under <dir>, one line per problem plus totals. Exit 0 clean, 1 problems/missing dir, 2 no argument/bad usage.
+- --json prints stable sorted JSON {ok, problems, totals}.
 
-## Snapshot layout (FACT, as expected by the checker)
+## Rules (DERIVED, as implemented)
 
-~~~
-<snapshot>/aeon.yml
-<snapshot>/skills/<skill-name>/SKILL.md
-~~~
-
-A SKILL.md directly under <snapshot> or under any skills/
-subdirectory is checked; the skill name is its front-matter
-name field (FACT), falling back to the parent directory name
-only for reporting.
-
-SKILL.md rules: front matter opened and closed by --- lines;
-name and description present and non-empty; description at
-most 1024 characters. If front matter is opened but never
-closed, the file reports unclosed front matter, and a name
-parsed from the opened block (when present) is still
-registered as a known skill, so a schedule referencing it
-does not also report unknown-skill. A file with no opening
---- registers no name.
-
-aeon.yml rules (documented schedules subset, parsed by a
-minimal line parser - no YAML library):
-
-~~~
-schedules:
-  - name: demo-cron
-    skill: demo-skill
-    cron: "0 9 * * *"
-  - name: demo-reactive
-    skill: demo-skill
-    reactive:
-      events: [demo.event]
-~~~
-
-- schedules must exist and have at least one entry
-- each entry needs name and skill, schedule names unique
-- each entry needs cron (5 fields, each * or numbers with
-  , - /) or reactive events (non-empty [a, b] list)
-- skill must match a skill name found in the snapshot
+- aeon.yml schedules: each entry in the top-level schedules list must have a five-field cron (digits, *, /, comma, hyphen only). Bad values report: aeon.yml: schedule <n>: bad cron '<value>'.
+- Duplicate schedule names: a name already seen reports: aeon.yml: schedule <n>: duplicate name '<name>' (n is the later entry, 0-based).
+- SKILL.md front matter: file must start with --- and have a closing ---. Missing close reports: <path>: unclosed front matter. Front matter must contain name and description; missing description reports: <path>: missing description.
+- Problems are sorted and deduplicated.
 
 ## Worked example (DERIVED)
 
-Pinned local fixture used by the self-test: one skill
-demo-skill and two valid schedules (cron and reactive).
-DERIVED result: 0 problems, ok true.
+Bad snapshot:
 
-Problems fixture (t_bad_snapshot_three_problems) DERIVED
-result with the current checker: exactly 3 problems -
+~~~
+aeon.yml:
+schedules:
+- name: dup
+  cron: not a cron
+- name: dup
+  cron: "0 * * * *"
+skills/demo-skill/SKILL.md:
+---
+name: demo-skill
+~~~
 
-1. unclosed front matter (skills/demo-skill/SKILL.md)
-2. aeon.yml schedule 0: bad cron 'not a cron'
-3. aeon.yml schedule 1: duplicate name dup
+DERIVED problems (all four, sorted):
 
-The unclosed SKILL.md still registers its parsed name
-demo-skill, so schedule 0 does not also report unknown skill
-demo-skill; the test asserts no unknown-skill problem
-appears. The fixture also adds a second valid skill
-other-skill, which schedule 1 points at, so schedule 1 adds
-only the duplicate problem. Without other-skill the count
-would be 4 (an extra unknown skill other-skill).
+~~~
+aeon.yml: schedule 0: bad cron 'not a cron'
+aeon.yml: schedule 1: duplicate name 'dup'
+skills/demo-skill/SKILL.md: missing description
+skills/demo-skill/SKILL.md: unclosed front matter
+~~~
 
-## What is untested
+Exit 1.
 
-UNTESTED: this tool has not been run locally by the agent.
-Standalone CLI runs, the 12-check self-test for this version
-(including the exact-3-problem check above), and behaviour
-against a real checkout at pinned commit
-43516abfa6ed578c3ff40f740b7279f3a0bd7823 are all untested
-until HivemindOS logs a passing run in SELFTEST_OUTPUT.md.
-The real upstream aeon.yml may use YAML features outside the
-documented subset above; those are UNKNOWN here and not
-claimed to be handled.
+## Limitations
+
+UNTESTED: ran nothing locally. Self-test, CLI runs and behaviour on real snapshots are untested until HivemindOS logs a passing run in SELFTEST_OUTPUT.md (written only by that host run). The YAML/SKILL.md parsing is a small subset for the documented snapshot shape; other YAML features are UNKNOWN to this tool and not claimed.
