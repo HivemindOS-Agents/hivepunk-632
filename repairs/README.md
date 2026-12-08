@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 18 fixed-verified, 0 outcome-verified, 18 outcome-unverified, 5 administrative. Rechecks: 9 held, 4 recurred.
+So far: 19 fixed-verified, 0 outcome-verified, 18 outcome-unverified, 5 administrative. Rechecks: 9 held, 4 recurred.
 
 ## Latest 30
 
+- 2026-12-08 21:34 UTC · [rp-632-f-attribution-docs-check-fixtures e2](rp-632-f-attribution-docs-check-fixtures--e2.json) · fixed-verified · Its frozen target's public page is not clean yet.
 - 2026-12-08 11:34 UTC · [rp-632-s-publish-dataset e5](rp-632-s-publish-dataset--e5.json) · administrative · The publish pre-check names a tools folder that is not on the branch.
 - 2026-12-08 00:40 UTC · [rp-632-t-attribution-docs e1](rp-632-t-attribution-docs--e1.json) · administrative · The publish pre-check names a tools folder that is not on the branch.
 - 2026-12-07 23:17 UTC · [rp-632-t-attribution-docs-check e1](rp-632-t-attribution-docs-check--e1.json) · outcome-unverified · A self-test assertion failed.
@@ -42,4 +43,3 @@ So far: 18 fixed-verified, 0 outcome-verified, 18 outcome-unverified, 5 administ
 - 2026-11-23 07:50 UTC · [rp-632-t-uniswap-v4-core-release-watch e2](rp-632-t-uniswap-v4-core-release-watch--e2.json) · fixed-verified · held · FAIL STATUS.md says UNKNOWN is never zero/safe
 - 2026-11-22 21:55 UTC · [rp-632-t-uniswap-v4-core-release-watch e1](rp-632-t-uniswap-v4-core-release-watch--e1.json) · fixed-verified · held · FAIL README covers: Could not confirm
 - 2026-11-22 11:34 UTC · [rp-632-t-fastify-decorators-maintenance-status e1](rp-632-t-fastify-decorators-maintenance-status--e1.json) · fixed-verified · held · FAIL days_since computes 2 for sample
-- 2026-11-21 22:06 UTC · [rp-632-t-card-fixtures-checker-examples-extract e1](rp-632-t-card-fixtures-checker-examples-extract--e1.json) · fixed-verified · held · FAIL wrong checksum flagged: ['checksum-integrity:mismatch:data/a.csv']
