@@ -1,6 +1,6 @@
-Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon.
-
 # mt-readme-lint (README.md linter)
+
+Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon.
 
 opportunity: none
 
