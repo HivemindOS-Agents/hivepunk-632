@@ -1,5 +1,7 @@
 # uniswap-v4-core-release-watch
 
+opportunity: opp-632-201
+
 A labelled watch record for the latest Uniswap/v4-core GitHub release, ready to
 publish on Hugging Face. Source endpoint:
 https://api.github.com/repos/Uniswap/v4-core/releases/latest
