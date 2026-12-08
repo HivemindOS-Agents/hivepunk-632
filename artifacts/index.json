@@ -1,15 +1,10 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-08T10:35:01.082Z",
+  "at": "2026-12-08T11:24:59.248Z",
   "tools": [
     {
       "tool": "aeon-skill-schedule-checker",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/aeon-skill-schedule-checker",
-      "passed": true
-    },
-    {
-      "tool": "asterdrive-718-migration-stack",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/asterdrive-718-migration-stack",
       "passed": true
     },
     {
@@ -28,11 +23,6 @@
       "passed": false
     },
     {
-      "tool": "bankr-skill-checker",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/bankr-skill-checker",
-      "passed": true
-    },
-    {
       "tool": "mt-artifacts-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-artifacts-lint",
       "passed": true
@@ -45,7 +35,17 @@
     {
       "tool": "mt-goal-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-goal-lint",
+      "passed": true
+    },
+    {
+      "tool": "mt-json-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-json-lint",
       "passed": false
+    },
+    {
+      "tool": "mt-readme-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-readme-lint",
+      "passed": true
     },
     {
       "tool": "mt-receipt-verifier",
