@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-08T02:25:05.710Z",
+  "at": "2026-12-08T10:14:53.412Z",
   "tools": [
     {
       "tool": "aeon-skill-schedule-checker",
@@ -33,24 +33,24 @@
       "passed": true
     },
     {
-      "tool": "hf-card-lint-action",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hf-card-lint-action",
-      "passed": true
-    },
-    {
-      "tool": "hf-dataset-card-lint",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hf-dataset-card-lint",
-      "passed": true
-    },
-    {
-      "tool": "hf-issue-comment-draft",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hf-issue-comment-draft",
+      "tool": "mt-artifacts-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-artifacts-lint",
       "passed": true
     },
     {
       "tool": "mt-code-line-stats",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-code-line-stats",
       "passed": true
+    },
+    {
+      "tool": "mt-receipt-verifier",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-receipt-verifier",
+      "passed": true
+    },
+    {
+      "tool": "mt-skill-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-skill-lint",
+      "passed": false
     },
     {
       "tool": "opendesign-9552-repro-checklist",
