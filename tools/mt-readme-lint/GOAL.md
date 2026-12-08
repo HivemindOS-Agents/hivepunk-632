@@ -24,15 +24,15 @@ https://example.test/readme-lint-why (synthetic example link, offline-only).
 ## Tasks
 
 - [done] Write GOAL.md first with Goal, Why/link, Done and Tasks
-- [in progress] Build readme_check.py and self_test.py in this folder
-- [ ] Write README.md with usage, worked example and UNTESTED note
-- [ ] Hand off for host self-test run and owner check of SELFTEST_OUTPUT.md
+- [done] Build readme_check.py and self_test.py in this folder
+- [done] Write README.md with usage, worked example and UNTESTED note
+- [in progress] Hand off for host self-test run and owner check of SELFTEST_OUTPUT.md
 
 ## Run
 
-python3 self_test.py
-python3 readme_check.py <dir>
-python3 readme_check.py --json <dir>
+Usage: from this folder run python3 self_test.py, then
+python3 readme_check.py <dir> or python3 readme_check.py --json <dir>.
+See README.md for usage details. UNTESTED until host run passes.
 
 ## This step (written first)
 
