@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-08T11:54:48.804Z",
+  "at": "2026-12-08T13:24:55.637Z",
   "tools": [
     {
       "tool": "aeon-skill-schedule-checker",
@@ -53,13 +53,13 @@
       "passed": true
     },
     {
-      "tool": "mt-yaml-lint",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-yaml-lint",
+      "tool": "mt-toml-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-toml-lint",
       "passed": false
     },
     {
-      "tool": "opp-632-364",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-364",
+      "tool": "mt-yaml-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-yaml-lint",
       "passed": true
     }
   ]
