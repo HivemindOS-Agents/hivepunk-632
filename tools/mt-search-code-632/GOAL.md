@@ -10,16 +10,18 @@ Ship a standalone offline, standard-library-only literal code search plus a self
 
 ## Checkable goal for this step
 
-- [ ] `python3 code_search.py <dir> <query>` prints sorted `path:line: text` matches, `python3 code_search.py --json --count --only-files --summary <dir> <query>` gives per-file counts with only matching files and a summary field, `python3 code_search.py <dir> <query>` with no matches exits 1, and default output without those flags is unchanged. Verified by self_test.py checks t_found, t_count_only_files_summary, t_none_and_exits.
+- [ ] `python3 code_search.py --context 1 <dir> search_value` prints the match line plus 1 line before/after it (as `path:line: text`) in text mode, `python3 code_search.py <dir> <query>` without --context is unchanged, exit codes unchanged, and --context combines with --count/--only-files/--summary/--ignore-case. Also `search_dir(tmp, "Search_Value")` case-sensitively finds exactly 1 match (a.py line 2) so t_found passes. Verified by self_test.py checks t_found and t_context.
 
 ## Why
 
-Finding where a symbol or string is used across local Python files is a daily task; an offline literal search avoids network and gives stable sorted output. Synthetic example link (offline-only): https://example.test/mt-search-code-632-why
+Finding where a symbol or string is used across local Python files is a daily task; an offline literal search avoids network and gives stable sorted output. Context lines let a reader see a match in place without opening the file. Synthetic example link (offline-only): https://example.test/mt-search-code-632-why
 
 ## Done
 
 - code_search.py searches *.py recursively (sorted), literal query, optional --ignore-case, text or sorted JSON, exit 0/1/2 as documented
 - Opt-in --count (text `path: matches=N`, JSON count field), --only-files (suppress match lines, list files only), --summary (final `summary: ` line in text, summary field in JSON); flags combinable, default unchanged
+- Opt-in --context N: text prints N lines before/after each match, JSON adds context list per match, combinable with --count/--only-files/--summary/--ignore-case; default unchanged
+- Fixed t_found case-sensitive expectation: Search_Value matches a.py line 2 exactly once
 - README.md and GOAL.md with Usage and UNTESTED note
 - self_test.py passes on the host run logged in SELFTEST_OUTPUT.md
 
@@ -29,12 +31,14 @@ Finding where a symbol or string is used across local Python files is a daily ta
 - [done] Build code_search.py and self_test.py in this folder
 - [done] Write README.md with usage, worked example and UNTESTED note
 - [done] Add opt-in --count, --only-files, --summary to code_search.py
-- [done] Update README.md/GOAL.md Usage/UNTESTED for all flags
+- [done] Fix failing t_found case-sensitive expectation
+- [done] Add opt-in --context N to code_search.py
+- [done] Update README.md/GOAL.md Usage/UNTESTED for --context
 - [in progress] Hand off for host self-test run and owner check of SELFTEST_OUTPUT.md
 
 ## Run
 
-Usage: from this folder run python3 self_test.py, then python3 code_search.py <dir> <query> or python3 code_search.py --json --count --only-files --summary <dir> <query> or python3 code_search.py --ignore-case <dir> <query>. See README.md. UNTESTED until host run passes.
+Usage: from this folder run python3 self_test.py, then python3 code_search.py <dir> <query> or python3 code_search.py --json --count --only-files --summary <dir> <query> or python3 code_search.py --ignore-case <dir> <query> or python3 code_search.py --context 1 <dir> <query> or python3 code_search.py --context 1 --summary <dir> <query>. See README.md. UNTESTED until host run passes.
 
 ## This step (written first)
 
