@@ -17,13 +17,17 @@ python3 self_test.py
 python3 line_check.py <dir>
 python3 line_check.py --json <dir>
 python3 line_check.py --summary <dir>
-python3 line_check.py --json --summary <dir>
+python3 line_check.py --only-errors <dir>
+python3 line_check.py --json --only-errors <dir>
+python3 line_check.py --json --only-errors --summary <dir>
 ~~~
 
 - self_test.py: no arguments, no network. Creates synthetic fixtures in temp dirs inside this folder, imports line_check, runs its checks, prints PASS/FAIL per check, exits 0 only on full pass.
 - line_check.py <dir>: recursively scans *.py files (sorted), prints one line per file plus a totals line. Exit 0 all clean, 1 any problems or missing directory, 2 no argument or bad usage.
 - --json prints a stable sorted JSON object {files, totals}. Per file: file, ok, problems (sorted). Without --summary, no summary field appears.
 - --summary is opt-in and does not change default output. In text mode it prints a final totals line beginning `summary: ` after the totals line. In --json mode it adds a `summary` field with the same totals string. Without --summary, neither appears. Exit codes are unchanged.
+- --only-errors is opt-in and does not change default output. In text mode it suppresses clean-file `ok` lines. In --json mode it filters clean files out of the files list. Totals still describe all scanned files (files, clean, files_with_problems, problems). Without --only-errors, clean files appear as before. Exit codes are unchanged.
+- --only-errors and --summary may be combined: e.g. `python3 line_check.py --json --only-errors --summary <dir>` filters clean files and adds the summary field; text mode suppresses clean lines and still prints the `summary:` line.
 
 ## Rules (DERIVED, as implemented)
 
@@ -46,7 +50,7 @@ Clean input:
 x = 1
 ~~~
 
-DERIVED result: ok, problems=0, exit 0. With --summary, an extra final `summary: files=1 clean=1 files_with_problems=0 problems=0` line in text mode, or a `summary` field in --json mode.
+DERIVED result: ok, problems=0, exit 0. With --summary, an extra final `summary: files=1 clean=1 files_with_problems=0 problems=0` line in text mode, or a `summary` field in --json mode. With --only-errors, text mode prints no per-file line for this clean file and --json mode lists no files, while totals still say files=1 clean=1.
 
 Problem input:
 
@@ -55,7 +59,7 @@ x = 1
 # TODO fix this
 ~~~
 
-DERIVED result: trailing-whitespace and todo-marker problems, ok=false, exit 1. With --summary, the summary totals still count this file as files_with_problems=1.
+DERIVED result: trailing-whitespace and todo-marker problems, ok=false, exit 1. With --summary, the summary totals still count this file as files_with_problems=1. With --only-errors, this file still appears.
 
 ## Limitations
 
