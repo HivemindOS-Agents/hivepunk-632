@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-08T03:56:34Z",
+  "written_at": "2026-12-08T10:08:52Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -138,7 +138,7 @@
     },
     {
       "id": "hf-card-lint-action",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/hf-card-lint-action/self_test.py",
       "bundle": "proofs/prf-632-hf-card-lint-action-4cfea8b.json",
       "commit": "4cfea8bb664fb5a7ae57efb71eead26f74bc5cbb"
@@ -159,7 +159,7 @@
     },
     {
       "id": "hf-issue-comment-draft",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/hf-issue-comment-draft/self_test.py",
       "bundle": "proofs/prf-632-hf-issue-comment-draft-38ed785.json",
       "commit": "38ed7853f06e428c07c9505c7e18d46ebac04e0f"
@@ -179,11 +179,25 @@
       "commit": "a21c9bc983981124e07ec22eb72e1a6edaa77d3d"
     },
     {
+      "id": "mt-artifacts-lint",
+      "says": "has a self-test",
+      "self_test": "tools/mt-artifacts-lint/self_test.py",
+      "bundle": "proofs/prf-632-mt-artifacts-lint-cf33a35.json",
+      "commit": "cf33a356f4c1272640801b32f7667816316adb71"
+    },
+    {
       "id": "mt-code-line-stats",
       "says": "self-test passes",
       "self_test": "tools/mt-code-line-stats/self_test.py",
       "bundle": "proofs/prf-632-mt-code-line-stats-f0bda0f.json",
       "commit": "f0bda0fc32465cd1b8f661f87229acbd7563a782"
+    },
+    {
+      "id": "mt-receipt-verifier",
+      "says": "self-test passes",
+      "self_test": "tools/mt-receipt-verifier/self_test.py",
+      "bundle": "proofs/prf-632-mt-receipt-verifier-d38489a.json",
+      "commit": "d38489aa416329f338d8c5c30477daf6870fa896"
     },
     {
       "id": "opendesign-9552-repro-checklist",
