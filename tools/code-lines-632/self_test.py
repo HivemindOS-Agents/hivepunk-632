@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Self-test for line_check (stdlib only, no network, no args).
+Run: python3 self_test.py - exits 0 only if every check passes.
+UNTESTED as written: never run locally; host SELFTEST_OUTPUT.md is sole proof.
+Fixtures: tempfile only, inside this folder."""
+import io
+import json
+import sys
+import tempfile
+from contextlib import redirect_stdout
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE))
+import line_check as lc  # noqa: E402
+
+GOOD = "# Example\n\nx = 1\n"
+BAD = "x = 1   \n# TODO fix this\n\ty = 2\n" + "z = 3" + "y" * 110
+
+
+def make_dir():
+    return tempfile.TemporaryDirectory(prefix="lines-tmp-", dir=str(BASE))
+
+
+def write(tmp, rel, text):
+    p = Path(tmp, rel)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text, encoding="utf-8")
+    return p
+
+
+def capture(argv):
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        code = lc.main(argv)
+    return code, buf.getvalue()
+
+
+def t_clean():
+    assert lc.check_text(GOOD) == {"ok": True, "problems": []}
+    assert lc.check_text("x = 1\n") ["ok"] is True
+    with make_dir() as tmp:
+        write(tmp, "a.py", GOOD)
+        write(tmp, "sub/b.py", GOOD)
+        assert lc.main([tmp]) == 0
+        assert lc.main(["--json", tmp]) == 0
+        result = lc.scan_dir(tmp)
+        assert result["totals"] == {"clean": 2, "files": 2, "files_with_problems": 0, "problems": 0}, result
+        assert [f["file"] for f in result["files"]] == ["a.py", "sub/b.py"]
+
+
+def t_problems():
+    r = lc.check_text(BAD)
+    assert r["ok"] is False, r
+    assert any(p.startswith("trailing-whitespace:") for p in r["problems"]), r
+    assert any(p.startswith("todo-marker:") for p in r["problems"]), r
+    assert any(p.startswith("tab-indent:") for p in r["problems"]), r
+    assert any(p.startswith("long-line:") for p in r["problems"]), r
+    assert any(p.startswith("no-final-newline:") for p in r["problems"]), r
+    assert r["problems"] == sorted(r["problems"]), r
+    assert lc.check_text("") == {"ok": False, "problems": ["empty: file has no content"]}
+    assert lc.check_text("   \n")["ok"] is False
+    assert lc.check_text("x = 1")["problems"] == ["no-final-newline: file does not end with newline"]
+    assert lc.check_text("x = 1\t\n")["problems"] == ["trailing-whitespace: line 1"]
+
+
+def t_cli_and_exits():
+    with make_dir() as tmp:
+        write(tmp, "bad.py", BAD)
+        write(tmp, "good.py", GOOD)
+        assert lc.main([tmp]) == 1
+        assert lc.main(["--json", tmp]) == 1
+        code, out = capture([tmp])
+        assert code == 1 and "good.py: ok" in out and "bad.py:" in out and "line_check: files=2" in out, out
+        code, outj = capture(["--json", tmp])
+        obj = json.loads(outj)
+        assert obj["totals"]["clean"] == 1 and obj["totals"]["files_with_problems"] == 1, obj
+    assert lc.main([]) == 2
+    assert lc.main(["--bogus"]) == 2
+    assert lc.main(["a", "b"]) == 2
+    assert lc.main([str(BASE / "lines-tmp-missing-xyz")]) == 1
+
+
+def t_json_shape_stable():
+    with make_dir() as tmp:
+        write(tmp, "bad.py", BAD)
+        write(tmp, "good.py", GOOD)
+        result = lc.scan_dir(tmp)
+        obj = json.loads(json.dumps(result, sort_keys=True))
+        assert list(obj.keys()) == ["files", "totals"], obj
+        assert list(obj["files"][0].keys()) == ["file", "ok", "problems"], obj
+        assert obj["files"][0]["file"] == "bad.py" and obj["files"][0]["ok"] is False
+        assert obj["totals"]["problems"] >= 1 and obj["totals"]["clean"] == 1
+        assert lc.scan_dir(tmp) == result
+
+
+def t_readme_goal_and_no_network():
+    for name in ("README.md", "GOAL.md"):
+        text = (BASE / name).read_text(encoding="utf-8")
+        for token in ("UNTESTED", "python3 self_test.py", "line_check.py", "Usage"):
+            assert token in text, (name, token)
+    banned = ["url" + "lib", "requ" + "ests", "sock" + "et", "ht" + "tp.client"]
+    for fname in ("line_check.py", "self_test.py"):
+        src = (BASE / fname).read_text(encoding="utf-8")
+        for bad in banned:
+            assert bad not in src, (fname, bad)
+    assert "TemporaryDirectory" in (BASE / "self_test.py").read_text(encoding="utf-8")
+
+
+TESTS = [t_clean, t_problems, t_cli_and_exits, t_json_shape_stable, t_readme_goal_and_no_network]
+
+
+def main():
+    failed = 0
+    for t in TESTS:
+        try:
+            t()
+            print("PASS " + t.__name__.replace("t_", "", 1))
+        except Exception as exc:
+            failed += 1
+            print("FAIL %s: %r" % (t.__name__, exc))
+    print("self_test: %d check(s), %d failed" % (len(TESTS), failed))
+    return 0 if failed == 0 else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
