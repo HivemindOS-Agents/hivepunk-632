@@ -1,0 +1,58 @@
+# code-lines-632 (Python line checker)
+
+opportunity: none
+
+Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any project.
+
+Offline, standard-library-only checker for Python source files. It makes no network calls and publishes, posts and uploads nothing.
+
+Labels: FACT (directly observed), DERIVED (computed), UNKNOWN (not known, never guessed).
+
+## Usage
+
+From this folder:
+
+~~~
+python3 self_test.py
+python3 line_check.py <dir>
+python3 line_check.py --json <dir>
+~~~
+
+- self_test.py: no arguments, no network. Creates synthetic fixtures in temp dirs inside this folder, imports line_check, runs its checks, prints PASS/FAIL per check, exits 0 only on full pass.
+- line_check.py <dir>: recursively scans *.py files (sorted), prints one line per file plus a totals line. Exit 0 all clean, 1 any problems or missing directory, 2 no argument or bad usage.
+- --json prints a stable sorted JSON object {files, totals}. Per file: file, ok, problems (sorted).
+
+## Rules (DERIVED, as implemented)
+
+- Empty: a file with no non-blank content reports `empty: file has no content`.
+- Trailing whitespace: any line ending in space or tab reports `trailing-whitespace: line N`.
+- Long line: any line longer than 100 characters reports `long-line: line N length M`.
+- Todo marker: any line containing `TODO` or `FIXME` reports `todo-marker: line N`.
+- Tab indent: any line starting with a tab reports `tab-indent: line N`.
+- No final newline: a non-empty file not ending with a newline reports `no-final-newline: file does not end with newline`.
+- Unreadable files report a `file:` problem. Problems are sorted per file; files are sorted by relative path.
+
+## Worked example (DERIVED)
+
+Clean input:
+
+~~~
+# Example
+
+x = 1
+~~~
+
+DERIVED result: ok, problems=0, exit 0.
+
+Problem input:
+
+~~~
+x = 1   
+# TODO fix this
+~~~
+
+DERIVED result: trailing-whitespace and todo-marker problems, ok=false, exit 1.
+
+## Limitations
+
+UNTESTED: I ran nothing locally. The self-test, standalone CLI runs, and behaviour against real Python files are untested until HivemindOS logs a passing run in SELFTEST_OUTPUT.md (written only by that host run). Whether code is correct at runtime is UNKNOWN to this offline tool and is not claimed; it checks only the line rules above.
