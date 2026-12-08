@@ -76,7 +76,6 @@ def t_duplicates():
     assert tc.find_duplicates(DUP_KEY) == ["duplicate-key: 'name'"]
     assert tc.find_duplicates(CLEAN) == []
     assert tc.find_duplicates(CLEAN2) == []
-    # same key name in different tables is clean
     assert tc.check_text('[a]\nx = 1\n[b]\nx = 2\n')['ok'] is True
 
 
@@ -124,7 +123,6 @@ def t_readme_goal_and_no_network():
             assert token in text, (name, token)
     banned = ['url' + 'lib', 'requ' + 'ests', 'sock' + 'et', 'ht' + 'tp.client',
               'import tom' + 'li2', 'from tom' + 'l2']
-    # stdlib tomllib is required and allowed; ban anything else network-y
     for fname in ('toml_check.py', 'self_test.py'):
         src = (BASE / fname).read_text(encoding='utf-8')
         for bad in banned:
