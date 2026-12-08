@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Self-test for aeon_skill_schedule_checker (stdlib only, no network).
+"""Self-test for opp_check (stdlib only, no network, no args).
 Run: python3 self_test.py - exits 0 only if every check passes.
-UNTESTED as written: never run locally; HivemindOS SELFTEST_OUTPUT.md
-is the only valid evidence. Publishes nothing."""
+UNTESTED as written: never run locally; host SELFTEST_OUTPUT.md
+is sole proof. Fixtures: tempfile only, inside this folder."""
 import json
 import sys
 import tempfile
@@ -10,168 +10,100 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE))
-import aeon_skill_schedule_checker as chk  # noqa: E402
+import opp_check as oc  # noqa: E402
 
-GOOD_SKILL = "---\nname: demo-skill\ndescription: Short description.\n---\n\n# demo\n"
-GOOD_YML = (
-    "schedules:\n"
-    "  - name: demo-cron\n"
-    "    skill: demo-skill\n"
-    '    cron: "0 9 * * *"\n'
-    "  - name: demo-reactive\n"
-    "    skill: demo-skill\n"
-    "    reactive:\n"
-    "      events: [demo.event]\n"
-)
-BAD_YML = (
-    "schedules:\n"
-    "  - name: dup\n"
-    "    skill: demo-skill\n"
-    '    cron: "not a cron"\n'
-    "  - name: dup\n"
-    "    skill: other-skill\n"
-    '    cron: "0 9 * * *"\n'
-)
-OTHER_SKILL = "---\nname: other-skill\ndescription: Other description.\n---\n\n# other\n"
-
-
-def make_snapshot(tmp, skill=GOOD_SKILL, yml=GOOD_YML, skill_dir="demo-skill"):
-    root = Path(tmp) / "snap"
-    (root / "skills" / skill_dir).mkdir(parents=True)
-    (root / "skills" / skill_dir / "SKILL.md").write_text(skill, encoding="utf-8")
-    (root / "aeon.yml").write_text(yml, encoding="utf-8")
-    return root
-
-
-def t_good_snapshot_zero_problems():
-    with tempfile.TemporaryDirectory() as tmp:
-        root = make_snapshot(tmp)
-        assert chk.check_snapshot(root) == [], chk.check_snapshot(root)
-        assert chk.main([str(root)]) == 0
-        assert chk.main(["--json", str(root)]) == 0
-
-
-def t_bad_snapshot_three_problems():
-    # The unclosed SKILL.md still registers its parsed name
-    # demo-skill, so schedule 0 (skill: demo-skill) reports only
-    # its bad cron, not unknown-skill. Schedule 1 points at a
-    # second valid skill (other-skill, added below), so it reports
-    # only duplicate name dup. Total: unclosed front matter +
-    # schedule 0 bad cron + schedule 1 duplicate = 3. Without the
-    # other-skill file the count would be 4 (unknown other-skill).
-    bad_skill = "---\nname: demo-skill\ndescription: Short.\n\n# no fence\n"
-    with tempfile.TemporaryDirectory() as tmp:
-        root = make_snapshot(tmp, skill=bad_skill, yml=BAD_YML)
-        other_dir = root / "skills" / "other-skill"
-        other_dir.mkdir(parents=True)
-        (other_dir / "SKILL.md").write_text(OTHER_SKILL, encoding="utf-8")
-        probs = chk.check_snapshot(root)
-        assert len(probs) == 3, probs
-        joined = " ".join(probs)
-        assert "unclosed front matter" in joined, joined
-        assert "bad cron" in joined, joined
-        assert "duplicate name dup" in joined, joined
-        assert "unknown skill" not in joined, joined
-        assert chk.main([str(root)]) == 1
-
-
-def t_skill_front_matter_rules():
-    cases = [
-        ("name only\n", "missing front matter"),
-        ("---\ndescription: x\n---\n", "missing name"),
-        ("---\nname:\ndescription: x\n---\n", "empty name"),
-        ("---\nname: a\n---\n", "missing description"),
-        ("---\nname: a\ndescription:\n---\n", "empty description"),
-        ("---\nname: a\ndescription: " + "x" * 1025 + "\n---\n", "1025"),
-    ]
-    for text, token in cases:
-        probs, _ = chk.check_skill_text(text, "SKILL.md")
-        assert any(token in p for p in probs), (token, probs)
-
-
-def t_parse_good_yml():
-    entries, errors = chk.parse_aeon_yml(GOOD_YML)
-    assert errors == [], errors
-    assert len(entries) == 2, entries
-    assert entries[0]["cron"] == "0 9 * * *", entries
-    assert entries[1]["events"] == ["demo.event"], entries
-
-
-def t_missing_and_empty_schedules():
-    assert chk.parse_aeon_yml("other: 1\n")[1] == ["aeon.yml: missing schedules"]
-    entries, errors = chk.parse_aeon_yml("schedules:\n")
-    assert entries == [] and errors == ["aeon.yml: empty schedules"], (entries, errors)
-
-
-def t_missing_name_skill_and_trigger():
-    yml = "schedules:\n  - name: x\n"
-    probs = chk.check_aeon_yml(yml, {"demo-skill"})
-    assert any("missing skill" in p for p in probs), probs
-    assert any("missing cron and reactive" in p for p in probs), probs
-    yml2 = "schedules:\n  - skill: demo-skill\n    cron: \"0 9 * * *\"\n"
-    probs = chk.check_aeon_yml(yml2, {"demo-skill"})
-    assert any("missing name" in p for p in probs), probs
-
-
-def t_unknown_skill_rejected():
-    yml = "schedules:\n  - name: x\n    skill: ghost\n    cron: \"0 9 * * *\"\n"
-    probs = chk.check_aeon_yml(yml, {"demo-skill"})
-    assert probs == ["aeon.yml schedule 0: unknown skill ghost"], probs
-
-
-def t_cron_validation():
-    for good in ("0 9 * * *", "*/5 0-23 1,15 * 1-5"):
-        yml = 'schedules:\n  - name: x\n    skill: demo-skill\n    cron: "%s"\n' % good
-        assert chk.check_aeon_yml(yml, {"demo-skill"}) == [], good
-    for bad in ("0 9 * *", "0 9 * * * *", "a b c d e", ""):
-        yml = 'schedules:\n  - name: x\n    skill: demo-skill\n    cron: "%s"\n' % bad
-        probs = chk.check_aeon_yml(yml, {"demo-skill"})
-        assert any("bad cron" in p or "missing cron" in p for p in probs), (bad, probs)
-
-
-def t_cli_errors():
-    assert chk.main([]) == 2
-    assert chk.main(["/nonexistent-dir-aeon-xyz"]) == 1
-
-
-def t_json_shape():
-    with tempfile.TemporaryDirectory() as tmp:
-        root = make_snapshot(tmp)
-        probs = chk.check_snapshot(root)
-        obj = {"ok": not probs, "problems": probs}
-        assert json.loads(json.dumps(obj, sort_keys=True)) == {"ok": True, "problems": []}
-
-
-def t_readme_and_goal_record_pinned_and_untested():
-    readme = (BASE / "README.md").read_text(encoding="utf-8")
-    for token in ("43516abfa6ed578c3ff40f740b7279f3a0bd7823", "UNTESTED", "python3 self_test.py", "aeon.yml", "SKILL.md", "FACT", "DERIVED", "UNKNOWN"):
-        assert token in readme, token
-    goal = (BASE / "GOAL.md").read_text(encoding="utf-8")
-    for token in ("43516abfa6ed578c3ff40f740b7279f3a0bd7823", "UNTESTED", "self_test.py", "aeon.yml"):
-        assert token in goal, token
-
-
-def t_no_network_tokens_in_tool():
-    src = (BASE / "aeon_skill_schedule_checker.py").read_text(encoding="utf-8")
-    for bad in ("urllib", "requests", "http://", "https://", "socket"):
-        assert bad not in src, bad
-    assert chk.PINNED_COMMIT == "43516abfa6ed578c3ff40f740b7279f3a0bd7823"
-
-
-TESTS = [
-    t_good_snapshot_zero_problems,
-    t_bad_snapshot_three_problems,
-    t_skill_front_matter_rules,
-    t_parse_good_yml,
-    t_missing_and_empty_schedules,
-    t_missing_name_skill_and_trigger,
-    t_unknown_skill_rejected,
-    t_cron_validation,
-    t_cli_errors,
-    t_json_shape,
-    t_readme_and_goal_record_pinned_and_untested,
-    t_no_network_tokens_in_tool,
+GOOD_AEON = 'schedules:\n- name: alpha\n  cron: "0 * * * *"\n- name: beta\n  cron: "30 2 * * *"\n'
+BAD_AEON = 'schedules:\n- name: dup\n  cron: not a cron\n- name: dup\n  cron: "0 * * * *"\n'
+GOOD_SKILL = '---\nname: demo-skill\ndescription: Demo skill.\n---\n# Demo\n'
+BAD_SKILL = '---\nname: demo-skill\n'
+EXPECTED_BAD = [
+    "aeon.yml: schedule 0: bad cron 'not a cron'",
+    "aeon.yml: schedule 1: duplicate name 'dup'",
+    "skills/demo-skill/SKILL.md: missing description",
+    "skills/demo-skill/SKILL.md: unclosed front matter",
 ]
+
+
+def make_dir():
+    return tempfile.TemporaryDirectory(prefix="opp-632-tmp-", dir=str(BASE))
+
+
+def write(tmp, rel, text):
+    p = Path(tmp, rel)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text, encoding="utf-8")
+    return p
+
+
+def write_snapshot(tmp, aeon, skill):
+    write(tmp, "aeon.yml", aeon)
+    write(tmp, "skills/demo-skill/SKILL.md", skill)
+
+
+def t_bad_snapshot_four_problems():
+    with make_dir() as tmp:
+        write_snapshot(tmp, BAD_AEON, BAD_SKILL)
+        problems = oc.check_snapshot(tmp)
+        assert problems == EXPECTED_BAD, problems
+        assert len(problems) == 4
+        result = oc.scan_dir(tmp)
+        assert result == {"ok": False, "problems": EXPECTED_BAD, "totals": {"clean": 0, "problems": 4}}, result
+        assert oc.check_aeon(BAD_AEON) == EXPECTED_BAD[:2], oc.check_aeon(BAD_AEON)
+        assert oc.check_skill(BAD_SKILL) == EXPECTED_BAD[2:], oc.check_skill(BAD_SKILL)
+        assert oc.main([tmp]) == 1
+        assert oc.main(["--json", tmp]) == 1
+
+
+def t_good_snapshot_clean():
+    with make_dir() as tmp:
+        write_snapshot(tmp, GOOD_AEON, GOOD_SKILL)
+        assert oc.check_snapshot(tmp) == []
+        assert oc.scan_dir(tmp)["ok"] is True
+        assert oc.main([tmp]) == 0
+        assert oc.main(["--json", tmp]) == 0
+
+
+def t_cron_values():
+    assert oc.is_cron("0 * * * *") is True
+    assert oc.is_cron("*/15 0-23 * * 1-5") is True
+    assert oc.is_cron("not a cron") is False
+    assert oc.is_cron("") is False
+    assert oc.is_cron("0 * * *") is False
+    assert oc.is_cron("0 * * * * *") is False
+    assert oc.is_cron("@daily") is False
+
+
+def t_json_shape_stable():
+    with make_dir() as tmp:
+        write_snapshot(tmp, BAD_AEON, BAD_SKILL)
+        r = oc.scan_dir(tmp)
+        obj = json.loads(json.dumps(r, sort_keys=True))
+        assert list(obj.keys()) == ["ok", "problems", "totals"]
+        assert obj["problems"] == EXPECTED_BAD
+        assert oc.scan_dir(tmp) == r
+
+
+def t_cli_and_exits():
+    assert oc.main([]) == 2
+    assert oc.main(["--bogus"]) == 2
+    assert oc.main(["a", "b"]) == 2
+    assert oc.main([str(BASE / "opp-632-tmp-missing-xyz")]) == 1
+
+
+def t_readme_goal_and_no_network():
+    for name in ("README.md", "GOAL.md"):
+        text = (BASE / name).read_text(encoding="utf-8")
+        for token in ("UNTESTED", "python3 self_test.py", "opp_check.py", "Usage"):
+            assert token in text, (name, token)
+    banned = ["url" + "lib", "requ" + "ests", "sock" + "et", "ht" + "tp.client"]
+    for fname in ("opp_check.py", "self_test.py"):
+        src = (BASE / fname).read_text(encoding="utf-8")
+        for bad in banned:
+            assert bad not in src, (fname, bad)
+    assert "TemporaryDirectory" in (BASE / "self_test.py").read_text(encoding="utf-8")
+
+
+TESTS = [t_bad_snapshot_four_problems, t_good_snapshot_clean, t_cron_values, t_json_shape_stable, t_cli_and_exits, t_readme_goal_and_no_network]
 
 
 def main():
