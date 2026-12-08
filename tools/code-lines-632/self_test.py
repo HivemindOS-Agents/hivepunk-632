@@ -108,6 +108,37 @@ def t_summary():
         assert code == 0 and out.strip().splitlines()[-1] == "summary: files=1 clean=1 files_with_problems=0 problems=0", out
 
 
+def t_only_errors():
+    with make_dir() as tmp:
+        write(tmp, "bad.py", BAD)
+        write(tmp, "good.py", GOOD)
+        full = lc.scan_dir(tmp)
+        filtered = lc.scan_dir(tmp, only_errors=True)
+        assert [f["file"] for f in filtered["files"]] == ["bad.py"], filtered
+        assert filtered["totals"] == full["totals"], (filtered, full)
+        code, out = capture(["--only-errors", tmp])
+        assert code == 1 and "good.py" not in out and "bad.py:" in out, out
+        assert "summary:" not in out, out
+        code, outj = capture(["--json", "--only-errors", tmp])
+        obj = json.loads(outj)
+        assert code == 1 and [f["file"] for f in obj["files"]] == ["bad.py"], obj
+        assert obj["totals"]["files"] == 2 and obj["totals"]["clean"] == 1, obj
+        assert "summary" not in obj, obj
+        code, out2 = capture(["--only-errors", "--summary", tmp])
+        lines = out2.strip().splitlines()
+        assert code == 1 and "good.py" not in out2 and lines[-1].startswith("summary: files=2"), out2
+        code, outj2 = capture(["--json", "--only-errors", "--summary", tmp])
+        obj2 = json.loads(outj2)
+        assert code == 1 and [f["file"] for f in obj2["files"]] == ["bad.py"] and obj2["summary"] == lc.summary_string(obj2["totals"]), obj2
+    with make_dir() as tmp:
+        write(tmp, "good.py", GOOD)
+        code, out = capture(["--only-errors", tmp])
+        assert code == 0 and "good.py" not in out and "line_check: files=1 clean=1" in out, out
+        code, outj = capture(["--json", "--only-errors", tmp])
+        obj = json.loads(outj)
+        assert code == 0 and obj["files"] == [] and obj["totals"]["clean"] == 1, obj
+
+
 def t_json_shape_stable():
     with make_dir() as tmp:
         write(tmp, "bad.py", BAD)
@@ -126,7 +157,7 @@ def t_json_shape_stable():
 def t_readme_goal_and_no_network():
     for name in ("README.md", "GOAL.md"):
         text = (BASE / name).read_text(encoding="utf-8")
-        for token in ("UNTESTED", "python3 self_test.py", "line_check.py", "Usage", "--summary"):
+        for token in ("UNTESTED", "python3 self_test.py", "line_check.py", "Usage", "--summary", "--only-errors"):
             assert token in text, (name, token)
     banned = ["url" + "lib", "requ" + "ests", "sock" + "et", "ht" + "tp.client"]
     for fname in ("line_check.py", "self_test.py"):
@@ -136,7 +167,7 @@ def t_readme_goal_and_no_network():
     assert "TemporaryDirectory" in (BASE / "self_test.py").read_text(encoding="utf-8")
 
 
-TESTS = [t_clean, t_problems, t_cli_and_exits, t_summary, t_json_shape_stable, t_readme_goal_and_no_network]
+TESTS = [t_clean, t_problems, t_cli_and_exits, t_summary, t_only_errors, t_json_shape_stable, t_readme_goal_and_no_network]
 
 
 def main():
