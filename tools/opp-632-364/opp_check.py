@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Offline opportunity-note checker (stdlib only, no network).
-Usage: python3 opp_check.py [--json] [--explain] <dir>
+Usage: python3 opp_check.py [--json] [--explain] [--only-errors] <dir>
 Scans *.md/*.txt recursively (sorted).
 Checks: non-empty file; first non-blank line is a '# ' heading (for .md);
 cron: lines have 5 valid cron fields; no duplicate non-blank lines.
 --explain (opt-in): one-line explanation per reported problem; default output unchanged.
+--only-errors (opt-in): suppress clean-file lines in text mode and filter clean
+files in --json mode; totals still describe all scanned files; default unchanged.
 Exit 0 clean, 1 problems or missing dir, 2 no argument/bad usage.
 """
 import json
@@ -93,7 +95,7 @@ def explain_problem(problem):
     return "problem: " + problem
 
 
-def scan_dir(root, explain=False):
+def scan_dir(root, explain=False, only_errors=False):
     root = Path(root)
     paths = sorted(p for p in root.rglob("*") if p.is_file() and p.suffix in EXTS)
     files = []
@@ -114,6 +116,8 @@ def scan_dir(root, explain=False):
             withp += 1
         files.append(entry)
     totals = {"files": len(paths), "files_with_problems": withp, "problems": total, "clean": len(paths) - withp}
+    if only_errors:
+        files = [e for e in files if not e["ok"]]
     return {"files": files, "totals": totals}
 
 
@@ -121,19 +125,22 @@ def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
     json_mode = "--json" in args
     explain = "--explain" in args
-    args = [a for a in args if a not in ("--json", "--explain")]
+    only_errors = "--only-errors" in args
+    args = [a for a in args if a not in ("--json", "--explain", "--only-errors")]
     if not args or len(args) > 1 or any(a.startswith("-") for a in args):
-        print("usage: opp_check.py [--json] [--explain] <dir>", file=sys.stderr)
+        print("usage: opp_check.py [--json] [--explain] [--only-errors] <dir>", file=sys.stderr)
         return 2
     root = Path(args[0])
     if not root.is_dir():
         print("error: missing directory %s" % args[0], file=sys.stderr)
         return 1
-    result = scan_dir(root, explain=explain)
+    result = scan_dir(root, explain=explain, only_errors=only_errors)
     if json_mode:
         print(json.dumps(result, sort_keys=True, indent=2))
     else:
         for e in result["files"]:
+            if only_errors and e["ok"]:
+                continue
             if e["ok"]:
                 print("%s: ok" % e["file"])
             else:
