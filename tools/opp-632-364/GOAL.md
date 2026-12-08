@@ -1,61 +1,37 @@
-# GOAL - opp-632-364 Aeon Skill and Schedule Checker
+# GOAL - opp-632-364 (snapshot checker)
 
-Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon.
-
-Pinned snapshot: aeonfun/aeon commit 43516abfa6ed578c3ff40f740b7279f3a0bd7823
-
-Build an offline, standard-library-only checker in this folder that
-reports real breakages in a pinned snapshot:
-
-- SKILL.md: unclosed front matter, missing/empty name or
-  description, description longer than 1024 characters
-- aeon.yml: schedules section missing/empty, missing name or
-  skill, duplicate schedule names, schedule with neither a
-  valid cron nor reactive events, cron that is not a 5-field
-  expression, schedule referencing an unknown skill
+Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any project.
 
 Labels: FACT (directly observed), DERIVED (computed), UNKNOWN (never guessed).
-Anything not in the local snapshot fixture is UNKNOWN.
 
-## Previous steps
+## Goal
 
-- Built aeon_skill_schedule_checker.py (stdlib only, minimal
-  aeon.yml parser for the documented schedules subset).
-- self_test.py runs entirely on pinned local fixtures created
-  in temp directories; no network, no external checkout.
-- Added static Agent Apps wrapper in app/ only.
-- Narrowed the problems fixture to an honest 4-problem
-  expectation (checker unchanged at that step).
-- Changed the checker so an unclosed SKILL.md still registers
-  its parsed name (check_skill_text returns the name parsed
-  from the opened block), and synced the app/index.html port.
+Ship a standalone offline, standard-library-only snapshot checker plus a self-test that proves it on synthetic fixtures without network.
 
-## This step (updated first)
+## Why
 
-- Reconciled the self-test with the checker's current
-  behaviour. The unclosed SKILL.md now registers demo-skill,
-  so the problems fixture gives 3 problems, not 4:
-  1. unclosed front matter (SKILL.md)
-  2. schedule 0: bad cron
-  3. schedule 1: duplicate name dup
-- self_test.py: renamed t_bad_snapshot_four_problems to
-  t_bad_snapshot_three_problems; it asserts exactly 3
-  problems, checks for unclosed front matter, bad cron and
-  duplicate name dup, and asserts that no unknown-skill
-  problem appears (the unknown-skill expectation for
-  demo-skill is dropped).
-- Kept the other-skill narrowing: the test adds a valid
-  skills/other-skill/SKILL.md so schedule 1 (skill:
-  other-skill) does not add an unknown-skill problem. The
-  count stays 3 with it; without it the count would be 4.
-- README.md example updated to match (3 problems).
-- Did not change aeon_skill_schedule_checker.py or app/.
-- Observation (FACT, from the host log of the previous
-  version): the fixture's problems were exactly bad cron,
-  duplicate name dup and unclosed front matter, which
-  matches the new expectation. That run was of the old
-  4-problem assertion and is not a pass of this version.
-- Status: UNTESTED - I ran nothing locally. SELFTEST_OUTPUT.md
-  is written only by the HivemindOS host run; do not claim
-  passing until it shows a passing run. No publish, post or
-  upload.
+Bad cron values, duplicate schedule names and broken skill front matter fail late; a local snapshot check catches them before use. Synthetic example link (offline-only): https://example.test/opp-632-364-why
+
+## Done
+
+- opp_check.py reports bad cron, duplicate schedule names, unclosed front matter and missing description
+- Output is sorted JSON or text with exit 0, 1 or 2 as documented
+- self_test.py passes on the host run logged in SELFTEST_OUTPUT.md
+
+## Tasks
+
+- [done] Write GOAL.md first with Goal, Why/link, Done and Tasks
+- [done] Build opp_check.py and self_test.py in this folder
+- [done] Write README.md with usage, worked example and UNTESTED note
+- [in progress] Hand off for host self-test run and owner check of SELFTEST_OUTPUT.md
+
+## Run
+
+Usage: from this folder run python3 self_test.py, then python3 opp_check.py <dir> or python3 opp_check.py --json <dir>. See README.md. UNTESTED until host run passes.
+
+## This step (written first)
+
+- New folder tools/opp-632-364/: GOAL.md, README.md, opp_check.py, self_test.py. Name avoids closed mt-code and mt-yaml prefixes.
+- opp_check.py uses only stdlib; no third-party package and no network.
+- self_test.py: standalone, no arguments, no network. Fixtures in temp dirs inside this folder, imports tool code, prints PASS/FAIL, exits 0 only when all pass.
+- Status: UNTESTED - ran nothing locally. SELFTEST_OUTPUT.md written only by host. No publish/post/upload.
