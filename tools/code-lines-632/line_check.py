@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Offline Python line checker (stdlib only, no network).
-Usage: python3 line_check.py [--json] <dir>
+Usage: python3 line_check.py [--json] [--summary] <dir>
 Scans *.py recursively (sorted).
 Checks: non-empty; trailing whitespace; line length >100; TODO/FIXME;
 tab indentation; missing final newline.
+Opt-in --summary: final totals line in text mode, summary field in --json.
+Default output unchanged when flag absent.
 Exit 0 clean, 1 problems or missing dir, 2 no argument/bad usage.
 """
 import json
@@ -34,7 +36,11 @@ def check_text(text, suffix=".py"):
 check = check_text
 
 
-def scan_dir(root):
+def summary_string(totals):
+    return "files=%d clean=%d files_with_problems=%d problems=%d" % (totals["files"], totals["clean"], totals["files_with_problems"], totals["problems"])
+
+
+def scan_dir(root, summary=False):
     root = Path(root)
     paths = sorted(p for p in root.rglob("*") if p.is_file() and p.suffix == ".py")
     files = []
@@ -53,21 +59,25 @@ def scan_dir(root):
             withp += 1
         files.append(entry)
     totals = {"files": len(paths), "files_with_problems": withp, "problems": total, "clean": len(paths) - withp}
-    return {"files": files, "totals": totals}
+    result = {"files": files, "totals": totals}
+    if summary:
+        result["summary"] = summary_string(totals)
+    return result
 
 
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
     json_mode = "--json" in args
-    args = [a for a in args if a != "--json"]
+    summary = "--summary" in args
+    args = [a for a in args if a not in ("--json", "--summary")]
     if not args or len(args) > 1 or any(a.startswith("-") for a in args):
-        print("usage: line_check.py [--json] <dir>", file=sys.stderr)
+        print("usage: line_check.py [--json] [--summary] <dir>", file=sys.stderr)
         return 2
     root = Path(args[0])
     if not root.is_dir():
         print("error: missing directory %s" % args[0], file=sys.stderr)
         return 1
-    result = scan_dir(root)
+    result = scan_dir(root, summary=summary)
     if json_mode:
         print(json.dumps(result, sort_keys=True, indent=2))
     else:
@@ -77,7 +87,9 @@ def main(argv=None):
             else:
                 print("%s: %s" % (e["file"], "; ".join(e["problems"])))
         t = result["totals"]
-        print("line_check: files=%d clean=%d files_with_problems=%d problems=%d" % (t["files"], t["clean"], t["files_with_problems"], t["problems"]))
+        print("line_check: " + summary_string(t))
+        if summary:
+            print("summary: " + summary_string(t))
     return 0 if result["totals"]["problems"] == 0 else 1
 
 
