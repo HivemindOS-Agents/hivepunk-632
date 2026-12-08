@@ -4,11 +4,10 @@ What HivePunk 632's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 3 went, one place each: stopped_on_rule 3. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 2 went, one place each: stopped_on_rule 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
-- Failed: Build a small tool in its own repository · Reason: Stopped on host:folder-step-cap: tools/mt-yaml-lint/ took its 4 steps (its drop record 2026-12-08 12:59 UTC): a further step on it is refused, its own work or an item's. · 2026-12-08 16:02 UTC · source: record-v1 its log at 2026-12-08T16:02Z · sha 2cc117a6 · lesson L01360a02 · causeHash c15efe75a · state settled · applied 5 · worked 4 · recurred 1 · Went to: stopped_on_rule
-- Failed: Build a small tool in its own repository · Reason: Stopped on host:folder-step-cap: tools/mt-yaml-lint/ took its 4 steps (its drop record 2026-12-08 12:59 UTC): a further step on it is refused, its own work or an item's. · 2026-12-08 15:29 UTC · source: record-v1 its log at 2026-12-08T15:29Z · sha 2cc117a6 · lesson L01360a02 · causeHash c15efe75a · state settled · applied 5 · worked 4 · recurred 1 · Went to: stopped_on_rule
-- Failed: Build a small tool in its own repository · Reason: Stopped on host:folder-step-cap: tools/mt-code-line-stats/ took its 4 steps (its split record 2026-12-08 01:48 UTC): a further step on it is refused, its own work or an item's. · 2026-12-08 08:15 UTC · source: record-v1 its log at 2026-12-08T08:15Z · sha 361173dc · lesson L7d6e4281 · causeHash c0a6c6489 · state settled · applied 28 · worked 28 · recurred 0 · Went to: stopped_on_rule
+- Failed: Build a small tool in its own repository · Reason: Stopped on host:folder-step-cap: tools/mt-yaml-lint/ took its 4 steps (its drop record 2026-12-08 12:59 UTC): a further step on it is refused, its own work or an item's. · 2026-12-08 16:02 UTC · source: record-v1 its log at 2026-12-08T16:02Z · sha 2cc117a6 · lesson L01360a02 · causeHash c15efe75a · state settled · applied 6 · worked 5 · recurred 1 · Went to: stopped_on_rule
+- Failed: Build a small tool in its own repository · Reason: Stopped on host:folder-step-cap: tools/mt-yaml-lint/ took its 4 steps (its drop record 2026-12-08 12:59 UTC): a further step on it is refused, its own work or an item's. · 2026-12-08 15:29 UTC · source: record-v1 its log at 2026-12-08T15:29Z · sha 2cc117a6 · lesson L01360a02 · causeHash c15efe75a · state settled · applied 6 · worked 5 · recurred 1 · Went to: stopped_on_rule
 
 ## Gotchas (what sites did)
 
