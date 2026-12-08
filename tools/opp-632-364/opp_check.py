@@ -1,144 +1,149 @@
 #!/usr/bin/env python3
-"""Offline snapshot checker (stdlib only, no network).
-Usage: python3 opp_check.py [--json] <dir>
-Checks aeon.yml schedules (bad cron, duplicate names) and
-skills/*/SKILL.md front matter (unclosed, missing description).
+"""Offline opportunity-note checker (stdlib only, no network).
+Usage: python3 opp_check.py [--json] [--explain] <dir>
+Scans *.md/*.txt recursively (sorted).
+Checks: non-empty file; first non-blank line is a '# ' heading (for .md);
+cron: lines have 5 valid cron fields; no duplicate non-blank lines.
+--explain (opt-in): one-line explanation per reported problem; default output unchanged.
 Exit 0 clean, 1 problems or missing dir, 2 no argument/bad usage.
 """
 import json
-import re
 import sys
 from pathlib import Path
 
-CRON_FIELD = re.compile(r"^[0-9*/,-]+$")
+EXTS = (".md", ".txt")
+CRON_RANGES = [(0, 59), (0, 23), (1, 31), (1, 12), (0, 7)]
+CRON_NAMES = ("minute", "hour", "day-of-month", "month", "day-of-week")
 
 
-def is_cron(value):
-    if value is None or not str(value).strip():
-        return False
-    parts = str(value).strip().strip('"').strip("'").split()
-    if len(parts) != 5:
-        return False
-    return all(CRON_FIELD.match(p) for p in parts)
-
-
-def _value(raw):
-    raw = raw.strip()
-    if len(raw) >= 2 and raw[0] == raw[-1] and raw[0] in "\"'":
-        return raw[1:-1]
-    return raw
-
-
-def parse_schedules(text):
-    entries = []
-    in_sched = False
-    current = None
-    for line in text.splitlines():
-        stripped = line.strip()
-        if re.match(r"^schedules:\s*$", stripped):
-            in_sched = True
+def _cron_field_ok(field, lo, hi):
+    if field == "*":
+        return True
+    for part in field.split(","):
+        if not part:
+            return False
+        base = part
+        if "/" in part:
+            base, _, step = part.partition("/")
+            if not step.isdigit() or int(step) < 1:
+                return False
+        if base == "*":
             continue
-        if in_sched and stripped and not line.startswith((" ", "\t", "-")) and ":" in stripped and not stripped.startswith("-"):
-            in_sched = False
-            current = None
-            continue
-        if not in_sched:
-            continue
-        m = re.match(r"^\s*-\s*(.*)$", line)
-        if m:
-            current = {}
-            entries.append(current)
-            rest = m.group(1).strip()
-            if rest:
-                line = rest
-            else:
-                continue
-        if current is not None:
-            m2 = re.match(r"^\s*(?:-\s*)?(name|cron)\s*:\s*(.*)$", line)
-            if m2:
-                current[m2.group(1)] = _value(m2.group(2))
-    return entries
+        if "-" in base:
+            a, _, b = base.partition("-")
+            if not (a.isdigit() and b.isdigit()):
+                return False
+            if not (lo <= int(a) <= hi and lo <= int(b) <= hi and int(a) <= int(b)):
+                return False
+        else:
+            if not base.isdigit() or not (lo <= int(base) <= hi):
+                return False
+    return True
 
 
-def check_aeon(text, rel="aeon.yml"):
+def cron_problem(line):
+    fields = line.split(":", 1)[1].split()
+    if len(fields) != 5:
+        return "cron: expected 5 fields, got %d" % len(fields)
+    bad = [CRON_NAMES[i] for i, f in enumerate(fields) if not _cron_field_ok(f, *CRON_RANGES[i])]
+    if bad:
+        return "cron: invalid %s field(s)" % ", ".join(bad)
+    return None
+
+
+def check_text(text, suffix=""):
     problems = []
-    entries = parse_schedules(text)
-    seen = {}
-    for idx, entry in enumerate(entries):
-        cron = entry.get("cron")
-        if not is_cron(cron):
-            problems.append("%s: schedule %d: bad cron '%s'" % (rel, idx, cron if cron is not None else ""))
-        name = entry.get("name")
-        if name:
-            if name in seen:
-                problems.append("%s: schedule %d: duplicate name '%s'" % (rel, idx, name))
-            else:
-                seen[name] = idx
-    return sorted(problems)
-
-
-def check_skill(text, rel="skills/demo-skill/SKILL.md"):
-    problems = []
+    if not text.strip():
+        return {"ok": False, "problems": ["empty: file has no content"]}
     lines = text.splitlines()
-    if not lines or lines[0].strip() != "---":
-        problems.append("%s: missing front matter" % rel)
-        return sorted(problems)
-    closing = None
-    for i in range(1, len(lines)):
-        if lines[i].strip() == "---":
-            closing = i
-            break
-    body = lines[1:closing] if closing is not None else lines[1:]
-    fm = "\n".join(body)
-    if closing is None:
-        problems.append("%s: unclosed front matter" % rel)
-    if not re.search(r"^name\s*:", fm, re.M):
-        problems.append("%s: missing name" % rel)
-    if not re.search(r"^description\s*:", fm, re.M):
-        problems.append("%s: missing description" % rel)
-    return sorted(problems)
+    if suffix == ".md":
+        first = next((ln for ln in lines if ln.strip()), "")
+        if not first.startswith("# "):
+            problems.append("title: missing '# ' heading on first non-blank line")
+    seen = set()
+    dup = []
+    for ln in lines:
+        s = ln.strip()
+        if s.startswith("cron:"):
+            p = cron_problem(s)
+            if p:
+                problems.append(p)
+        if s and s in seen and s not in dup:
+            dup.append(s)
+        if s:
+            seen.add(s)
+    problems.extend("duplicate-line: '%s'" % d[:40] for d in sorted(dup))
+    return {"ok": not problems, "problems": sorted(problems)}
 
 
-def check_snapshot(root):
+check = check_text
+
+
+def explain_problem(problem):
+    if problem.startswith("cron:"):
+        return "cron: a scheduled job with an invalid cron field may never run or run at the wrong time."
+    if problem.startswith("empty:"):
+        return "empty: an empty file carries no information for a reader to act on."
+    if problem.startswith("title:"):
+        return "title: without a heading a reader cannot tell what the note is about at a glance."
+    if problem.startswith("duplicate-line:"):
+        return "duplicate-line: a repeated line may be a copy-paste error and makes the note harder to trust."
+    if problem.startswith("file:"):
+        return "file: the file could not be read, so its contents could not be checked."
+    return "problem: " + problem
+
+
+def scan_dir(root, explain=False):
     root = Path(root)
-    problems = []
-    aeon = root / "aeon.yml"
-    if aeon.is_file():
-        problems.extend(check_aeon(aeon.read_text(encoding="utf-8"), "aeon.yml"))
-    skills = sorted(root.rglob("SKILL.md")) if root.is_dir() else []
-    for path in skills:
-        if path.is_file():
-            rel = str(path.relative_to(root))
-            problems.extend(check_skill(path.read_text(encoding="utf-8"), rel))
-    return sorted(set(problems))
-
-
-def scan_dir(root):
-    problems = check_snapshot(root)
-    return {"ok": not problems, "problems": problems, "totals": {"problems": len(problems), "clean": 1 if not problems else 0}}
+    paths = sorted(p for p in root.rglob("*") if p.is_file() and p.suffix in EXTS)
+    files = []
+    total = withp = 0
+    for path in paths:
+        rel = str(path.relative_to(root))
+        try:
+            text = path.read_text(encoding="utf-8")
+        except Exception as exc:
+            entry = {"file": rel, "ok": False, "problems": ["file: unreadable file " + type(exc).__name__]}
+        else:
+            r = check_text(text, path.suffix)
+            entry = {"file": rel, "ok": r["ok"], "problems": r["problems"]}
+        if explain:
+            entry["explanations"] = [explain_problem(p) for p in entry["problems"]]
+        total += len(entry["problems"])
+        if entry["problems"]:
+            withp += 1
+        files.append(entry)
+    totals = {"files": len(paths), "files_with_problems": withp, "problems": total, "clean": len(paths) - withp}
+    return {"files": files, "totals": totals}
 
 
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
     json_mode = "--json" in args
-    args = [a for a in args if a != "--json"]
+    explain = "--explain" in args
+    args = [a for a in args if a not in ("--json", "--explain")]
     if not args or len(args) > 1 or any(a.startswith("-") for a in args):
-        print("usage: opp_check.py [--json] <dir>", file=sys.stderr)
+        print("usage: opp_check.py [--json] [--explain] <dir>", file=sys.stderr)
         return 2
     root = Path(args[0])
     if not root.is_dir():
         print("error: missing directory %s" % args[0], file=sys.stderr)
         return 1
-    result = scan_dir(root)
+    result = scan_dir(root, explain=explain)
     if json_mode:
         print(json.dumps(result, sort_keys=True, indent=2))
     else:
-        if result["ok"]:
-            print("snapshot: ok")
-        for p in result["problems"]:
-            print(p)
-        print("opp_check: problems=%d" % result["totals"]["problems"])
-    return 0 if result["ok"] else 1
+        for e in result["files"]:
+            if e["ok"]:
+                print("%s: ok" % e["file"])
+            else:
+                print("%s: %s" % (e["file"], "; ".join(e["problems"])))
+                if explain:
+                    for exp in e.get("explanations", []):
+                        print("explain: " + exp)
+        t = result["totals"]
+        print("opp_check: files=%d clean=%d files_with_problems=%d problems=%d" % (t["files"], t["clean"], t["files_with_problems"], t["problems"]))
+    return 0 if result["totals"]["problems"] == 0 else 1
 
 
 if __name__ == "__main__":
