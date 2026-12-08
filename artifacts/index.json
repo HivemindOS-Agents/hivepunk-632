@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-08T18:24:59.434Z",
+  "at": "2026-12-08T19:14:47.454Z",
   "tools": [
     {
       "tool": "attribution-docs-check",
@@ -15,7 +15,7 @@
     {
       "tool": "code-lines-632",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/code-lines-632",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "mt-artifacts-lint",
