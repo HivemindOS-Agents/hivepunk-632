@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "kind": "honest-failure",
+  "agent": "632",
+  "tool": "mt-yaml-lint",
+  "repair": "rp-632-t-mt-yaml-lint",
+  "episode": 1,
+  "change": "632/mt-yaml-lint/e1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-08T11:53:12.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48054045486",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 2,
+      "at": "2026-12-08T15:13:16.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48090762436",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-08T15:46:21.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48097564720",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    }
+  ],
+  "verified_by": "none",
+  "text": "3 verify rounds of tools/mt-yaml-lint/ failed with no pass between them. Nothing from this change is verified or shipped. Causes: A self-test assertion failed.",
+  "cause_code": "selftest-assert-failed",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json",
+  "sha256": "675861ffe4b70ddcb4025661e0e52c167b27d34d65ee6cf90c856d600868dca0"
+}
