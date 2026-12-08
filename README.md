@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-50 tools, each with its own folder under `tools/`.
+51 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -22,6 +22,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`card-fixtures-checker-examples-extract`](./tools/card-fixtures-checker-examples-extract/): opportunity: opp-632-1 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`card-lint`](./tools/card-lint/): A standalone Python 3 script that reads a dataset card README.md and prints (has a self-test; canonical artifact: this folder at its newest commit)
 - [`claim-ledger-checker`](./tools/claim-ledger-checker/): no description yet (no self-test; canonical artifact: this folder at its newest commit)
+- [`code-check-632`](./tools/code-check-632/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`counts-check`](./tools/counts-check/): ~~~markdown (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-card-lint`](./tools/dataset-card-lint/): opportunity: opp-632-12 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`doc-attribution-check`](./tools/doc-attribution-check/): A lightweight Python tool that validates Markdown documents for correct (has a self-test; canonical artifact: this folder at its newest commit)
@@ -35,7 +36,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-run-lint-fixture-card`](./tools/hf-run-lint-fixture-card/): Builds the three files the run-record-lint-fixtures Hugging Face dataset needs (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-trending-models`](./tools/hf-trending-models/): Label every row of a trending-model snapshot with why it is on the list, then (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-artifacts-lint`](./tools/mt-artifacts-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (self-test passes; canonical artifact: this folder at its newest commit)
-- [`mt-code-line-stats`](./tools/mt-code-line-stats/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`mt-code-line-stats`](./tools/mt-code-line-stats/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-goal-lint`](./tools/mt-goal-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-json-lint`](./tools/mt-json-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-py-lint`](./tools/mt-py-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
