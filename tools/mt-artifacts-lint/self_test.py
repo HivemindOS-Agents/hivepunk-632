@@ -65,7 +65,6 @@ def t_trailing_punctuation_and_numbered_entries():
 
 
 def t_same_section_name_sections_counted_separately():
-    # Second heading reuses the name; entry under it only fills the later one.
     text = "## S\n## S\n- x https://example.test/x\n"
     result = al.lint_text(text)
     assert result["empty_sections"] == [{"line": 1, "section": "S"}], result
@@ -89,7 +88,7 @@ def t_extract_urls_and_parse_api():
 
 def t_cli_errors_and_exit_codes():
     with make_dir() as tmp:
-        assert al.main([]) == 1  # ./ARTIFACTS.md missing in cwd of test run target? may exist - check via missing path instead
+        assert al.main([]) == 1
     assert al.main([str(BASE / "mt-artifacts-tmp-missing-xyz")]) == 1
     assert al.main(["--bogus", "x"]) == 2
     assert al.main(["a", "b"]) == 2
@@ -101,7 +100,6 @@ def t_json_shape_stable():
         obj = json.loads(json.dumps(al.lint_text(DIRTY), sort_keys=True))
         assert obj["totals"]["duplicate_urls"] == 1
         assert list(obj.keys()) == sorted(obj.keys())
-        # lint_text is deterministic
         assert al.lint_text(DIRTY) == al.lint_text(DIRTY)
 
 
