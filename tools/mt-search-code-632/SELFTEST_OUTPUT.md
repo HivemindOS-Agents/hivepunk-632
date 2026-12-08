@@ -3,22 +3,21 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-12-08T20:29:00Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48154163208
-- Tested commit: 3f6d8e9355004ea64095613bbc0cae4a13266403
+- Ran: 2026-12-08T20:45:15Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48157263135
+- Tested commit: 469a2718313fa09e49d9763ba30f13d8623b21c2
 - Verified by: runner
-- Check from: same-change
-- Note: This pass rests on a check that the same change edited: the check from before this change fails on the new code. The edited check fails the code from before the change, so the behaviour it checks was changed. Observe mode: the pass counts, and it is logged.
+- Check from: base
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-usage: code_search.py [--json] [--ignore-case] [--count] [--only-files] [--summary] [--context N] <dir> <query>
 PASS found
 PASS none_and_exits
 PASS count_only_files_summary
 PASS context
+PASS max_results
 PASS json_shape_stable
 PASS readme_goal_and_no_network
-self_test: 6 check(s), 0 failed
+self_test: 7 check(s), 0 failed
 ~~~
