@@ -50,7 +50,7 @@ def t_found():
         result = cs.search_dir(tmp, "search_value")
         assert result["totals"] == {"files_searched": 3, "files_with_matches": 2, "matches": 2}, result
         assert result["matches"] == [{"file": "a.py", "line": 1, "text": "x = search_value"}, {"file": "sub/b.py", "line": 1, "text": "w = search_value + 1"}], result
-        assert "summary" not in result
+        assert "summary" not in result and "context" not in result["matches"][0]
         code, out = capture([tmp, "search_value"])
         assert code == 0 and "a.py:1: x = search_value" in out and "txt" not in out, out
         assert "summary:" not in out and "matches=" not in out, out
@@ -61,7 +61,10 @@ def t_found():
         fixture(tmp)
         result = cs.search_dir(tmp, "Search_Value", ignore_case=True)
         assert result["totals"]["matches"] == 3, result
-        assert cs.search_dir(tmp, "Search_Value")["totals"]["matches"] == 0
+        # Case-sensitive: 'Search_Value' occurs exactly once (a.py line 2)
+        sensitive = cs.search_dir(tmp, "Search_Value")
+        assert sensitive["totals"]["matches"] == 1, sensitive
+        assert sensitive["matches"] == [{"file": "a.py", "line": 2, "text": "y = Search_Value"}], sensitive
         code, out = capture(["--ignore-case", tmp, "SEARCH_VALUE"])
         assert code == 0 and out.count(":") >= 3, out
 
@@ -75,6 +78,7 @@ def t_none_and_exits():
         assert code == 1 and json.loads(outj)["matches"] == [], outj
     assert cs.main([]) == 2 and cs.main(["onlydir"]) == 2 and cs.main(["a", "b", "c"]) == 2
     assert cs.main([str(BASE / "search-tmp-missing-xyz"), "q"]) == 1
+    assert cs.main(["--context"]) == 2 and cs.main(["--context", "x", "d", "q"]) == 2 and cs.main(["--context", "-1", "d", "q"]) == 2
 
 
 def t_count_only_files_summary():
@@ -103,6 +107,37 @@ def t_count_only_files_summary():
         assert code == 0 and out.strip() == "only.py: matches=1", out
 
 
+def t_context():
+    with make_dir() as tmp:
+        write(tmp, "f.py", "before1\nbefore2\nneedle_line\nafter1\nafter2\n")
+        write(tmp, "g.py", "other\n")
+        result = cs.search_dir(tmp, "needle_line", context=1)
+        assert result["totals"]["matches"] == 1, result
+        assert result["matches"][0]["context"] == [{"line": 2, "text": "before2"}, {"line": 3, "text": "needle_line"}, {"line": 4, "text": "after1"}], result
+        code, out = capture(["--context", "1", tmp, "needle_line"])
+        assert code == 0 and out.strip().splitlines() == ["f.py:2: before2", "f.py:3: needle_line", "f.py:4: after1"], out
+        code, out = capture(["--context", "2", tmp, "needle_line"])
+        assert code == 0 and out.strip().splitlines() == ["f.py:1: before1", "f.py:2: before2", "f.py:3: needle_line", "f.py:4: after1", "f.py:5: after2"], out
+        code, out = capture(["--context", "0", tmp, "needle_line"])
+        assert code == 0 and out.strip() == "f.py:3: needle_line", out
+        code, outj = capture(["--json", "--context", "1", tmp, "needle_line"])
+        obj = json.loads(outj)
+        assert code == 0 and obj["matches"][0]["context"][0] == {"line": 2, "text": "before2"}, obj
+        code, out = capture(["--context", "1", "--summary", tmp, "needle_line"])
+        assert code == 0 and out.strip().splitlines()[-1].startswith("summary: files_searched=2"), out
+        code, out = capture(["--context", "1", "--count", tmp, "needle_line"])
+        assert code == 0 and out.strip() == "f.py: matches=1", out
+        code, out = capture(["--context", "1", "--only-files", tmp, "needle_line"])
+        assert code == 0 and out.strip() == "f.py", out
+        code, out = capture(["--context", "1", "--ignore-case", tmp, "NEEDLE_LINE"])
+        assert code == 0 and "f.py:3: needle_line" in out, out
+        code, out = capture(["--context", "1", tmp, "absent_xyz"])
+        assert code == 1 and out == "", (code, out)
+        # Default unchanged: no context lines without flag
+        code, out = capture([tmp, "needle_line"])
+        assert code == 0 and out.strip() == "f.py:3: needle_line", out
+
+
 def t_json_shape_stable():
     with make_dir() as tmp:
         fixture(tmp)
@@ -114,7 +149,7 @@ def t_json_shape_stable():
 def t_readme_goal_and_no_network():
     for name in ("README.md", "GOAL.md"):
         text = (BASE / name).read_text(encoding="utf-8")
-        for token in ("UNTESTED", "python3 self_test.py", "code_search.py", "Usage", "--count", "--only-files", "--summary"):
+        for token in ("UNTESTED", "python3 self_test.py", "code_search.py", "Usage", "--count", "--only-files", "--summary", "--context"):
             assert token in text, (name, token)
     banned = ["url" + "lib", "requ" + "ests", "sock" + "et", "ht" + "tp.client"]
     for fname in ("code_search.py", "self_test.py"):
@@ -123,7 +158,7 @@ def t_readme_goal_and_no_network():
             assert bad not in src, (fname, bad)
 
 
-TESTS = [t_found, t_none_and_exits, t_count_only_files_summary, t_json_shape_stable, t_readme_goal_and_no_network]
+TESTS = [t_found, t_none_and_exits, t_count_only_files_summary, t_context, t_json_shape_stable, t_readme_goal_and_no_network]
 
 
 def main():
