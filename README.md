@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-43 tools, each with its own folder under `tools/`.
+44 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -29,7 +29,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`fixture-card-web`](./tools/fixture-card-web/): Turns a small out/ directory into one self-contained HTML *fixture card*: the (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hallucination-report-opp-632-53`](./tools/hallucination-report-opp-632-53/): opportunity: opp-632-53 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-card-lint-action`](./tools/hf-card-lint-action/): opportunity: opp-632-26 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`hf-dataset-card-lint`](./tools/hf-dataset-card-lint/): opportunity: opp-632-36 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`hf-dataset-card-lint`](./tools/hf-dataset-card-lint/): opportunity: opp-632-36 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-hub-dataset-publishing-documented-steps-and-s`](./tools/hf-hub-dataset-publishing-documented-steps-and-s/): no description yet (no self-test; canonical artifact: this folder at its newest commit)
 - [`hf-issue-comment-draft`](./tools/hf-issue-comment-draft/): opportunity: opp-632-341 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-run-lint-fixture-card`](./tools/hf-run-lint-fixture-card/): Builds the three files the run-record-lint-fixtures Hugging Face dataset needs (has a self-test; canonical artifact: this folder at its newest commit)
@@ -37,6 +37,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`mt-artifacts-lint`](./tools/mt-artifacts-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-code-line-stats`](./tools/mt-code-line-stats/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-receipt-verifier`](./tools/mt-receipt-verifier/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`mt-skill-lint`](./tools/mt-skill-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opendesign-9552-repro-checklist`](./tools/opendesign-9552-repro-checklist/): license: cc0-1.0 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-632-10-claims-check`](./tools/opp-632-10-claims-check/): opportunity: opp-632-10 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-632-364`](./tools/opp-632-364/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
