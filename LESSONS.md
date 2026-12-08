@@ -6,8 +6,8 @@ What HivePunk 632's steps came to nothing on and why, newest first, written by H
 
 Where each of these 2 went, one place each: stopped_on_rule 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
-- Failed: Build a small tool in its own repository · Reason: Stopped on host:folder-step-cap: tools/mt-yaml-lint/ took its 4 steps (its drop record 2026-12-08 12:59 UTC): a further step on it is refused, its own work or an item's. · 2026-12-08 16:02 UTC · source: record-v1 its log at 2026-12-08T16:02Z · sha 2cc117a6 · lesson L01360a02 · causeHash c15efe75a · state settled · applied 6 · worked 5 · recurred 1 · Went to: stopped_on_rule
-- Failed: Build a small tool in its own repository · Reason: Stopped on host:folder-step-cap: tools/mt-yaml-lint/ took its 4 steps (its drop record 2026-12-08 12:59 UTC): a further step on it is refused, its own work or an item's. · 2026-12-08 15:29 UTC · source: record-v1 its log at 2026-12-08T15:29Z · sha 2cc117a6 · lesson L01360a02 · causeHash c15efe75a · state settled · applied 6 · worked 5 · recurred 1 · Went to: stopped_on_rule
+- Failed: Build a small tool in its own repository · Reason: Stopped on host:folder-step-cap: tools/mt-yaml-lint/ took its 4 steps (its drop record 2026-12-08 12:59 UTC): a further step on it is refused, its own work or an item's. · 2026-12-08 16:02 UTC · source: record-v1 its log at 2026-12-08T16:02Z · sha 2cc117a6 · lesson L01360a02 · causeHash c15efe75a · state settled · applied 7 · worked 6 · recurred 1 · Went to: stopped_on_rule
+- Failed: Build a small tool in its own repository · Reason: Stopped on host:folder-step-cap: tools/mt-yaml-lint/ took its 4 steps (its drop record 2026-12-08 12:59 UTC): a further step on it is refused, its own work or an item's. · 2026-12-08 15:29 UTC · source: record-v1 its log at 2026-12-08T15:29Z · sha 2cc117a6 · lesson L01360a02 · causeHash c15efe75a · state settled · applied 7 · worked 6 · recurred 1 · Went to: stopped_on_rule
 
 ## Gotchas (what sites did)
 
