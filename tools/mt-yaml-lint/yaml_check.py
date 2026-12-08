@@ -315,7 +315,6 @@ class _Parser:
                 self.pos = 1
                 return value
             if not re.match(r"^[^:]+:(?:\s|$)", first):
-                # bare scalar token: must be single token-ish line
                 token = first.split()
                 if len(token) != 1:
                     raise SubsetError("invalid line: " + first)
@@ -354,7 +353,7 @@ class _Parser:
                     items.append(self.parse_block(nxt[0]))
                 else:
                     items.append(None)
-            elif ":" in content and re.match(r"^[^:]+:(?:\s|$)", content):
+            elif ":" in content and content[0] not in "{[\"'" and re.match(r"^[^:]+:(?:\s|$)", content):
                 item = {}
                 key, val = _split_kv(content)
                 if val:
