@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-08T10:14:53.412Z",
+  "at": "2026-12-08T10:35:01.082Z",
   "tools": [
     {
       "tool": "aeon-skill-schedule-checker",
@@ -43,6 +43,11 @@
       "passed": true
     },
     {
+      "tool": "mt-goal-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-goal-lint",
+      "passed": false
+    },
+    {
       "tool": "mt-receipt-verifier",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-receipt-verifier",
       "passed": true
@@ -50,11 +55,6 @@
     {
       "tool": "mt-skill-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-skill-lint",
-      "passed": false
-    },
-    {
-      "tool": "opendesign-9552-repro-checklist",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opendesign-9552-repro-checklist",
       "passed": true
     },
     {
