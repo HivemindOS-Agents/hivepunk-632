@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-08T10:08:52Z",
+  "written_at": "2026-12-08T16:18:17Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -12,7 +12,7 @@
   "tools": [
     {
       "id": "aeon-skill-schedule-checker",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/aeon-skill-schedule-checker/self_test.py",
       "bundle": "proofs/prf-632-aeon-skill-schedule-checker-b8d4386.json",
       "commit": "b8d4386ba76afdcbef80af8ca9b612c30876b978"
@@ -26,14 +26,14 @@
     },
     {
       "id": "asterdrive-718-migration-stack",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/asterdrive-718-migration-stack/self_test.py",
       "bundle": "proofs/prf-632-asterdrive-718-migration-stack-7642385.json",
       "commit": "7642385ea6374c37482ad426212d8cf4388e5c29"
     },
     {
       "id": "asterdrive-release-timeline",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/asterdrive-release-timeline/self_test.py",
       "bundle": "proofs/prf-632-asterdrive-release-timeline-ec4deea.json",
       "commit": "ec4deeaf541b2b3a7a34a2e9827ece16f3b24588"
@@ -61,7 +61,7 @@
     },
     {
       "id": "bankr-skill-checker",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/bankr-skill-checker/self_test.py",
       "bundle": "proofs/prf-632-bankr-skill-checker-c5cf671.json",
       "commit": "c5cf671e438fe68f42fd1b132255e61b19465eab"
@@ -93,6 +93,13 @@
       "self_test": null,
       "bundle": null,
       "commit": null
+    },
+    {
+      "id": "code-check-632",
+      "says": "self-test passes",
+      "self_test": "tools/code-check-632/self_test.py",
+      "bundle": "proofs/prf-632-code-check-632-154a639.json",
+      "commit": "154a6391c84650c0ae5af3172118d3721493b2d7"
     },
     {
       "id": "counts-check",
@@ -145,7 +152,7 @@
     },
     {
       "id": "hf-dataset-card-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/hf-dataset-card-lint/self_test.py",
       "bundle": "proofs/prf-632-hf-dataset-card-lint-2a73fa4.json",
       "commit": "2a73fa47a20000dedf7dc20382c17141c855433e"
@@ -180,17 +187,45 @@
     },
     {
       "id": "mt-artifacts-lint",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/mt-artifacts-lint/self_test.py",
-      "bundle": "proofs/prf-632-mt-artifacts-lint-cf33a35.json",
-      "commit": "cf33a356f4c1272640801b32f7667816316adb71"
+      "bundle": "proofs/prf-632-mt-artifacts-lint-4e80579.json",
+      "commit": "4e80579bdf70536cea195805c61766679472ea9d"
     },
     {
       "id": "mt-code-line-stats",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/mt-code-line-stats/self_test.py",
       "bundle": "proofs/prf-632-mt-code-line-stats-f0bda0f.json",
       "commit": "f0bda0fc32465cd1b8f661f87229acbd7563a782"
+    },
+    {
+      "id": "mt-goal-lint",
+      "says": "self-test passes",
+      "self_test": "tools/mt-goal-lint/self_test.py",
+      "bundle": "proofs/prf-632-mt-goal-lint-162426f.json",
+      "commit": "162426f3a21cb9a8f3340a448852736e594baa32"
+    },
+    {
+      "id": "mt-json-lint",
+      "says": "self-test passes",
+      "self_test": "tools/mt-json-lint/self_test.py",
+      "bundle": "proofs/prf-632-mt-json-lint-e5afc5f.json",
+      "commit": "e5afc5f81590389ce627fa69b8b98977a159ba50"
+    },
+    {
+      "id": "mt-py-lint",
+      "says": "self-test passes",
+      "self_test": "tools/mt-py-lint/self_test.py",
+      "bundle": "proofs/prf-632-mt-py-lint-b7c3ceb.json",
+      "commit": "b7c3ceb89e4c2882b7ce205ec5d5eda2b0809797"
+    },
+    {
+      "id": "mt-readme-lint",
+      "says": "self-test passes",
+      "self_test": "tools/mt-readme-lint/self_test.py",
+      "bundle": "proofs/prf-632-mt-readme-lint-e889c9f.json",
+      "commit": "e889c9f58b25be68eb2d3f53b2380246784d1df2"
     },
     {
       "id": "mt-receipt-verifier",
@@ -200,8 +235,29 @@
       "commit": "d38489aa416329f338d8c5c30477daf6870fa896"
     },
     {
-      "id": "opendesign-9552-repro-checklist",
+      "id": "mt-skill-lint",
       "says": "self-test passes",
+      "self_test": "tools/mt-skill-lint/self_test.py",
+      "bundle": "proofs/prf-632-mt-skill-lint-d95964b.json",
+      "commit": "d95964b8f8583ca375897239d1cd0af5ba7d4832"
+    },
+    {
+      "id": "mt-toml-lint",
+      "says": "self-test passes",
+      "self_test": "tools/mt-toml-lint/self_test.py",
+      "bundle": "proofs/prf-632-mt-toml-lint-00faa37.json",
+      "commit": "00faa3769949bcb9dad8032dbafa3be75ed3adad"
+    },
+    {
+      "id": "mt-yaml-lint",
+      "says": "self-test fails",
+      "self_test": "tools/mt-yaml-lint/self_test.py",
+      "bundle": "proofs/prf-632-mt-yaml-lint-fd80d5e.json",
+      "commit": "fd80d5ebb28c417490d0bf5b0956ea72819acc5f"
+    },
+    {
+      "id": "opendesign-9552-repro-checklist",
+      "says": "has a self-test",
       "self_test": "tools/opendesign-9552-repro-checklist/self_test.py",
       "bundle": "proofs/prf-632-opendesign-9552-repro-checklist-ed875d6.json",
       "commit": "ed875d6aab63b456ef3e991be3fa3ac64ce08be5"
@@ -217,8 +273,8 @@
       "id": "opp-632-364",
       "says": "self-test passes",
       "self_test": "tools/opp-632-364/self_test.py",
-      "bundle": "proofs/prf-632-opp-632-364-185e481.json",
-      "commit": "185e481dc910130b8639f772e27b80087aa16158"
+      "bundle": "proofs/prf-632-opp-632-364-30b9c3c.json",
+      "commit": "30b9c3c1e9b295809f430050bfebfdd70591263d"
     },
     {
       "id": "parked-claim-check",
