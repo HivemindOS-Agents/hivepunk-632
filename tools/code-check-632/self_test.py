@@ -88,11 +88,43 @@ def t_explain_opt_in():
         code, outj2 = capture(["--json", tmp])
         obj2 = json.loads(outj2)
         assert all("explanations" not in f for f in obj2["files"]), obj2
-        code, out_clean = capture(["--explain", str(Path(tmp) / "good.json")]) if False else (None, None)
         with make_dir() as tmp2:
             write(tmp2, "good.json", CLEAN_OBJ)
             code, out_clean = capture(["--explain", tmp2])
             assert code == 0 and "explain:" not in out_clean, out_clean
+
+
+def t_only_errors():
+    with make_dir() as tmp:
+        write(tmp, "bad.json", DUPLICATE)
+        write(tmp, "good.json", CLEAN_OBJ)
+        code, out_default = capture([tmp])
+        assert code == 1 and "good.json: ok" in out_default, out_default
+        code, out = capture(["--only-errors", tmp])
+        assert code == 1, out
+        assert "good.json" not in out, out
+        assert "bad.json" in out, out
+        assert "json_check: files=2" in out, out
+        code, outj = capture(["--json", "--only-errors", tmp])
+        assert code == 1, outj
+        obj = json.loads(outj)
+        assert [f["file"] for f in obj["files"]] == ["bad.json"], obj
+        assert obj["totals"]["files"] == 2 and obj["totals"]["clean"] == 1, obj
+        assert obj["totals"]["problems"] >= 1, obj
+        code, outj2 = capture(["--json", "--only-errors", "--explain", tmp])
+        obj2 = json.loads(outj2)
+        assert [f["file"] for f in obj2["files"]] == ["bad.json"] and obj2["files"][0]["explanations"], obj2
+        result = jc.scan_dir(tmp, only_errors=True)
+        assert [f["file"] for f in result["files"]] == ["bad.json"], result
+        assert jc.scan_dir(tmp)["totals"] == jc.scan_dir(tmp, only_errors=True)["totals"]
+    with make_dir() as tmp:
+        write(tmp, "good.json", CLEAN_OBJ)
+        code, out = capture(["--only-errors", tmp])
+        assert code == 0 and "good.json" not in out, out
+        code, outj = capture(["--json", "--only-errors", tmp])
+        assert code == 0, outj
+        obj = json.loads(outj)
+        assert obj["files"] == [] and obj["totals"]["clean"] == 1, obj
 
 
 def t_cli_and_exits():
@@ -101,6 +133,8 @@ def t_cli_and_exits():
         assert jc.main([tmp]) == 1
         assert jc.main(["--json", tmp]) == 1
         assert jc.main(["--explain", tmp]) == 1
+        assert jc.main(["--only-errors", tmp]) == 1
+        assert jc.main(["--json", "--only-errors", tmp]) == 1
     assert jc.main([]) == 2
     assert jc.main(["--bogus"]) == 2
     assert jc.main(["a", "b"]) == 2
@@ -122,7 +156,7 @@ def t_json_shape_stable():
 def t_readme_goal_and_no_network():
     for name in ("README.md", "GOAL.md"):
         text = (BASE / name).read_text(encoding="utf-8")
-        for token in ("UNTESTED", "python3 self_test.py", "json_check.py", "Usage", "--explain"):
+        for token in ("UNTESTED", "python3 self_test.py", "json_check.py", "Usage", "--explain", "--only-errors"):
             assert token in text, (name, token)
     banned = ["url" + "lib", "requ" + "ests", "sock" + "et", "ht" + "tp.client"]
     for fname in ("json_check.py", "self_test.py"):
@@ -132,7 +166,7 @@ def t_readme_goal_and_no_network():
     assert "TemporaryDirectory" in (BASE / "self_test.py").read_text(encoding="utf-8")
 
 
-TESTS = [t_clean_passes, t_parse_and_duplicates, t_explain_opt_in, t_cli_and_exits, t_json_shape_stable, t_readme_goal_and_no_network]
+TESTS = [t_clean_passes, t_parse_and_duplicates, t_explain_opt_in, t_only_errors, t_cli_and_exits, t_json_shape_stable, t_readme_goal_and_no_network]
 
 
 def main():
