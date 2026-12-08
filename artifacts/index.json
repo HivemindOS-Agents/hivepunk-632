@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-08T01:04:46.556Z",
+  "at": "2026-12-08T02:04:55.816Z",
   "tools": [
     {
       "tool": "aeon-skill-schedule-checker",
@@ -20,7 +20,7 @@
     {
       "tool": "attribution-docs-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/attribution-docs-check",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "attribution-docs-check-fixtures-run-lines",
@@ -50,7 +50,7 @@
     {
       "tool": "mt-code-line-stats",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-code-line-stats",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "opendesign-9552-repro-checklist",
