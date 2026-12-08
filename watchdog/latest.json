@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "632",
-  "at": "2026-12-07T00:05:38.587Z",
+  "at": "2026-12-08T00:06:55.638Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -71,6 +71,110 @@
       "firstSeen": "2026-12-06T00:05:34.919Z"
     },
     {
+      "id": "wd-632-D13-https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/aeon-skill-schedule-checker",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/aeon-skill-schedule-checker",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/aeon-skill-schedule-checker",
+        "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-08T00:06:55.638Z"
+    },
+    {
+      "id": "wd-632-D13-https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/bankr-skill-checker",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/bankr-skill-checker",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/bankr-skill-checker",
+        "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-08T00:06:55.638Z"
+    },
+    {
+      "id": "wd-632-D13-https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/asterdrive-718-migration-stack",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/asterdrive-718-migration-stack",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/asterdrive-718-migration-stack",
+        "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-08T00:06:55.638Z"
+    },
+    {
+      "id": "wd-632-D13-https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/asterdrive-release-timeline",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/asterdrive-release-timeline",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/asterdrive-release-timeline",
+        "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-08T00:06:55.638Z"
+    },
+    {
+      "id": "wd-632-D13-https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opendesign-9552-repro-checklist",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opendesign-9552-repro-checklist",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opendesign-9552-repro-checklist",
+        "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-08T00:06:55.638Z"
+    },
+    {
+      "id": "wd-632-D13-https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hf-card-lint-action",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hf-card-lint-action",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hf-card-lint-action",
+        "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-08T00:06:55.638Z"
+    },
+    {
+      "id": "wd-632-D13-https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hf-dataset-card-lint",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hf-dataset-card-lint",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hf-dataset-card-lint",
+        "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-08T00:06:55.638Z"
+    },
+    {
+      "id": "wd-632-D13-https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/uniswap-v4-core-release-watch",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/uniswap-v4-core-release-watch",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/uniswap-v4-core-release-watch",
+        "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-08T00:06:55.638Z"
+    },
+    {
       "id": "wd-632-D18-artifacts",
       "check": "D18",
       "name": "unknown_cost_as_zero",
@@ -90,29 +194,16 @@
       "subject": "its steps",
       "detail": "50 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: check host-logged SELFTEST_OUTPUT\".",
       "evidence": [
-        "step 2026-12-06T23:49Z",
-        "step 2026-12-06T23:33Z",
-        "step 2026-12-06T23:16Z",
-        "step 2026-12-06T22:59Z"
+        "step 2026-12-07T23:50Z",
+        "step 2026-12-07T23:33Z",
+        "step 2026-12-07T23:17Z",
+        "step 2026-12-07T23:00Z"
       ],
       "firstSeen": "2026-11-16T00:00:20.098Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-632-D2-undelivered:aeon-skill-schedule-checker",
-      "check": "D2",
-      "subject": "aeon-skill-schedule-checker",
-      "firstSeen": "2026-12-06T00:05:34.919Z"
-    },
-    {
-      "id": "wd-632-D22-tools/bankr-skill-checker/skill.md",
-      "check": "D22",
-      "subject": "tools/bankr-skill-checker/skill.md",
-      "firstSeen": "2026-12-05T00:12:00.148Z"
-    }
-  ],
-  "said": "5 found",
+  "notSeenAgain": [],
+  "said": "13 found",
   "requests": 23,
-  "elapsedMs": 3149
+  "elapsedMs": 2858
 }
