@@ -10,7 +10,7 @@ Ship a standalone offline, standard-library-only Python source checker plus a se
 
 ## Checkable goal for this step
 
-- [ ] `python3 line_check.py <dir>` reports trailing-whitespace, long-line, todo-marker, tab-indent, no-final-newline and empty problems as documented, while a clean file reports ok with exit 0. Verified by self_test.py checks t_clean, t_problems and t_cli_and_exits.
+- [ ] `python3 line_check.py --summary <dir>` prints a final `summary:` totals line in text mode and `python3 line_check.py --json --summary <dir>` adds a `summary` field in JSON, while `python3 line_check.py <dir>` and `python3 line_check.py --json <dir>` without --summary are unchanged from before (no summary line/field). Verified by self_test.py check t_summary.
 
 ## Why
 
@@ -20,6 +20,7 @@ Trailing whitespace, oversized lines, leftover TODO markers and tab indentation 
 
 - line_check.py reports empty files, trailing whitespace, long lines, TODO/FIXME markers, tab indentation and missing final newline
 - Output is sorted JSON or text with exit 0, 1 or 2 as documented
+- Opt-in --summary added: text `summary:` line / JSON `summary` field, default output unchanged
 - self_test.py passes on the host run logged in SELFTEST_OUTPUT.md
 
 ## Tasks
@@ -27,11 +28,13 @@ Trailing whitespace, oversized lines, leftover TODO markers and tab indentation 
 - [done] Write GOAL.md first with Goal, Why/link, Done and Tasks
 - [done] Build line_check.py and self_test.py in this folder
 - [done] Write README.md with usage, worked example and UNTESTED note
+- [done] Add opt-in --summary to line_check.py (text summary line, JSON summary field, default unchanged)
+- [done] Update README.md/GOAL.md Usage/UNTESTED for --summary
 - [in progress] Hand off for host self-test run and owner check of SELFTEST_OUTPUT.md
 
 ## Run
 
-Usage: from this folder run python3 self_test.py, then python3 line_check.py <dir> or python3 line_check.py --json <dir>. See README.md. UNTESTED until host run passes.
+Usage: from this folder run python3 self_test.py, then python3 line_check.py <dir> or python3 line_check.py --json <dir> or python3 line_check.py --summary <dir> or python3 line_check.py --json --summary <dir>. See README.md. UNTESTED until host run passes.
 
 ## This step (written first)
 
