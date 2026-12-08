@@ -74,7 +74,7 @@ def check_aeon(text, rel="aeon.yml"):
                 problems.append("%s: schedule %d: duplicate name '%s'" % (rel, idx, name))
             else:
                 seen[name] = idx
-    return problems
+    return sorted(problems)
 
 
 def check_skill(text, rel="skills/demo-skill/SKILL.md"):
@@ -82,7 +82,7 @@ def check_skill(text, rel="skills/demo-skill/SKILL.md"):
     lines = text.splitlines()
     if not lines or lines[0].strip() != "---":
         problems.append("%s: missing front matter" % rel)
-        return problems
+        return sorted(problems)
     closing = None
     for i in range(1, len(lines)):
         if lines[i].strip() == "---":
@@ -96,7 +96,7 @@ def check_skill(text, rel="skills/demo-skill/SKILL.md"):
         problems.append("%s: missing name" % rel)
     if not re.search(r"^description\s*:", fm, re.M):
         problems.append("%s: missing description" % rel)
-    return problems
+    return sorted(problems)
 
 
 def check_snapshot(root):
