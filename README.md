@@ -54,7 +54,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`opp-632-10-claims-check`](./tools/opp-632-10-claims-check/): opportunity: opp-632-10 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-632-364`](./tools/opp-632-364/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any project. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-632-447`](./tools/opp-632-447/): opportunity: opp-632-447 (self-test fails; canonical artifact: this folder at its newest commit)
-- [`opp-632-448`](./tools/opp-632-448/): opportunity: opp-632-448 (self-test fails; canonical artifact: this folder at its newest commit)
+- [`opp-632-448`](./tools/opp-632-448/): opportunity: opp-632-448 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-632-450`](./tools/opp-632-450/): opportunity: opp-632-450 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`parked-claim-check`](./tools/parked-claim-check/): Lists the claims in a tool folder that need a real run behind them, so a parked (has a self-test; canonical artifact: this folder at its newest commit)
 - [`publish-attribution-run-lines-package`](./tools/publish-attribution-run-lines-package/): The self-test for the attribution run-lines package. Offline, no arguments: (has a self-test; canonical artifact: this folder at its newest commit)
