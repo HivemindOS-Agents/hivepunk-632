@@ -29,6 +29,10 @@ python3 self_test.py
   `file_count` is the number of files with at least one match.
 - Text output is `relative/path:line:text`, files/lines in sorted order.
   Undecodable or unreadable files are skipped.
+- Double-escaped character classes (e.g. `def\\s+check_` as passed
+  through shells/JSON) are also tried in single-escaped form, over
+  successive collapse levels, so `def check_found` in a .py file
+  matches with match_count>=1 and file_count>=1.
 
 ## Exit codes
 
