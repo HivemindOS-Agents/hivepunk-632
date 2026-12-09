@@ -69,6 +69,19 @@ def t_custom_base_and_versions():
     assert code == 2 and "usage" in err, (code, err)
 
 
+def t_endpoint_bases():
+    assert r.fixed_base("https://api.example.com/v1/chat/completions") == "https://api.example.com/v1"
+    assert r.fixed_base("https://api.example.com/chat/completions") == "https://api.example.com/v1"
+    assert r.fixed_base("https://api.example.com/v2/models") == "https://api.example.com/v2"
+    assert r.settings_test_url("https://api.example.com/v1/chat/completions") == "https://api.example.com/v1/models"
+    assert r.settings_test_url("https://api.example.com/models") == "https://api.example.com/v1/models"
+    assert r.buggy_runtime_url("https://api.example.com/v1/chat/completions") == "https://api.example.com/chat/completions"
+    assert r.fixed_runtime_url("https://api.example.com/v1/models") == "https://api.example.com/v1/chat/completions"
+    code, out, _ = capture(["--base", "https://api.example.com/v1/models", "--json"])
+    data = json.loads(out)
+    assert code == 0 and data["cases"][0]["runtime_fixed_url"] == "https://api.example.com/v1/chat/completions", (code, out)
+
+
 def t_docs_and_patch():
     text = (BASE / "README.md").read_text(encoding="utf-8")
     assert "UNTESTED" in text
@@ -81,7 +94,7 @@ def t_docs_and_patch():
         assert token not in src.replace("no network", ""), token
 
 
-TESTS = [t_bug_reproduced, t_fix_agrees, t_cli, t_custom_base_and_versions, t_docs_and_patch]
+TESTS = [t_bug_reproduced, t_fix_agrees, t_cli, t_custom_base_and_versions, t_endpoint_bases, t_docs_and_patch]
 
 
 def main():
