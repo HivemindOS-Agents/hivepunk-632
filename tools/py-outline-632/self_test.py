@@ -33,6 +33,10 @@ def make_tree(base):
 
 ALL_NAMES = ["top", "top.inner", "Foo", "Foo.method", "Foo.amethod", "stub"]
 TOP_NAMES = ["top", "Foo", "stub"]
+FUNCTION_NAMES = ["top", "top.inner", "Foo.method", "Foo.amethod", "stub"]
+CLASS_NAMES = ["Foo"]
+TOP_FUNCTION_NAMES = ["top", "stub"]
+TOP_CLASS_NAMES = ["Foo"]
 
 
 def t_outline():
@@ -97,6 +101,84 @@ def t_no_nested_and_names_only():
         assert capture([str(root), "--no-nested", "--bogus"])[0] == 2
 
 
+def t_kind():
+    with tempfile.TemporaryDirectory(prefix="po-tmp-") as tmp:
+        root = Path(tmp); make_tree(root)
+        # default / explicit all: unchanged
+        for argv_extra in ([], ["--kind", "all"]):
+            assert [d["name"] for d in po.outline(str(root), kind="all")["definitions"]] == ALL_NAMES
+            code, out, _ = capture([str(root)] + argv_extra + ["--names-only"])
+            assert code == 0 and out.splitlines() == ALL_NAMES, (argv_extra, code, out)
+        # function: def + async def, incl. methods/nested, no classes
+        r = po.outline(str(root), kind="function")
+        assert [d["name"] for d in r["definitions"]] == FUNCTION_NAMES, r
+        assert r["definition_count"] == 5 and r["file_count"] == 2, r
+        assert all(d["kind"] in ("def", "async def") for d in r["definitions"]), r
+        code, out, _ = capture([str(root), "--kind", "function"])
+        assert code == 0 and out.splitlines() == ["a.py:1:def top", "a.py:2:def top.inner", "a.py:7:def Foo.method", "a.py:9:async def Foo.amethod", "sub/d.pyi:1:def stub"], (code, out)
+        # class: classes only
+        r = po.outline(str(root), kind="class")
+        assert [d["name"] for d in r["definitions"]] == CLASS_NAMES, r
+        assert r["definition_count"] == 1 and r["file_count"] == 1, r
+        code, out, _ = capture([str(root), "--kind", "class"])
+        assert code == 0 and out.splitlines() == ["a.py:6:class Foo"], (code, out)
+        # --json shape unchanged under --kind; counts reflect filter
+        code, out, _ = capture([str(root), "--kind", "function", "--json"])
+        obj = json.loads(out)
+        assert code == 0 and [d["name"] for d in obj["definitions"]] == FUNCTION_NAMES, obj
+        assert set(obj.keys()) == {"extensions", "files_scanned", "file_count", "definition_count", "definitions"}, obj
+        assert list(obj.keys()) == sorted(obj.keys()) and obj["definition_count"] == 5 and obj["files_scanned"] == 4, obj
+        code, out, _ = capture([str(root), "--kind", "class", "--json"])
+        obj = json.loads(out)
+        assert code == 0 and [d["name"] for d in obj["definitions"]] == CLASS_NAMES and obj["definition_count"] == 1, obj
+        # combinations with --no-nested / --names-only (text and JSON)
+        cases = [
+            (["--kind", "function", "--no-nested"], TOP_FUNCTION_NAMES),
+            (["--kind", "class", "--no-nested"], TOP_CLASS_NAMES),
+            (["--kind", "function", "--names-only"], FUNCTION_NAMES),
+            (["--kind", "class", "--names-only"], CLASS_NAMES),
+            (["--kind", "function", "--no-nested", "--names-only"], TOP_FUNCTION_NAMES),
+            (["--kind", "class", "--no-nested", "--names-only"], TOP_CLASS_NAMES),
+            (["--kind", "all", "--no-nested", "--names-only"], TOP_NAMES),
+        ]
+        for extra, expected in cases:
+            code, out, _ = capture([str(root)] + extra)
+            assert code == 0 and out.splitlines() == expected, (extra, code, out)
+            code, out, _ = capture([str(root)] + extra + ["--json"])
+            obj = json.loads(out)
+            assert code == 0 and [d["name"] for d in obj["definitions"]] == expected, (extra, code, obj)
+        # case-insensitive kind value
+        code, out, _ = capture([str(root), "--kind", "CLASS", "--names-only"])
+        assert code == 0 and out.splitlines() == CLASS_NAMES, (code, out)
+        # bad usage -> 2: invalid kind, missing value, values that look like flags
+        assert capture([str(root), "--kind", "bogus"])[0] == 2
+        assert capture([str(root), "--kind"])[0] == 2
+        assert capture([str(root), "--kind", "function", "--kind"])[0] == 2
+        try:
+            po.outline(str(root), kind="bogus"); raise AssertionError("expected ValueError")
+        except ValueError:
+            pass
+
+
+def t_kind_exit_based_on_filtered():
+    with tempfile.TemporaryDirectory(prefix="po-tmp-") as tmp:
+        root = Path(tmp)
+        (root / "only_class.py").write_text("class Solo:\n    pass\n", encoding="utf-8")
+        (root / "only_func.py").write_text("def solo():\n    pass\n", encoding="utf-8")
+        # filtered-out-only trees exit 1, matching kind exits 0
+        assert capture([str(root / "only_class.py").parent, "--kind", "function", "--ext", ".py"])[0] == 0  # both files present here
+        sub = root / "c"; sub.mkdir()
+        (sub / "k.py").write_text("class Solo:\n    pass\n", encoding="utf-8")
+        assert capture([str(sub), "--kind", "function"])[0] == 1
+        assert capture([str(sub), "--kind", "class"])[0] == 0
+        assert capture([str(sub), "--kind", "all"])[0] == 0
+        assert capture([str(sub), "--kind", "class", "--no-nested", "--names-only"])[0] == 0
+        sub2 = root / "f"; sub2.mkdir()
+        (sub2 / "k.py").write_text("def solo():\n    pass\n", encoding="utf-8")
+        assert capture([str(sub2), "--kind", "class"])[0] == 1
+        assert capture([str(sub2), "--kind", "function"])[0] == 0
+
+
 def t_none_and_exits():
     with tempfile.TemporaryDirectory(prefix="po-tmp-") as tmp:
         root = Path(tmp); make_tree(root)
@@ -113,7 +195,7 @@ def t_none_and_exits():
 def t_readme_and_no_network():
     text = (BASE / "README.md").read_text(encoding="utf-8")
     assert text.startswith("# py-outline-632"), text[:80]
-    for token in ("UNTESTED", "python3 self_test.py", "py_outline.py", "Exit codes", "--no-nested", "--names-only"):
+    for token in ("UNTESTED", "python3 self_test.py", "py_outline.py", "Exit codes", "--no-nested", "--names-only", "--kind", "function", "class"):
         assert token in text, token
     banned = ["url" + "lib", "requ" + "ests", "sock" + "et", "ht" + "tp.client"]
     for fname in ("py_outline.py", "self_test.py"):
@@ -122,7 +204,7 @@ def t_readme_and_no_network():
             assert bad not in src, (fname, bad)
 
 
-TESTS = [t_outline, t_ext_and_json, t_no_nested_and_names_only, t_none_and_exits, t_readme_and_no_network]
+TESTS = [t_outline, t_ext_and_json, t_no_nested_and_names_only, t_kind, t_kind_exit_based_on_filtered, t_none_and_exits, t_readme_and_no_network]
 
 
 def main():
