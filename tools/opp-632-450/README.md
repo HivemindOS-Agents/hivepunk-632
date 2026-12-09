@@ -16,6 +16,9 @@ normalization path strips a trailing `/v1` (as if an SDK would
 re-add it) and then appends `/chat/completions` directly, hitting
 `https://api.example.com/chat/completions` — the version segment is
 gone, so the same credentials pass Settings and fail at runtime.
+In this repro the buggy path is modeled as stripping any trailing
+version segment (`v1`, `v2`, `v3`, `v1beta`-style), so custom
+`--base` URLs with other versions also reproduce the drop.
 
 ## Run the repro
 
