@@ -22,21 +22,26 @@ gone, so the same credentials pass Settings and fail at runtime.
 ~~~
 python3 byok_v1_repro.py          # human-readable side-by-side table
 python3 byok_v1_repro.py --json   # same rows as JSON
+python3 byok_v1_repro.py --base https://api.example.com/v3 --json
 ~~~
 
 Stdlib only, no network: URLs are constructed strings, never fetched.
-Cases: `/v1`, `/v1/`, a `/prefix/v1` proxy base, a bare host with no
-version, and `/v2`. Exit 0 = bug reproduced on >=1 case and the fixed
-normalization agrees with the expected (Settings) prefix on all;
-1 = not reproduced / fix disagrees; 2 = usage error.
+Default cases: `/v1`, `/v1/`, a `/prefix/v1` proxy base, a bare host
+with no version, and `/v2`. `--base URL` (repeatable, or `--base=URL`)
+replaces the default cases with your own. Exit 0 = bug reproduced on
+>=1 case and the fixed normalization agrees with the expected
+(Settings) prefix on all; 1 = not reproduced / fix disagrees; 2 = usage error
+(unknown flag, or --base with no/empty value).
+Version-segment detection covers `v1`, `v2`, `v3`, `v1beta`-style last
+segments.
 
 ## The fix
 
 draft_fix.patch shows the smallest correction: in the base-URL
 normalizer, stop stripping `/v1`; strip only a trailing slash and
-append `/v1` only when the entered base has no version segment
-(`v1`/`v2`). `fixed_base()` in byok_v1_repro.py is the runnable
-Python equivalent; adapt names to the real codebase.
+append `/v1` only when the entered base has no version segment.
+`fixed_base()` in byok_v1_repro.py is the runnable Python equivalent;
+adapt names to the real codebase.
 
 ## Untested / not confirmed
 
