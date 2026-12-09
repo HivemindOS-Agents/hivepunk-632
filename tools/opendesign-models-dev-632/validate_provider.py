@@ -10,12 +10,17 @@ Usage:
   python3 validate_provider.py <provider.json> [--json] [--strict]
   python3 validate_provider.py <provider.json> --export [--strict]
   python3 validate_provider.py <provider.json> --report [--strict]
-Exit 0 = valid (snippet/report OK), 1 = missing/invalid fields,
-2 = usage / unreadable file / invalid JSON (incl. --json with
---export/--report). --strict also fails (exit 1) on warnings.
+  python3 validate_provider.py <provider.json> --export-file PATH [--strict]
+Exit 0 = valid (snippet/report OK, or export file written),
+1 = missing/invalid fields (no export file written),
+2 = usage / unreadable file / invalid JSON / export-file IO or
+conflict (incl. --json/--export/--report with --export/--report/
+--export-file). --strict also fails (exit 1) on warnings.
 --export: valid -> clean provider-entry JSON snippet on stdout;
 invalid -> short missing/invalid-fields report, no snippet.
 --report: short OK or missing/invalid-fields report.
+--export-file PATH: valid -> clean normalized provider JSON written
+to PATH (created or overwritten); invalid -> report, no file written.
 UNTESTED until the host self-test runs.
 """
 import json
@@ -23,7 +28,7 @@ import re
 import sys
 from pathlib import Path
 
-USAGE = "usage: validate_provider.py <provider.json> [--json] [--strict] [--export] [--report]"
+USAGE = "usage: validate_provider.py <provider.json> [--json] [--strict] [--export] [--report] [--export-file PATH]"
 ID_RE = re.compile(r"^[a-z][a-z0-9]*(-[a-z0-9]+)*$")
 ENV_RE = re.compile(r"^[A-Z][A-Z0-9_]*$")
 KNOWN_FIELDS = {"id", "name", "api", "env", "models", "npm", "docs"}
@@ -203,11 +208,41 @@ def main(argv=None):
     strict = "--strict" in args
     export_mode = "--export" in args
     report_mode = "--report" in args
-    rest = [a for a in args if a not in ("--json", "--strict", "--export", "--report")]
-    if len(rest) != 1 or any(a.startswith("--") for a in rest) or (json_mode and (export_mode or report_mode)):
+    export_file = None
+    export_file_seen = 0
+    rest = []
+    parse_error = False
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a == "--export-file":
+            export_file_seen += 1
+            if i + 1 >= len(args) or not args[i + 1] or args[i + 1].startswith("--"):
+                parse_error = True
+                break
+            export_file = args[i + 1]
+            i += 2
+            continue
+        if a not in ("--json", "--strict", "--export", "--report"):
+            rest.append(a)
+        i += 1
+    combos = sum(1 for f in (json_mode, export_mode, report_mode) if f) + (1 if export_file_seen else 0)
+    if (parse_error or export_file_seen > 1 or len(rest) != 1
+            or any(a.startswith("--") for a in rest)
+            or (json_mode and (export_mode or report_mode or export_file_seen))
+            or (export_file_seen and (export_mode or report_mode))):
         print(USAGE, file=sys.stderr)
         return 2
     path = Path(rest[0])
+    export_path = Path(export_file) if export_file_seen else None
+    if export_path is not None:
+        try:
+            same = export_path.resolve() == path.resolve()
+        except OSError:
+            same = str(export_path) == str(path)
+        if same:
+            print("error: --export-file path must differ from input file", file=sys.stderr)
+            return 2
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError) as exc:
@@ -218,6 +253,18 @@ def main(argv=None):
         return 2
     errors, warnings = validate_provider(data)
     valid = not errors and not (strict and warnings)
+    if export_path is not None:
+        if not valid:
+            print(missing_invalid_report(errors, warnings))
+            return 1
+        clean = export_provider(data)
+        try:
+            export_path.write_text(json.dumps(clean, indent=2) + "\n", encoding="utf-8")
+        except OSError as exc:
+            print("error: cannot write %s: %s" % (export_path, exc), file=sys.stderr)
+            return 2
+        print("OK %s -> %s (%d error(s), %d warning(s))" % (path, export_path, len(errors), len(warnings)))
+        return 0
     if export_mode:
         if valid:
             print(json.dumps(export_provider(data), indent=2))
