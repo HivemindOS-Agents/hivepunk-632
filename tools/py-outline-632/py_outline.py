@@ -2,10 +2,12 @@
 """Offline Python outline extractor (stdlib only, no network).
 
 Usage:
-  python3 py_outline.py <dir> [--json] [--ext .py,.pyi]
+  python3 py_outline.py <dir> [--json] [--ext .py,.pyi] [--no-nested] [--names-only]
 Exit 0 = at least one definition, 1 = none, 2 = bad usage/input.
 Text output: relative/path.py:LINE KIND qualified.name
 Sorted by path then line. Unparsable files are skipped.
+--no-nested: only top-level definitions (qualified name without '.').
+--names-only: text output is one qualified name per line (--json unchanged).
 UNTESTED until the host self-test runs.
 """
 import ast
@@ -14,7 +16,7 @@ import re
 import sys
 from pathlib import Path
 
-USAGE = "usage: py_outline.py <dir> [--json] [--ext .py,.pyi]"
+USAGE = "usage: py_outline.py <dir> [--json] [--ext .py,.pyi] [--no-nested] [--names-only]"
 DEFAULT_EXTS = (".py", ".pyi")
 KINDS = {ast.FunctionDef: "def", ast.AsyncFunctionDef: "async def", ast.ClassDef: "class"}
 
@@ -49,7 +51,7 @@ def outline_file(path, rel):
     return out
 
 
-def outline(root, exts=DEFAULT_EXTS):
+def outline(root, exts=DEFAULT_EXTS, no_nested=False):
     root = Path(root)
     if not root.is_dir():
         raise ValueError("not a directory: %s" % root)
@@ -59,6 +61,8 @@ def outline(root, exts=DEFAULT_EXTS):
     for path in files:
         defs.extend(outline_file(path, path.relative_to(root).as_posix()))
     defs.sort(key=lambda d: (d["path"], d["line"], d["name"]))
+    if no_nested:
+        defs = [d for d in defs if "." not in d["name"]]
     files_with = sorted({d["path"] for d in defs})
     return {"extensions": list(exts), "files_scanned": len(files), "file_count": len(files_with), "definition_count": len(defs), "definitions": defs}
 
@@ -66,12 +70,14 @@ def outline(root, exts=DEFAULT_EXTS):
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
     json_mode = "--json" in args
+    no_nested = "--no-nested" in args
+    names_only = "--names-only" in args
     ext_raw = None
     rest = []
     i = 0
     while i < len(args):
         a = args[i]
-        if a == "--json":
+        if a in ("--json", "--no-nested", "--names-only"):
             i += 1
         elif a == "--ext":
             if i + 1 >= len(args):
@@ -84,11 +90,14 @@ def main(argv=None):
     if len(rest) != 1:
         print(USAGE, file=sys.stderr); return 2
     try:
-        result = outline(rest[0], parse_exts(ext_raw))
+        result = outline(rest[0], parse_exts(ext_raw), no_nested=no_nested)
     except ValueError as exc:
         print("error: %s" % exc, file=sys.stderr); return 2
     if json_mode:
         print(json.dumps(result, sort_keys=True, indent=2))
+    elif names_only:
+        for d in result["definitions"]:
+            print(d["name"])
     else:
         for d in result["definitions"]:
             print("%s:%d:%s %s" % (d["path"], d["line"], d["kind"], d["name"]))
