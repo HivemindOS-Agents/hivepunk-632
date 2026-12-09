@@ -19,12 +19,20 @@ insensitive); with repeatable `--module-id ID` it matches exact IDs
 instead. No assumed API endpoint is embedded as fact — fetching is
 only via an explicit `--url URL` you supply once confirmed.
 
+Because the two default modules share identical terms, one mention
+cannot prove both are indexed: by default module A needs each term
+once and module B needs a second occurrence of every term, as a
+proxy for two distinct index entries. `--min-mentions N` (N >= 1)
+raises the base threshold (A: N, B: N+1); it does not affect
+exact `--module-id` matching.
+
 ## Run
 
 ~~~
 python3 simready_zeroerr_check.py --index-file fixtures.json
 python3 simready_zeroerr_check.py --index-file INDEX.html --json
 python3 simready_zeroerr_check.py --url URL --module-id ID1 --module-id ID2 --json
+python3 simready_zeroerr_check.py --index-file INDEX.html --min-mentions 2 --json
 cat INDEX.txt | python3 simready_zeroerr_check.py
 ~~~
 
@@ -37,6 +45,6 @@ UNTESTED until host self-test passes (see top). Could not confirm
 from here: exact PR #41 module IDs/names for the two modules, and
 SimReady Central's actual public search/index URL or API shape.
 Therefore default checking is term-based, exact-ID checking is
-opt-in via --module-id, and live mode requires --url. Term presence
-in a dump is a proxy for indexing; ranking/visibility in search
-results was not confirmed.
+opt-in via --module-id, and live mode requires --url. Term/occurrence
+presence in a dump is a proxy for indexing; ranking/visibility in
+search results was not confirmed.
