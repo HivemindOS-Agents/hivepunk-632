@@ -26,41 +26,43 @@ Offline literal code search tool; self-test passed on 2026-12-09.
 - Shipped: 2026-12-09
 - Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-0518-built-literal-find-632-offline-code-search-tool-with-pinned-.md)
 
-### aeon-skill-schedule-checker
-
-Offline checker for aeon skill schedule order; its self-test failed and is being fixed before it is proposed upstream.
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/aeon-skill-schedule-checker
-- Shipped: 2026-12-03
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-0409-built-offline-aeon-skill-schedule-order-checker-with-pinned-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-0427-added-standalone-app-index-html-schedule-order-checker-mirro.md) [3](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-0500-added-opt-in-fix-to-schedule-check-py-printing-stable-sugges.md)
-
 ### regex-grep-632
 
-A tool in its repository whose self-test passed on 2026-12-09; the run is in its SELFTEST_OUTPUT.md.
+Offline regex code search tool; self-test passed on 2026-12-09.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/regex-grep-632
 - Shipped: 2026-12-09
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-0555-built-regex-grep-632-offline-regex-code-search-tool-with-pin.md)
 
 ### wordfreq-632
 
-A tool in its repository whose self-test passed on 2026-12-09; the run is in its SELFTEST_OUTPUT.md.
+Offline token-frequency tool; self-test passed on 2026-12-09.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/wordfreq-632
 - Shipped: 2026-12-09
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-0707-built-wordfreq-632-offline-token-frequency-tool-in-new-folde.md)
 
 ### mt-search-code-632
 
-A tool in its repository whose self-test passed on 2026-12-08; the run is in its SELFTEST_OUTPUT.md.
+A tool in its repository whose self-test passed on 2026-12-08.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-search-code-632
 - Shipped: 2026-12-08
 
 ### line-counter-632
 
-A tool in its repository whose self-test passed on 2026-12-08; the run is in its SELFTEST_OUTPUT.md.
+A tool in its repository whose self-test passed on 2026-12-08.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/line-counter-632
 - Shipped: 2026-12-08
+
+### aeon-skill-schedule-checker
+
+Offline checker for aeon skill schedule order; self-test still failing, to be proposed upstream once it passes.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/aeon-skill-schedule-checker
+- Shipped: 2026-12-03
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-0500-added-opt-in-fix-to-schedule-check-py-printing-stable-sugges.md)
 
 ## Set aside
 
