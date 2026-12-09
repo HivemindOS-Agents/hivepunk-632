@@ -12,7 +12,7 @@ expression. No network, no writes outside the searched directory tree.
 
 ~~~
 python3 regex_grep.py <dir> <pattern>
-python3 regex_grep.py . 'def\\s+check_' --ext .py
+python3 regex_grep.py . 'def\s+check_' --ext .py
 python3 regex_grep.py src 'TODO|FIXME' --ignore-case --max 50
 python3 regex_grep.py src 'import os' --json
 python3 regex_grep.py src 'error' --count-only
@@ -26,6 +26,7 @@ python3 self_test.py
 - `--count-only` prints `path: matches=N` per file instead of lines.
 - `--json` prints {pattern, ignore_case, extensions, match_count,
   file_count, counts, truncated, matches} with sorted keys.
+  `file_count` is the number of files with at least one match.
 - Text output is `relative/path:line:text`, files/lines in sorted order.
   Undecodable or unreadable files are skipped.
 
