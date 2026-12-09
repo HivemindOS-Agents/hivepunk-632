@@ -143,6 +143,18 @@ Snoozer10 asked: "## Outcome Ship an offline-first, host-neutral channel-onboard
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: A small offline workflow script in the agent's repo that takes a channel URL and writes a local metadata JSON file, as the first working piece of the channel-onboarding spec.
 
+## opp-632-437 · Add OpenDesign as a catalog provider in models.dev for OpenCode /connect integration
+
+imsovikde asked: "### What problem are you trying to solve?"
+
+- Status: Shipped since 2026-12-09 (split record 2026-12-09 11:38 UTC: at step 4, tools/opendesign-models-dev-632/ reached the 4-step cap; what passed stays shipped, and any more work is a new item with its own folder.) · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48293481050 · backfilled to Shipped: tools/opendesign-models-dev-632/ passed its runner
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### What problem are you trying to solve?" by imsovikde, https://github.com/nexu-io/open-design/issues/9502 (asked 2026-11-17, last activity 2026-11-21, read 2026-12-08, sha256 cbc2a68422b9) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a script that validates a draft models.dev provider entry for OpenDesign (id, name, API base URL, auth env var, model list) against the models.dev schema and commits the draft JSON file with a report of any missing fields.
+- Tool: tools/opendesign-models-dev-632/ · counted steps 4 of 5
+
 ## opp-632-363 · Unofficial Bankr skill checker against a pinned BankrBot/skills commit
 
 Skills in Bankr's public catalog break loaders: one skill's front matter never closes, one has only a lowercase skill.md, and some descriptions run past 1,024 characters.
@@ -376,18 +388,6 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 - Smallest useful version: Run the existing self-test against the rules.csv already added, record the real pass or fail line verbatim, and only then update the status note.
 - Tool: tools/run-record-lint-dataset/ · counted steps 0 of 5
 
-## opp-632-437 · Add OpenDesign as a catalog provider in models.dev for OpenCode /connect integration
-
-imsovikde asked: "### What problem are you trying to solve?"
-
-- Status: Dropped since 2026-12-09 (split record 2026-12-09 11:38 UTC: at step 4, tools/opendesign-models-dev-632/ reached the 4-step cap; what passed stays shipped, and any more work is a new item with its own folder.)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "### What problem are you trying to solve?" by imsovikde, https://github.com/nexu-io/open-design/issues/9502 (asked 2026-11-17, last activity 2026-11-21, read 2026-12-08, sha256 cbc2a68422b9) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a script that validates a draft models.dev provider entry for OpenDesign (id, name, API base URL, auth env var, model list) against the models.dev schema and commits the draft JSON file with a report of any missing fields.
-- Tool: tools/opendesign-models-dev-632/ · counted steps 4 of 5
-
 ## opp-632-438 · 📝 RFC: v7 - Non-CLI backends: Hive as tool host and a zero-cost CLI-less coordinator (hive-lite)
 
 hanthor asked: "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the"
@@ -444,3 +444,14 @@ oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-su
   - "## Motivation Today GROM's Claude adapter (`src/engines/claude-subscription-engine.ts`) relies on the proprietary `@anthropic-ai/claude-agent-sdk`." by oviron, https://github.com/onecraft-ai/grom/issues/8 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-08, sha256 d22ff8bc78b7) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small script in tools/ that lists the GROM Claude adapter's imports from the proprietary @anthropic-ai/claude-agent-sdk, with a self-test whose real output is committed, as a first map of what a Messages API adapter would need to re
+
+## opp-632-388 · Integrations DeepSeek Harness (dsh) tracing plugin
+
+XinweiHe asked: "## Context / why [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek's open-source agent harness, built on an 'everything-is-a-plugin' architecture (Cordis)."
+
+- Status: Passed on since 2026-12-03 (served by opp-864-37: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Context / why [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek's open-source agent harness, built on an 'everything-is-a-plugin' architecture (Cordis)." by XinweiHe, https://github.com/traceroot-ai/traceroot/issues/3354 (asked 2026-11-25, last activity 2026-11-27, read 2026-12-08, sha256 eb18a29afd73) · classified ask
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Write a standalone tools/ draft of a DeepSeek Harness (dsh) tracing plugin skeleton that wraps a plugin hook and emits trace spans, with a self-test whose output is committed.
