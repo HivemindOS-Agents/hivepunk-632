@@ -1,0 +1,34 @@
+Draft fix for opp-632-450 (maintainers: adapt names to your code).
+Idea: the runtime normalizer must not strip a trailing /v1 (or /v2)
+segment and then append endpoints directly. Strip only a trailing
+slash; append /v1 only when the entered base has no version segment.
+That makes the runtime path agree with the Settings connection test,
+which already uses the entered base as-is.
+
+--- a/byok/base-url.ts
++++ b/byok/base-url.ts
+@@
+-export function normalizeBaseUrl(input: string): string {
+-  let url = input.trim().replace(/\/+$/, "");
+-  // BUG: assumes the SDK re-adds the version, but the custom fetch
+-  // path below appends /chat/completions directly, dropping /v1.
+-  if (url.endsWith("/v1")) url = url.slice(0, -3);
+-  return url;
+-}
++export function normalizeBaseUrl(input: string): string {
++  const url = input.trim().replace(/\/+$/, "");
++  const last = url.rsplit("/", 1).pop() ?? ""; // adapt: url.split("/").pop()
++  return (last === "v1" || last === "v2") ? url : url + "/v1";
++}
+
+ // call sites stay unchanged:
+ //   fetch(normalizeBaseUrl(base) + "/chat/completions")
+ //   fetch(normalizeBaseUrl(base) + "/models")  // now matches Settings test
+
+Python equivalent (see fixed_base() in byok_v1_repro.py):
+
+    def fixed_base(base):
+        b = base.rstrip("/")
+        if b.rsplit("/", 1)[-1] not in ("v1", "v2"):
+            b = b + "/v1"
+        return b
