@@ -14,6 +14,11 @@ no network:
   trailing slash, and append ``/v1`` only when the base has no
   version segment, so runtime and Settings agree.
 
+Bases already ending in ``/chat/completions`` or ``/models`` have
+that endpoint suffix stripped first in *all three* paths, so e.g.
+``.../v1/chat/completions`` is treated as base ``.../v1`` rather than
+becoming ``.../v1/chat/completions/v1/chat/completions``.
+
 Usage:
   python3 byok_v1_repro.py [--json] [--base URL ...]
 Exit 0 = bug reproduced on at least one case and fix agrees on all;
@@ -30,13 +35,25 @@ CASES = [
     "https://proxy.example.com/prefix/v1",
     "https://api.example.com",
     "https://api.example.com/v2",
+    "https://api.example.com/v1/chat/completions",
+    "https://api.example.com/chat/completions",
 ]
 
 _VERSION_RE = re.compile(r"^v\d+(?:beta\d*)?$", re.IGNORECASE)
+_ENDPOINT_SUFFIXES = ("/chat/completions", "/models")
 
 
 def _strip_trailing_slash(url):
     return url.rstrip("/")
+
+
+def _strip_endpoint(url):
+    """Strip one trailing endpoint suffix (/chat/completions or /models)."""
+    b = _strip_trailing_slash(url)
+    for suffix in _ENDPOINT_SUFFIXES:
+        if b.endswith(suffix):
+            return b[: -len(suffix)]
+    return b
 
 
 def _has_version_segment(url):
@@ -47,7 +64,7 @@ def _has_version_segment(url):
 
 def settings_test_url(base):
     """Connection-test path: base as entered + /models (adds /v1 if absent)."""
-    b = _strip_trailing_slash(base)
+    b = _strip_endpoint(base)
     if _has_version_segment(b):
         return b + "/models"
     return b + "/v1/models"
@@ -55,7 +72,7 @@ def settings_test_url(base):
 
 def buggy_runtime_url(base):
     """Buggy runtime path: strip trailing version segment, then append endpoint."""
-    b = _strip_trailing_slash(base)
+    b = _strip_endpoint(base)
     if _has_version_segment(b):
         b = b.rsplit("/", 1)[0]
     return b + "/chat/completions"
@@ -63,7 +80,7 @@ def buggy_runtime_url(base):
 
 def fixed_base(base):
     """Fixed normalization: keep every path segment; add /v1 only if absent."""
-    b = _strip_trailing_slash(base)
+    b = _strip_endpoint(base)
     if not _has_version_segment(b):
         b = b + "/v1"
     return b
