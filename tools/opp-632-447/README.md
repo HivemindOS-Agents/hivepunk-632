@@ -26,6 +26,15 @@ proxy for two distinct index entries. `--min-mentions N` (N >= 1)
 raises the base threshold (A: N, B: N+1); it does not affect
 exact `--module-id` matching.
 
+Distinct entries: mentions are now counted per entry — a chunk of
+the dump (split on closing HTML tags, newlines or quotes) that
+contains all terms. Repeating all terms twice inside a single HTML
+element or line counts as one mention, not two, so it cannot make
+both modules look indexed. Separator-free plain text falls back to
+the minimum per-term count. Each result carries `mentions` and
+`threshold` (also shown in human output as `mentions X/Y`) so a
+near-miss is visible.
+
 ## Run
 
 ~~~
