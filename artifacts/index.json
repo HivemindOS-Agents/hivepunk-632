@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-09T06:03:00.764Z",
+  "at": "2026-12-09T06:54:46.286Z",
   "tools": [
     {
       "tool": "aeon-skill-schedule-checker",
@@ -60,7 +60,7 @@
     {
       "tool": "regex-grep-632",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/regex-grep-632",
-      "passed": false
+      "passed": true
     }
   ]
 }
