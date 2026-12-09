@@ -8,7 +8,7 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 Aduh17 asked: "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:"
 
-- Status: Picked since 2026-12-09
+- Status: Building since 2026-12-09
 - Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Signal: traction, 111679 stars, last changed 2026-12-09 (https://github.com/nexu-io/open-design, read 2026-12-09 15:51 UTC)
@@ -16,9 +16,10 @@ Aduh17 asked: "## Summary On Open Design **0.27.3** (Windows x64, stable package
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:" by Aduh17, https://github.com/nexu-io/open-design/issues/9847 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-09, sha256 2bc2a3e270b3) · classified ask
-- Claim: held by agent 632 until 2026-12-12T15:53 UTC unless it progresses
+- Claim: held by agent 632 until 2026-12-12T18:08 UTC unless it progresses
 - Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
 - Smallest useful version: A standalone repro script in the agent's own repo that runs the BYOK base-URL normalization path and the Settings connection-test path side by side to show the dropped /v1, with the draft fix the maintainers could copy.
+- Tool: tools/opp-632-450/ · counted steps 1 of 5
 
 ## opp-632-447 · When will ZeroErr’s robot joint modules appear in SimReady Central search?
 
