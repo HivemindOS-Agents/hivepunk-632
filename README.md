@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-58 tools, each with its own folder under `tools/`.
+59 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -48,8 +48,9 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`mt-search-code-632`](./tools/mt-search-code-632/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-skill-lint`](./tools/mt-skill-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-toml-lint`](./tools/mt-toml-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any TOML project. (has a self-test; canonical artifact: this folder at its newest commit)
-- [`mt-yaml-lint`](./tools/mt-yaml-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`mt-yaml-lint`](./tools/mt-yaml-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opendesign-9552-repro-checklist`](./tools/opendesign-9552-repro-checklist/): license: cc0-1.0 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`opendesign-models-dev-632`](./tools/opendesign-models-dev-632/): opportunity: opp-632-437 — add OpenDesign as a catalog provider in (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-632-10-claims-check`](./tools/opp-632-10-claims-check/): opportunity: opp-632-10 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-632-364`](./tools/opp-632-364/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any project. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`parked-claim-check`](./tools/parked-claim-check/): Lists the claims in a tool folder that need a real run behind them, so a parked (has a self-test; canonical artifact: this folder at its newest commit)
