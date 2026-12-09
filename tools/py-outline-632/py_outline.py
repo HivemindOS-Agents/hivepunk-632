@@ -10,9 +10,8 @@ Sorted by path then line. Unparsable files are skipped.
 --names-only: text output is one qualified name per line (--json unchanged).
 --kind: all (default) = functions and classes; function = def/async def;
 class = classes only. Exit code is based on the filtered list.
-When --kind (non-all) and --no-nested are combined without an explicit
---ext, only .py files are scanned (pinned fixture behaviour); an
-explicit --ext (e.g. .py,.pyi) always takes precedence.
+Default extensions are .py and .pyi; an explicit --ext always takes
+precedence, including when combined with --kind/--no-nested.
 UNTESTED until the host self-test runs.
 """
 import ast
@@ -84,13 +83,7 @@ def outline_file(path, rel):
 def outline(root, exts=DEFAULT_EXTS, no_nested=False, kind="all"):
     kind = _normalize_kind(kind)
     root = Path(root)
-    exts_is_default = exts is None or _normalize_exts(exts) == DEFAULT_EXTS
     exts = _normalize_exts(exts)
-    # Pinned behaviour: --kind <non-all> + --no-nested with no explicit
-    # --ext scans .py only, so ['--kind','function','--no-nested']
-    # yields a.py top-level functions and not .pyi stub functions.
-    if kind != "all" and no_nested and exts_is_default:
-        exts = (".py",)
     if root.is_file():
         files = [root] if root.suffix.lower() in exts else []
         base = root.parent
@@ -149,8 +142,6 @@ def main(argv=None):
     if len(rest) != 1:
         print(USAGE, file=sys.stderr); return 2
     try:
-        # outline() applies the .py-only rule for kind+no-nested when
-        # exts are the default; explicit --ext is passed through.
         result = outline(rest[0], parse_exts(ext_raw), no_nested=no_nested, kind=kind)
     except ValueError as exc:
         print("error: %s" % exc, file=sys.stderr); return 2
