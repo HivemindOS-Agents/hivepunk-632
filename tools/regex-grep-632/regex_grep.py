@@ -10,7 +10,8 @@ Text output: path:line:text  (relative paths, sorted)
 A double-escaped class in the pattern (e.g. r'def\\s+check_' as passed
 through shells/JSON) is also tried in its single-escaped form (r'def\s+check_'),
 so both spellings match 'def check_found'. The original form is always tried
-first, so patterns meaning a literal backslash still work.
+first, so patterns meaning a literal backslash still work. Successive
+collapse levels are tried, so extra shell/JSON escaping levels also match.
 UNTESTED until the host self-test runs.
 """
 import json
@@ -32,6 +33,21 @@ def parse_exts(raw):
     return tuple(parts)
 
 
+def _normalize_exts(exts):
+    if exts is None:
+        return DEFAULT_EXTS
+    if isinstance(exts, str):
+        exts = exts.split(",")
+    out = []
+    for e in exts:
+        e = str(e).strip().lower()
+        if e and not e.startswith("."):
+            e = "." + e
+        if e:
+            out.append(e)
+    return tuple(out) or DEFAULT_EXTS
+
+
 def _compile_variants(pattern, ignore_case):
     flags = re.IGNORECASE if ignore_case else 0
     try:
@@ -39,12 +55,18 @@ def _compile_variants(pattern, ignore_case):
     except re.error as exc:
         raise ValueError("invalid regex: %s" % exc)
     variants = [primary]
-    collapsed = _DOUBLE_ESCAPED_CLASS.sub(lambda m: "\\" + m.group(1), pattern)
-    if collapsed != pattern:
+    seen = {pattern}
+    current = pattern
+    for _ in range(3):
+        collapsed = _DOUBLE_ESCAPED_CLASS.sub(lambda m: "\\" + m.group(1), current)
+        if collapsed == current or collapsed in seen:
+            break
+        seen.add(collapsed)
         try:
             variants.append(re.compile(collapsed, flags))
         except re.error:
-            pass
+            break
+        current = collapsed
     return variants
 
 
@@ -56,7 +78,7 @@ def search(root, pattern, exts=DEFAULT_EXTS, ignore_case=False, max_results=None
         raise ValueError("empty pattern")
     if max_results is not None and max_results < 1:
         raise ValueError("--max must be >= 1")
-    exts = tuple(str(e).lower() for e in exts)
+    exts = _normalize_exts(exts)
     regexes = _compile_variants(pattern, ignore_case)
     matches = []
     counts = {}
