@@ -1,0 +1,1 @@
+{"query":"check_one","files":{"a.py":"def check_one():\n    return 1\n","b.md":"check_one here\nnothing\n"}}
