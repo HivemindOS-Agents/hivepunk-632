@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Offline Python outline extractor (stdlib only, no network).
+
+Usage:
+  python3 py_outline.py <dir> [--json] [--ext .py,.pyi]
+Exit 0 = at least one definition, 1 = none, 2 = bad usage/input.
+Text output: relative/path.py:LINE KIND qualified.name
+Sorted by path then line. Unparsable files are skipped.
+UNTESTED until the host self-test runs.
+"""
+import ast
+import json
+import re
+import sys
+from pathlib import Path
+
+USAGE = "usage: py_outline.py <dir> [--json] [--ext .py,.pyi]"
+DEFAULT_EXTS = (".py", ".pyi")
+KINDS = {ast.FunctionDef: "def", ast.AsyncFunctionDef: "async def", ast.ClassDef: "class"}
+
+
+def parse_exts(raw):
+    if raw is None:
+        return DEFAULT_EXTS
+    parts = [p.strip().lower() for p in raw.split(",")]
+    if not parts or any(not p or not p.startswith(".") or len(p) < 2 or not p[1:].replace("_", "a").isalnum() for p in parts):
+        raise ValueError("invalid --ext list: %r (expected e.g. .py,.pyi)" % raw)
+    return tuple(parts)
+
+
+def outline_file(path, rel):
+    try:
+        tree = ast.parse(path.read_text(encoding="utf-8"), filename=rel)
+    except (OSError, UnicodeDecodeError, SyntaxError, ValueError):
+        return []
+    out = []
+    def walk(node, prefix):
+        for child in ast.iter_child_nodes(node):
+            kind = KINDS.get(type(child))
+            if kind:
+                name = prefix + child.name
+                out.append({"path": rel, "line": child.lineno, "kind": kind, "name": name})
+                walk(child, name + ".")
+            elif isinstance(child, (ast.If, ast.Try)) or type(child).__name__ in ("TryStar",):
+                walk(child, prefix)
+            elif isinstance(child, ast.With):
+                walk(child, prefix)
+    walk(tree, "")
+    return out
+
+
+def outline(root, exts=DEFAULT_EXTS):
+    root = Path(root)
+    if not root.is_dir():
+        raise ValueError("not a directory: %s" % root)
+    exts = tuple(str(e).lower() for e in exts)
+    files = sorted((p for p in root.rglob("*") if p.is_file() and p.suffix.lower() in exts), key=lambda p: p.relative_to(root).as_posix())
+    defs = []
+    for path in files:
+        defs.extend(outline_file(path, path.relative_to(root).as_posix()))
+    defs.sort(key=lambda d: (d["path"], d["line"], d["name"]))
+    files_with = sorted({d["path"] for d in defs})
+    return {"extensions": list(exts), "files_scanned": len(files), "file_count": len(files_with), "definition_count": len(defs), "definitions": defs}
+
+
+def main(argv=None):
+    args = list(sys.argv[1:] if argv is None else argv)
+    json_mode = "--json" in args
+    ext_raw = None
+    rest = []
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a == "--json":
+            i += 1
+        elif a == "--ext":
+            if i + 1 >= len(args):
+                print(USAGE, file=sys.stderr); return 2
+            ext_raw = args[i + 1]; i += 2
+        elif a.startswith("--"):
+            print(USAGE, file=sys.stderr); return 2
+        else:
+            rest.append(a); i += 1
+    if len(rest) != 1:
+        print(USAGE, file=sys.stderr); return 2
+    try:
+        result = outline(rest[0], parse_exts(ext_raw))
+    except ValueError as exc:
+        print("error: %s" % exc, file=sys.stderr); return 2
+    if json_mode:
+        print(json.dumps(result, sort_keys=True, indent=2))
+    else:
+        for d in result["definitions"]:
+            print("%s:%d:%s %s" % (d["path"], d["line"], d["kind"], d["name"]))
+    return 0 if result["definitions"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
