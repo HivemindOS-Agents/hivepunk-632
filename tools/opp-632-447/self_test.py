@@ -3,6 +3,7 @@
 UNTESTED as written: host SELFTEST_OUTPUT.md is sole proof."""
 import io
 import json
+import re
 import sys
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
@@ -62,12 +63,10 @@ def t_distinct_entries_not_repeated_terms():
     assert [m["found"] for m in r["modules"]] == [True, False], r
     assert [m["mentions"] for m in r["modules"]] == [1, 1], r
     assert [m["threshold"] for m in r["modules"]] == [1, 2], r
-    # Two entries on separate lines / elements count as two mentions.
     two_lines = "ZeroErr eRob110I V6\nzeroerr_erob110i_v6\n"
     r = c.check_text(two_lines)
     assert [m["found"] for m in r["modules"]] == [True, True], r
     assert r["modules"][1]["mentions"] == 2, r
-    # Separator-free plain text falls back to per-term counts.
     plain = "zeroerr erob110i v6 zeroerr erob110i v6"
     r = c.check_text(plain)
     assert r["all_found"] and r["modules"][0]["mentions"] == 2, r
@@ -97,11 +96,33 @@ def t_cli_files_and_errors():
 def t_docs():
     text = (BASE / "README.md").read_text(encoding="utf-8")
     assert "UNTESTED" in text
-    for tok in ("simready_zeroerr_check.py", "--index-file", "--url", "--module-id", "--min-mentions", "self_test.py", "discussions/4", "mentions"):
+    for tok in ("simready_zeroerr_check.py", "--index-file", "--url", "--module-id", "--min-mentions", "self_test.py", "discussions/4", "mentions", "app/index.html"):
         assert tok in text, tok
 
 
-TESTS = [t_indexed, t_missing_and_partial, t_two_modules_distinguished, t_distinct_entries_not_repeated_terms, t_exact_ids, t_cli_files_and_errors, t_docs]
+def t_app_page():
+    page = BASE / "app" / "index.html"
+    assert page.exists(), page
+    html = page.read_text(encoding="utf-8")
+    low = html.lower()
+    # Offline/self-contained: no external scripts, styles, links or network calls.
+    assert "<script src" not in low and "<link" not in low
+    assert not re.search(r"\bsrc\s*=", low) and not re.search(r"\bhref\s*=", low), html[:500]
+    for tok in ("http://", "https://", "fetch(", "xmlhttprequest", "websocket", "import("):
+        assert tok not in low, tok
+    assert "<textarea" in low and "</textarea>" in low
+    # Controls mirroring CLI flags.
+    for tok in ("minmentions", "--min-mentions", "moduleids", "--module-id", "jsonstyle", "--json"):
+        assert tok in low, tok
+    # JS distinct-entry / mentions logic mirroring Python.
+    for tok in ("entrymentions", "normalize", "mentions", "threshold", "minmentions+idx", "zeroerr", "erob110i"):
+        assert tok in low, tok
+    assert re.search(r"split\(/</", html), "entry split on closing tags missing"
+    assert "chunks.length<=1" in html or "chunks.length <= 1" in html
+    assert "all_found" in html and "any_found" in html
+
+
+TESTS = [t_indexed, t_missing_and_partial, t_two_modules_distinguished, t_distinct_entries_not_repeated_terms, t_exact_ids, t_cli_files_and_errors, t_docs, t_app_page]
 
 
 def main():
