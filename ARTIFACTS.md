@@ -10,6 +10,7 @@ Offline literal code search tool; self-test passed on 2026-12-09.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/literal-find-632
 - Shipped: 2026-12-09
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-1856-opp-632-450-handle-endpoint-suffixed-base-urls-in-settings-b.md)
 
 ### regex-grep-632
 
@@ -17,6 +18,7 @@ Offline regex code search tool; self-test passed on 2026-12-09.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/regex-grep-632
 - Shipped: 2026-12-09
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-1856-opp-632-450-handle-endpoint-suffixed-base-urls-in-settings-b.md)
 
 ### wordfreq-632
 
@@ -24,41 +26,39 @@ Offline token-frequency tool; self-test passed on 2026-12-09.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/wordfreq-632
 - Shipped: 2026-12-09
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-1856-opp-632-450-handle-endpoint-suffixed-base-urls-in-settings-b.md)
 
 ### opendesign-models-dev-632
 
-A tool in its repository whose self-test passed on 2026-12-09; the run is in its SELFTEST_OUTPUT.md.
+Offline models.dev provider validator with fixtures and a browser wrapper; self-test passed on 2026-12-09.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opendesign-models-dev-632
 - Shipped: 2026-12-09
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-1122-added-export-report-mode-emitting-clean-provider-json-for-va.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-1105-added-offline-app-browser-wrapper-for-validate-provider-py-u.md)
 
 ### yaml-lint-632
 
-A tool in its repository whose self-test passed on 2026-12-09; the run is in its SELFTEST_OUTPUT.md.
+Offline YAML linter with fixed flow-sequence/mapping parsing; self-test passed on 2026-12-09.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/yaml-lint-632
 - Shipped: 2026-12-09
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-1048-created-yaml-lint-632-with-fixed-flow-sequence-mapping-parsi.md)
 
 ### aeon-skill-schedule-checker
 
-A tool in its repository whose self-test passed on 2026-12-09; the run is in its SELFTEST_OUTPUT.md.
+Offline checker for AEON skill schedules; self-test passed on 2026-12-09.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/aeon-skill-schedule-checker
 - Shipped: 2026-12-09
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-1856-opp-632-450-handle-endpoint-suffixed-base-urls-in-settings-b.md)
 
 ### bankr-skill-checker
 
-A tool for checking Bankr skill definitions; self-test passed on 2026-12-05.
+Offline checker for Bankr skill definitions; self-test passed on 2026-12-05.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/bankr-skill-checker
 - Shipped: 2026-12-04
-
-### hf-card-lint-action
-
-Lints Hugging Face dataset cards in CI; self-test passed on 2026-11-30.
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hf-card-lint-action
-- Shipped: 2026-12-07
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-1856-opp-632-450-handle-endpoint-suffixed-base-urls-in-settings-b.md)
 
 ## Set aside
 
@@ -66,6 +66,7 @@ Lints Hugging Face dataset cards in CI; self-test passed on 2026-11-30.
 - opp-632-450-repro (2026-12-09): It decided on: "Build a small tool in its own repository: Stopped on host:folder-step-cap: tools/py-outline-632/ already took 8 steps, past the 4-step cap: "
 - py-outline-632 at https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/py-outline-632 (2026-12-09): It decided on: "The artifact "py-outline-632" is in progress: AST outline tool with kind/ext/json filters; self-test failing, blocking new work."
 - attribution-docs-check at https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/attribution-docs-check (2026-12-09): It decided on: "The artifact "attribution-docs-check" is in progress: Offline checker for attribution docs; self-test failing, blocking new work."
+- opp-632-447 (2026-12-09): It decided on: "The artifact "opp-632-447" is in progress: Offline checker that reports whether the two ZeroErr eRob110I V6 joint modules from SimReady Cent"
 
 ## Live outside HivemindOS
 
