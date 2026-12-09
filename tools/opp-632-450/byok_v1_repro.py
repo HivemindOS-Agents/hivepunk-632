@@ -54,10 +54,10 @@ def settings_test_url(base):
 
 
 def buggy_runtime_url(base):
-    """Buggy runtime path: strip trailing /v1, then append endpoint."""
+    """Buggy runtime path: strip trailing version segment, then append endpoint."""
     b = _strip_trailing_slash(base)
-    if b.endswith("/v1"):
-        b = b[: -len("/v1")]
+    if _has_version_segment(b):
+        b = b.rsplit("/", 1)[0]
     return b + "/chat/completions"
 
 
