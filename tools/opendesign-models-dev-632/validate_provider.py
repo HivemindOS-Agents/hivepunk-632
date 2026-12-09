@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline validator for a draft models.dev provider entry (stdlib only).
+"""Offline validator/exporter for a draft models.dev provider entry (stdlib only).
 
 Validates an OpenDesign candidate entry against an embedded schema that
 mirrors the models.dev provider fields it uses: id, name, api (base URL),
@@ -8,8 +8,14 @@ No network access: URL checks are purely syntactic.
 
 Usage:
   python3 validate_provider.py <provider.json> [--json] [--strict]
-Exit 0 = valid, 1 = missing/invalid fields, 2 = usage / unreadable file /
-invalid JSON. --strict also fails (exit 1) on warnings.
+  python3 validate_provider.py <provider.json> --export [--strict]
+  python3 validate_provider.py <provider.json> --report [--strict]
+Exit 0 = valid (snippet/report OK), 1 = missing/invalid fields,
+2 = usage / unreadable file / invalid JSON (incl. --json with
+--export/--report). --strict also fails (exit 1) on warnings.
+--export: valid -> clean provider-entry JSON snippet on stdout;
+invalid -> short missing/invalid-fields report, no snippet.
+--report: short OK or missing/invalid-fields report.
 UNTESTED until the host self-test runs.
 """
 import json
@@ -17,11 +23,12 @@ import re
 import sys
 from pathlib import Path
 
-USAGE = "usage: validate_provider.py <provider.json> [--json] [--strict]"
+USAGE = "usage: validate_provider.py <provider.json> [--json] [--strict] [--export] [--report]"
 ID_RE = re.compile(r"^[a-z][a-z0-9]*(-[a-z0-9]+)*$")
 ENV_RE = re.compile(r"^[A-Z][A-Z0-9_]*$")
 KNOWN_FIELDS = {"id", "name", "api", "env", "models", "npm", "docs"}
 MODEL_KNOWN = {"id", "name", "reasoning", "tool_call", "attachment", "cost", "limit", "modalities"}
+EXPORT_FIELDS = ("id", "name", "api", "env", "models", "npm", "docs")
 
 
 def _is_url(value):
@@ -73,24 +80,20 @@ def validate_provider(data):
         return ["root: provider entry must be a JSON object"], warnings
     for extra in sorted(set(data) - KNOWN_FIELDS):
         warnings.append("%s: unknown field (not in embedded schema)" % extra)
-    # id
     if "id" not in data:
         errors.append("id: missing required field")
     elif not isinstance(data["id"], str) or not ID_RE.match(data["id"]):
         errors.append("id: invalid %r (expected kebab-case, e.g. open-design)" % (data["id"],))
-    # name
     if "name" not in data:
         errors.append("name: missing required field")
     elif not isinstance(data["name"], str) or not data["name"].strip():
         errors.append("name: must be a non-empty string")
-    # api base URL
     if "api" not in data:
         errors.append("api: missing required field")
     elif not _is_url(data["api"]):
         errors.append("api: invalid base URL %r (expected e.g. https://api.example.com/v1)" % (data["api"],))
     elif data["api"].startswith("http://") and "localhost" not in data["api"]:
         warnings.append("api: plain http URL (prefer https)")
-    # env: auth env var, string or list of strings (models.dev uses a list)
     if "env" not in data:
         errors.append("env: missing required field (auth env var name)")
     else:
@@ -105,7 +108,6 @@ def validate_provider(data):
                     errors.append("env: invalid env var %r (expected SCREAMING_SNAKE_CASE)" % (item,))
             if len(set(env)) != len(env):
                 errors.append("env: duplicate env var names")
-    # models: dict of id -> model (models.dev form) or list (draft form)
     if "models" not in data:
         errors.append("models: missing required field")
     else:
@@ -136,19 +138,73 @@ def validate_provider(data):
                 _check_model(mid, model, errors, warnings)
         else:
             errors.append("models: must be an object (id -> model) or a list")
-    # optional string fields
     for field in ("npm", "docs"):
         if field in data and (not isinstance(data[field], str) or not data[field].strip()):
             errors.append("%s: must be a non-empty string" % field)
     return errors, warnings
 
 
+def export_provider(data):
+    """Return a clean normalized provider entry, or None if invalid.
+
+    Normalizes env to a list and models to an id-keyed dict (sorted by
+    id); keeps only EXPORT_FIELDS top-level and MODEL_KNOWN model fields
+    in canonical order where present; string models become {id: <id>}
+    and string-valued dict models become {id: <key>}. Unknown fields are
+    stripped (they are only warnings, so a valid draft may carry them).
+    """
+    errors, _warnings = validate_provider(data)
+    if errors or not isinstance(data, dict):
+        return None
+    clean_models = {}
+    models = data["models"]
+    if isinstance(models, dict):
+        items = [(mid, models[mid]) for mid in sorted(models, key=str)]
+    else:
+        items = []
+        for item in models:
+            items.append((item, item) if isinstance(item, str) else (item["id"], item))
+        items.sort(key=lambda kv: kv[0])
+    for mid, model in items:
+        if isinstance(model, str):
+            clean_models[mid] = {"id": mid}
+        else:
+            entry = {}
+            for f in ("id", "name", "reasoning", "tool_call", "attachment", "cost", "limit", "modalities"):
+                if f in model:
+                    entry[f] = model[f]
+            entry.setdefault("id", mid)
+            clean_models[mid] = entry
+    env = data["env"]
+    if isinstance(env, str):
+        env = [env]
+    clean = {}
+    for field in EXPORT_FIELDS:
+        if field == "env":
+            clean[field] = list(env)
+        elif field == "models":
+            clean[field] = clean_models
+        elif field in data:
+            clean[field] = data[field]
+    return clean
+
+
+def missing_invalid_report(errors, warnings):
+    """Short report: one header line plus one line per error/warning."""
+    lines = ["INVALID: %d missing/invalid field(s), %d warning(s)" % (len(errors), len(warnings))]
+    lines.extend("missing/invalid: " + e for e in errors)
+    lines.extend("warning: " + w for w in warnings)
+    return "\n".join(lines)
+
+
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
     json_mode = "--json" in args
     strict = "--strict" in args
-    rest = [a for a in args if a not in ("--json", "--strict")]
-    if len(rest) != 1 or any(a.startswith("--") for a in rest):
+    export_mode = "--export" in args
+    report_mode = "--report" in args
+    rest = [a for a in args if a not in ("--json", "--strict", "--export", "--report")]
+    if len(rest) != 1 or any(a.startswith("--") for a in rest) or (json_mode and (export_mode or report_mode)):
         print(USAGE, file=sys.stderr)
         return 2
     path = Path(rest[0])
@@ -162,6 +218,21 @@ def main(argv=None):
         return 2
     errors, warnings = validate_provider(data)
     valid = not errors and not (strict and warnings)
+    if export_mode:
+        if valid:
+            print(json.dumps(export_provider(data), indent=2))
+        else:
+            print(missing_invalid_report(errors, warnings))
+        return 0 if valid else 1
+    if report_mode:
+        if valid:
+            print("OK %s (0 errors, %d warning(s))" % (path, len(warnings)))
+            clean = export_provider(data) or {}
+            print("id: " + str(clean.get("id", "")))
+            print("models: " + ", ".join(clean.get("models", {})))
+        else:
+            print(missing_invalid_report(errors, warnings))
+        return 0 if valid else 1
     if json_mode:
         print(json.dumps({"file": str(path), "valid": valid, "errors": errors, "warnings": warnings}, sort_keys=True, indent=2))
     else:
