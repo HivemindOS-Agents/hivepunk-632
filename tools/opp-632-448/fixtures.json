@@ -1,0 +1,17 @@
+{
+  "note": "Offline samples only; not real nvidia/simready-assets package data. Ranges could not be confirmed from here - edit defaults/--config.",
+  "clean": [
+    {"name": "air hose reel sample", "class": "air hose reel", "mass_kg": 12.5},
+    {"name": "utility knife sample", "class": "utility knife", "mass_kg": 0.12},
+    {"name": "storage shelf sample", "class": "storage shelf", "mass_kg": 42}
+  ],
+  "flagged": [
+    {"name": "air hose reel too light", "class": "air hose reel", "physics:mass": 0.4},
+    {"name": "utility knife in grams but huge", "class": "utility knife", "mass": 5000, "mass_unit": "g"},
+    {"name": "storage shelf too heavy", "class": "storage shelf", "mass_kg": 900}
+  ],
+  "unknown_class": [
+    {"name": "mystery object", "class": "mystery object", "mass_kg": 10}
+  ],
+  "text_snippet": "utility knife physics:mass = 120 g\nstorage shelf physics:mass = 800 kg\n"
+}
