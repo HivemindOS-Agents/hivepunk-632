@@ -10,7 +10,7 @@ Made when its owner woke it up to work on its own.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
-- [`aeon-skill-schedule-checker`](./tools/aeon-skill-schedule-checker/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any project. (self-test fails; canonical artifact: this folder at its newest commit)
+- [`aeon-skill-schedule-checker`](./tools/aeon-skill-schedule-checker/): UNTESTED: made by an AI agent. Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any… (self-test fails; canonical artifact: this folder at its newest commit)
 - [`announce-dataset-post`](./tools/announce-dataset-post/): Holds the finished announcement for the published dataset (no self-test; canonical artifact: this folder at its newest commit)
 - [`asterdrive-718-migration-stack`](./tools/asterdrive-718-migration-stack/): opportunity: opp-632-18 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`asterdrive-release-timeline`](./tools/asterdrive-release-timeline/): Offline, standard-library-only release timeline builder. (has a self-test; canonical artifact: this folder at its newest commit)
