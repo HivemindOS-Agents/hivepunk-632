@@ -7,6 +7,7 @@ classes: air hose reel, utility knife, storage shelf
 UNTESTED: made by an AI agent. Correctness UNKNOWN until HivemindOS
 logs a passing run in SELFTEST_OUTPUT.md. Run:
 python3 tools/opp-632-448/self_test.py
+The `--report` output below is likewise UNTESTED pending that host run.
 
 ## What it does
 
@@ -54,7 +55,20 @@ python3 mass_check.py --file fixtures.json   # note: top-level fixture keys are 
 python3 mass_check.py --file ASSETS.json --json
 printf '[{"name":"utility knife","class":"utility knife","mass_kg":0.12}]' | python3 mass_check.py
 python3 mass_check.py --file ASSETS.json --config RANGES.json --json
+python3 mass_check.py --file ASSETS.json --report report.md
+python3 mass_check.py --file ASSETS.json --json --report=report.md
 ~~~
+
+`--report FILE` (also `--report=FILE`) writes a Markdown summary derived
+from the same check results: a summary section with clean / flagged /
+unknown counts (unknown is 0 on a successful CLI run, since an unknown
+class is exit 2), a plausible-ranges table using the ranges actually in
+effect (defaults or `--config`), and a flagged-asset table (name,
+class, mass_kg, min_kg, max_kg, reason) — or `No flagged assets.` when
+nothing is flagged. The report is written only after a successful check
+(exit 0 or 1); bad input exits 2 and writes no report, and an unwritable
+report path is also exit 2. Combining `--report` with `--json` still
+prints the JSON to stdout and keeps the same exit code.
 
 (RANGES.json shape: {"air hose reel": {"min_kg": 3, "max_kg": 50,
 "aliases": ["hose reel"]}, ...} — a config replaces all defaults,
@@ -62,19 +76,19 @@ so include every class you use.)
 
 Exit 0 = every mass plausible, 1 = at least one FLAGGED,
 2 = usage error, unreadable/malformed input, missing mass,
-unknown unit/class, or no assets found.
+unknown unit/class, no assets found, or unwritable `--report` path.
 
 ## Untested / not confirmed
 
-UNTESTED until the host self-test passes (see top). Could not
-confirm from here: the three real nvidia/simready-assets packages'
-actual authored masses or file formats, so ranges are wide
-first-pass bands to be tuned against the real packages, and the
-checker accepts JSON plus `physics:mass` text lines rather than
-assuming one exact USD/export schema. fixtures.json holds small
-synthetic samples (clean / flagged / unknown class / text snippet),
-not package data. Whether a flagged mass is an authoring error vs
-a legitimate assembly total (e.g. shelf with contents) must be
+UNTESTED until the host self-test passes (see top), including the new
+`--report` generation. Could not confirm from here: the three real
+nvidia/simready-assets packages' actual authored masses or file
+formats, so ranges are wide first-pass bands to be tuned against the
+real packages, and the checker accepts JSON plus `physics:mass` text
+lines rather than assuming one exact USD/export schema. fixtures.json
+holds small synthetic samples (clean / flagged / unknown class / text
+snippet), not package data. Whether a flagged mass is an authoring
+error vs a legitimate assembly total (e.g. shelf with contents) must be
 judged per package. The app page was not browser-tested from here;
 self_test.py only checks its contents statically.
 
