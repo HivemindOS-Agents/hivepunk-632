@@ -10,18 +10,24 @@ Also flags duplicate skill names and duplicate heartbeat skills.
 Usage:
   python3 schedule_check.py schedule.json
   python3 schedule_check.py --json schedule.json
+  python3 schedule_check.py --fix schedule.json
   python3 schedule_check.py --names monday-only,daily,heartbeat
   python3 schedule_check.py -            (reads JSON from stdin)
 Input JSON: a list of strings ("daily", "monday-only", "heartbeat")
 or objects ({"name": "monday-only", "kind": "day-specific"} /
 {"name": "mon", "days": ["monday"]} / {"name": "heartbeat", "kind": "heartbeat"}).
 Exit 0 = order ok, 1 = issues found, 2 = bad usage / unreadable / invalid input.
+--fix (opt-in): print the suggested corrected order (day-specific, daily,
+other, heartbeat; stable within groups) one name per line to stdout,
+exit 0 if the input order is already correct else 1. Takes precedence
+over --json/text output when given. Without --fix behaviour is unchanged.
+UNTESTED until the host self-test runs.
 """
 import json
 import sys
 from pathlib import Path
 
-USAGE = "usage: schedule_check.py [--json] <schedule.json | -> | --names a,b,c>"
+USAGE = "usage: schedule_check.py [--json] [--fix] <schedule.json | -> | --names a,b,c>"
 DAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 OTHER = "other"
 
@@ -118,7 +124,8 @@ def check_data(data):
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
     json_mode = "--json" in args
-    args = [a for a in args if a != "--json"]
+    fix_mode = "--fix" in args
+    args = [a for a in args if a not in ("--json", "--fix")]
     data = None
     try:
         if args and args[0] == "--names":
@@ -141,7 +148,10 @@ def main(argv=None):
     except (ValueError, KeyError, TypeError) as exc:
         # json.JSONDecodeError is a ValueError subclass.
         print("error: %s" % exc, file=sys.stderr); return 2
-    if json_mode:
+    if fix_mode:
+        for name in result["suggested_order"]:
+            print(name)
+    elif json_mode:
         print(json.dumps(result, sort_keys=True, indent=2))
     elif result["ok"]:
         print("OK: " + " -> ".join(result["order"]))
