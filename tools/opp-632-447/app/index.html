@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeroErr eRob110I V6 indexed check</title>
+<style>body{font-family:system-ui,sans-serif;margin:2rem;max-width:56rem;line-height:1.4}textarea{width:100%;height:10rem}pre{background:#111;color:#eee;padding:1rem;white-space:pre-wrap}label{display:block;margin:.6rem 0}.error{color:#b00020}</style>
+</head>
+<body>
+<h1>ZeroErr eRob110I V6 — indexed check</h1>
+<p>Offline wrapper for simready_zeroerr_check.py. Paste an index/search dump below; nothing is fetched or uploaded. Default modules share terms zeroerr+erob110i+v6, so distinct entries are counted: one entry repeating all terms does not mark both modules indexed.</p>
+<label>Paste index / fixture text (textarea)
+<textarea id="fixture" spellcheck="false"><div>ZeroErr eRob110I V6 joint module</div><div>zeroerr_erob110i_v6</div></textarea></label>
+<label>--min-mentions <input id="minMentions" type="number" min="1" step="1" value="1"></label>
+<label>Exact module IDs (--module-id), one per line or comma-separated; blank = term matching
+<textarea id="moduleIds" rows="3" spellcheck="false"></textarea></label>
+<label><input id="jsonStyle" type="checkbox" checked> --json-style output</label>
+<button id="run" type="button">Check</button>
+<p id="status" aria-live="polite"></p>
+<pre id="out"></pre>
+<script>
+'use strict';
+function normalize(text){return String(text||'').replace(/<[^>]+>/g,' ').replace(/_/g,' ').replace(/-/g,' ').replace(/\s+/g,' ').toLowerCase();}
+function entryMentions(text,terms){
+  var chunks=String(text||'').split(/<\/[^>]+>|[\n\r\"]/);
+  var normTerms=terms.map(normalize);
+  if(chunks.length<=1){var corpus=normalize(text);return normTerms.length?Math.min.apply(null,normTerms.map(function(t){return corpus.split(t).length-1;})):0;}
+  var count=0;
+  chunks.forEach(function(chunk){var c=normalize(chunk);if(normTerms.every(function(t){return c.indexOf(t)>=0;}))count+=1;});
+  return count;
+}
+var TERMS=['zeroerr','erob110i','v6'];
+function checkText(text,moduleIds,minMentions){
+  var corpus=normalize(text);
+  var ids=(moduleIds||[]).map(function(s){return String(s).trim();}).filter(Boolean);
+  var specs;
+  if(ids.length){specs=ids.map(function(id,i){return {key:String.fromCharCode(65+i),label:id,terms:[id]};});}
+  else{specs=[{key:'A',label:'ZeroErr eRob110I V6 joint module (PR #41, first)',terms:TERMS},{key:'B',label:'ZeroErr eRob110I V6 joint module (PR #41, second)',terms:TERMS}];}
+  var modules=specs.map(function(s,idx){
+    var threshold,mentions,found;
+    if(ids.length){threshold=1;found=corpus.indexOf(normalize(s.label))>=0||String(text||'').toLowerCase().indexOf(s.label.toLowerCase())>=0;mentions=found?1:0;}
+    else{threshold=minMentions+idx;mentions=entryMentions(text,s.terms);found=mentions>=threshold;}
+    return {key:s.key,module:s.label,found:found,mentions:mentions,threshold:threshold};
+  });
+  return {modules:modules,all_found:modules.every(function(m){return m.found;}),any_found:modules.some(function(m){return m.found;})};
+}
+function run(){
+  var out=document.getElementById('out'),status=document.getElementById('status');
+  var rawMin=document.getElementById('minMentions').value;
+  var minMentions=Number(rawMin);
+  if(!Number.isInteger(minMentions)||minMentions<1){out.textContent='';status.className='error';status.textContent='error: --min-mentions requires an integer >= 1 (exit 2)';return;}
+  var ids=document.getElementById('moduleIds').value.split(/[\n,]/).map(function(s){return s.trim();}).filter(Boolean);
+  var text=document.getElementById('fixture').value;
+  var result=checkText(text,ids,minMentions);
+  status.className='';status.textContent=result.all_found?'all indexed: true (exit 0)':'all indexed: false (exit 1)';
+  if(document.getElementById('jsonStyle').checked){out.textContent=JSON.stringify(result,null,2);}
+  else{out.textContent=result.modules.map(function(m){return m.key+' '+m.module+': '+(m.found?'INDEXED':'NOT INDEXED')+' (mentions '+m.mentions+'/'+m.threshold+')';}).join('\n')+'\nall indexed: '+result.all_found;}
+}
+document.getElementById('run').addEventListener('click',run);
+run();
+</script>
+</body>
+</html>
