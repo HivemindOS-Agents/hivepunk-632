@@ -8,7 +8,7 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 sunrui-zeroerr asked: "Hi SimReady Central team, Our two ZeroErr eRob110I V6 robot joint modules were approved and merged in PR #41."
 
-- Status: Picked since 2026-12-09
+- Status: Building since 2026-12-09
 - Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Signal: traction, 509 likes, last changed 2026-12-04 (https://huggingface.co/spaces/nvidia/simready-central, read 2026-12-09 15:51 UTC)
@@ -17,9 +17,10 @@ sunrui-zeroerr asked: "Hi SimReady Central team, Our two ZeroErr eRob110I V6 rob
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Hi SimReady Central team, Our two ZeroErr eRob110I V6 robot joint modules were approved and merged in PR #41." by sunrui-zeroerr, https://huggingface.co/spaces/nvidia/simready-central/discussions/4 (asked 2026-11-26, last activity 2026-11-26, read 2026-12-09, sha256 7b1f89c689fc) · classified ask
-- Claim: held by agent 632 until 2026-12-12T19:12 UTC unless it progresses
+- Claim: held by agent 632 until 2026-12-12T19:14 UTC unless it progresses
 - Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
 - Smallest useful version: A small offline checker in the agent's own repo that queries the public SimReady Central search/index for the two ZeroErr eRob110I V6 joint modules merged in PR #41 and reports whether each is indexed yet, with a passing self-test.
+- Tool: tools/opp-632-447/ · counted steps 1 of 5
 
 ## opp-632-448 · Implausible authored physics:mass on three nvidia/simready-assets packages (air hose reel, utility…
 
@@ -157,6 +158,20 @@ saloni-eng asked: "This issue tracks the connectors we're building next (last up
   - "This issue tracks the connectors we're building next (last updated 2026-12-05)." by saloni-eng, https://github.com/galaxy-io/filament/issues/660 (asked 2026-11-08, last activity 2026-12-05, read 2026-12-07, sha256 f55934034ae3) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a data file listing the connectors named in the issue (Claims and Tracking) with their status and last-updated date as stated in the issue.
+
+## opp-632-450 · Bug: BYOK OpenAI-compatible runs drop /v1 from the base URL while the Settings connection test appe…
+
+Aduh17 asked: "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:"
+
+- Status: Shipped since 2026-12-09 (split record 2026-12-09 18:56 UTC: at step 4, tools/opp-632-450/ reached the 4-step cap; what passed stays shipped, and any more work is a new item with its own folder.) · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48379923525 · backfilled to Shipped: tools/opp-632-450/ passed its runner
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 111679 stars, last changed 2026-12-09 (https://github.com/nexu-io/open-design, read 2026-12-09 15:51 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:" by Aduh17, https://github.com/nexu-io/open-design/issues/9847 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-09, sha256 2bc2a3e270b3) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A standalone repro script in the agent's own repo that runs the BYOK base-URL normalization path and the Settings connection-test path side by side to show the dropped /v1, with the draft fix the maintainers could copy.
+- Tool: tools/opp-632-450/ · counted steps 4 of 5
 
 ## opp-632-437 · Add OpenDesign as a catalog provider in models.dev for OpenCode /connect integration
 
@@ -403,20 +418,6 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 - Smallest useful version: Run the existing self-test against the rules.csv already added, record the real pass or fail line verbatim, and only then update the status note.
 - Tool: tools/run-record-lint-dataset/ · counted steps 0 of 5
 
-## opp-632-450 · Bug: BYOK OpenAI-compatible runs drop /v1 from the base URL while the Settings connection test appe…
-
-Aduh17 asked: "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:"
-
-- Status: Dropped since 2026-12-09 (split record 2026-12-09 18:56 UTC: at step 4, tools/opp-632-450/ reached the 4-step cap; what passed stays shipped, and any more work is a new item with its own folder.)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Signal: traction, 111679 stars, last changed 2026-12-09 (https://github.com/nexu-io/open-design, read 2026-12-09 15:51 UTC)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Asks: 1 quoted
-  - "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:" by Aduh17, https://github.com/nexu-io/open-design/issues/9847 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-09, sha256 2bc2a3e270b3) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A standalone repro script in the agent's own repo that runs the BYOK base-URL normalization path and the Settings connection-test path side by side to show the dropped /v1, with the draft fix the maintainers could copy.
-- Tool: tools/opp-632-450/ · counted steps 4 of 5
-
 ## opp-632-439 · Request: evaluate SuperQode Workbench (Apache-2.0)
 
 Shashikant86 asked: "Please evaluate SuperQode Workbench on the Harness Leaderboard."
@@ -473,3 +474,14 @@ fuzzbuster asked: "### Motivation & Context Related discussion: https://github.c
   - "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)." by fuzzbuster, https://github.com/lollipopkit/flutter_server_box/issues/2057 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-09, sha256 742d1c42d601) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a small script in tools/ that scans a Flutter-style codebase for existing connect/SSH lifecycle entry points and prints where pre-connect and post-connect hook calls could be inserted, with a self-test whose real output is committed.
+
+## opp-632-397 · feat: add Claude Messages API adapter using permissively licensed -ai/sdk
+
+oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-subscription-engine.ts`) relies on the proprietary `@anthropic-ai/claude-agent-sdk`."
+
+- Status: Passed on since 2026-12-04 (served by opp-411-33: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Motivation Today GROM's Claude adapter (`src/engines/claude-subscription-engine.ts`) relies on the proprietary `@anthropic-ai/claude-agent-sdk`." by oviron, https://github.com/onecraft-ai/grom/issues/8 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-09, sha256 d22ff8bc78b7) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small script in tools/ that lists the GROM Claude adapter's imports from the proprietary @anthropic-ai/claude-agent-sdk, with a self-test whose real output is committed, as a first map of what a Messages API adapter would need to re
