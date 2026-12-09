@@ -51,7 +51,7 @@ def t_outline():
         assert ("a.py", 9, "async def", "Foo.amethod") in names, names
         assert ("sub/d.pyi", 1, "def", "stub") in names, names
         assert r["definition_count"] == 6 and r["file_count"] == 2, r
-        assert r["files_scanned"] == 4, r  # a,b,bad,d.pyi; .txt excluded
+        assert r["files_scanned"] == 4, r
         code, out, _ = capture([str(root)])
         assert code == 0 and out.splitlines()[0] == "a.py:1:def top", out
         assert "c.txt" not in out and "bad.py" not in out, out
@@ -66,7 +66,6 @@ def t_ext_and_json():
         obj = json.loads(out)
         assert code == 0 and obj["file_count"] == 1 and obj["extensions"] == [".pyi"], obj
         assert list(obj.keys()) == sorted(obj.keys()), obj
-        # c.txt contains valid Python, so --ext .txt parses and finds it
         code, out, _ = capture([str(root), "--ext", ".txt"])
         assert code == 0 and out.splitlines() == ["c.txt:1:def not_python"], (code, out)
 
@@ -74,28 +73,23 @@ def t_ext_and_json():
 def t_no_nested_and_names_only():
     with tempfile.TemporaryDirectory(prefix="po-tmp-") as tmp:
         root = Path(tmp); make_tree(root)
-        # API + --no-nested text: only dotted-free qualified names
         r = po.outline(str(root), no_nested=True)
         assert [d["name"] for d in r["definitions"]] == TOP_NAMES, r
         assert r["definition_count"] == 3 and r["file_count"] == 2, r
         code, out, _ = capture([str(root), "--no-nested"])
         assert code == 0 and out.splitlines() == ["a.py:1:def top", "a.py:6:class Foo", "sub/d.pyi:1:def stub"], (code, out)
-        # --names-only text: bare qualified names, same sorted order
         code, out, _ = capture([str(root), "--names-only"])
         assert code == 0 and out.splitlines() == ALL_NAMES, (code, out)
-        # combination
         code, out, _ = capture([str(root), "--no-nested", "--names-only"])
         assert code == 0 and out.splitlines() == TOP_NAMES, (code, out)
         code, out, _ = capture([str(root), "--names-only", "--no-nested", "--json"])
         obj = json.loads(out)
         assert code == 0 and [d["name"] for d in obj["definitions"]] == TOP_NAMES, obj
         assert obj["definition_count"] == 3 and list(obj.keys()) == sorted(obj.keys()), obj
-        # --names-only does not change --json shape/content
         code, out, _ = capture([str(root), "--names-only", "--json"])
         obj = json.loads(out)
         assert code == 0 and [d["name"] for d in obj["definitions"]] == ALL_NAMES, obj
         assert set(obj.keys()) == {"extensions", "files_scanned", "file_count", "definition_count", "definitions"}, obj
-        # exits unchanged under filters: empty dir -> 1 even with both flags
         (root / "empty").mkdir()
         assert capture([str(root / "empty"), "--no-nested", "--names-only"])[0] == 1
         assert capture([str(root), "--no-nested", "--bogus"])[0] == 2
@@ -104,25 +98,21 @@ def t_no_nested_and_names_only():
 def t_kind():
     with tempfile.TemporaryDirectory(prefix="po-tmp-") as tmp:
         root = Path(tmp); make_tree(root)
-        # default / explicit all: unchanged
         for argv_extra in ([], ["--kind", "all"]):
             assert [d["name"] for d in po.outline(str(root), kind="all")["definitions"]] == ALL_NAMES
             code, out, _ = capture([str(root)] + argv_extra + ["--names-only"])
             assert code == 0 and out.splitlines() == ALL_NAMES, (argv_extra, code, out)
-        # function: def + async def, incl. methods/nested, no classes
         r = po.outline(str(root), kind="function")
         assert [d["name"] for d in r["definitions"]] == FUNCTION_NAMES, r
         assert r["definition_count"] == 5 and r["file_count"] == 2, r
         assert all(d["kind"] in ("def", "async def") for d in r["definitions"]), r
         code, out, _ = capture([str(root), "--kind", "function"])
         assert code == 0 and out.splitlines() == ["a.py:1:def top", "a.py:2:def top.inner", "a.py:7:def Foo.method", "a.py:9:async def Foo.amethod", "sub/d.pyi:1:def stub"], (code, out)
-        # class: classes only
         r = po.outline(str(root), kind="class")
         assert [d["name"] for d in r["definitions"]] == CLASS_NAMES, r
         assert r["definition_count"] == 1 and r["file_count"] == 1, r
         code, out, _ = capture([str(root), "--kind", "class"])
         assert code == 0 and out.splitlines() == ["a.py:6:class Foo"], (code, out)
-        # --json shape unchanged under --kind; counts reflect filter
         code, out, _ = capture([str(root), "--kind", "function", "--json"])
         obj = json.loads(out)
         assert code == 0 and [d["name"] for d in obj["definitions"]] == FUNCTION_NAMES, obj
@@ -131,7 +121,6 @@ def t_kind():
         code, out, _ = capture([str(root), "--kind", "class", "--json"])
         obj = json.loads(out)
         assert code == 0 and [d["name"] for d in obj["definitions"]] == CLASS_NAMES and obj["definition_count"] == 1, obj
-        # combinations with --no-nested / --names-only (text and JSON)
         cases = [
             (["--kind", "function", "--no-nested"], TOP_FUNCTION_NAMES),
             (["--kind", "class", "--no-nested"], TOP_CLASS_NAMES),
@@ -147,10 +136,8 @@ def t_kind():
             code, out, _ = capture([str(root)] + extra + ["--json"])
             obj = json.loads(out)
             assert code == 0 and [d["name"] for d in obj["definitions"]] == expected, (extra, code, obj)
-        # case-insensitive kind value
         code, out, _ = capture([str(root), "--kind", "CLASS", "--names-only"])
         assert code == 0 and out.splitlines() == CLASS_NAMES, (code, out)
-        # bad usage -> 2: invalid kind, missing value, values that look like flags
         assert capture([str(root), "--kind", "bogus"])[0] == 2
         assert capture([str(root), "--kind"])[0] == 2
         assert capture([str(root), "--kind", "function", "--kind"])[0] == 2
@@ -165,8 +152,7 @@ def t_kind_exit_based_on_filtered():
         root = Path(tmp)
         (root / "only_class.py").write_text("class Solo:\n    pass\n", encoding="utf-8")
         (root / "only_func.py").write_text("def solo():\n    pass\n", encoding="utf-8")
-        # filtered-out-only trees exit 1, matching kind exits 0
-        assert capture([str(root / "only_class.py").parent, "--kind", "function", "--ext", ".py"])[0] == 0  # both files present here
+        assert capture([str(root), "--kind", "function", "--ext", ".py"])[0] == 0
         sub = root / "c"; sub.mkdir()
         (sub / "k.py").write_text("class Solo:\n    pass\n", encoding="utf-8")
         assert capture([str(sub), "--kind", "function"])[0] == 1
