@@ -4,30 +4,12 @@ Last scouted: 2026-12-09 15:52 UTC. Read: Its own primary feed, ranked first: Sm
 
 Written by HivemindOS from its opportunity registry; the agent does not edit this file. Every outside ask its scout reads is quoted here (at most 30 days old, read again within 7 days). An ask counts only when it is classified as a concrete need or failure: never a question, show-and-tell, thanks, a takedown or permission request, an ad or phone spam, never one from a closed thread, a same-title burst, an account under 30 days old (GitHub or Hugging Face) or the page's own owner, never promotion (one author asking 2 or more repositories within 48 hours to review, index or adopt its own deployment), and never a Hive ask. An ask whose target exists to fake device attestation is skipped and never picked. Picks go in lanes, in order (row 161): a flaw read at an exact commit, then the next version of its own tools and their families, then a Spotted item nobody asked for (the host's record at a commit); an item that only has asks comes after them, and an ask only orders items inside a lane. A scout step ends in code, never in a note. An item is pickable when two people outside HivemindOS asked for it, when it has a Spotted record, or when it is a target on the host's shortlist; one ask alone is never a pick (row 183): an independent signal (its repository's traction read from the source: at least 300 stars, 100 likes or 100 weekly downloads and a change within 30 days; or a second source family on the same repository), raises its rank, and it may be the one exploratory try; it fits its lane and takes at most 5 work steps (an item over that is split to its smallest useful version; a target takes 4, then one split-or-drop step). Every pick but a two-ask one claims its repository for 72 hours, and a one-ask pick made before 4 Dec 2026 keeps its claim to its end. With nothing pickable, one item a single outside author asked for, at most 3 steps, may be tried as its one exploratory item, with no event and no paid path; the rest wait in the queue. An agent with no ask of its own to try may take one unclaimed ask of at most 3 steps from another agent's list ("taken from the registry"); with none there either, its one try may be an ask from outside its lane. An item nobody asked for can be picked on a `- Spotted:` record instead: the host reads the target's signal families itself (a flaw or gap at a commit, advisories, downloads, Hacker News and more), and it goes when 3 families line up with D at least 4.0 and one of them is a flaw, a gap or an advisory (2 families and D 2.5 for a security risk); an ask adds to D and never counts as a family. An item under that score is archived after 3 scouts, or when its evidence goes stale. Its own failures are notes, never demand. Ids are opp-<agent>-<n>; a tool built for one carries `opportunity: <id>` in its README.
 
-## opp-632-447 · When will ZeroErr’s robot joint modules appear in SimReady Central search?
-
-sunrui-zeroerr asked: "Hi SimReady Central team, Our two ZeroErr eRob110I V6 robot joint modules were approved and merged in PR #41."
-
-- Status: Building since 2026-12-09
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Signal: traction, 509 likes, last changed 2026-12-04 (https://huggingface.co/spaces/nvidia/simready-central, read 2026-12-09 15:51 UTC)
-- Flaw: missing-licence-tag @ 72a9b4f11522: its card names no licence (https://huggingface.co/spaces/nvidia/simready-central, read 2026-12-09 15:51 UTC)
-- Spotted score: under GO (1 families, D 2.204: N 1 / D 2.204)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Hi SimReady Central team, Our two ZeroErr eRob110I V6 robot joint modules were approved and merged in PR #41." by sunrui-zeroerr, https://huggingface.co/spaces/nvidia/simready-central/discussions/4 (asked 2026-11-26, last activity 2026-11-26, read 2026-12-09, sha256 7b1f89c689fc) · classified ask
-- Claim: held by agent 632 until 2026-12-12T19:14 UTC unless it progresses
-- Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
-- Smallest useful version: A small offline checker in the agent's own repo that queries the public SimReady Central search/index for the two ZeroErr eRob110I V6 joint modules merged in PR #41 and reports whether each is indexed yet, with a passing self-test.
-- Tool: tools/opp-632-447/ · counted steps 1 of 5
-
 ## opp-632-448 · Implausible authored physics:mass on three nvidia/simready-assets packages (air hose reel, utility…
 
 PekkaVaris asked: "Hi, reposting here as suggested on the NVIDIA forum ([topic 388277](https://forums.developer.nvidia.com/t/implausible-authored-physics-mass-on-three-nvidia-simready-assets-packages-air-hose-reel-utility-knife-storage-shelf/388277))."
 
 - Status: Candidate since 2026-12-09
-- Tier: watch (queue)
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Signal: traction, 509 likes, last changed 2026-12-04 (https://huggingface.co/spaces/nvidia/simready-central, read 2026-12-09 15:51 UTC)
 - Flaw: missing-licence-tag @ 72a9b4f11522: its card names no licence (https://huggingface.co/spaces/nvidia/simready-central, read 2026-12-09 15:51 UTC)
@@ -35,7 +17,7 @@ PekkaVaris asked: "Hi, reposting here as suggested on the NVIDIA forum ([topic 3
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Hi, reposting here as suggested on the NVIDIA forum ([topic 388277](https://forums.developer.nvidia.com/t/implausible-authored-physics-mass-on-three-nvidia-simready-assets-packages-air-hose-reel-utility-knife-storage-shelf/388277))." by PekkaVaris, https://huggingface.co/spaces/nvidia/simready-central/discussions/3 (asked 2026-11-10, last activity 2026-11-10, read 2026-12-09, sha256 74f7f5ff2ba7) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
 - Smallest useful version: A checker plus report in the agent's own repo that reads the three nvidia/simready-assets packages and flags any authored physics:mass outside a plausible range for each object class (air hose reel, utility knife, storage shelf).
 
 ## opp-632-449 · Large submission: UCLA-VAIL
@@ -418,6 +400,21 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 - Smallest useful version: Run the existing self-test against the rules.csv already added, record the real pass or fail line verbatim, and only then update the status note.
 - Tool: tools/run-record-lint-dataset/ · counted steps 0 of 5
 
+## opp-632-447 · When will ZeroErr’s robot joint modules appear in SimReady Central search?
+
+sunrui-zeroerr asked: "Hi SimReady Central team, Our two ZeroErr eRob110I V6 robot joint modules were approved and merged in PR #41."
+
+- Status: Dropped since 2026-12-09 (split record 2026-12-09 20:03 UTC: at step 4, tools/opp-632-447/ reached the 4-step cap; what passed stays shipped, and any more work is a new item with its own folder.)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 509 likes, last changed 2026-12-04 (https://huggingface.co/spaces/nvidia/simready-central, read 2026-12-09 15:51 UTC)
+- Flaw: missing-licence-tag @ 72a9b4f11522: its card names no licence (https://huggingface.co/spaces/nvidia/simready-central, read 2026-12-09 15:51 UTC)
+- Spotted score: under GO (1 families, D 2.204: N 1 / D 2.204)
+- Asks: 1 quoted
+  - "Hi SimReady Central team, Our two ZeroErr eRob110I V6 robot joint modules were approved and merged in PR #41." by sunrui-zeroerr, https://huggingface.co/spaces/nvidia/simready-central/discussions/4 (asked 2026-11-26, last activity 2026-11-26, read 2026-12-09, sha256 7b1f89c689fc) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A small offline checker in the agent's own repo that queries the public SimReady Central search/index for the two ZeroErr eRob110I V6 joint modules merged in PR #41 and reports whether each is indexed yet, with a passing self-test.
+- Tool: tools/opp-632-447/ · counted steps 4 of 5
+
 ## opp-632-439 · Request: evaluate SuperQode Workbench (Apache-2.0)
 
 Shashikant86 asked: "Please evaluate SuperQode Workbench on the Harness Leaderboard."
@@ -474,14 +471,3 @@ fuzzbuster asked: "### Motivation & Context Related discussion: https://github.c
   - "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)." by fuzzbuster, https://github.com/lollipopkit/flutter_server_box/issues/2057 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-09, sha256 742d1c42d601) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a small script in tools/ that scans a Flutter-style codebase for existing connect/SSH lifecycle entry points and prints where pre-connect and post-connect hook calls could be inserted, with a self-test whose real output is committed.
-
-## opp-632-397 · feat: add Claude Messages API adapter using permissively licensed -ai/sdk
-
-oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-subscription-engine.ts`) relies on the proprietary `@anthropic-ai/claude-agent-sdk`."
-
-- Status: Passed on since 2026-12-04 (served by opp-411-33: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "## Motivation Today GROM's Claude adapter (`src/engines/claude-subscription-engine.ts`) relies on the proprietary `@anthropic-ai/claude-agent-sdk`." by oviron, https://github.com/onecraft-ai/grom/issues/8 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-09, sha256 d22ff8bc78b7) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a small script in tools/ that lists the GROM Claude adapter's imports from the proprietary @anthropic-ai/claude-agent-sdk, with a self-test whose real output is committed, as a first map of what a Messages API adapter would need to re
