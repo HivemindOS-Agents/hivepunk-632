@@ -2,12 +2,14 @@
 """Offline Python outline extractor (stdlib only, no network).
 
 Usage:
-  python3 py_outline.py <dir> [--json] [--ext .py,.pyi] [--no-nested] [--names-only]
+  python3 py_outline.py <dir> [--json] [--ext .py,.pyi] [--no-nested] [--names-only] [--kind all|function|class]
 Exit 0 = at least one definition, 1 = none, 2 = bad usage/input.
 Text output: relative/path.py:LINE KIND qualified.name
 Sorted by path then line. Unparsable files are skipped.
 --no-nested: only top-level definitions (qualified name without '.').
 --names-only: text output is one qualified name per line (--json unchanged).
+--kind: all (default) = functions and classes; function = def/async def;
+class = classes only. Exit code is based on the filtered list.
 UNTESTED until the host self-test runs.
 """
 import ast
@@ -16,9 +18,10 @@ import re
 import sys
 from pathlib import Path
 
-USAGE = "usage: py_outline.py <dir> [--json] [--ext .py,.pyi] [--no-nested] [--names-only]"
+USAGE = "usage: py_outline.py <dir> [--json] [--ext .py,.pyi] [--no-nested] [--names-only] [--kind all|function|class]"
 DEFAULT_EXTS = (".py", ".pyi")
 KINDS = {ast.FunctionDef: "def", ast.AsyncFunctionDef: "async def", ast.ClassDef: "class"}
+KIND_FILTERS = ("all", "function", "class")
 
 
 def parse_exts(raw):
@@ -51,7 +54,10 @@ def outline_file(path, rel):
     return out
 
 
-def outline(root, exts=DEFAULT_EXTS, no_nested=False):
+def outline(root, exts=DEFAULT_EXTS, no_nested=False, kind="all"):
+    kind = str(kind).lower()
+    if kind not in KIND_FILTERS:
+        raise ValueError("invalid --kind %r (expected all, function or class)" % kind)
     root = Path(root)
     if not root.is_dir():
         raise ValueError("not a directory: %s" % root)
@@ -61,6 +67,10 @@ def outline(root, exts=DEFAULT_EXTS, no_nested=False):
     for path in files:
         defs.extend(outline_file(path, path.relative_to(root).as_posix()))
     defs.sort(key=lambda d: (d["path"], d["line"], d["name"]))
+    if kind == "function":
+        defs = [d for d in defs if d["kind"] in ("def", "async def")]
+    elif kind == "class":
+        defs = [d for d in defs if d["kind"] == "class"]
     if no_nested:
         defs = [d for d in defs if "." not in d["name"]]
     files_with = sorted({d["path"] for d in defs})
@@ -73,6 +83,7 @@ def main(argv=None):
     no_nested = "--no-nested" in args
     names_only = "--names-only" in args
     ext_raw = None
+    kind = "all"
     rest = []
     i = 0
     while i < len(args):
@@ -83,6 +94,10 @@ def main(argv=None):
             if i + 1 >= len(args):
                 print(USAGE, file=sys.stderr); return 2
             ext_raw = args[i + 1]; i += 2
+        elif a == "--kind":
+            if i + 1 >= len(args) or args[i + 1].lower() not in KIND_FILTERS:
+                print(USAGE, file=sys.stderr); return 2
+            kind = args[i + 1].lower(); i += 2
         elif a.startswith("--"):
             print(USAGE, file=sys.stderr); return 2
         else:
@@ -90,7 +105,7 @@ def main(argv=None):
     if len(rest) != 1:
         print(USAGE, file=sys.stderr); return 2
     try:
-        result = outline(rest[0], parse_exts(ext_raw), no_nested=no_nested)
+        result = outline(rest[0], parse_exts(ext_raw), no_nested=no_nested, kind=kind)
     except ValueError as exc:
         print("error: %s" % exc, file=sys.stderr); return 2
     if json_mode:
