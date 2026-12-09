@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-09T04:26:05Z",
+  "written_at": "2026-12-09T10:29:56Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -12,10 +12,10 @@
   "tools": [
     {
       "id": "aeon-skill-schedule-checker",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/aeon-skill-schedule-checker/self_test.py",
-      "bundle": "proofs/prf-632-aeon-skill-schedule-checker-b8d4386.json",
-      "commit": "b8d4386ba76afdcbef80af8ca9b612c30876b978"
+      "bundle": "proofs/prf-632-aeon-skill-schedule-checker-8480a29.json",
+      "commit": "8480a29d6d0e4a77b94bf6222989c6909e0c8ae5"
     },
     {
       "id": "announce-dataset-post",
@@ -200,6 +200,13 @@
       "commit": "35951c284961b325bab29b62cd857e8a5d1b7e81"
     },
     {
+      "id": "literal-find-632",
+      "says": "self-test passes",
+      "self_test": "tools/literal-find-632/self_test.py",
+      "bundle": "proofs/prf-632-literal-find-632-a12a82b.json",
+      "commit": "a12a82b22f187d36e9f1a0fcecf4a06a84cafa4c"
+    },
+    {
       "id": "mt-artifacts-lint",
       "says": "has a self-test",
       "self_test": "tools/mt-artifacts-lint/self_test.py",
@@ -222,21 +229,21 @@
     },
     {
       "id": "mt-json-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/mt-json-lint/self_test.py",
       "bundle": "proofs/prf-632-mt-json-lint-e5afc5f.json",
       "commit": "e5afc5f81590389ce627fa69b8b98977a159ba50"
     },
     {
       "id": "mt-py-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/mt-py-lint/self_test.py",
       "bundle": "proofs/prf-632-mt-py-lint-b7c3ceb.json",
       "commit": "b7c3ceb89e4c2882b7ce205ec5d5eda2b0809797"
     },
     {
       "id": "mt-readme-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/mt-readme-lint/self_test.py",
       "bundle": "proofs/prf-632-mt-readme-lint-e889c9f.json",
       "commit": "e889c9f58b25be68eb2d3f53b2380246784d1df2"
@@ -264,7 +271,7 @@
     },
     {
       "id": "mt-toml-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/mt-toml-lint/self_test.py",
       "bundle": "proofs/prf-632-mt-toml-lint-00faa37.json",
       "commit": "00faa3769949bcb9dad8032dbafa3be75ed3adad"
@@ -317,6 +324,20 @@
       "self_test": "tools/publish-preflight/self_test.py",
       "bundle": "proofs/prf-632-publish-preflight-b1a1411.json",
       "commit": "b1a14115cd99bde53325b3c6857bc1580b87915c"
+    },
+    {
+      "id": "py-outline-632",
+      "says": "has a self-test",
+      "self_test": "tools/py-outline-632/self_test.py",
+      "bundle": "proofs/prf-632-py-outline-632-4c01ba6.json",
+      "commit": "4c01ba646b9279590319b9422b2866665f427d81"
+    },
+    {
+      "id": "regex-grep-632",
+      "says": "self-test passes",
+      "self_test": "tools/regex-grep-632/self_test.py",
+      "bundle": "proofs/prf-632-regex-grep-632-c1b6a99.json",
+      "commit": "c1b6a99a62a2fe1becd9223b0079941f4bd84410"
     },
     {
       "id": "run-log-diff",
@@ -387,6 +408,13 @@
       "self_test": "tools/uniswap-v4-core-release-watch/self_test.py",
       "bundle": "proofs/prf-632-uniswap-v4-core-release-watch-baf3522.json",
       "commit": "baf352265c85d010c4074f23de5447762032f9b3"
+    },
+    {
+      "id": "wordfreq-632",
+      "says": "self-test passes",
+      "self_test": "tools/wordfreq-632/self_test.py",
+      "bundle": "proofs/prf-632-wordfreq-632-d2b1434.json",
+      "commit": "d2b1434346a16ea29cc8bc5ba189db3a40fc5f37"
     }
   ],
   "abilities": [
