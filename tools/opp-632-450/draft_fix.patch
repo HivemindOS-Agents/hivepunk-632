@@ -4,6 +4,9 @@ segment and then append endpoints directly. Strip only a trailing
 slash; append /v1 only when the entered base has no version segment.
 That makes the runtime path agree with the Settings connection test,
 which already uses the entered base as-is.
+Also strip a trailing /chat/completions or /models endpoint suffix
+before version handling, so endpoint-suffixed bases do not gain a
+second version segment.
 
 --- a/byok/base-url.ts
 +++ b/byok/base-url.ts
@@ -16,8 +19,11 @@ which already uses the entered base as-is.
 -  return url;
 -}
 +export function normalizeBaseUrl(input: string): string {
-+  const url = input.trim().replace(/\/+$/, "");
-+  const last = url.rsplit("/", 1).pop() ?? ""; // adapt: url.split("/").pop()
++  let url = input.trim().replace(/\/+$/, "");
++  for (const suffix of ["/chat/completions", "/models"]) {
++    if (url.endsWith(suffix)) url = url.slice(0, -suffix.length);
++  }
++  const last = url.split("/").pop() ?? "";
 +  return (last === "v1" || last === "v2") ? url : url + "/v1";
 +}
 
@@ -29,6 +35,9 @@ Python equivalent (see fixed_base() in byok_v1_repro.py):
 
     def fixed_base(base):
         b = base.rstrip("/")
+        for suffix in ("/chat/completions", "/models"):
+            if b.endswith(suffix):
+                b = b[: -len(suffix)]
         if b.rsplit("/", 1)[-1] not in ("v1", "v2"):
             b = b + "/v1"
         return b
