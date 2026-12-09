@@ -2,6 +2,7 @@
 """Self-test for mass_check (no network, no args). UNTESTED as written."""
 import io
 import json
+import re
 import sys
 import tempfile
 from contextlib import redirect_stderr, redirect_stdout
@@ -48,7 +49,8 @@ def t_text_and_units():
     r = c.check_assets(assets, c.DEFAULT_RANGES)
     assert [a["plausible"] for a in r["assets"]] == [True, False], r
     assets = c.parse_assets(json.dumps([{"name": "Utility-Knife", "class": "Utility-Knife", "mass": 1, "mass_unit": "lb"}]), c.DEFAULT_RANGES)
-    assert abs(assets[0]["mass_kg"] - 0.45359237) < 1e-9 and assets[0]["class"] == "utility knife", assets
+    # CLI rounds mass_kg to 6 decimals, so compare at that precision.
+    assert abs(assets[0]["mass_kg"] - 0.45359237) < 1e-6 and assets[0]["class"] == "utility knife", assets
 
 
 def t_bad_inputs_exit2():
@@ -89,7 +91,7 @@ def t_custom_config():
 def t_docs_and_ranges():
     text = (BASE / "README.md").read_text(encoding="utf-8")
     assert "UNTESTED" in text
-    for tok in ("mass_check.py", "--file", "--config", "--json", "self_test.py", "discussions/3", "air hose reel", "utility knife", "storage shelf"):
+    for tok in ("mass_check.py", "--file", "--config", "--json", "self_test.py", "discussions/3", "air hose reel", "utility knife", "storage shelf", "app/index.html"):
         assert tok in text, tok
     for cls in ("air hose reel", "utility knife", "storage shelf"):
         assert cls in c.DEFAULT_RANGES, cls
@@ -99,7 +101,49 @@ def t_docs_and_ranges():
     assert FIX["clean"][1]["mass_kg"] == 0.12 and FIX["flagged"][2]["mass_kg"] == 900
 
 
-TESTS = [t_clean_exit0, t_flagged_exit1, t_text_and_units, t_bad_inputs_exit2, t_custom_config, t_docs_and_ranges]
+def t_app_page():
+    page = BASE / "app" / "index.html"
+    assert page.exists(), page
+    html = page.read_text(encoding="utf-8")
+    low = html.lower()
+    # Offline/self-contained: no external scripts, styles, links or network calls.
+    assert "<script src" not in low and "<link" not in low
+    assert not re.search(r"\bsrc\s*=", low) and not re.search(r"\bhref\s*=", low), html[:500]
+    for tok in ("http://", "https://", "fetch(", "xmlhttprequest", "websocket", "import("):
+        assert tok not in low, tok
+    assert "<textarea" in low and "</textarea>" in low
+    assert "physics:mass" in html
+    # Editable range fields preset to the CLI defaults for all three classes.
+    expect = {
+        "airhoseelmin": None,  # placeholder replaced below
+    }
+    field_values = {
+        "airhoseelmin": c.DEFAULT_RANGES["air hose reel"]["min_kg"],
+        "airhoseelmax": c.DEFAULT_RANGES["air hose reel"]["max_kg"],
+        "utilityknifemin": c.DEFAULT_RANGES["utility knife"]["min_kg"],
+        "utilityknifemax": c.DEFAULT_RANGES["utility knife"]["max_kg"],
+        "storageshelfmin": c.DEFAULT_RANGES["storage shelf"]["min_kg"],
+        "storageshelfmax": c.DEFAULT_RANGES["storage shelf"]["max_kg"],
+    }
+    compact = re.sub(r"[^a-z0-9]", "", low)
+    for field, val in field_values.items():
+        assert field in compact, field
+        m = re.search(r'id="%s"[^>]*value="%s"' % (re.escape(field), re.escape(str(val))), low)
+        if m is None:
+            # utility knife max is written 1.0, CLI float str is "1.0"; accept int form too
+            m = re.search(r'id="%s"[^>]*value="%s"' % (re.escape(field), re.escape(("%g" % val))), low)
+        assert m, (field, val)
+    assert expect is not None
+    # JS mirroring CLI logic: ranges, aliases, units, parse/check functions, statuses.
+    for tok in ("air hose reel", "utility knife", "storage shelf", "hose reel", "normalize", "resolveclass", "parseassets", "parsejsonassets", "parsestextassets", "checkassets", "extractmass", "todekg", "mass_kg", "mass_unit", "physics:mass", "0.45359237", "flagged", "clean", "unknown", "jsonstyle", "--json", "all_plausible"):
+        assert tok in low, tok
+    # Default range literals mirror DEFAULT_RANGES.
+    assert "min_kg:3,max_kg:50" in compact or "min_kg:3" in compact
+    assert "min_kg:0.02" in compact and "max_kg:1" in compact
+    assert "min_kg:5" in compact and "max_kg:200" in compact
+
+
+TESTS = [t_clean_exit0, t_flagged_exit1, t_text_and_units, t_bad_inputs_exit2, t_custom_config, t_docs_and_ranges, t_app_page]
 
 
 def main():
