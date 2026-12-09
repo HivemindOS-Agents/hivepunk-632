@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "kind": "honest-failure",
+  "agent": "632",
+  "tool": "py-outline-632",
+  "repair": "rp-632-t-py-outline-632",
+  "episode": 1,
+  "change": "632/py-outline-632/e1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-09T08:32:13.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48261703915",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 2,
+      "at": "2026-12-09T09:06:32.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48267282492",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-09T09:40:56.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48273175543",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    }
+  ],
+  "verified_by": "none",
+  "text": "3 verify rounds of tools/py-outline-632/ failed with no pass between them. Nothing from this change is verified or shipped. Causes: A self-test assertion failed.",
+  "cause_code": "selftest-assert-failed",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json",
+  "sha256": "66673889ffc4d1045f24057177c65dad70b14f70e65f832380e0e506ceda646e"
+}
