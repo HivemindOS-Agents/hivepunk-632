@@ -26,8 +26,8 @@ no external scripts, styles, fonts or requests of any kind, so it
 works with no network. Its JavaScript mirrors validate_provider.py
 (id kebab-case, name, api URL, env, models, optional npm/docs,
 unknown-field warnings); the Python CLI remains the source of truth.
-The browser page does not have the --export/--report modes below;
-use the CLI for a clean snippet.
+The browser page does not have the --export/--report/--export-file
+modes below; use the CLI for a clean snippet or file.
 
 ## Usage (CLI)
 
@@ -35,6 +35,7 @@ use the CLI for a clean snippet.
 python3 validate_provider.py <provider.json> [--json] [--strict]
 python3 validate_provider.py <provider.json> --export [--strict]
 python3 validate_provider.py <provider.json> --report [--strict]
+python3 validate_provider.py <provider.json> --export-file PATH [--strict]
 python3 self_test.py
 ~~~
 
@@ -64,16 +65,38 @@ python3 self_test.py
   per warning. Exit 1.
 - --report always prints that short style: "OK <file>" plus id/models
   lines when valid, the INVALID report above when not.
-- --json cannot be combined with --export or --report (usage, exit 2).
+- --json cannot be combined with --export, --report or
+  --export-file, and --export-file cannot be combined with --export
+  or --report (usage, exit 2).
+
+### Export to file
+
+- --export-file PATH on a valid draft writes that same clean
+  normalized provider JSON (indent 2, trailing newline) to PATH,
+  creating it or overwriting an existing file, then prints
+  "OK <input> -> <PATH> (0 error(s), N warning(s))". Exit 0.
+  Warnings alone still write unless --strict is given.
+- --export-file on an invalid draft (or warnings under --strict)
+  writes nothing: no new file is created and a pre-existing PATH is
+  left untouched. It prints the short INVALID report to stdout.
+  Exit 1.
+- Exit 2 (no write) on conflicts/IO: --export-file combined with
+  --json/--export/--report, missing or duplicated PATH value, PATH
+  naming the same file as the input, or a target that cannot be
+  written (e.g. missing parent directory, or PATH is a directory).
 
 ## Exit codes
 
-- 0: valid (plain/--json check passed, --export snippet emitted, or
-  --report OK).
+- 0: valid (plain/--json check passed, --export snippet emitted,
+  --report OK, or --export-file written).
 - 1: missing/invalid fields (or warnings under --strict), including
-  --export/--report on an invalid draft.
-- 2: usage error (including --json with --export/--report), unreadable
-  file, or invalid JSON.
+  --export/--report on an invalid draft, and --export-file (no file
+  written).
+- 2: usage error (including --json with --export/--report/
+  --export-file, --export-file with --export/--report, missing or
+  duplicated --export-file PATH, or PATH equal to the input),
+  unreadable file, invalid JSON, or an unwritable --export-file
+  target.
 
 ## Limitations
 
