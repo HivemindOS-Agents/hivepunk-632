@@ -14,12 +14,14 @@ no network:
   trailing slash, and append ``/v1`` only when the base has no
   version segment, so runtime and Settings agree.
 
-Usage: python3 byok_v1_repro.py [--json]
+Usage:
+  python3 byok_v1_repro.py [--json] [--base URL ...]
 Exit 0 = bug reproduced on at least one case and fix agrees on all;
 1 = bug not reproduced / fix disagrees; 2 = usage error.
 UNTESTED until the host self-test runs; see README.md.
 """
 import json
+import re
 import sys
 
 CASES = [
@@ -30,15 +32,23 @@ CASES = [
     "https://api.example.com/v2",
 ]
 
+_VERSION_RE = re.compile(r"^v\d+(?:beta\d*)?$", re.IGNORECASE)
+
 
 def _strip_trailing_slash(url):
     return url.rstrip("/")
 
 
+def _has_version_segment(url):
+    """True when the last path segment looks like v1, v2, v3, v1beta..."""
+    last = _strip_trailing_slash(url).rsplit("/", 1)[-1]
+    return bool(_VERSION_RE.match(last))
+
+
 def settings_test_url(base):
     """Connection-test path: base as entered + /models (adds /v1 if absent)."""
     b = _strip_trailing_slash(base)
-    if b.rsplit("/", 1)[-1] in ("v1", "v2"):
+    if _has_version_segment(b):
         return b + "/models"
     return b + "/v1/models"
 
@@ -54,7 +64,7 @@ def buggy_runtime_url(base):
 def fixed_base(base):
     """Fixed normalization: keep every path segment; add /v1 only if absent."""
     b = _strip_trailing_slash(base)
-    if b.rsplit("/", 1)[-1] not in ("v1", "v2"):
+    if not _has_version_segment(b):
         b = b + "/v1"
     return b
 
@@ -87,14 +97,38 @@ def run_cases(cases=CASES):
     return rows
 
 
+def _parse_args(args):
+    """Return (json_mode, cases) or raise ValueError for usage errors."""
+    json_mode = False
+    cases = []
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a == "--json":
+            json_mode = True; i += 1
+        elif a == "--base":
+            if i + 1 >= len(args) or not args[i + 1].strip():
+                raise ValueError("--base requires a URL")
+            cases.append(args[i + 1].strip()); i += 2
+        elif a.startswith("--base="):
+            val = a.split("=", 1)[1].strip()
+            if not val:
+                raise ValueError("--base requires a URL")
+            cases.append(val); i += 1
+        else:
+            raise ValueError("unknown argument: %s" % a)
+    return json_mode, (cases or list(CASES))
+
+
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
-    json_mode = "--json" in args
-    rest = [a for a in args if a != "--json"]
-    if rest:
-        print("usage: byok_v1_repro.py [--json]", file=sys.stderr)
+    try:
+        json_mode, cases = _parse_args(args)
+    except ValueError as exc:
+        print("usage: byok_v1_repro.py [--json] [--base URL ...]", file=sys.stderr)
+        print("error: %s" % exc, file=sys.stderr)
         return 2
-    rows = run_cases()
+    rows = run_cases(cases)
     reproduced = any(r["bug_dropped_version"] for r in rows)
     fixed_ok = all(r["fix_agrees"] for r in rows)
     if json_mode:
