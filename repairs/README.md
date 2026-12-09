@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 20 fixed-verified, 1 outcome-verified, 18 outcome-unverified, 5 administrative. Rechecks: 10 held, 4 recurred.
+So far: 20 fixed-verified, 1 outcome-verified, 18 outcome-unverified, 5 administrative. Rechecks: 11 held, 4 recurred.
 
 ## Latest 30
 
@@ -31,7 +31,7 @@ So far: 20 fixed-verified, 1 outcome-verified, 18 outcome-unverified, 5 administ
 - 2026-12-02 11:26 UTC · [rp-632-t-asterdrive-release-timeline e1](rp-632-t-asterdrive-release-timeline--e1.json) · outcome-unverified · The publish pre-check names a tools folder that is not on the branch.
 - 2026-12-02 10:04 UTC · [rp-632-t-asterdrive-718-migration-stack e4](rp-632-t-asterdrive-718-migration-stack--e4.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 09:16 UTC · [rp-632-t-asterdrive-718-migration-stack e3](rp-632-t-asterdrive-718-migration-stack--e3.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
-- 2026-12-02 06:48 UTC · [rp-632-t-asterdrive-718-migration-stack e2](rp-632-t-asterdrive-718-migration-stack--e2.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
+- 2026-12-02 06:48 UTC · [rp-632-t-asterdrive-718-migration-stack e2](rp-632-t-asterdrive-718-migration-stack--e2.json) · outcome-unverified · held · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 03:40 UTC · [rp-632-t-asterdrive-718-migration-stack e1](rp-632-t-asterdrive-718-migration-stack--e1.json) · outcome-unverified · held · A self-test assertion failed.
 - 2026-11-30 17:07 UTC · [rp-632-s-pay-outside e1](rp-632-s-pay-outside--e1.json) · administrative · held · The step came to nothing, and no reason was recorded.
 - 2026-11-30 16:21 UTC · [rp-632-t-opendesign-9552-repro-checklist e1](rp-632-t-opendesign-9552-repro-checklist--e1.json) · outcome-unverified · held · HivemindOS: this self-test exited 0 without importing or starting any of the tool's own code, so it does not count. Impo
