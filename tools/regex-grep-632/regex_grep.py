@@ -7,6 +7,10 @@ Usage:
 Exit 0 = at least one match, 1 = no matches, 2 = bad usage/input or invalid regex.
 Default extensions: .py,.md,.txt,.js,.ts,.html,.css,.json
 Text output: path:line:text  (relative paths, sorted)
+A double-escaped class in the pattern (e.g. r'def\\s+check_' as passed
+through shells/JSON) is also tried in its single-escaped form (r'def\s+check_'),
+so both spellings match 'def check_found'. The original form is always tried
+first, so patterns meaning a literal backslash still work.
 UNTESTED until the host self-test runs.
 """
 import json
@@ -16,6 +20,7 @@ from pathlib import Path
 
 USAGE = "usage: regex_grep.py <dir> <pattern> [--json] [--ignore-case] [--ext .py,.md] [--max N] [--count-only]"
 DEFAULT_EXTS = (".py", ".md", ".txt", ".js", ".ts", ".html", ".css", ".json")
+_DOUBLE_ESCAPED_CLASS = re.compile(r"\\\\([sdwSDWbB])")
 
 
 def parse_exts(raw):
@@ -27,6 +32,26 @@ def parse_exts(raw):
     return tuple(parts)
 
 
+def _compile_variants(pattern, ignore_case):
+    flags = re.IGNORECASE if ignore_case else 0
+    try:
+        primary = re.compile(pattern, flags)
+    except re.error as exc:
+        raise ValueError("invalid regex: %s" % exc)
+    variants = [primary]
+    # Fix double-escaping: r'def\\s+check_' -> r'def\s+check_'.
+    # Only collapse a doubled backslash before a character-class escape;
+    # a single compile of the collapsed form is tried as an extra variant,
+    # never replacing the primary, so literal-backslash patterns still match.
+    collapsed = _DOUBLE_ESCAPED_CLASS.sub(lambda m: "\\" + m.group(1), pattern)
+    if collapsed != pattern:
+        try:
+            variants.append(re.compile(collapsed, flags))
+        except re.error:
+            pass
+    return variants
+
+
 def search(root, pattern, exts=DEFAULT_EXTS, ignore_case=False, max_results=None):
     root = Path(root)
     if not root.is_dir():
@@ -35,10 +60,8 @@ def search(root, pattern, exts=DEFAULT_EXTS, ignore_case=False, max_results=None
         raise ValueError("empty pattern")
     if max_results is not None and max_results < 1:
         raise ValueError("--max must be >= 1")
-    try:
-        rx = re.compile(pattern, re.IGNORECASE if ignore_case else 0)
-    except re.error as exc:
-        raise ValueError("invalid regex: %s" % exc)
+    exts = tuple(str(e).lower() for e in exts)
+    regexes = _compile_variants(pattern, ignore_case)
     matches = []
     counts = {}
     truncated = False
@@ -52,7 +75,7 @@ def search(root, pattern, exts=DEFAULT_EXTS, ignore_case=False, max_results=None
             continue
         rel = path.relative_to(root).as_posix()
         for i, line in enumerate(lines, 1):
-            if rx.search(line):
+            if any(rx.search(line) for rx in regexes):
                 if max_results is not None and len(matches) >= max_results:
                     truncated = True
                     break
