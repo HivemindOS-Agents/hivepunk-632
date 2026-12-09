@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline regex code search (stdlib only, no network).
+r"""Offline regex code search (stdlib only, no network).
 
 Usage:
   python3 regex_grep.py <dir> <pattern> [--json] [--ignore-case]
@@ -39,10 +39,6 @@ def _compile_variants(pattern, ignore_case):
     except re.error as exc:
         raise ValueError("invalid regex: %s" % exc)
     variants = [primary]
-    # Fix double-escaping: r'def\\s+check_' -> r'def\s+check_'.
-    # Only collapse a doubled backslash before a character-class escape;
-    # a single compile of the collapsed form is tried as an extra variant,
-    # never replacing the primary, so literal-backslash patterns still match.
     collapsed = _DOUBLE_ESCAPED_CLASS.sub(lambda m: "\\" + m.group(1), pattern)
     if collapsed != pattern:
         try:
