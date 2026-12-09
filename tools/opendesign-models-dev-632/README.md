@@ -26,11 +26,15 @@ no external scripts, styles, fonts or requests of any kind, so it
 works with no network. Its JavaScript mirrors validate_provider.py
 (id kebab-case, name, api URL, env, models, optional npm/docs,
 unknown-field warnings); the Python CLI remains the source of truth.
+The browser page does not have the --export/--report modes below;
+use the CLI for a clean snippet.
 
 ## Usage (CLI)
 
 ~~~
 python3 validate_provider.py <provider.json> [--json] [--strict]
+python3 validate_provider.py <provider.json> --export [--strict]
+python3 validate_provider.py <provider.json> --report [--strict]
 python3 self_test.py
 ~~~
 
@@ -45,11 +49,31 @@ python3 self_test.py
   (api.example.com) to replace with OpenDesign's real ones before
   any upstream submission.
 
+### Report/export mode
+
+- --export on a valid draft prints only a clean provider-entry JSON
+  snippet to stdout: fields id, name, api, env, models (plus npm/docs
+  when present) in that order; env normalized to a list, models
+  normalized to an id-keyed object sorted by model id (a string model
+  becomes {"id": <id>}); unknown top-level/model fields stripped.
+  Exit 0.
+- --export on an invalid draft (or warnings under --strict) prints
+  no JSON snippet, only a short report: an "INVALID: N
+  missing/invalid field(s), M warning(s)" header followed by one
+  "missing/invalid: ..." line per error and one "warning: ..." line
+  per warning. Exit 1.
+- --report always prints that short style: "OK <file>" plus id/models
+  lines when valid, the INVALID report above when not.
+- --json cannot be combined with --export or --report (usage, exit 2).
+
 ## Exit codes
 
-- 0: valid.
-- 1: missing/invalid fields (or warnings under --strict).
-- 2: usage error, unreadable file, or invalid JSON.
+- 0: valid (plain/--json check passed, --export snippet emitted, or
+  --report OK).
+- 1: missing/invalid fields (or warnings under --strict), including
+  --export/--report on an invalid draft.
+- 2: usage error (including --json with --export/--report), unreadable
+  file, or invalid JSON.
 
 ## Limitations
 
