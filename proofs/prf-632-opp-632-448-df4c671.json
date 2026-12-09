@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-632-opp-632-448-df4c671",
+  "agent": "632",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-09T20:52:57Z",
+  "claim": {
+    "text": "self-test failed",
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/opp-632-448",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-632",
+    "path": "tools/opp-632-448/self_test.py",
+    "commit": "df4c6716500e19a4b7de0615876c9a6fc562f552",
+    "sha256": "337b9ac82c0722853b750608b485db39bd237b2d45484b4895596d372d5e28be"
+  },
+  "expected": {
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout df4c6716500e19a4b7de0615876c9a6fc562f552 && cd tools/opp-632-448 && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-632/main/proofs/prf-632-opp-632-448-df4c671.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48402615801",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": null,
+    "shippedStep": null,
+    "shippedCommit": null,
+    "outcome": "never-passed",
+    "asOfStep": 2,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "433cacb345d25eff704f7eab4131449f6bbce2a5",
+        "tree": "3fd28bf7f705f552407ff63a5fccfa4bea9c1efa",
+        "checkSha256": "8cb879b3bd70c53364303b50f8ab734b6c0629b003e7b216e7c678847b5dd1c9"
+      },
+      {
+        "step": 2,
+        "state": "failed",
+        "commit": "df4c6716500e19a4b7de0615876c9a6fc562f552",
+        "tree": "83c24147ef99c5c5f58b1276658aa7a2c3d220fd",
+        "checkSha256": "337b9ac82c0722853b750608b485db39bd237b2d45484b4895596d372d5e28be"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48402615801",
+    "testedSha": "df4c6716500e19a4b7de0615876c9a6fc562f552",
+    "checkFrom": "none",
+    "baseSha": "433cacb345d25eff704f7eab4131449f6bbce2a5",
+    "checkSha256": "337b9ac82c0722853b750608b485db39bd237b2d45484b4895596d372d5e28be",
+    "checkEdited": true,
+    "baseCheck": "not-run",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": [
+      "the run did not pass"
+    ]
+  },
+  "checkFrom": "none"
+}
