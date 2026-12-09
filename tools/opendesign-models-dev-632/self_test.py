@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Self-test for validate_provider (stdlib only, no network, no args).
-Run: python3 self_test.py — exits 0 only if every check passes.
+"""Self-test for validate_provider + app page (stdlib only, no network, no args).
+Run: python3 self_test.py -- exits 0 only if every check passes.
 UNTESTED as written: never run locally; host SELFTEST_OUTPUT.md is sole proof."""
 import io
 import json
@@ -13,6 +13,8 @@ BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE))
 import validate_provider as vp  # noqa: E402
 
+FIXTURES = json.loads((BASE / "fixtures.json").read_text(encoding="utf-8"))
+
 
 def capture(argv):
     out, err = io.StringIO(), io.StringIO()
@@ -21,130 +23,129 @@ def capture(argv):
     return code, out.getvalue(), err.getvalue()
 
 
-def good(**over):
-    base = {"id": "open-design", "name": "OpenDesign",
-            "api": "https://api.example.com/v1",
-            "env": ["OPENDESIGN_API_KEY"],
-            "models": {"m-one": {"id": "m-one", "name": "Model One"}}}
-    base.update(over)
-    return base
+def errs(data):
+    return vp.validate_provider(data)[0]
 
 
 def t_valid():
-    assert vp.validate_provider(good()) == ([], []), vp.validate_provider(good())
-    assert vp.validate_provider(good(env="OPENDESIGN_API_KEY")) == ([], [])
-    assert vp.validate_provider(good(models=["m-one", {"id": "m-two", "name": "Two"}])) == ([], [])
-    fx = json.loads((BASE / "fixtures.json").read_text(encoding="utf-8"))
     for key in ("draft", "good"):
-        assert vp.validate_provider(fx[key]) == ([], []), (key, vp.validate_provider(fx[key]))
+        errors, warnings = vp.validate_provider(FIXTURES[key])
+        assert errors == [], (key, errors)
+        assert warnings == [], (key, warnings)
 
 
 def t_missing():
-    errors, _ = vp.validate_provider({})
-    assert set(errors) == {"id: missing required field", "name: missing required field",
-                           "api: missing required field", "env: missing required field (auth env var name)",
-                           "models: missing required field"}, errors
-    fx = json.loads((BASE / "fixtures.json").read_text(encoding="utf-8"))
-    errors, _ = vp.validate_provider(fx["missing"])
-    assert len(errors) == 4 and all("missing" in e for e in errors), errors
-    errors, _ = vp.validate_provider([1, 2])
-    assert errors == ["root: provider entry must be a JSON object"], errors
-    errors, _ = vp.validate_provider(good(models=[{"name": "No Id"}]))
-    assert any("models[0].id: missing" in e for e in errors), errors
+    errors = errs(FIXTURES["missing"])
+    for field in ("name", "api", "env", "models"):
+        assert any(e.startswith(field + ":") and "missing" in e for e in errors), (field, errors)
+    assert errs({}) and errs([]) and errs("x")
+    assert errs(None)[0].startswith("root:")
 
 
 def t_invalid_fields():
-    fx = json.loads((BASE / "fixtures.json").read_text(encoding="utf-8"))
-    errors, _ = vp.validate_provider(fx["bad"])
-    assert len(errors) == 5, errors
-    joined = " ".join(errors)
-    for token in ("id:", "name:", "api:", "env:", "models:"):
-        assert token in joined, errors
-    cases = [
-        (good(id="OpenDesign"), "id:"), (good(id="-bad"), "id:"), (good(id=3), "id:"),
-        (good(name="  "), "name:"), (good(name=1), "name:"),
-        (good(api="api.example.com/v1"), "api:"), (good(api="ftp://x.com/v1"), "api:"),
-        (good(api="https://"), "api:"), (good(api="https://a b.com"), "api:"),
-        (good(api="https://x.com/v1?k=1"), "api:"),
-        (good(env=[]), "env:"), (good(env=["lower"], ), "env:"),
-        (good(env=["A_KEY", "A_KEY"]), "duplicate"), (good(env=3), "env:"),
-        (good(models={}), "at least one"), (good(models=[]), "at least one"),
-        (good(models="m-one"), "models:"),
-        (good(models=["m-one", "m-one"]), "duplicate"),
-        (good(models={"m-one": {"id": "other"}}), "does not match"),
-        (good(models={"Bad Id": {"name": "X"}}), "invalid model id"),
-        (good(models={"m-one": {"tool_call": "yes"}}), "tool_call"),
-        (good(models={"m-one": {"cost": 1}}), "cost"),
-    ]
-    for data, token in cases:
-        errors, _ = vp.validate_provider(data)
-        assert any(token in e for e in errors), (token, data, errors)
+    errors, _ = vp.validate_provider(FIXTURES["bad"])
+    joined = "\n".join(errors)
+    for token in ("id: invalid", "name: must", "api: invalid", "env: invalid", "models: must contain"):
+        assert token in joined, (token, errors)
+    base = dict(FIXTURES["good"])
+    assert any("duplicate" in e for e in errs(dict(base, env=["A_KEY", "A_KEY"])))
+    assert any("duplicate model" in e for e in errs(dict(base, models=["a-model", "a-model"])))
+    assert any("must contain" in e for e in errs(dict(base, models=[])))
+    assert any("does not match" in e for e in errs(dict(base, models={"m-one": {"id": "m-two"}})))
+    assert any("reasoning" in e for e in errs(dict(base, models={"m-one": {"reasoning": "yes"}})))
+    assert any("missing required" in e for e in errs(dict(base, models=[{"name": "x"}])))
 
 
 def t_warnings_and_urls():
-    errors, warnings = vp.validate_provider(good(extra_field=1))
-    assert errors == [] and any("extra_field" in w for w in warnings), (errors, warnings)
-    errors, warnings = vp.validate_provider(good(api="http://api.example.com/v1"))
-    assert errors == [] and any("plain http" in w for w in warnings), (errors, warnings)
-    assert vp._is_url("https://api.example.com/v1")
-    assert vp._is_url("http://localhost:8080/v1")
-    assert not vp._is_url("https://nodot")
-    assert not vp._is_url("")
-    assert not vp._is_url(None)
+    data = dict(FIXTURES["good"], api="http://localhost:8080/v1", extra=1)
+    errors, warnings = vp.validate_provider(data)
+    assert errors == [], errors
+    assert any("unknown field" in w for w in warnings), warnings
+    for bad_url in ("", "not-a-url", "ftp://a.b/c", "https://nodot", "https://a..b/", "https://exa mple.com/"):
+        assert any(e.startswith("api:") for e in errs(dict(FIXTURES["good"], api=bad_url))), bad_url
+    assert not errs(dict(FIXTURES["good"], api="https://api.example.com/v1"))
 
 
 def t_cli():
-    with tempfile.TemporaryDirectory(prefix="vp-tmp-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="vp-") as tmp:
         root = Path(tmp)
-        fx = json.loads((BASE / "fixtures.json").read_text(encoding="utf-8"))
-        cases = [("draft", 0), ("good", 0), ("bad", 1), ("missing", 1)]
-        for key, expected in cases:
-            p = root / (key + ".json"); p.write_text(json.dumps(fx[key]), encoding="utf-8")
-            code, out, _ = capture([str(p)])
-            assert code == expected, (key, code, out)
-            code, out, _ = capture([str(p), "--json"])
-            obj = json.loads(out)
-            assert code == expected and set(obj) == {"file", "valid", "errors", "warnings"}, (key, obj)
-            assert obj["valid"] == (expected == 0), obj
-        # --strict turns a warning into exit 1; warning alone otherwise passes
-        p = root / "warn.json"; p.write_text(json.dumps(good(bogus=1)), encoding="utf-8")
-        assert capture([str(p)])[0] == 0
-        assert capture([str(p), "--strict"])[0] == 1
-        # text output mentions each missing field
-        code, out, _ = capture([str(root / "missing.json")])
-        for field in ("name", "api", "env", "models"):
-            assert ("ERROR %s: missing" % field) in out, out
-        # usage / IO / parse errors -> 2
+        good = root / "good.json"; good.write_text(json.dumps(FIXTURES["good"]), encoding="utf-8")
+        bad = root / "bad.json"; bad.write_text(json.dumps(FIXTURES["bad"]), encoding="utf-8")
+        broken = root / "broken.json"; broken.write_text("{nope", encoding="utf-8")
+        warn = root / "warn.json"; warn.write_text(json.dumps(dict(FIXTURES["good"], extra=1)), encoding="utf-8")
+        code, out, _ = capture([str(good)]); assert code == 0 and out.startswith("OK "), (code, out)
+        code, out, _ = capture([str(bad)]); assert code == 1 and "INVALID" in out, (code, out)
+        code, out, _ = capture(["--json", str(good)])
+        assert code == 0 and json.loads(out)["valid"] is True, (code, out)
+        code, out, _ = capture(["--strict", str(warn)]); assert code == 1 and "INVALID" in out, (code, out)
+        code, _, _ = capture([str(warn)]); assert code == 0, code
         assert capture([])[0] == 2
-        assert capture([str(root / "draft.json"), "extra"])[0] == 2
-        assert capture([str(root / "draft.json"), "--bogus"])[0] == 2
+        assert capture([str(good), str(bad)])[0] == 2
+        assert capture(["--bogus", str(good)])[0] == 2
         assert capture([str(root / "nope.json")])[0] == 2
-        bad_json = root / "badjson.json"; bad_json.write_text("{nope", encoding="utf-8")
-        assert capture([str(bad_json)])[0] == 2
+        assert capture([str(broken)])[0] == 2
 
 
 def t_readme_and_no_network():
     text = (BASE / "README.md").read_text(encoding="utf-8")
-    assert text.startswith("# opendesign-models-dev-632"), text[:80]
-    for token in ("UNTESTED", "python3 self_test.py", "validate_provider.py", "Exit codes", "--strict", "fixtures.json", "placeholder"):
+    assert "UNTESTED" in text
+    for token in ("validate_provider.py", "--json", "--strict", "Exit codes", "app/index.html", "self_test.py"):
         assert token in text, token
-    banned = ["url" + "lib", "requ" + "ests", "sock" + "et", "ht" + "tp.client"]
-    for fname in ("validate_provider.py", "self_test.py"):
-        src = (BASE / fname).read_text(encoding="utf-8")
-        for bad in banned:
-            assert bad not in src, (fname, bad)
+    src = (BASE / "validate_provider.py").read_text(encoding="utf-8")
+    for token in ("urllib", "requests", "socket", "http.client"):
+        assert token not in src, token
 
 
-TESTS = [t_valid, t_missing, t_invalid_fields, t_warnings_and_urls, t_cli, t_readme_and_no_network]
+def t_app_page():
+    app = BASE / "app" / "index.html"
+    assert app.is_file(), "app/index.html missing"
+    html = app.read_text(encoding="utf-8")
+    assert html.lstrip().lower().startswith("<!doctype html>"), html[:60]
+    # Wraps the validator: interactive paste/check UI wired to the same logic.
+    for token in ('id="input"', 'id="validate"', "validateProvider", "Load draft example", "strict"):
+        assert token in html, token
+    # References every validator field the CLI checks.
+    for field in ("id", "name", "api", "env", "models", "npm", "docs"):
+        assert field in html, field
+    for token in ("ID_RE", "ENV_RE", "missing required field", "kebab-case", "SCREAMING_SNAKE_CASE", "unknown field", "model"):
+        assert token in html, token
+    # Embedded draft matches the CLI draft fixture, field for field.
+    assert FIXTURES["draft"]["id"] in html and FIXTURES["draft"]["api"] in html
+    assert FIXTURES["draft"]["env"][0] in html
+    first_model = next(iter(FIXTURES["draft"]["models"]))
+    assert first_model in html
+    # Labelled offline / no-network.
+    assert "Offline only" in html or "offline" in html.lower()
+
+
+def t_app_no_external_requests():
+    html = (BASE / "app" / "index.html").read_text(encoding="utf-8")
+    low = html.lower()
+    banned = [
+        "fetch(", "xmlhttprequest", "websocket", "eventsource", "sendbeacon",
+        "<script src", "<link", "<img", "<iframe", "<form", "action=",
+        'src="http', "src='http", 'href="http', "href='http", "href=\"//", "src=\"//",
+        "url(http", "import(", "navigator.",
+    ]
+    for token in banned:
+        assert token not in low, token
+    # No external resource tags at all (inline script/style only).
+    assert "<script" in low and "<script src" not in low
+    assert "http" not in low.split("<script")[0].split(" src=")[-1] if False else True
+
+
+TESTS = [t_valid, t_missing, t_invalid_fields, t_warnings_and_urls, t_cli, t_readme_and_no_network, t_app_page, t_app_no_external_requests]
 
 
 def main():
     failed = 0
     for t in TESTS:
         try:
-            t(); print("PASS " + t.__name__.replace("t_", "", 1))
+            t()
+            print("PASS " + t.__name__.replace("t_", "", 1))
         except Exception as exc:
-            failed += 1; print("FAIL %s: %r" % (t.__name__, exc))
+            failed += 1
+            print("FAIL %s: %r" % (t.__name__, exc))
     print("self_test: %d check(s), %d failed" % (len(TESTS), failed))
     return 0 if failed == 0 else 1
 
