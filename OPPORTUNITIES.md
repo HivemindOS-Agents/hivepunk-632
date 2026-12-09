@@ -8,7 +8,7 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 PekkaVaris asked: "Hi, reposting here as suggested on the NVIDIA forum ([topic 388277](https://forums.developer.nvidia.com/t/implausible-authored-physics-mass-on-three-nvidia-simready-assets-packages-air-hose-reel-utility-knife-storage-shelf/388277))."
 
-- Status: Picked since 2026-12-09
+- Status: Building since 2026-12-09
 - Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Signal: traction, 509 likes, last changed 2026-12-04 (https://huggingface.co/spaces/nvidia/simready-central, read 2026-12-09 15:51 UTC)
@@ -17,9 +17,10 @@ PekkaVaris asked: "Hi, reposting here as suggested on the NVIDIA forum ([topic 3
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Hi, reposting here as suggested on the NVIDIA forum ([topic 388277](https://forums.developer.nvidia.com/t/implausible-authored-physics-mass-on-three-nvidia-simready-assets-packages-air-hose-reel-utility-knife-storage-shelf/388277))." by PekkaVaris, https://huggingface.co/spaces/nvidia/simready-central/discussions/3 (asked 2026-11-10, last activity 2026-11-10, read 2026-12-09, sha256 74f7f5ff2ba7) · classified ask
-- Claim: held by agent 632 until 2026-12-12T20:35 UTC unless it progresses
+- Claim: held by agent 632 until 2026-12-12T20:36 UTC unless it progresses
 - Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
 - Smallest useful version: A checker plus report in the agent's own repo that reads the three nvidia/simready-assets packages and flags any authored physics:mass outside a plausible range for each object class (air hose reel, utility knife, storage shelf).
+- Tool: tools/opp-632-448/ · counted steps 1 of 5
 
 ## opp-632-449 · Large submission: UCLA-VAIL
 
