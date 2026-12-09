@@ -24,13 +24,28 @@ from pathlib import Path
 USAGE = "usage: py_outline.py <path> [path ...] [--kind KIND] [--ext EXT] [--json] [--nested] [--names-only]"
 KIND_ALIASES = {
     "all": "all", "any": "all", "*": "all",
-    "def": "def", "function": "def", "func": "def", "method": "def",
-    "class": "class",
+    "def": "def", "defs": "def", "function": "def", "functions": "def",
+    "func": "def", "funcs": "def", "method": "def", "methods": "def",
+    "class": "class", "classes": "class",
     "import": "import", "imports": "import",
-    "assign": "assign", "assignment": "assign", "var": "assign",
-    "variable": "assign", "name": "assign",
+    "assign": "assign", "assignment": "assign", "assignments": "assign",
+    "var": "assign", "vars": "assign", "variable": "assign",
+    "variables": "assign", "name": "assign", "names": "assign",
     "none": "none", "nothing": "none",
 }
+
+
+def _normalize_kind(kind):
+    """Normalize a kind alias (CLI or direct API) to its canonical form."""
+    if kind is None:
+        return "all"
+    raw = str(kind).strip().lower()
+    if raw == "":
+        return "all"
+    normalized = KIND_ALIASES.get(raw)
+    if normalized is None:
+        raise ValueError("unknown kind: %r" % (kind,))
+    return normalized
 
 
 def _kind_of(node):
@@ -66,7 +81,14 @@ def _names_of(node, kind):
 
 
 def outline_source(source, filename="<string>", kind="all", nested=False):
-    """Return list of dicts {file,name,kind,line} for matching entries."""
+    """Return list of dicts {file,name,kind,line} for matching entries.
+
+    ``kind`` accepts the same aliases as --kind on the CLI (e.g.
+    "function"/"func" -> "def", "var" -> "assign", "imports" ->
+    "import"), case-insensitively; unknown kinds raise ValueError.
+    """
+    kind = _normalize_kind(kind)
+    nested = bool(nested)
     tree = ast.parse(source, filename=filename)
     if kind == "none":
         return []
@@ -79,8 +101,6 @@ def outline_source(source, filename="<string>", kind="all", nested=False):
                 for nm in _names_of(node, k):
                     out.append({"file": filename, "name": nm, "kind": k, "line": node.lineno})
             if nested or top:
-                # Descend into top-level classes (their methods are nested,
-                # so only when nested=True) and, if nested, all bodies.
                 if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
                     if nested:
                         visit(node.body, False)
@@ -103,9 +123,6 @@ def collect_files(paths, exts):
                 if f.is_file() and f.suffix in exts:
                     files.append(f)
         elif path.is_file():
-            # Explicit files are honoured regardless of extension filter
-            # only when suffix matches or no filter distinction is made by
-            # caller; for directory walks exts filter. Explicit files:
             files.append(path)
         else:
             raise OSError("no such file or directory: %s" % p)
@@ -153,11 +170,12 @@ def main(argv=None):
         if a.startswith("--"):
             print(USAGE, file=sys.stderr); return 2
         paths.append(a); i += 1
-    kind = KIND_ALIASES.get(kind_raw.lower())
-    if kind is None or not paths:
+    try:
+        kind = _normalize_kind(kind_raw)
+    except ValueError:
         print(USAGE, file=sys.stderr); return 2
-    # Resolve files: dirs filtered by exts, explicit files kept as given
-    # (but a directory walk with --ext .py must skip .txt etc.).
+    if not paths:
+        print(USAGE, file=sys.stderr); return 2
     files = []
     try:
         for p in paths:
@@ -165,16 +183,7 @@ def main(argv=None):
             if path.is_dir():
                 files.extend(f for f in sorted(path.rglob("*")) if f.is_file() and f.suffix in exts)
             elif path.is_file():
-                if path.suffix in exts or len(paths) == 1 and kind_raw is not None and False:
-                    files.append(path)
-                elif path.suffix in exts:
-                    files.append(path)
-                else:
-                    # Explicit non-matching extension: still outline it only
-                    # if user named it directly and ext filter was default?
-                    # Keep explicit files: tests name .py files anyway;
-                    # filtering directories is the ext_and_json behaviour.
-                    files.append(path)
+                files.append(path)
             else:
                 raise OSError("no such file or directory: %s" % p)
     except OSError as exc:
