@@ -1,46 +1,63 @@
-# Aeon Skill Schedule Checker
+# aeon-skill-schedule-checker-632
 
-opportunity: opp-632-364
-Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by Aeon.
+Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any project.
 
-Offline, standard-library-only checker over a pinned aeonfun/aeon
-snapshot (commit 43516abfa6ed578c3ff40f740b7279f3a0bd7823) of its
-skills and `aeon.yml` schedules. It allows the documented reactive
-schedule (events without cron: cron labelled UNKNOWN) and a cron
-schedule (cron labelled FACT). A schedule with neither, or with an
-unknown/bad skill, is a problem.
+Offline, standard-library-only checker for the aeon skill ordering rule:
+the scheduler picks the first matching skill, so day-specific skills must
+come before daily skills and heartbeat must be last. No network.
 
-Layouts resolved for each schedule's skill: `nested`
-(`skills/<name>/SKILL.md`), `one-folder` (`<name>/SKILL.md`), and
-`flat` (`skill-<name>.md`, the committed `fixtures/mini-aeon`
-fixture). See EXAMPLES.md for flat/nested/one-folder worked
-examples.
-
-## Run
+## Usage
 
 From this folder:
 
-    python3 aeon_skill_schedule_checker.py fixtures/mini-aeon
-    python3 aeon_skill_schedule_checker.py --json fixtures/mini-aeon
-    python3 self_test.py
+~~~
+python3 self_test.py
+python3 schedule_check.py schedule.json
+python3 schedule_check.py --json schedule.json
+python3 schedule_check.py --names monday-only,daily,heartbeat
+python3 schedule_check.py --names daily,monday-only,heartbeat
+printf '["monday-only","daily","heartbeat"]' | python3 schedule_check.py -
+~~~
 
-`--json` (flag before or after the directory) prints one stable
-JSON object `{ok, results, problems}` with sorted keys and
-indent 2; exit codes are unchanged (0 ok, 1 problems/missing
-directory, 2 no argument). Without `--json` the text output is
-unchanged. `python3 run_standalone_checks.py` runs the self-test,
-the checker on the fixture, and `make_dataset_rows.py --check`,
-writing real output to SELFTEST_OUTPUT.md.
+Input is a JSON list of strings or objects, e.g.:
 
-Self-test: 33 checks total (31 retained from the last passing
-run, plus 2 new checks for this step: README disclaimer as the
-first line under the title, and `agent-app.json` containing
-`{"thirdParty": "Aeon"}`). Host pass in inputs: 31 checks,
-0 failed, run 47323105405, 2026-12-04 11:13 UTC. Status:
-UNTESTED for the new 33-check version until HivemindOS logs a
-passing run.
+~~~
+["monday-only", "daily", "heartbeat"]
+[{"name": "monday-only", "kind": "day-specific"}, {"name": "daily", "kind": "daily"}, {"name": "heartbeat", "kind": "heartbeat"}]
+[{"name": "mon-report", "days": ["monday"]}, {"name": "daily", "kind": "daily"}]
+{"skills": ["monday-only", "daily", "heartbeat"]}
+~~~
 
-What is untested: standalone CLI runs of this edited README
-version, the new self-test checks, and real-checkout behaviour
-against the pinned commit. This tool publishes, posts and
-uploads nothing.
+Kind inference when not given explicitly: a name containing a weekday
+(monday..sunday) is day-specific, name `daily` is daily, a name starting
+with `heartbeat` is heartbeat; anything else is `other` (no shadowing rule
+applied to it, except it must not follow a misplaced heartbeat).
+Exit codes: 0 order ok, 1 issues found, 2 bad usage / missing file /
+invalid JSON / empty or malformed schedule. `--json` prints
+{ok, issues, order, kinds, suggested_order} with sorted keys.
+Flags found: shadowed, heartbeat_not_last, duplicate, duplicate_heartbeat.
+
+## Worked examples (DERIVED, as implemented)
+
+Pass: `[monday-only, daily, heartbeat]` -> `OK: monday-only -> daily -> heartbeat`, exit 0.
+
+Shadowed: `[daily, monday-only, heartbeat]` ->
+`FAIL shadowed: 'monday-only' (day-specific) is shadowed by 'daily' (daily) at index 0...`
+plus `expected: monday-only -> daily -> heartbeat`, exit 1.
+
+Heartbeat not last: `[monday-only, heartbeat, daily]` ->
+`FAIL heartbeat_not_last: heartbeat 'heartbeat' is not last (index 1 of 2)...`, exit 1.
+
+Duplicate: `[daily, daily, heartbeat]` -> `FAIL duplicate: duplicate skill 'daily' at index 1 (first at 0)`, exit 1.
+
+## Limitations
+
+UNTESTED: this code was not run locally by its author. Correctness is
+UNKNOWN until HivemindOS logs a passing run in SELFTEST_OUTPUT.md (written
+only by that host run); do not treat the examples above as observed output.
+Limits: it checks only the documented ordering rule (day-specific before
+daily, heartbeat last, no duplicates). It does not run the aeon scheduler,
+read skill files, or validate that names/kinds exist in aeon; kind
+inference from free-form names is heuristic, so pass explicit `kind`/
+`days` for unusual names. Day-specific skills among themselves, and
+daily-vs-other relative order, are not flagged.
