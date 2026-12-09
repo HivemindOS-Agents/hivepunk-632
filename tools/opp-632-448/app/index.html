@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>physics:mass plausibility check — opp-632-448</title>
+<style>body{font-family:system-ui,sans-serif;margin:2rem;max-width:64rem;line-height:1.4}textarea{width:100%;height:9rem}pre{background:#111;color:#eee;padding:1rem;white-space:pre-wrap}label{display:block;margin:.6rem 0}fieldset{margin:.8rem 0}input[type=number]{width:7rem}.error{color:#b00020}.flag{color:#b00020}.unknown{color:#8a6d00}</style>
+</head>
+<body>
+<h1>Implausible authored physics:mass checker</h1>
+<p>Offline wrapper for mass_check.py. Paste JSON assets or text lines carrying <code>physics:mass</code> plus the class name on the same line; nothing is fetched or uploaded. Classes: air hose reel, utility knife, storage shelf. Ranges below mirror the CLI defaults and are editable in the page (CLI equivalent: --config).</p>
+<label>Paste assets (JSON or physics:mass text)
+<textarea id="input" spellcheck="false">[{"name":"air hose reel sample","class":"air hose reel","mass_kg":12.5},{"name":"utility knife sample","class":"utility knife","mass_kg":0.12},{"name":"storage shelf sample","class":"storage shelf","mass_kg":42}]</textarea></label>
+<fieldset><legend>Plausible ranges (kg, matching DEFAULT_RANGES in mass_check.py)</legend>
+<label>air hose reel min_kg <input id="airHoseReelMin" type="number" step="any" value="3"> max_kg <input id="airHoseReelMax" type="number" step="any" value="50"></label>
+<label>utility knife min_kg <input id="utilityKnifeMin" type="number" step="any" value="0.02"> max_kg <input id="utilityKnifeMax" type="number" step="any" value="1.0"></label>
+<label>storage shelf min_kg <input id="storageShelfMin" type="number" step="any" value="5"> max_kg <input id="storageShelfMax" type="number" step="any" value="200"></label>
+</fieldset>
+<label><input id="jsonStyle" type="checkbox" checked> --json-style output</label>
+<button id="run" type="button">Check masses</button>
+<p id="status" aria-live="polite"></p>
+<pre id="out"></pre>
+<script>
+'use strict';
+var DEFAULT_RANGES={
+  'air hose reel':{min_kg:3,max_kg:50,aliases:['air hose reel','hose reel']},
+  'utility knife':{min_kg:0.02,max_kg:1.0,aliases:['utility knife']},
+  'storage shelf':{min_kg:5,max_kg:200,aliases:['storage shelf','shelf']}
+};
+var UNIT_TO_KG={kg:1,kilogram:1,kilograms:1,g:0.001,gram:0.001,grams:0.001,lb:0.45359237,lbs:0.45359237,pound:0.45359237,pounds:0.45359237};
+function normalize(s){return String(s||'').trim().toLowerCase().replace(/_/g,' ').replace(/-/g,' ').replace(/\s+/g,' ');}
+function readRanges(){
+  function pair(minId,maxId,canon){
+    var lo=Number(document.getElementById(minId).value),hi=Number(document.getElementById(maxId).value);
+    if(!isFinite(lo)||!isFinite(hi)||lo<0||hi<lo)throw new Error('range for '+canon+' needs 0 <= min_kg <= max_kg');
+    return {min_kg:lo,max_kg:hi,aliases:DEFAULT_RANGES[canon].aliases};
+  }
+  return {'air hose reel':pair('airHoseReelMin','airHoseReelMax','air hose reel'),'utility knife':pair('utilityKnifeMin','utilityKnifeMax','utility knife'),'storage shelf':pair('storageShelfMin','storageShelfMax','storage shelf')};
+}
+function resolveClass(raw,ranges){
+  var n=normalize(raw);
+  if(!n)throw new Error('asset missing class/name');
+  var canons=Object.keys(ranges);
+  for(var i=0;i<canons.length;i++){var c=canons[i];var names=[c].concat(ranges[c].aliases||[]);for(var j=0;j<names.length;j++){if(n===normalize(names[j]))return c;}}
+  for(var k=0;k<canons.length;k++){var c2=canons[k];var names2=[c2].concat(ranges[c2].aliases||[]);for(var m=0;m<names2.length;m++){if(names2[m]&&n.indexOf(normalize(names2[m]))>=0)return c2;}}
+  return null; // unknown class, reported per-asset instead of aborting the batch
+}
+function toKg(value,unit){
+  if(typeof value!=='number'||!isFinite(value))throw new Error('mass value must be a number, got '+value);
+  var u=normalize(unit||'kg');
+  if(!(u in UNIT_TO_KG))throw new Error('unknown mass unit '+unit);
+  return Math.round(value*UNIT_TO_KG[u]*1e6)/1e6;
+}
+function extractMass(obj){
+  var keys=['physics:mass','mass_kg','massKg','authored_mass','mass'];
+  for(var i=0;i<keys.length;i++){
+    var key=keys[i];
+    if(obj[key]!==undefined&&obj[key]!==null){
+      var v=obj[key];
+      if(v&&typeof v==='object'){
+        var num=(v.value!==undefined?v.value:v.mass);
+        if(num===undefined||num===null)throw new Error('mass object has no numeric value');
+        return toKg(num,v.unit||obj.mass_unit||'kg');
+      }
+      var unit=(obj.mass_unit||obj.unit||'kg');
+      return toKg(v,unit);
+    }
+  }
+  return null;
+}
+function parseJsonAssets(data,ranges){
+  var items=(data&&!Array.isArray(data)&&Array.isArray(data.assets))?data.assets:data;
+  if(!Array.isArray(items))throw new Error("JSON input must be a list or an object with an 'assets' list");
+  return items.map(function(item,i){
+    if(!item||typeof item!=='object')throw new Error('asset '+i+' is not an object');
+    var raw=item['class']||item.asset_class||item.asset_type||item.name||item.id;
+    var canon=resolveClass(raw,ranges);
+    var kg=extractMass(item);
+    if(kg===null)throw new Error('asset '+i+' ('+raw+') has no mass');
+    return {name:String(item.name||raw),klass:canon,raw_class:raw,mass_kg:kg};
+  });
+}
+function parseTextAssets(text,ranges){
+  var assets=[];
+  var pattern=/physics:mass\b[^\n=]*=?\s*(-?\d+(?:\.\d+)?(?:e[+-]?\d+)?)\s*(kg|kilograms?|g|grams?|lbs?|pounds?)?/i;
+  text.split(/\r?\n/).forEach(function(line){
+    var m=pattern.exec(line);if(!m)return;
+    assets.push({name:line.trim().slice(0,80),klass:resolveClass(line,ranges),raw_class:line.trim(),mass_kg:toKg(parseFloat(m[1]),m[2]||'kg')});
+  });
+  return assets;
+}
+function parseAssets(text,ranges){
+  var s=String(text||'').trim();
+  if(!s)throw new Error('no input');
+  if(s[0]==='['||s[0]==='{'){
+    var data;try{data=JSON.parse(s);}catch(e){throw new Error('invalid JSON input: '+e.message);}
+    return parseJsonAssets(data,ranges);
+  }
+  return parseTextAssets(s,ranges);
+}
+function checkAssets(assets,ranges){
+  var rows=assets.map(function(a){
+    if(!a.klass){ // unknown: CLI exits 2; page reports it per asset
+      return {name:a.name,class:a.raw_class,mass_kg:a.mass_kg,min_kg:null,max_kg:null,plausible:null,status:'unknown',reason:'unknown asset class'};
+    }
+    var spec=ranges[a.klass];var ok=a.mass_kg>=spec.min_kg&&a.mass_kg<=spec.max_kg;
+    return {name:a.name,class:a.klass,mass_kg:a.mass_kg,min_kg:spec.min_kg,max_kg:spec.max_kg,plausible:ok,status:ok?'clean':'flagged',reason:ok?'ok':(a.mass_kg<spec.min_kg?'below minimum':'above maximum')};
+  });
+  var flagged=rows.filter(function(r){return r.status==='flagged';});
+  var unknown=rows.filter(function(r){return r.status==='unknown';});
+  var clean=rows.filter(function(r){return r.status==='clean';});
+  return {assets:rows,flagged:flagged,clean:clean,unknown:unknown,all_plausible:flagged.length===0&&unknown.length===0};
+}
+function run(){
+  var out=document.getElementById('out'),status=document.getElementById('status');
+  try{
+    var ranges=readRanges();
+    var assets=parseAssets(document.getElementById('input').value,ranges);
+    if(!assets.length)throw new Error('no assets with physics:mass found in input');
+    var result=checkAssets(assets,ranges);
+    var exitCode=result.unknown.length?2:(result.all_plausible?0:1);
+    status.className=result.flagged.length?'flag':(result.unknown.length?'unknown':'');
+    status.textContent='clean: '+result.clean.length+', flagged: '+result.flagged.length+', unknown: '+result.unknown.length+' (CLI-equivalent exit '+exitCode+')';
+    if(document.getElementById('jsonStyle').checked){out.textContent=JSON.stringify(result,null,2);}
+    else{out.textContent=result.assets.map(function(r){
+      var range=r.min_kg===null?'?':(r.min_kg+'-'+r.max_kg+' kg');
+      var label=r.status==='clean'?'OK':(r.status==='flagged'?'FLAGGED - '+r.reason:'UNKNOWN - '+r.reason);
+      return r.name+' ('+r['class']+'): mass '+r.mass_kg+' kg, plausible '+range+': '+label;
+    }).join('\n')+'\nall plausible: '+result.all_plausible;}
+  }catch(e){
+    out.textContent='';status.className='error';status.textContent='error: '+e.message+' (exit 2)';
+  }
+}
+document.getElementById('run').addEventListener('click',run);
+run();
+</script>
+</body>
+</html>
