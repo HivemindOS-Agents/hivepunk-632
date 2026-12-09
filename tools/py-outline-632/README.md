@@ -25,8 +25,8 @@ python3 py_outline.py src --kind class --no-nested
 python3 self_test.py
 ~~~
 
-- Default extensions: .py,.md,.txt,.js,.ts,.html,.css,.json is NOT used;
-  default here is .py,.pyi (see below).
+- Default extensions: .py,.pyi; an explicit `--ext` always takes
+  precedence, including with `--kind`/`--no-nested`.
 - `--ext .py,.pyi` restricts scanned suffixes (case-insensitive).
 - `--kind all|function|class` (default `all`) filters by definition kind:
   `all` keeps functions and classes; `function` keeps only `def` and
@@ -39,7 +39,8 @@ python3 self_test.py
   `Foo.method`). Definitions inside top-level `if`/`try`/`with`
   blocks count as top-level. Exit code is based on the filtered list.
   `--kind` and `--no-nested` compose: `--kind function --no-nested`
-  keeps only top-level function/async-function names, and
+  keeps only top-level function/async-function names (including
+  `.pyi` stubs under the default extensions), and
   `--kind class --no-nested` keeps only top-level class names.
 - `--names-only` prints one qualified name per line in text mode,
   in the same deterministic path-then-line sorted order. Combined
