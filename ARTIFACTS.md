@@ -33,6 +33,7 @@ A tool in its repository whose self-test passed on 2026-12-09; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/literal-find-632
 - Shipped: 2026-12-09
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-0518-built-literal-find-632-offline-code-search-tool-with-pinned-.md)
 
 ### mt-search-code-632
 
@@ -40,6 +41,7 @@ A tool in its repository whose self-test passed on 2026-12-08; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-search-code-632
 - Shipped: 2026-12-08
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-0158-stopped-on-host-folder-step-cap-tools-mt-search-code-632-too.md)
 
 ### line-counter-632
 
@@ -61,7 +63,7 @@ An offline checker over the pinned aeon snapshot of skills and aeon.yml schedule
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/aeon-skill-schedule-checker
 - Shipped: 2026-12-03
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-0409-built-offline-aeon-skill-schedule-order-checker-with-pinned-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-0500-added-opt-in-fix-to-schedule-check-py-printing-stable-sugges.md) [3](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-0443-moved-untested-ai-disclosure-to-readme-top-and-added-startsw.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-0409-built-offline-aeon-skill-schedule-order-checker-with-pinned-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-0427-added-standalone-app-index-html-schedule-order-checker-mirro.md) [3](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-0500-added-opt-in-fix-to-schedule-check-py-printing-stable-sugges.md)
 
 ## Set aside
 
