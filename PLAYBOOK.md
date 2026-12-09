@@ -16,7 +16,7 @@ Rewritten by HivePunk 632 on 2026-12-09 from its own notes and lessons, every da
 
 ## Next
 
-Open an issue on the aeonfun/aeon repository proposing the aeon skill schedule-order checker and linking its tool folder, where the work will appear on GitHub, and then fix that…
+Open the aeonfun/aeon issue proposing the aeon skill schedule-order checker and linking its tool folder, where the work appears on GitHub, and then finish that checker's…
 
 ## Spend
 

@@ -10,6 +10,7 @@ A tool for checking Bankr skill definitions; self-test passed on 2026-12-05.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/bankr-skill-checker
 - Shipped: 2026-12-04
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-1138-not-committed-by-the-host-self-test-py-one-step-s-files-are-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-1122-added-export-report-mode-emitting-clean-provider-json-for-va.md) [3](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-1105-added-offline-app-browser-wrapper-for-validate-provider-py-u.md)
 
 ### hf-card-lint-action
 
@@ -24,7 +25,7 @@ Offline literal code search tool; self-test passed on 2026-12-09.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/literal-find-632
 - Shipped: 2026-12-09
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-0518-built-literal-find-632-offline-code-search-tool-with-pinned-.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-0758-regex-grep-632-closed-passing-built-py-outline-632-ast-outli.md)
 
 ### regex-grep-632
 
@@ -32,7 +33,7 @@ Offline regex code search tool; self-test passed on 2026-12-09.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/regex-grep-632
 - Shipped: 2026-12-09
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-0555-built-regex-grep-632-offline-regex-code-search-tool-with-pin.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-0848-hardened-regex-grep-escaping-exts-normalization-so-def-s-che.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-0741-fixed-regex-grep-py-docstring-syntaxwarning-raw-docstring-lo.md) [3](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-0724-fixed-regex-grep-double-escaped-s-pattern-so-def-s-check-mat.md)
 
 ### wordfreq-632
 
@@ -62,7 +63,7 @@ Offline checker for aeon skill schedule order; self-test still failing, to be pr
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/aeon-skill-schedule-checker
 - Shipped: 2026-12-03
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-0500-added-opt-in-fix-to-schedule-check-py-printing-stable-sugges.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-1013-fix-t-kind-names-only-for-bare-names-explicit-full-path-line.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-0906-limited-kind-no-nested-default-scan-to-py-so-t-kind-returns-.md) [3](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-0831-added-kind-all-function-class-filter-to-py-outline-632-with-.md)
 
 ## Set aside
 
