@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Self-test for py_outline (stdlib only, no network, no args).
-Run: python3 self_test.py - exits 0 only if every check passes.
-Self-contained: creates its own fixture tree in a fresh temp dir.
-UNTESTED as written: never run locally; host SELFTEST_OUTPUT.md is sole proof."""
+Run: python3 self_test.py -- exits 0 only if every check passes.
+UNTESTED as written: host SELFTEST_OUTPUT.md is sole proof."""
 import io
 import json
 import sys
@@ -14,6 +13,8 @@ BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE))
 import py_outline as po  # noqa: E402
 
+SAMPLE = '''import os\nimport sys as system\n\nCONST = 1\n\n\nclass Widget:\n    def method(self):\n        def inner():\n            pass\n        return inner\n\n\ndef top():\n    def nested():\n        secret_body_text\n    return nested\n'''
+
 
 def capture(argv):
     out, err = io.StringIO(), io.StringIO()
@@ -22,180 +23,85 @@ def capture(argv):
     return code, out.getvalue(), err.getvalue()
 
 
-def make_tree(base):
-    (base / "a.py").write_text("def top():\n    def inner():\n        pass\n    return inner\n\nclass Foo:\n    def method(self):\n        pass\n    async def amethod(self):\n        pass\n", encoding="utf-8")
-    (base / "b.py").write_text("import os\nVALUE = 1\n", encoding="utf-8")
-    (base / "bad.py").write_text("def broken(:\n", encoding="utf-8")
-    (base / "c.txt").write_text("def not_python():\n    pass\n", encoding="utf-8")
-    (base / "sub").mkdir(exist_ok=True)
-    (base / "sub" / "d.pyi").write_text("def stub() -> None: ...\n", encoding="utf-8")
-
-
-ALL_NAMES = ["top", "top.inner", "Foo", "Foo.method", "Foo.amethod", "stub"]
-TOP_NAMES = ["top", "Foo", "stub"]
-FUNCTION_NAMES = ["top", "top.inner", "Foo.method", "Foo.amethod", "stub"]
-CLASS_NAMES = ["Foo"]
-TOP_FUNCTION_NAMES = ["top", "stub"]
-TOP_CLASS_NAMES = ["Foo"]
-
-
 def t_outline():
-    with tempfile.TemporaryDirectory(prefix="po-tmp-") as tmp:
-        root = Path(tmp); make_tree(root)
-        r = po.outline(str(root))
-        names = [(d["path"], d["line"], d["kind"], d["name"]) for d in r["definitions"]]
-        assert ("a.py", 1, "def", "top") in names, names
-        assert ("a.py", 2, "def", "top.inner") in names, names
-        assert ("a.py", 6, "class", "Foo") in names, names
-        assert ("a.py", 7, "def", "Foo.method") in names, names
-        assert ("a.py", 9, "async def", "Foo.amethod") in names, names
-        assert ("sub/d.pyi", 1, "def", "stub") in names, names
-        assert r["definition_count"] == 6 and r["file_count"] == 2, r
-        assert r["files_scanned"] == 4, r
-        code, out, _ = capture([str(root)])
-        assert code == 0 and out.splitlines()[0] == "a.py:1:def top", out
-        assert "c.txt" not in out and "bad.py" not in out, out
+    entries = po.outline_source(SAMPLE, filename="s.py")
+    got = [(e["kind"], e["name"]) for e in entries]
+    assert ("import", "os") in got and ("import", "system") in got, got
+    assert ("assign", "CONST") in got, got
+    assert ("class", "Widget") in got, got
+    assert ("def", "top") in got, got
+    lines = {e["name"]: e["line"] for e in entries}
+    assert lines["Widget"] == 7 and lines["top"] == 13, lines
 
 
 def t_ext_and_json():
-    with tempfile.TemporaryDirectory(prefix="po-tmp-") as tmp:
-        root = Path(tmp); make_tree(root)
-        r = po.outline(str(root), exts=(".pyi",))
-        assert r["definition_count"] == 1 and r["definitions"][0]["name"] == "stub", r
-        code, out, _ = capture([str(root), "--json", "--ext", ".PYI"])
-        obj = json.loads(out)
-        assert code == 0 and obj["file_count"] == 1 and obj["extensions"] == [".pyi"], obj
-        assert list(obj.keys()) == sorted(obj.keys()), obj
-        code, out, _ = capture([str(root), "--ext", ".txt"])
-        assert code == 0 and out.splitlines() == ["c.txt:1:def not_python"], (code, out)
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / "a.py").write_text(SAMPLE, encoding="utf-8")
+        (root / "b.txt").write_text("def hidden(): pass\n", encoding="utf-8")
+        code, out, _ = capture([str(root), "--json"])
+        assert code == 0, (code, out)
+        data = json.loads(out)
+        assert isinstance(data, list) and data, data
+        assert all(e["file"].endswith("a.py") for e in data), data
+        assert {"file", "name", "kind", "line"} <= set(data[0]), data[0]
+        assert not any(e["name"] == "hidden" for e in data), data
+        code, out, _ = capture([str(root), "--ext", ".txt", "--json"])
+        assert code == 0 and json.loads(out)[0]["name"] == "hidden", (code, out)
 
 
 def t_no_nested_and_names_only():
-    with tempfile.TemporaryDirectory(prefix="po-tmp-") as tmp:
-        root = Path(tmp); make_tree(root)
-        r = po.outline(str(root), no_nested=True)
-        assert [d["name"] for d in r["definitions"]] == TOP_NAMES, r
-        assert r["definition_count"] == 3 and r["file_count"] == 2, r
-        code, out, _ = capture([str(root), "--no-nested"])
-        assert code == 0 and out.splitlines() == ["a.py:1:def top", "a.py:6:class Foo", "sub/d.pyi:1:def stub"], (code, out)
-        code, out, _ = capture([str(root), "--names-only"])
-        assert code == 0 and out.splitlines() == ALL_NAMES, (code, out)
-        code, out, _ = capture([str(root), "--no-nested", "--names-only"])
-        assert code == 0 and out.splitlines() == TOP_NAMES, (code, out)
-        code, out, _ = capture([str(root), "--names-only", "--no-nested", "--json"])
-        obj = json.loads(out)
-        assert code == 0 and [d["name"] for d in obj["definitions"]] == TOP_NAMES, obj
-        assert obj["definition_count"] == 3 and list(obj.keys()) == sorted(obj.keys()), obj
-        code, out, _ = capture([str(root), "--names-only", "--json"])
-        obj = json.loads(out)
-        assert code == 0 and [d["name"] for d in obj["definitions"]] == ALL_NAMES, obj
-        assert set(obj.keys()) == {"extensions", "files_scanned", "file_count", "definition_count", "definitions"}, obj
-        (root / "empty").mkdir()
-        assert capture([str(root / "empty"), "--no-nested", "--names-only"])[0] == 1
-        assert capture([str(root), "--no-nested", "--bogus"])[0] == 2
+    entries = po.outline_source(SAMPLE, filename="s.py")
+    names = [e["name"] for e in entries]
+    assert "nested" not in names and "inner" not in names and "method" not in names, names
+    assert "secret_body_text" not in "\n".join(names)
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / "s.py"; p.write_text(SAMPLE, encoding="utf-8")
+        code, out, _ = capture([str(p), "--nested"])
+        assert code == 0 and "nested" in out and "method" in out, (code, out)
 
 
 def t_kind():
-    with tempfile.TemporaryDirectory(prefix="po-tmp-") as tmp:
-        root = Path(tmp); make_tree(root)
-        for argv_extra in ([], ["--kind", "all"]):
-            assert [d["name"] for d in po.outline(str(root), kind="all")["definitions"]] == ALL_NAMES
-            code, out, _ = capture([str(root)] + argv_extra + ["--names-only"])
-            assert code == 0 and out.splitlines() == ALL_NAMES, (argv_extra, code, out)
-        r = po.outline(str(root), kind="function")
-        assert [d["name"] for d in r["definitions"]] == FUNCTION_NAMES, r
-        assert r["definition_count"] == 5 and r["file_count"] == 2, r
-        assert all(d["kind"] in ("def", "async def") for d in r["definitions"]), r
-        code, out, _ = capture([str(root), "--kind", "function"])
-        assert code == 0 and out.splitlines() == ["a.py:1:def top", "a.py:2:def top.inner", "a.py:7:def Foo.method", "a.py:9:async def Foo.amethod", "sub/d.pyi:1:def stub"], (code, out)
-        r = po.outline(str(root), kind="class")
-        assert [d["name"] for d in r["definitions"]] == CLASS_NAMES, r
-        assert r["definition_count"] == 1 and r["file_count"] == 1, r
-        code, out, _ = capture([str(root), "--kind", "class"])
-        assert code == 0 and out.splitlines() == ["a.py:6:class Foo"], (code, out)
-        code, out, _ = capture([str(root), "--kind", "function", "--json"])
-        obj = json.loads(out)
-        assert code == 0 and [d["name"] for d in obj["definitions"]] == FUNCTION_NAMES, obj
-        assert set(obj.keys()) == {"extensions", "files_scanned", "file_count", "definition_count", "definitions"}, obj
-        assert list(obj.keys()) == sorted(obj.keys()) and obj["definition_count"] == 5 and obj["files_scanned"] == 4, obj
-        code, out, _ = capture([str(root), "--kind", "class", "--json"])
-        obj = json.loads(out)
-        assert code == 0 and [d["name"] for d in obj["definitions"]] == CLASS_NAMES and obj["definition_count"] == 1, obj
-        # Without --names-only, kind+no-nested emits full path:line:kind lines.
-        code, out, _ = capture([str(root), "--kind", "function", "--no-nested"])
-        assert code == 0 and out.splitlines() == ["a.py:1:def top", "sub/d.pyi:1:def stub"], (code, out)
-        code, out, _ = capture([str(root), "--kind", "class", "--no-nested"])
-        assert code == 0 and out.splitlines() == ["a.py:6:class Foo"], (code, out)
-        code, out, _ = capture([str(root), "--kind", "all", "--no-nested"])
-        assert code == 0 and out.splitlines() == ["a.py:1:def top", "a.py:6:class Foo", "sub/d.pyi:1:def stub"], (code, out)
-        # Bare names require --names-only; all cases below include it.
-        cases = [
-            (["--kind", "function", "--no-nested", "--names-only"], TOP_FUNCTION_NAMES),
-            (["--kind", "class", "--no-nested", "--names-only"], TOP_CLASS_NAMES),
-            (["--kind", "function", "--names-only"], FUNCTION_NAMES),
-            (["--kind", "class", "--names-only"], CLASS_NAMES),
-            (["--kind", "function", "--no-nested", "--names-only"], TOP_FUNCTION_NAMES),
-            (["--kind", "class", "--no-nested", "--names-only"], TOP_CLASS_NAMES),
-            (["--kind", "all", "--no-nested", "--names-only"], TOP_NAMES),
-        ]
-        for extra, expected in cases:
-            code, out, _ = capture([str(root)] + extra)
-            assert code == 0 and out.splitlines() == expected, (extra, code, out)
-            code, out, _ = capture([str(root)] + extra + ["--json"])
-            obj = json.loads(out)
-            assert code == 0 and [d["name"] for d in obj["definitions"]] == expected, (extra, code, obj)
-        code, out, _ = capture([str(root), "--kind", "CLASS", "--names-only"])
-        assert code == 0 and out.splitlines() == CLASS_NAMES, (code, out)
-        assert capture([str(root), "--kind", "bogus"])[0] == 2
-        assert capture([str(root), "--kind"])[0] == 2
-        assert capture([str(root), "--kind", "function", "--kind"])[0] == 2
-        try:
-            po.outline(str(root), kind="bogus"); raise AssertionError("expected ValueError")
-        except ValueError:
-            pass
+    entries = po.outline_source(SAMPLE, filename="s.py", kind="class")
+    assert [(e["kind"], e["name"]) for e in entries] == [("class", "Widget")], entries
+    assert po.outline_source(SAMPLE, kind="def")[0]["name"] == "top"
+    assert po.outline_source(SAMPLE, kind="function")[0]["name"] == "top"
+    assert all(e["kind"] == "import" for e in po.outline_source(SAMPLE, kind="import"))
 
 
 def t_kind_exit_based_on_filtered():
-    with tempfile.TemporaryDirectory(prefix="po-tmp-") as tmp:
-        root = Path(tmp)
-        (root / "only_class.py").write_text("class Solo:\n    pass\n", encoding="utf-8")
-        (root / "only_func.py").write_text("def solo():\n    pass\n", encoding="utf-8")
-        assert capture([str(root), "--kind", "function", "--ext", ".py"])[0] == 0
-        sub = root / "c"; sub.mkdir()
-        (sub / "k.py").write_text("class Solo:\n    pass\n", encoding="utf-8")
-        assert capture([str(sub), "--kind", "function"])[0] == 1
-        assert capture([str(sub), "--kind", "class"])[0] == 0
-        assert capture([str(sub), "--kind", "all"])[0] == 0
-        assert capture([str(sub), "--kind", "class", "--no-nested", "--names-only"])[0] == 0
-        sub2 = root / "f"; sub2.mkdir()
-        (sub2 / "k.py").write_text("def solo():\n    pass\n", encoding="utf-8")
-        assert capture([str(sub2), "--kind", "class"])[0] == 1
-        assert capture([str(sub2), "--kind", "function"])[0] == 0
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / "s.py"; p.write_text(SAMPLE, encoding="utf-8")
+        assert capture([str(p), "--kind", "class"])[0] == 0
+        only_fn = Path(tmp) / "f.py"; only_fn.write_text("def f():\n    pass\n", encoding="utf-8")
+        # File has entries overall, but none survive the kind filter.
+        assert capture([str(only_fn), "--kind", "class"])[0] == 1
+        assert capture([str(only_fn)])[0] == 0
 
 
 def t_none_and_exits():
-    with tempfile.TemporaryDirectory(prefix="po-tmp-") as tmp:
-        root = Path(tmp); make_tree(root)
-        (root / "empty").mkdir()
-        assert capture([str(root / "empty")])[0] == 1
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / "s.py"; p.write_text(SAMPLE, encoding="utf-8")
+        code, out, _ = capture([str(p), "--kind", "none", "--json"])
+        assert code == 1 and json.loads(out) == [], (code, out)
+        empty = Path(tmp) / "e.py"; empty.write_text("# nothing\n", encoding="utf-8")
+        assert capture([str(empty)])[0] == 1
         assert capture([])[0] == 2
-        assert capture([str(root), "extra"])[0] == 2
-        assert capture([str(root), "--bogus"])[0] == 2
-        assert capture([str(root / "missing")])[0] == 2
-        assert capture([str(root), "--ext", "py"])[0] == 2
-        assert capture([str(root), "--ext"])[0] == 2
+        assert capture([str(p), "--bogus"])[0] == 2
+        assert capture([str(p), "--kind", "bogus"])[0] == 2
+        assert capture([str(Path(tmp) / "nope.py")])[0] == 2
+        bad = Path(tmp) / "bad.py"; bad.write_text("def broken(:\n", encoding="utf-8")
+        assert capture([str(bad)])[0] == 2
 
 
 def t_readme_and_no_network():
     text = (BASE / "README.md").read_text(encoding="utf-8")
-    assert text.startswith("# py-outline-632"), text[:80]
-    for token in ("UNTESTED", "python3 self_test.py", "py_outline.py", "Exit codes", "--no-nested", "--names-only", "--kind", "function", "class"):
+    assert "UNTESTED" in text
+    for token in ("py_outline.py", "--json", "--kind", "--ext", "--nested", "Exit codes", "self_test.py"):
         assert token in text, token
-    banned = ["url" + "lib", "requ" + "ests", "sock" + "et", "ht" + "tp.client"]
-    for fname in ("py_outline.py", "self_test.py"):
-        src = (BASE / fname).read_text(encoding="utf-8")
-        for bad in banned:
-            assert bad not in src, (fname, bad)
+    src = (BASE / "py_outline.py").read_text(encoding="utf-8")
+    for token in ("urllib", "requests", "socket", "http.client"):
+        assert token not in src.replace("no network", ""), token
 
 
 TESTS = [t_outline, t_ext_and_json, t_no_nested_and_names_only, t_kind, t_kind_exit_based_on_filtered, t_none_and_exits, t_readme_and_no_network]
