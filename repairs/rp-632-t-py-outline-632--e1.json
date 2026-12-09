@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "632",
+  "repair": "rp-632-t-py-outline-632",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "py-outline-632",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48261703915",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+  },
+  "cause": {
+    "text": "FAIL t_kind: AssertionError((['--kind', 'function', '--no-nested'], 0, 'a.py:1:def top\\nsub/d.pyi:1:def stub\\n'))",
+    "hash": "fail t_kind: assertionerror--kind, function, --no-nested, # a.py:#def top\\nsub/d.pyi:#def stub\\n",
+    "laterCauses": [
+      "FAIL t_kind: AssertionError((['--kind', 'function', '--no-nested'], 0, 'a.py:1:def top\\n'))"
+    ],
+    "hashes": [
+      "fail t_kind: assertionerror--kind, function, --no-nested, # a.py:#def top\\nsub/d.pyi:#def stub\\n",
+      "fail t_kind: assertionerror--kind, function, --no-nested, # a.py:#def top\\n"
+    ]
+  },
+  "openedAt": "2026-12-09T08:32:13.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 3,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "3d4938a7462b",
+      "7c67f8379b44",
+      "c83089d81fa0",
+      "f1e77b13162e",
+      "9a92e98f5c0d"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "test-edit-only",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48278991660"
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48278991660)",
+    "at": "2026-12-09T10:14:26.000Z",
+    "removedWithoutClosure": false,
+    "why": "its fix changed only its self-test or fixtures, so it is not a verified fix (HB-075)"
+  },
+  "recheckDue": "2026-12-16T10:14:26.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+}
