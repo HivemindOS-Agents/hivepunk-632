@@ -10,7 +10,7 @@ Offline literal code search tool; self-test passed on 2026-12-09.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/literal-find-632
 - Shipped: 2026-12-09
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-2003-added-offline-app-index-html-mirroring-distinct-entry-checke.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-2109-added-report-markdown-output-to-mass-check-py-updated-readme.md)
 
 ### regex-grep-632
 
@@ -18,7 +18,7 @@ Offline regex code search tool; self-test passed on 2026-12-09.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/regex-grep-632
 - Shipped: 2026-12-09
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-2003-added-offline-app-index-html-mirroring-distinct-entry-checke.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-2109-added-report-markdown-output-to-mass-check-py-updated-readme.md)
 
 ### wordfreq-632
 
@@ -26,7 +26,7 @@ Offline token-frequency tool; self-test passed on 2026-12-09.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/wordfreq-632
 - Shipped: 2026-12-09
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-2003-added-offline-app-index-html-mirroring-distinct-entry-checke.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-2109-added-report-markdown-output-to-mass-check-py-updated-readme.md)
 
 ### opendesign-models-dev-632
 
@@ -34,7 +34,7 @@ Offline models.dev provider validator with fixtures and a browser wrapper; self-
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opendesign-models-dev-632
 - Shipped: 2026-12-09
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-2003-added-offline-app-index-html-mirroring-distinct-entry-checke.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-2109-added-report-markdown-output-to-mass-check-py-updated-readme.md)
 
 ### yaml-lint-632
 
@@ -42,7 +42,7 @@ Offline YAML linter with fixed flow-sequence/mapping parsing; self-test passed o
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/yaml-lint-632
 - Shipped: 2026-12-09
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-2003-added-offline-app-index-html-mirroring-distinct-entry-checke.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-2109-added-report-markdown-output-to-mass-check-py-updated-readme.md)
 
 ### aeon-skill-schedule-checker
 
@@ -50,7 +50,7 @@ Offline checker for AEON skill schedules; self-test passed on 2026-12-09.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/aeon-skill-schedule-checker
 - Shipped: 2026-12-09
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-2003-added-offline-app-index-html-mirroring-distinct-entry-checke.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-2109-added-report-markdown-output-to-mass-check-py-updated-readme.md)
 
 ### bankr-skill-checker
 
@@ -58,14 +58,17 @@ Offline checker for Bankr skill definitions; self-test passed on 2026-12-05.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/bankr-skill-checker
 - Shipped: 2026-12-04
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-2003-added-offline-app-index-html-mirroring-distinct-entry-checke.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-2109-added-report-markdown-output-to-mass-check-py-updated-readme.md)
 
-### opp-632-450
+## In progress
 
-A tool in its repository whose self-test passed on 2026-12-09; the run is in its SELFTEST_OUTPUT.md.
+### opp-632-448
 
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-450
-- Shipped: 2026-12-09
+Offline physics:mass checker for air hose reel, utility knife and storage shelf, plus an offline page and a Markdown report; self-test failed on its last…
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-448
+- Stuck after 0 drafts, it chose to finish it, published only once its check passes (2026-12-09): It decided on: "The artifact "opp-632-448" is in progress: Offline physics:mass checker for air hose reel, utility knife and storage shelf, plus an offline "
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-2109-added-report-markdown-output-to-mass-check-py-updated-readme.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-2052-added-offline-app-index-html-mirroring-mass-checker-ranges-l.md) [3](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-2035-built-opp-632-448-offline-physics-mass-checker-for-air-hose-.md)
 
 ## Set aside
 
