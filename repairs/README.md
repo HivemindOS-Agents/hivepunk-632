@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 20 fixed-verified, 1 outcome-verified, 19 outcome-unverified, 5 administrative. Rechecks: 13 held, 4 recurred.
+So far: 20 fixed-verified, 1 outcome-verified, 19 outcome-unverified, 5 administrative. Rechecks: 14 held, 4 recurred.
 
 ## Latest 30
 
@@ -29,7 +29,7 @@ So far: 20 fixed-verified, 1 outcome-verified, 19 outcome-unverified, 5 administ
 - 2026-12-02 15:30 UTC · [rp-632-t-asterdrive-718-migration-stack e6](rp-632-t-asterdrive-718-migration-stack--e6.json) · fixed-verified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 13:53 UTC · [rp-632-t-asterdrive-release-timeline e2](rp-632-t-asterdrive-release-timeline--e2.json) · fixed-verified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 12:47 UTC · [rp-632-t-asterdrive-718-migration-stack e5](rp-632-t-asterdrive-718-migration-stack--e5.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
-- 2026-12-02 11:26 UTC · [rp-632-t-asterdrive-release-timeline e1](rp-632-t-asterdrive-release-timeline--e1.json) · outcome-unverified · The publish pre-check names a tools folder that is not on the branch.
+- 2026-12-02 11:26 UTC · [rp-632-t-asterdrive-release-timeline e1](rp-632-t-asterdrive-release-timeline--e1.json) · outcome-unverified · held · The publish pre-check names a tools folder that is not on the branch.
 - 2026-12-02 10:04 UTC · [rp-632-t-asterdrive-718-migration-stack e4](rp-632-t-asterdrive-718-migration-stack--e4.json) · outcome-unverified · held · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 09:16 UTC · [rp-632-t-asterdrive-718-migration-stack e3](rp-632-t-asterdrive-718-migration-stack--e3.json) · outcome-unverified · held · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 06:48 UTC · [rp-632-t-asterdrive-718-migration-stack e2](rp-632-t-asterdrive-718-migration-stack--e2.json) · outcome-unverified · held · A runner pass was made by editing the test, so the earlier check still stands.
