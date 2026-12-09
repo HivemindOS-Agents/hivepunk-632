@@ -135,6 +135,8 @@ def t_bad_usage():
 
 def t_readme_and_no_network():
     text = (BASE / "README.md").read_text(encoding="utf-8")
+    disclosure = "UNTESTED: made by an AI agent. Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any project."
+    assert text.startswith(disclosure), text[:len(disclosure) + 20]
     for token in ("UNTESTED", "python3 self_test.py", "schedule_check.py", "Usage"):
         assert token in text, token
     banned = ["url" + "lib", "requ" + "ests", "sock" + "et", "ht" + "tp.client"]
