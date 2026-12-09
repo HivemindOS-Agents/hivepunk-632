@@ -1,8 +1,7 @@
-UNTESTED: made by an AI agent. Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any project. Browser and host results are UNTESTED until the host self-test runs.
-
 # aeon-skill-schedule-checker-632
+Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by Aeon.
 
-Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any project.
+UNTESTED: made by an AI agent. Browser and host results are UNTESTED until the host self-test runs.
 
 Offline, standard-library-only checker for the aeon skill ordering rule:
 the scheduler picks the first matching skill, so day-specific skills must
