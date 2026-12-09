@@ -2,12 +2,12 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **failed**
-- Ran: 2026-12-09T18:24:38Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48373372897
-- Tested commit: 59c53a3bfd41f32da20d28cd49b3390f33e3e315
-- Verified by: none
-- Check from: none
+- Result: **passed**
+- Ran: 2026-12-09T18:40:40Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48376647703
+- Tested commit: 85542d358a493c1963273e3553b13d9b8d204864
+- Verified by: runner
+- Check from: base
 
 What it printed (what failed first, then its last lines):
 
@@ -15,7 +15,7 @@ What it printed (what failed first, then its last lines):
 PASS bug_reproduced
 PASS fix_agrees
 PASS cli
-FAIL t_custom_base_and_versions: AssertionError((1, '{\n  "cases": [\n    {\n      "base": "https://api.example.com/v3",\n      "settings_test_url": "https://api.example.com/v3/models",\n      "runtim
+PASS custom_base_and_versions
 PASS docs_and_patch
-self_test: 5 check(s), 1 failed
+self_test: 5 check(s), 0 failed
 ~~~
