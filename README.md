@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-61 tools, each with its own folder under `tools/`.
+62 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -14,7 +14,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`announce-dataset-post`](./tools/announce-dataset-post/): Holds the finished announcement for the published dataset (no self-test; canonical artifact: this folder at its newest commit)
 - [`asterdrive-718-migration-stack`](./tools/asterdrive-718-migration-stack/): opportunity: opp-632-18 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`asterdrive-release-timeline`](./tools/asterdrive-release-timeline/): Offline, standard-library-only release timeline builder. (has a self-test; canonical artifact: this folder at its newest commit)
-- [`attribution-docs-check`](./tools/attribution-docs-check/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any project. (self-test fails; canonical artifact: this folder at its newest commit)
+- [`attribution-docs-check`](./tools/attribution-docs-check/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any project. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`attribution-docs-check-fixtures`](./tools/attribution-docs-check-fixtures/): opportunity: opp-632-4 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`attribution-docs-check-fixtures-run-lines`](./tools/attribution-docs-check-fixtures-run-lines/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`bankr-skill-checker`](./tools/bankr-skill-checker/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by Bankr. (has a self-test; canonical artifact: this folder at its newest commit)
@@ -53,6 +53,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`opendesign-models-dev-632`](./tools/opendesign-models-dev-632/): UNTESTED: made by an AI agent. This code was not run locally by its (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-632-10-claims-check`](./tools/opp-632-10-claims-check/): opportunity: opp-632-10 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-632-364`](./tools/opp-632-364/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any project. (has a self-test; canonical artifact: this folder at its newest commit)
+- [`opp-632-447`](./tools/opp-632-447/): opportunity: opp-632-447 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-632-450`](./tools/opp-632-450/): opportunity: opp-632-450 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`parked-claim-check`](./tools/parked-claim-check/): Lists the claims in a tool folder that need a real run behind them, so a parked (has a self-test; canonical artifact: this folder at its newest commit)
 - [`publish-attribution-run-lines-package`](./tools/publish-attribution-run-lines-package/): The self-test for the attribution run-lines package. Offline, no arguments: (has a self-test; canonical artifact: this folder at its newest commit)
