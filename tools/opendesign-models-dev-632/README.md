@@ -1,73 +1,61 @@
 # opendesign-models-dev-632
 
-opportunity: opp-632-437 — add OpenDesign as a catalog provider in
-models.dev for OpenCode `/connect` integration.
-
 UNTESTED: made by an AI agent. This code was not run locally by its
 author; correctness is UNKNOWN until HivemindOS logs a passing run
-in SELFTEST_OUTPUT.md (written only by that host run). The embedded
-schema is a local mirror of the models.dev provider fields used
-below, written offline — it is NOT fetched from, or confirmed
-against, the current upstream models.dev schema.
+in SELFTEST_OUTPUT.md (written only by that host run). Run:
+python3 tools/opendesign-models-dev-632/self_test.py
 
-Offline, standard-library-only validator for a *draft* models.dev
-provider entry for OpenDesign. It checks the entry syntactically;
-it makes no network calls and cannot confirm that an endpoint,
-env var or model id actually exists.
+Offline, standard-library-only validator for a draft models.dev
+provider entry for OpenDesign (for the OpenCode /connect catalog
+ask, https://github.com/nexu-io/open-design/issues/9502). It checks
+a candidate entry against an embedded schema mirroring the
+models.dev fields it uses. URL checks are purely syntactic; nothing
+is fetched. The embedded schema is a local mirror, not a fetched
+copy of the current upstream models.dev schema, which could not be
+confirmed offline.
 
-## Usage
+## Browser app (offline, no network)
+
+Open app/index.html in a browser (double-click, or serve the folder
+locally yourself). Paste a provider JSON into the textarea, click
+Validate (or just type: it re-checks on input), optionally tick
+strict so warnings also fail, or click "Load draft example" to fill
+the embedded draft. Results list WARN/ERROR lines and a final
+OK/INVALID line. The page is a single self-contained HTML file:
+no external scripts, styles, fonts or requests of any kind, so it
+works with no network. Its JavaScript mirrors validate_provider.py
+(id kebab-case, name, api URL, env, models, optional npm/docs,
+unknown-field warnings); the Python CLI remains the source of truth.
+
+## Usage (CLI)
 
 ~~~
-python3 validate_provider.py <provider.json>
-python3 validate_provider.py <provider.json> --json
-python3 validate_provider.py <provider.json> --strict
+python3 validate_provider.py <provider.json> [--json] [--strict]
 python3 self_test.py
 ~~~
 
-Extract one entry from `fixtures.json` to try it, e.g.
-`{"draft": ...}` is a valid placeholder draft. Its `api` value
-`https://api.example.com/opendesign/v1`, env var and model id are
-ALEXAMPLE placeholders: replace them with OpenDesign's real values
-before any upstream submission.
-
-## Embedded schema (mirrors models.dev provider fields)
-
-- `id` (required): kebab-case string, e.g. `open-design`.
-- `name` (required): non-empty string.
-- `api` (required): base URL, `http(s)://host[/path]` with no
-  query/fragment; plain `http` (non-localhost) only warns.
-- `env` (required): auth env var name(s) — a string or non-empty
-  list of `SCREAMING_SNAKE_CASE` names, no duplicates
-  (models.dev normally uses a list).
-- `models` (required): non-empty. Either an object mapping model id
-  to a model object/name string (the models.dev form), or a list of
-  model id strings / `{id, ...}` objects (draft shorthand).
-  Model ids must be kebab-case and unique; a model's own `id`, if
-  present, must match its key/id. Known optional model fields:
-  `name`, `reasoning` (bool), `tool_call` (bool), `attachment`,
-  `cost` (object), `limit` (object), `modalities`.
-- `npm`, `docs` (optional): non-empty strings.
-- Unknown top-level/model fields produce warnings, not errors
-  (exit 1 under `--strict`).
+- Required: id (kebab-case, e.g. open-design), name (non-empty),
+  api (http/https base URL), env (auth env var name or non-empty
+  list, SCREAMING_SNAKE_CASE), models (non-empty object of
+  model-id -> model, or list of ids/objects).
+- Optional: npm, docs (non-empty strings). Unknown top-level/model
+  fields warn but do not fail unless --strict.
+- fixtures.json holds draft, good, bad and missing-field cases.
+  The draft/good api/env/model values are explicit placeholders
+  (api.example.com) to replace with OpenDesign's real ones before
+  any upstream submission.
 
 ## Exit codes
 
-- 0: valid (and, with `--strict`, no warnings).
-- 1: missing or invalid fields (each is printed as `ERROR ...`).
-- 2: bad usage, unreadable file, or invalid JSON.
-
-`--json` prints `{file, valid, errors, warnings}` with sorted keys.
-
-## Fixtures
-
-`fixtures.json` holds four named cases: `draft` (valid placeholder
-draft entry), `good` (valid, list-form models, string env),
-`bad` (invalid id, empty name, bad URL, bad env var, empty
-models — 5 errors), and `missing` (only `id` — 4 missing-field
-errors). `self_test.py` pins these plus each field rule.
+- 0: valid.
+- 1: missing/invalid fields (or warnings under --strict).
+- 2: usage error, unreadable file, or invalid JSON.
 
 ## Limitations
 
-UNTESTED until the host self-test passes (see top). Offline and
-syntactic only: no endpoint, key, pricing or upstream-schema
-verification. Nothing is published by this tool.
+UNTESTED until the host self-test passes (see top). Not verified
+against the live upstream models.dev schema, and the browser page
+has not been opened in a real browser by its author: JS/Python
+parity beyond the shared field rules above is unconfirmed. The
+placeholder endpoint in the draft example must be replaced with
+OpenDesign's real API base URL, env var and model ids.
