@@ -46,8 +46,6 @@ def t_two_modules_distinguished():
     assert not r["all_found"] and r["any_found"], r
     code, out, _ = capture([], stdin=FIX["single_mention"])
     assert code == 1 and "all indexed: False" in out, (code, out)
-    # Raising the base threshold makes even a double mention insufficient
-    # for module B (needs 3 occurrences when --min-mentions 2).
     r2 = c.check_text(FIX["indexed_html"], min_mentions=2)
     assert [m["found"] for m in r2["modules"]] == [True, False], r2
     code, _, err = capture(["--min-mentions", "0"], stdin=FIX["indexed_html"])
@@ -58,14 +56,34 @@ def t_two_modules_distinguished():
     assert code == 0 and json.loads(out)["all_found"], (code, out)
 
 
+def t_distinct_entries_not_repeated_terms():
+    repeated_in_one = "<div>ZeroErr eRob110I V6 ZeroErr eRob110I V6</div>"
+    r = c.check_text(repeated_in_one)
+    assert [m["found"] for m in r["modules"]] == [True, False], r
+    assert [m["mentions"] for m in r["modules"]] == [1, 1], r
+    assert [m["threshold"] for m in r["modules"]] == [1, 2], r
+    # Two entries on separate lines / elements count as two mentions.
+    two_lines = "ZeroErr eRob110I V6\nzeroerr_erob110i_v6\n"
+    r = c.check_text(two_lines)
+    assert [m["found"] for m in r["modules"]] == [True, True], r
+    assert r["modules"][1]["mentions"] == 2, r
+    # Separator-free plain text falls back to per-term counts.
+    plain = "zeroerr erob110i v6 zeroerr erob110i v6"
+    r = c.check_text(plain)
+    assert r["all_found"] and r["modules"][0]["mentions"] == 2, r
+    code, out, _ = capture([], stdin=FIX["single_mention"])
+    assert "mentions 1/2" in out, (code, out)
+
+
 def t_exact_ids():
     r = c.check_text("id: zeroerr-erob110i-v6-a", ["zeroerr-erob110i-v6-a", "zeroerr-erob110i-v6-b"])
     assert [m["found"] for m in r["modules"]] == [True, False], r
+    assert [m["threshold"] for m in r["modules"]] == [1, 1], r
 
 
 def t_cli_files_and_errors():
     code, out, _ = capture(["--index-file", str(BASE / "fixtures.json"), "--json"])
-    assert code == 0, (code, out)  # fixture mentions all terms at least twice
+    assert code == 0, (code, out)
     code, _, err = capture(["--bogus"])
     assert code == 2 and "usage" in err, (code, err)
     code, _, err = capture(["--index-file", str(BASE / "nope.html")])
@@ -79,11 +97,11 @@ def t_cli_files_and_errors():
 def t_docs():
     text = (BASE / "README.md").read_text(encoding="utf-8")
     assert "UNTESTED" in text
-    for tok in ("simready_zeroerr_check.py", "--index-file", "--url", "--module-id", "--min-mentions", "self_test.py", "discussions/4"):
+    for tok in ("simready_zeroerr_check.py", "--index-file", "--url", "--module-id", "--min-mentions", "self_test.py", "discussions/4", "mentions"):
         assert tok in text, tok
 
 
-TESTS = [t_indexed, t_missing_and_partial, t_two_modules_distinguished, t_exact_ids, t_cli_files_and_errors, t_docs]
+TESTS = [t_indexed, t_missing_and_partial, t_two_modules_distinguished, t_distinct_entries_not_repeated_terms, t_exact_ids, t_cli_files_and_errors, t_docs]
 
 
 def main():
