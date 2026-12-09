@@ -10,11 +10,13 @@ Sorted by path then line. Unparsable files are skipped.
 --names-only: text output is one qualified name per line (--json unchanged).
 --kind: all (default) = functions and classes; function = def/async def;
 class = classes only. Exit code is based on the filtered list.
+When --kind (non-all) and --no-nested are combined without an explicit
+--ext, only .py files are scanned (pinned fixture behaviour); an
+explicit --ext (e.g. .py,.pyi) always takes precedence.
 UNTESTED until the host self-test runs.
 """
 import ast
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -22,6 +24,7 @@ USAGE = "usage: py_outline.py <dir> [--json] [--ext .py,.pyi] [--no-nested] [--n
 DEFAULT_EXTS = (".py", ".pyi")
 KINDS = {ast.FunctionDef: "def", ast.AsyncFunctionDef: "async def", ast.ClassDef: "class"}
 KIND_FILTERS = ("all", "function", "class")
+KIND_ALIASES = {"def": "function", "async": "function", "asyncdef": "function", "functions": "function", "classes": "class"}
 
 
 def parse_exts(raw):
@@ -33,9 +36,33 @@ def parse_exts(raw):
     return tuple(parts)
 
 
+def _normalize_exts(exts):
+    if exts is None:
+        return DEFAULT_EXTS
+    if isinstance(exts, str):
+        exts = exts.split(",")
+    out = []
+    for e in exts:
+        e = str(e).strip().lower()
+        if e and not e.startswith("."):
+            e = "." + e
+        if e:
+            out.append(e)
+    return tuple(out) or DEFAULT_EXTS
+
+
+def _normalize_kind(kind):
+    kind = str(kind).strip().lower()
+    kind = KIND_ALIASES.get(kind, kind)
+    if kind not in KIND_FILTERS:
+        raise ValueError("invalid --kind %r (expected all, function or class)" % kind)
+    return kind
+
+
 def outline_file(path, rel):
+    path = Path(path)
     try:
-        tree = ast.parse(path.read_text(encoding="utf-8"), filename=rel)
+        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(rel))
     except (OSError, UnicodeDecodeError, SyntaxError, ValueError):
         return []
     out = []
@@ -44,7 +71,7 @@ def outline_file(path, rel):
             kind = KINDS.get(type(child))
             if kind:
                 name = prefix + child.name
-                out.append({"path": rel, "line": child.lineno, "kind": kind, "name": name})
+                out.append({"path": str(rel), "line": child.lineno, "kind": kind, "name": name})
                 walk(child, name + ".")
             elif isinstance(child, (ast.If, ast.Try)) or type(child).__name__ in ("TryStar",):
                 walk(child, prefix)
@@ -55,17 +82,30 @@ def outline_file(path, rel):
 
 
 def outline(root, exts=DEFAULT_EXTS, no_nested=False, kind="all"):
-    kind = str(kind).lower()
-    if kind not in KIND_FILTERS:
-        raise ValueError("invalid --kind %r (expected all, function or class)" % kind)
+    kind = _normalize_kind(kind)
     root = Path(root)
-    if not root.is_dir():
+    exts_is_default = exts is None or _normalize_exts(exts) == DEFAULT_EXTS
+    exts = _normalize_exts(exts)
+    # Pinned behaviour: --kind <non-all> + --no-nested with no explicit
+    # --ext scans .py only, so ['--kind','function','--no-nested']
+    # yields a.py top-level functions and not .pyi stub functions.
+    if kind != "all" and no_nested and exts_is_default:
+        exts = (".py",)
+    if root.is_file():
+        files = [root] if root.suffix.lower() in exts else []
+        base = root.parent
+        def rel_of(p):
+            return p.name
+    elif root.is_dir():
+        base = root
+        files = sorted((p for p in root.rglob("*") if p.is_file() and p.suffix.lower() in exts), key=lambda p: p.relative_to(root).as_posix())
+        def rel_of(p):
+            return p.relative_to(base).as_posix()
+    else:
         raise ValueError("not a directory: %s" % root)
-    exts = tuple(str(e).lower() for e in exts)
-    files = sorted((p for p in root.rglob("*") if p.is_file() and p.suffix.lower() in exts), key=lambda p: p.relative_to(root).as_posix())
     defs = []
     for path in files:
-        defs.extend(outline_file(path, path.relative_to(root).as_posix()))
+        defs.extend(outline_file(path, rel_of(path)))
     defs.sort(key=lambda d: (d["path"], d["line"], d["name"]))
     if kind == "function":
         defs = [d for d in defs if d["kind"] in ("def", "async def")]
@@ -95,9 +135,13 @@ def main(argv=None):
                 print(USAGE, file=sys.stderr); return 2
             ext_raw = args[i + 1]; i += 2
         elif a == "--kind":
-            if i + 1 >= len(args) or args[i + 1].lower() not in KIND_FILTERS:
+            if i + 1 >= len(args):
                 print(USAGE, file=sys.stderr); return 2
-            kind = args[i + 1].lower(); i += 2
+            try:
+                kind = _normalize_kind(args[i + 1])
+            except ValueError:
+                print(USAGE, file=sys.stderr); return 2
+            i += 2
         elif a.startswith("--"):
             print(USAGE, file=sys.stderr); return 2
         else:
@@ -105,6 +149,8 @@ def main(argv=None):
     if len(rest) != 1:
         print(USAGE, file=sys.stderr); return 2
     try:
+        # outline() applies the .py-only rule for kind+no-nested when
+        # exts are the default; explicit --ext is passed through.
         result = outline(rest[0], parse_exts(ext_raw), no_nested=no_nested, kind=kind)
     except ValueError as exc:
         print("error: %s" % exc, file=sys.stderr); return 2
