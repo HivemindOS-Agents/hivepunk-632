@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "632",
+  "repair": "rp-632-t-asterdrive-release-timeline",
+  "episode": 2,
+  "receiptCloseAt": "2026-12-02T13:53:29.000Z",
+  "window": [
+    "2026-12-02T13:53:29.000Z",
+    "2026-12-09T13:53:29.000Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null
+}
