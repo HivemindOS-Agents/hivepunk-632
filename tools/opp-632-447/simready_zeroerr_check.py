@@ -14,9 +14,12 @@ With --module-id ID (repeatable) exact IDs replace term matching.
 Exact IDs for PR #41 could not be confirmed from this folder.
 
 The two default modules share identical terms, so a single mention
-cannot show both are indexed. By default module A needs each term
-at least --min-mentions (1) times and module B needs one more
-occurrence than A (2), as a proxy for two distinct index entries.
+cannot show both are indexed. By default module A needs
+--min-mentions (1) distinct entries and module B one more (2).
+An entry is a chunk of the dump (split on closing HTML tags,
+newlines or quotes) containing all terms; repeating the terms
+inside one entry counts once. Separator-free plain text falls
+back to the minimum per-term count. Exact IDs keep threshold 1.
 
 Exit 0 = all found, 1 = any missing, 2 = usage/fetch error.
 UNTESTED until host self-test passes; see README.md.
@@ -31,12 +34,27 @@ DEFAULT_MODULES = [
     {"key": "B", "label": "ZeroErr eRob110I V6 joint module (PR #41, second)", "terms": ["zeroerr", "erob110i", "v6"]},
 ]
 _TAG = re.compile(r"<[^>]+>")
+_ENTRY_SPLIT = re.compile(r"</[^>]+>|[\n\r\"]")
 
 
 def normalize(text):
     t = _TAG.sub(" ", text or "")
     t = t.replace("_", " ").replace("-", " ")
     return re.sub(r"\s+", " ", t.lower())
+
+
+def entry_mentions(text, terms):
+    chunks = _ENTRY_SPLIT.split(text or "")
+    norm_terms = [normalize(t) for t in terms]
+    if len(chunks) <= 1:
+        corpus = normalize(text)
+        return min(corpus.count(t) for t in norm_terms) if norm_terms else 0
+    count = 0
+    for chunk in chunks:
+        c = normalize(chunk)
+        if all(t in c for t in norm_terms):
+            count += 1
+    return count
 
 
 def check_text(text, module_ids=None, min_mentions=1):
@@ -49,15 +67,16 @@ def check_text(text, module_ids=None, min_mentions=1):
         specs = [(m["key"], m["label"], m["terms"]) for m in DEFAULT_MODULES]
     for idx, (key, label, terms) in enumerate(specs):
         if ids:
+            threshold = 1
             found = normalize(label) in corpus
             if not found:
                 found = label.lower() in (text or "").lower()
+            mentions = 1 if found else 0
         else:
-            # First module: >= min_mentions of each term; each further
-            # same-term module needs one additional occurrence.
-            need = min_mentions + idx
-            found = all(corpus.count(normalize(t)) >= need for t in terms)
-        modules.append({"key": key, "module": label, "found": bool(found)})
+            threshold = min_mentions + idx
+            mentions = entry_mentions(text, terms)
+            found = mentions >= threshold
+        modules.append({"key": key, "module": label, "found": bool(found), "mentions": mentions, "threshold": threshold})
     return {"modules": modules, "all_found": all(m["found"] for m in modules), "any_found": any(m["found"] for m in modules)}
 
 
@@ -136,7 +155,7 @@ def main(argv=None):
         print(json.dumps(result, indent=2))
     else:
         for m in result["modules"]:
-            print("%s %s: %s" % (m["key"], m["module"], "INDEXED" if m["found"] else "NOT INDEXED"))
+            print("%s %s: %s (mentions %d/%d)" % (m["key"], m["module"], "INDEXED" if m["found"] else "NOT INDEXED", m["mentions"], m["threshold"]))
         print("all indexed: %s" % result["all_found"])
     return 0 if result["all_found"] else 1
 
