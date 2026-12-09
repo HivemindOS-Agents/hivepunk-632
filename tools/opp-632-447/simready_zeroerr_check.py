@@ -13,6 +13,11 @@ PR #41, discussion on the SimReady Central Space):
 With --module-id ID (repeatable) exact IDs replace term matching.
 Exact IDs for PR #41 could not be confirmed from this folder.
 
+The two default modules share identical terms, so a single mention
+cannot show both are indexed. By default module A needs each term
+at least --min-mentions (1) times and module B needs one more
+occurrence than A (2), as a proxy for two distinct index entries.
+
 Exit 0 = all found, 1 = any missing, 2 = usage/fetch error.
 UNTESTED until host self-test passes; see README.md.
 """
@@ -34,7 +39,7 @@ def normalize(text):
     return re.sub(r"\s+", " ", t.lower())
 
 
-def check_text(text, module_ids=None):
+def check_text(text, module_ids=None, min_mentions=1):
     corpus = normalize(text)
     ids = [m.strip() for m in (module_ids or []) if m and m.strip()]
     modules = []
@@ -42,14 +47,16 @@ def check_text(text, module_ids=None):
         specs = [(chr(65 + i) if i < 26 else str(i), mid, [mid]) for i, mid in enumerate(ids)]
     else:
         specs = [(m["key"], m["label"], m["terms"]) for m in DEFAULT_MODULES]
-    for key, label, terms in specs:
+    for idx, (key, label, terms) in enumerate(specs):
         if ids:
             found = normalize(label) in corpus
-            # exact id may be hyphenated in index; also try raw token
             if not found:
                 found = label.lower() in (text or "").lower()
         else:
-            found = all(normalize(t) in corpus for t in terms)
+            # First module: >= min_mentions of each term; each further
+            # same-term module needs one additional occurrence.
+            need = min_mentions + idx
+            found = all(corpus.count(normalize(t)) >= need for t in terms)
         modules.append({"key": key, "module": label, "found": bool(found)})
     return {"modules": modules, "all_found": all(m["found"] for m in modules), "any_found": any(m["found"] for m in modules)}
 
@@ -60,29 +67,44 @@ def fetch_url(url, timeout=20):
         return r.read().decode("utf-8", errors="replace")
 
 
+def _int_value(raw, flag):
+    try:
+        v = int(raw)
+    except (TypeError, ValueError):
+        raise ValueError(flag + " requires an integer >= 1")
+    if v < 1:
+        raise ValueError(flag + " requires an integer >= 1")
+    return v
+
+
 def parse_args(args):
-    opts = {"json": False, "index_file": None, "url": None, "module_ids": []}
+    opts = {"json": False, "index_file": None, "url": None, "module_ids": [], "min_mentions": 1}
     i = 0
     while i < len(args):
         a = args[i]
         if a == "--json":
             opts["json"] = True; i += 1
-        elif a in ("--index-file", "--url", "--module-id"):
+        elif a in ("--index-file", "--url", "--module-id", "--min-mentions"):
             if i + 1 >= len(args) or not args[i + 1].strip():
                 raise ValueError(a + " requires a value")
             v = args[i + 1].strip()
             if a == "--index-file": opts["index_file"] = v
             elif a == "--url": opts["url"] = v
-            else: opts["module_ids"].append(v)
+            elif a == "--module-id": opts["module_ids"].append(v)
+            else: opts["min_mentions"] = _int_value(v, a)
             i += 2
         elif a.startswith("--index-file="):
             opts["index_file"] = a.split("=", 1)[1].strip() or (_ for _ in ()).throw(ValueError("--index-file requires a value")); i += 1
         elif a.startswith("--url="):
             opts["url"] = a.split("=", 1)[1].strip() or (_ for _ in ()).throw(ValueError("--url requires a value")); i += 1
         elif a.startswith("--module-id="):
-            v = a.split("=", 1)[1].strip()
-            if not v: raise ValueError("--module-id requires a value")
-            opts["module_ids"].append(v); i += 1
+            value = a.split("=", 1)[1].strip()
+            if not value: raise ValueError("--module-id requires a value")
+            opts["module_ids"].append(value); i += 1
+        elif a.startswith("--min-mentions="):
+            value = a.split("=", 1)[1].strip()
+            if not value: raise ValueError("--min-mentions requires a value")
+            opts["min_mentions"] = _int_value(value, "--min-mentions"); i += 1
         else:
             raise ValueError("unknown argument: " + a)
     return opts
@@ -93,7 +115,7 @@ def main(argv=None):
     try:
         o = parse_args(args)
     except ValueError as e:
-        print("usage: simready_zeroerr_check.py [--json] [--index-file FILE | --url URL] [--module-id ID ...]", file=sys.stderr)
+        print("usage: simready_zeroerr_check.py [--json] [--index-file FILE | --url URL] [--module-id ID ...] [--min-mentions N]", file=sys.stderr)
         print("error: " + str(e), file=sys.stderr); return 2
     if o["index_file"] and o["url"]:
         print("usage: choose only one of --index-file / --url", file=sys.stderr); return 2
@@ -109,7 +131,7 @@ def main(argv=None):
         print("error: cannot read/fetch index: %s" % e, file=sys.stderr); return 2
     except ValueError as e:
         print("error: %s" % e, file=sys.stderr); return 2
-    result = check_text(text, o["module_ids"] or None)
+    result = check_text(text, o["module_ids"] or None, o["min_mentions"])
     if o["json"]:
         print(json.dumps(result, indent=2))
     else:
