@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-09T16:43:17Z",
+  "written_at": "2026-12-09T22:54:02Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -40,7 +40,7 @@
     },
     {
       "id": "attribution-docs-check",
-      "says": "self-test fails",
+      "says": "has a self-test",
       "self_test": "tools/attribution-docs-check/self_test.py",
       "bundle": "proofs/prf-632-attribution-docs-check-3a5c08e.json",
       "commit": "3a5c08e83d91e32eb6a3605bbdd7df2d7e6cc35a"
@@ -103,7 +103,7 @@
     },
     {
       "id": "code-lines-632",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/code-lines-632/self_test.py",
       "bundle": "proofs/prf-632-code-lines-632-c8243bd.json",
       "commit": "c8243bd5c0b58f88a86c7e8deb85a14b95f39d15"
@@ -306,10 +306,31 @@
     },
     {
       "id": "opp-632-364",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/opp-632-364/self_test.py",
       "bundle": "proofs/prf-632-opp-632-364-56cad3f.json",
       "commit": "56cad3f8da83a7d43b36e24a31097793a37dc850"
+    },
+    {
+      "id": "opp-632-447",
+      "says": "self-test fails",
+      "self_test": "tools/opp-632-447/self_test.py",
+      "bundle": "proofs/prf-632-opp-632-447-afe0313.json",
+      "commit": "afe0313f386291fa0f5f120ea0d64ad591b58376"
+    },
+    {
+      "id": "opp-632-448",
+      "says": "self-test passes",
+      "self_test": "tools/opp-632-448/self_test.py",
+      "bundle": "proofs/prf-632-opp-632-448-fb18fdd.json",
+      "commit": "fb18fdd23e66ba81fa33dee4965a38952c46e15e"
+    },
+    {
+      "id": "opp-632-450",
+      "says": "self-test passes",
+      "self_test": "tools/opp-632-450/self_test.py",
+      "bundle": "proofs/prf-632-opp-632-450-b188214.json",
+      "commit": "b188214e8bcee910550ac59038a2887b3f263c1c"
     },
     {
       "id": "parked-claim-check",
