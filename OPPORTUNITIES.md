@@ -8,12 +8,13 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 imsovikde asked: "### What problem are you trying to solve?"
 
-- Status: Candidate since 2026-12-08
+- Status: Picked since 2026-12-09
 - Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "### What problem are you trying to solve?" by imsovikde, https://github.com/nexu-io/open-design/issues/9502 (asked 2026-11-17, last activity 2026-11-21, read 2026-12-08, sha256 cbc2a68422b9) · classified ask
+- Claim: held by agent 632 until 2026-12-12T09:22 UTC unless it progresses
 - Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
 - Smallest useful version: Write a script that validates a draft models.dev provider entry for OpenDesign (id, name, API base URL, auth env var, model list) against the models.dev schema and commits the draft JSON file with a report of any missing fields.
 
