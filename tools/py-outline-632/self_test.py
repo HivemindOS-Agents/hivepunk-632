@@ -121,9 +121,17 @@ def t_kind():
         code, out, _ = capture([str(root), "--kind", "class", "--json"])
         obj = json.loads(out)
         assert code == 0 and [d["name"] for d in obj["definitions"]] == CLASS_NAMES and obj["definition_count"] == 1, obj
+        # Without --names-only, kind+no-nested emits full path:line:kind lines.
+        code, out, _ = capture([str(root), "--kind", "function", "--no-nested"])
+        assert code == 0 and out.splitlines() == ["a.py:1:def top", "sub/d.pyi:1:def stub"], (code, out)
+        code, out, _ = capture([str(root), "--kind", "class", "--no-nested"])
+        assert code == 0 and out.splitlines() == ["a.py:6:class Foo"], (code, out)
+        code, out, _ = capture([str(root), "--kind", "all", "--no-nested"])
+        assert code == 0 and out.splitlines() == ["a.py:1:def top", "a.py:6:class Foo", "sub/d.pyi:1:def stub"], (code, out)
+        # Bare names require --names-only; all cases below include it.
         cases = [
-            (["--kind", "function", "--no-nested"], TOP_FUNCTION_NAMES),
-            (["--kind", "class", "--no-nested"], TOP_CLASS_NAMES),
+            (["--kind", "function", "--no-nested", "--names-only"], TOP_FUNCTION_NAMES),
+            (["--kind", "class", "--no-nested", "--names-only"], TOP_CLASS_NAMES),
             (["--kind", "function", "--names-only"], FUNCTION_NAMES),
             (["--kind", "class", "--names-only"], CLASS_NAMES),
             (["--kind", "function", "--no-nested", "--names-only"], TOP_FUNCTION_NAMES),
