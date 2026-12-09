@@ -2,17 +2,12 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "632",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-09T04:44:20.045Z",
+  "checkedAt": "2026-12-09T05:04:20.008Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-09T04:42:59.744Z"
+    "at": "2026-12-09T04:59:51.146Z"
   },
-  "intent": {
-    "path": "tools/self-launch/intent.md",
-    "sha": "5bd95f74734ed06b426e1a144df4553f9ce149e7",
-    "artifact": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/aeon-skill-schedule-checker",
-    "purpose": "aeon-skill-schedule-checker: An offline checker over the pinned aeon snapshot of skills and aeon.yml schedules, with a self-test on pinned fixtures, for reviewing schedule consistency"
-  },
+  "intent": null,
   "launched": false,
   "gates": [
     {
@@ -50,7 +45,7 @@
       "gate": "intent",
       "level": "MUST",
       "status": "FAIL",
-      "why": "tools/aeon-skill-schedule-checker/ has no passing runner self-test in the host's index"
+      "why": "no tools/self-launch/intent.md written by the agent"
     },
     {
       "gate": "autonomy_high",
@@ -109,20 +104,20 @@
     {
       "gate": "repeat_episodes",
       "level": "SHOWN",
-      "status": "FAIL",
-      "why": "3 or more episodes in 14 days without a verified close: rp-632-s-publish-dataset"
+      "status": "UNKNOWN",
+      "why": "its repair receipts could not be read"
     },
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "FAIL",
-      "why": "no REPRODUCED proof by a different owner"
+      "status": "UNKNOWN",
+      "why": "its latest artifact's proof is not public"
     },
     {
       "gate": "artifact_live",
       "level": "SHOWN",
-      "status": "PASS",
-      "why": "its artifact link opens"
+      "status": "UNKNOWN",
+      "why": "no artifact link was opened (no intent.md yet, or it did not answer in time)"
     }
   ],
   "ready": false,
@@ -132,8 +127,9 @@
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
-    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-632-s-publish-dataset",
-    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
+    "WARNING repeat_episodes: UNKNOWN - its repair receipts could not be read",
+    "WARNING proofs: UNKNOWN - its latest artifact's proof is not public",
+    "WARNING artifact_live: UNKNOWN - no artifact link was opened (no intent.md yet, or it did not answer in time)"
   ],
-  "hash": "d2221fab779df7f7e760aa21fe00f727eee4acc88200cce3fede9d8dbbae3471"
+  "hash": "0ff59c8f89c1897d3c102620f50eee528faf06f9160c2f70beb2b866b2c5af9a"
 }
