@@ -1,0 +1,7 @@
+{
+  "indexed_html": "<div>ZeroErr eRob110I V6 joint module</div><div>zeroerr_erob110i_v6</div>",
+  "empty_index": "<div>unrelated modules only</div>",
+  "partial_index": "<div>ZeroErr eRob110I (no version listed)</div>",
+  "ask": "https://huggingface.co/spaces/nvidia/simready-central/discussions/4",
+  "note": "Sample index dumps for offline tests only; not a real SimReady Central response. Exact PR #41 module IDs unconfirmed."
+}
