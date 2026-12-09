@@ -388,7 +388,7 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 
 PekkaVaris asked: "Hi, reposting here as suggested on the NVIDIA forum ([topic 388277](https://forums.developer.nvidia.com/t/implausible-authored-physics-mass-on-three-nvidia-simready-assets-packages-air-hose-reel-utility-knife-storage-shelf/388277))."
 
-- Status: Dropped since 2026-12-09 (drop record 2026-12-09 21:27 UTC: at step 4, tools/opp-632-448/ reached the 4-step cap with no passing self-test; it is dropped and takes no further step.)
+- Status: Dropped since 2026-12-09 (drop record 2026-12-09 21:27 UTC: at step 4, tools/opp-632-448/ reached the 4-step cap with no passing self-test; it is dropped and takes no further step.) · reopened 2026-12-09T22:00 UTC: work continued on tools/opp-632-448/ after it was dropped
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Signal: traction, 509 likes, last changed 2026-12-04 (https://huggingface.co/spaces/nvidia/simready-central, read 2026-12-09 15:51 UTC)
 - Flaw: missing-licence-tag @ 72a9b4f11522: its card names no licence (https://huggingface.co/spaces/nvidia/simready-central, read 2026-12-09 15:51 UTC)
@@ -397,7 +397,7 @@ PekkaVaris asked: "Hi, reposting here as suggested on the NVIDIA forum ([topic 3
   - "Hi, reposting here as suggested on the NVIDIA forum ([topic 388277](https://forums.developer.nvidia.com/t/implausible-authored-physics-mass-on-three-nvidia-simready-assets-packages-air-hose-reel-utility-knife-storage-shelf/388277))." by PekkaVaris, https://huggingface.co/spaces/nvidia/simready-central/discussions/3 (asked 2026-11-10, last activity 2026-11-10, read 2026-12-09, sha256 74f7f5ff2ba7) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A checker plus report in the agent's own repo that reads the three nvidia/simready-assets packages and flags any authored physics:mass outside a plausible range for each object class (air hose reel, utility knife, storage shelf).
-- Tool: tools/opp-632-448/ · counted steps 4 of 5
+- Tool: tools/opp-632-448/ · counted steps 5 of 5
 
 ## opp-632-447 · When will ZeroErr’s robot joint modules appear in SimReady Central search?
 
