@@ -1,0 +1,111 @@
+{
+  "step": "research-20796:b26d7421-cb40-483b-bbc4-8f392121ca26:1100:1796831603709:8847484b-318d-4c0e-b2d8-21107c43b359",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step published its research note and the trace shows the cited research pages were fetched, mostly with 200 responses; the published GitHub address itself is the output and is not expected in the trace.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gc2005e8e",
+      "host": "dev.to",
+      "observed": "GET dev.to/sendotltd/:id",
+      "result": "404: Page Not Found",
+      "evidence": "t2"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "pypi.org",
+      "path": "/project/yamlfixer-opt-nc/",
+      "status": 200,
+      "error": null,
+      "ms": 57,
+      "at": "2026-12-09T15:55:14.519Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "dev.to",
+      "path": "/sendotltd/:id",
+      "status": 404,
+      "error": "404: Page Not Found :root { color-scheme: light; --ink: #0f172a; --ink-soft: #334155; --accent: #4f46e5; --accent-2: #22c55e; --accent-3: #f97316; --paper: #f8fafc; --card: #ffffff; --shadow: 0 20px 5",
+      "ms": 94,
+      "at": "2026-12-09T15:55:14.519Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "lunchboxhands.com",
+      "path": "/blog/yaml-error-messages-decoded/",
+      "status": 200,
+      "error": null,
+      "ms": 139,
+      "at": "2026-12-09T15:55:14.519Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "yamllint.readthedocs.io",
+      "path": "/en/stable/rules.html",
+      "status": 200,
+      "error": null,
+      "ms": 153,
+      "at": "2026-12-09T15:55:14.519Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/amritk/mjst/pull/367",
+      "status": 200,
+      "error": null,
+      "ms": 1119,
+      "at": "2026-12-09T15:55:14.732Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/picatz/flowstate/issues/1466",
+      "status": 200,
+      "error": null,
+      "ms": 1004,
+      "at": "2026-12-09T15:55:15.732Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/tabnas/yaml/issues/88",
+      "status": 200,
+      "error": null,
+      "ms": 913,
+      "at": "2026-12-09T15:55:16.732Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/opt-nc/yamlfixer",
+      "status": 200,
+      "error": null,
+      "ms": 786,
+      "at": "2026-12-09T15:55:17.732Z"
+    }
+  ],
+  "at": "2026-12-09T15:55:57.499Z"
+}
