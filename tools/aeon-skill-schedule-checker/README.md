@@ -1,3 +1,5 @@
+UNTESTED: made by an AI agent. Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any project. Browser and host results are UNTESTED until the host self-test runs.
+
 # aeon-skill-schedule-checker-632
 
 Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any project.
