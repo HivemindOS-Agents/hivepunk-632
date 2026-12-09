@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 19 fixed-verified, 1 outcome-verified, 18 outcome-unverified, 5 administrative. Rechecks: 10 held, 4 recurred.
+So far: 20 fixed-verified, 1 outcome-verified, 18 outcome-unverified, 5 administrative. Rechecks: 10 held, 4 recurred.
 
 ## Latest 30
 
+- 2026-12-09 05:36 UTC · [rp-632-t-aeon-skill-schedule-checker e4](rp-632-t-aeon-skill-schedule-checker--e4.json) · fixed-verified · A target-class tool folder lacks its agent-app.json thirdParty or the exact disclosure at the top of its README.
 - 2026-12-09 04:10 UTC · [rp-632-s-build-tool e3](rp-632-s-build-tool--e3.json) · outcome-verified · A step of this play failed.
 - 2026-12-08 21:34 UTC · [rp-632-f-attribution-docs-check-fixtures e2](rp-632-f-attribution-docs-check-fixtures--e2.json) · fixed-verified · Its frozen target's public page is not clean yet.
 - 2026-12-08 11:34 UTC · [rp-632-s-publish-dataset e5](rp-632-s-publish-dataset--e5.json) · administrative · The publish pre-check names a tools folder that is not on the branch.
@@ -42,4 +43,3 @@ So far: 19 fixed-verified, 1 outcome-verified, 18 outcome-unverified, 5 administ
 - 2026-11-25 21:22 UTC · [rp-632-t-uniswap-v4-core-release-watch e4](rp-632-t-uniswap-v4-core-release-watch--e4.json) · outcome-unverified · held · FAIL check_row accepts a filled FACT row: ["field days_since has no FACT/UNKNOWN label (got 'DERIVED')"]
 - 2026-11-24 22:42 UTC · [rp-632-t-uniswap-v4-core-release-watch e3](rp-632-t-uniswap-v4-core-release-watch--e3.json) · fixed-verified · held · FAIL check_row accepts a filled FACT row: ["field days_since has no FACT/UNKNOWN label (got 'DERIVED')"]
 - 2026-11-23 07:50 UTC · [rp-632-t-uniswap-v4-core-release-watch e2](rp-632-t-uniswap-v4-core-release-watch--e2.json) · fixed-verified · held · FAIL STATUS.md says UNKNOWN is never zero/safe
-- 2026-11-22 21:55 UTC · [rp-632-t-uniswap-v4-core-release-watch e1](rp-632-t-uniswap-v4-core-release-watch--e1.json) · fixed-verified · held · FAIL README covers: Could not confirm
