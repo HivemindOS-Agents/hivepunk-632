@@ -53,10 +53,26 @@ def t_cli():
     assert code == 2 and "usage" in err, (code, err)
 
 
+def t_custom_base_and_versions():
+    code, out, _ = capture(["--base", "https://api.example.com/v3", "--json"])
+    data = json.loads(out)
+    assert code == 0 and len(data["cases"]) == 1 and data["fix_agrees_all"], (code, out)
+    assert data["cases"][0]["runtime_fixed_url"] == "https://api.example.com/v3/chat/completions", data
+    assert r.fixed_base("https://api.example.com/v1beta") == "https://api.example.com/v1beta"
+    assert r.fixed_base("https://api.example.com/v10/") == "https://api.example.com/v10"
+    code, out, _ = capture(["--base=https://x.example.com/v2", "--base", "https://y.example.com", "--json"])
+    data = json.loads(out)
+    assert code == 0 and len(data["cases"]) == 2 and data["fix_agrees_all"], (code, out)
+    code, _, err = capture(["--base"])
+    assert code == 2 and "usage" in err, (code, err)
+    code, _, err = capture(["--base="])
+    assert code == 2 and "usage" in err, (code, err)
+
+
 def t_docs_and_patch():
     text = (BASE / "README.md").read_text(encoding="utf-8")
     assert "UNTESTED" in text
-    for token in ("byok_v1_repro.py", "--json", "draft_fix.patch", "self_test.py", "9847"):
+    for token in ("byok_v1_repro.py", "--json", "draft_fix.patch", "self_test.py", "9847", "--base"):
         assert token in text, token
     patch = (BASE / "draft_fix.patch").read_text(encoding="utf-8")
     assert "normalizeBaseUrl" in patch and "/v1" in patch
@@ -65,7 +81,7 @@ def t_docs_and_patch():
         assert token not in src.replace("no network", ""), token
 
 
-TESTS = [t_bug_reproduced, t_fix_agrees, t_cli, t_docs_and_patch]
+TESTS = [t_bug_reproduced, t_fix_agrees, t_cli, t_custom_base_and_versions, t_docs_and_patch]
 
 
 def main():
