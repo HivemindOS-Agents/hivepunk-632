@@ -1,140 +1,124 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>aeon skill and schedule checker (offline)</title>
-<style>body{font-family:monospace;max-width:900px;margin:1em}textarea{width:100%;height:8em;font-family:monospace}pre{background:#eee;padding:1em;white-space:pre-wrap}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aeon skill schedule checker</title>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:2rem auto;max-width:880px;padding:0 1rem;line-height:1.5;color:#111}
+  h1{font-size:1.5rem} textarea{width:100%;box-sizing:border-box;font:inherit;padding:.6rem}
+  button{font:inherit;padding:.4rem .8rem;margin:.2rem .2rem .2rem 0;cursor:pointer}
+  .ok{color:#067a06;font-weight:700}.fail{color:#b00020;font-weight:700}
+  code,pre{background:#f4f4f4;padding:.1rem .3rem} pre{padding:.8rem;overflow:auto}
+  li{margin:.25rem 0} .muted{color:#555}
+</style>
 </head>
 <body>
-<h1>aeon skill and schedule checker (offline)</h1>
-<p>Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with aeonfun/aeon.</p>
-<p>Pinned snapshot: aeonfun/aeon commit 43516abfa6ed578c3ff40f740b7279f3a0bd7823. No network calls; this page works offline.</p>
-<label>SKILL.md (skill 1)<textarea id="skill1"></textarea></label>
-<label>SKILL.md (skill 2, optional)<textarea id="skill2"></textarea></label>
-<label>aeon.yml<textarea id="yml"></textarea></label>
-<button id="check">Check</button>
-<button id="good">Load good fixture</button>
-<button id="bad">Load 3-problem fixture</button>
-<pre id="out">(no result yet)</pre>
+<h1>Aeon skill schedule checker</h1>
+<p>A static, client-side wrapper for <code>schedule_check.py</code> in the parent folder. The scheduler picks the first matching skill, so day-specific skills must come before daily skills and heartbeat must be last. Nothing is sent anywhere: all checking happens in your browser.</p>
+
+<h2>Paste your schedule order</h2>
+<p>One skill per line, comma-separated names, or a JSON list such as <code>["monday-only","daily","heartbeat"]</code> or objects with <code>name</code>/<code>kind</code>/<code>days</code> (same input shapes as the Python tool).</p>
+<textarea id="input" rows="8" aria-label="Schedule order input">daily, monday-only, heartbeat</textarea>
+<div>
+  <button id="check" type="button">Check order</button>
+  <button type="button" data-sample="monday-only, daily, heartbeat">Pass example</button>
+  <button type="button" data-sample="daily, monday-only, heartbeat">Shadowed example</button>
+  <button type="button" data-sample="monday-only, heartbeat, daily">Heartbeat-not-last example</button>
+  <button type="button" data-sample="daily, daily, heartbeat">Duplicate example</button>
+</div>
+<div id="output" aria-live="polite"></div>
+
+<h2>Usage</h2>
+<p>Open this file in a browser, paste an order above, and press <strong>Check order</strong>. Results list each issue with its code, plus a suggested corrected order (stable: relative order within a kind is preserved). For files, JSON output, or exit codes, use the command-line tool documented in the <a href="../README.md">README</a>:</p>
+<pre>python3 schedule_check.py --names monday-only,daily,heartbeat
+python3 schedule_check.py --json schedule.json</pre>
+<p>Kind inference mirrors the Python tool: a name containing a weekday (monday&ndash;sunday) is day-specific, the exact name <code>daily</code> is daily, a name starting with <code>heartbeat</code> is heartbeat, anything else is <code>other</code>. Explicit <code>kind</code>/<code>days</code> in JSON objects override name inference.</p>
+
+<h2>Limits (UNTESTED)</h2>
+<p><strong>UNTESTED:</strong> this page was not run in a browser by its author; behaviour is UNKNOWN until checked. It mirrors the documented Python rules only. It does not run the aeon scheduler, read skill files, or validate that names exist in aeon. Name-based kind inference is heuristic. Day-specific skills among themselves, and daily-vs-other relative order, are not flagged. Full documentation and limitations: <a href="../README.md">../README.md</a>.</p>
+
 <script>
 "use strict";
-const PINNED_COMMIT = "43516abfa6ed578c3ff40f740b7279f3a0bd7823";
-const MAX_DESC = 1024;
-const CRON_FIELD = /^[0-9*,/\-]+$/;
-function _field(lines, key){
-  for(const line of lines){ const s = line.trim();
-    if(s.startsWith(key + ":")){ return s.split(":").slice(1).join(":").trim().replace(/^["']|["']$/g,"").trim(); } }
-  return null;
+var DAYS=["monday","tuesday","wednesday","thursday","friday","saturday","sunday"];
+function inferKind(name,rawKind,hasDays){
+  var n=String(name||"").trim().toLowerCase();
+  var k=String(rawKind||"").trim().toLowerCase().replace(/-/g,"_");
+  if(k==="heartbeat"||n==="heartbeat"||n.indexOf("heartbeat")===0)return "heartbeat";
+  if(k==="daily"||k==="everyday"||k==="every_day"||k==="every"||n==="daily")return "daily";
+  if(hasDays||k==="day_specific"||k==="specific"||k==="weekday"||k==="weekly"||k.indexOf("day")!==-1)return "day-specific";
+  for(var i=0;i<DAYS.length;i++){if(n.indexOf(DAYS[i])!==-1)return "day-specific";}
+  return "other";
 }
-function checkSkillText(text, label){
-  const problems = [];
-  const lines = text.split(/\r?\n/);
-  if(!lines.length || lines[0].trim() !== "---") return [[label + ": missing front matter"], null];
-  let close = -1;
-  for(let i=1;i<lines.length;i++){ if(lines[i].trim() === "---"){ close = i; break; } }
-  if(close === -1){
-    // Unclosed front matter: still register a parsed name so schedules referencing it are not also reported unknown.
-    return [[label + ": unclosed front matter"], _field(lines.slice(1), "name")];
+function parseSkill(entry){
+  if(typeof entry==="string"){var name=entry.trim();if(!name)throw new Error("empty skill name");return{name:name,kind:inferKind(name)};}
+  if(entry&&typeof entry==="object"){
+    var nm=String(entry.name||entry.id||"").trim();
+    if(!nm)throw new Error("skill object without a name/id: "+JSON.stringify(entry));
+    return{name:nm,kind:inferKind(nm,entry.kind||entry.type||entry.schedule,!!(entry.days||entry.day))};
   }
-  const fm = lines.slice(1, close);
-  const name = _field(fm, "name");
-  if(name === null) problems.push(label + ": missing name");
-  else if(name === "") problems.push(label + ": empty name");
-  const desc = _field(fm, "description");
-  if(desc === null) problems.push(label + ": missing description");
-  else if(desc === "") problems.push(label + ": empty description");
-  else if(desc.length > MAX_DESC) problems.push(label + ": description " + desc.length + " chars > " + MAX_DESC);
-  return [problems, name];
+  throw new Error("skill entry must be a string or object: "+JSON.stringify(entry));
 }
-function parseAeonYml(text){
-  const entries = [], errors = [];
-  const lines = text.split(/\r?\n/);
-  if(!lines.some(l => l.trim() === "schedules:")) return [[], ["aeon.yml: missing schedules"]];
-  let cur = null, inReactive = false;
-  function flush(){ if(cur !== null) entries.push(cur); }
-  for(const raw of lines){
-    if(raw.trim() === "schedules:") continue;
-    const stripped = raw.trim();
-    if(stripped.startsWith("- ") && (raw[0] === " " || raw[0] === "\t")){
-      flush(); cur = {name:null, skill:null, cron:null, events:null}; inReactive = false;
-      const rest = stripped.slice(2).trim();
-      if(rest){ const idx = rest.indexOf(":"); if(idx >= 0) cur[rest.slice(0,idx).trim()] = rest.slice(idx+1).trim().replace(/^["']|["']$/g,""); }
-      continue;
-    }
-    if(cur === null || !stripped || stripped.startsWith("#")) continue;
-    if(stripped === "reactive:"){ inReactive = true; continue; }
-    if(!stripped.includes(":")){ errors.push("aeon.yml: unparsable line '" + stripped + "'"); continue; }
-    const idx = stripped.indexOf(":");
-    const k = stripped.slice(0,idx).trim(), v = stripped.slice(idx+1).trim();
-    if(inReactive && k === "events"){
-      const ev = v.replace(/^\[|\]$/g,"");
-      cur.events = ev.split(",").map(e=>e.trim().replace(/^["']|["']$/g,"")).filter(e=>e);
-      inReactive = false;
-    } else if(k === "name" || k === "skill" || k === "cron"){
-      cur[k] = v.replace(/^["']|["']$/g,"");
+function parseInput(text){
+  text=text.trim();
+  if(!text)throw new Error("empty input");
+  var data;
+  if(text.charAt(0)==="["||text.charAt(0)==="{"){
+    data=JSON.parse(text);
+    if(data&&!Array.isArray(data))data=data.skills||data.schedule||data.order;
+  } else {
+    data=text.split(/[\n,]+/).map(function(s){return s.trim();}).filter(function(s){return s.length>0;});
+    if(data.length===1&&text.indexOf("\n")===-1&&text.indexOf(",")===-1){
+      data=data[0].split(/\s+/).filter(Boolean);
     }
   }
-  flush();
-  if(!entries.length) errors.push("aeon.yml: empty schedules");
-  return [entries, errors];
+  if(!Array.isArray(data)||!data.length)throw new Error("schedule must be a non-empty list of skills");
+  return data.map(parseSkill);
 }
-function checkAeonYml(text, knownSkills){
-  const parsed = parseAeonYml(text);
-  const entries = parsed[0], problems = parsed[1];
-  const seen = new Set();
-  entries.forEach((e,i)=>{
-    const label = "aeon.yml schedule " + i;
-    if(!e.name) problems.push(label + ": missing name");
-    else if(seen.has(e.name)) problems.push(label + ": duplicate name " + e.name);
-    else seen.add(e.name);
-    if(!e.skill) problems.push(label + ": missing skill");
-    else if(knownSkills !== null && !knownSkills.has(e.skill)) problems.push(label + ": unknown skill " + e.skill);
-    if(e.cron){
-      const fields = e.cron.split(/\s+/).filter(Boolean);
-      if(fields.length !== 5 || !fields.every(f=>CRON_FIELD.test(f))) problems.push(label + ": bad cron '" + e.cron + "'");
-    } else if(e.events && e.events.length){
-      // reactive schedule is allowed
-    } else {
-      problems.push(label + ": missing cron and reactive events");
+function suggestedOrder(skills){
+  var rank={"day-specific":0,"daily":1,"other":2,"heartbeat":3};
+  return skills.map(function(s,i){return{s:s,i:i};}).sort(function(a,b){
+    return (rank[a.s.kind]-rank[b.s.kind])||(a.i-b.i);
+  }).map(function(x){return x.s.name;});
+}
+function check(skills){
+  var issues=[],seen={},heartbeats=[],i,j;
+  skills.forEach(function(s,i){
+    var key=s.name.toLowerCase();
+    if(key in seen)issues.push("duplicate: duplicate skill '"+s.name+"' at index "+i+" (first at "+seen[key]+")");
+    else seen[key]=i;
+    if(s.kind==="heartbeat")heartbeats.push(i);
+  });
+  if(heartbeats.length>1)issues.push("duplicate_heartbeat: multiple heartbeat skills at indexes "+heartbeats.join(", ")+"; only one heartbeat may run, last");
+  heartbeats.forEach(function(i){
+    if(i!==skills.length-1)issues.push("heartbeat_not_last: heartbeat '"+skills[i].name+"' is not last (index "+i+" of "+(skills.length-1)+"), skills after it: "+skills.slice(i+1).map(function(s){return s.name;}).join(", "));
+  });
+  skills.forEach(function(s,j){
+    if(s.kind!=="day-specific")return;
+    for(i=0;i<j;i++){
+      if(skills[i].kind==="daily"){issues.push("shadowed: '"+s.name+"' (day-specific) is shadowed by '"+skills[i].name+"' (daily) at index "+i+"; daily matches first every day");break;}
     }
   });
-  return problems;
+  return{ok:issues.length===0,issues:issues,order:skills.map(function(s){return s.name;}),kinds:skills.map(function(s){return s.kind;}),suggested:suggestedOrder(skills)};
 }
-function checkSnapshotLike(skillTexts, ymlText){
-  const problems = [], known = new Set();
-  skillTexts.forEach((t,i)=>{
-    if(!t) return;
-    const r = checkSkillText(t, "SKILL.md #" + (i+1));
-    r[0].forEach(p=>problems.push(p));
-    if(r[1]) known.add(r[1]);
-  });
-  if(!ymlText) problems.push("aeon.yml: missing");
-  else checkAeonYml(ymlText, known).forEach(p=>problems.push(p));
-  return problems.sort();
-}
-const GOOD_SKILL = "---\nname: demo-skill\ndescription: Short description.\n---\n\n# demo\n";
-const GOOD_YML = "schedules:\n  - name: demo-cron\n    skill: demo-skill\n    cron: \"0 9 * * *\"\n  - name: demo-reactive\n    skill: demo-skill\n    reactive:\n      events: [demo.event]\n";
-const BAD_SKILL = "---\nname: demo-skill\ndescription: Short.\n\n# no fence\n";
-const OTHER_SKILL = "---\nname: other-skill\ndescription: Other description.\n---\n\n# other\n";
-const BAD_YML = "schedules:\n  - name: dup\n    skill: demo-skill\n    cron: \"not a cron\"\n  - name: dup\n    skill: other-skill\n    cron: \"0 9 * * *\"\n";
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function run(){
-  const probs = checkSnapshotLike([document.getElementById("skill1").value, document.getElementById("skill2").value], document.getElementById("yml").value);
-  const lines = probs.map(p=>"PROBLEM " + p);
-  lines.push("aeon_skill_schedule_checker (browser): " + probs.length + " problem(s)");
-  lines.push("ok: " + (probs.length === 0));
-  document.getElementById("out").textContent = lines.join("\n");
+  var out=document.getElementById("output");
+  try{
+    var skills=parseInput(document.getElementById("input").value);
+    var r=check(skills);
+    var html="<p>Kianads: "+r.order.map(function(n,i){return esc(n)+" <span class='muted'>("+esc(r.kinds[i])+")</span>";}).join(" &rarr; ")+"</p>";
+    if(r.ok){html+="<p class='ok'>OK: order is fine.</p>";}
+    else{
+      html+="<p class='fail'>FAIL: "+r.issues.length+" issue(s) found.</p><ul>"+r.issues.map(function(m){return "<li>"+esc(m)+"</li>";}).join("")+"</ul>";
+    }
+    html+="<p><strong>Suggested order:</strong> "+esc(r.suggested.join(" -> "))+"</p>";
+    out.innerHTML=html;
+  }catch(e){out.innerHTML="<p class='fail'>Error: "+esc(e.message)+"</p>";}
 }
-document.getElementById("check").addEventListener("click", run);
-document.getElementById("good").addEventListener("click", ()=>{
-  document.getElementById("skill1").value = GOOD_SKILL;
-  document.getElementById("skill2").value = "";
-  document.getElementById("yml").value = GOOD_YML; run();
-});
-document.getElementById("bad").addEventListener("click", ()=>{
-  document.getElementById("skill1").value = BAD_SKILL;
-  document.getElementById("skill2").value = OTHER_SKILL;
-  document.getElementById("yml").value = BAD_YML; run();
-});
+document.getElementById("check").addEventListener("click",run);
+document.querySelectorAll("[data-sample]").forEach(function(b){b.addEventListener("click",function(){document.getElementById("input").value=b.getAttribute("data-sample");run();});});
+run();
 </script>
 </body>
 </html>
