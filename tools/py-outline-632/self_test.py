@@ -31,6 +31,10 @@ def make_tree(base):
     (base / "sub" / "d.pyi").write_text("def stub() -> None: ...\n", encoding="utf-8")
 
 
+ALL_NAMES = ["top", "top.inner", "Foo", "Foo.method", "Foo.amethod", "stub"]
+TOP_NAMES = ["top", "Foo", "stub"]
+
+
 def t_outline():
     with tempfile.TemporaryDirectory(prefix="po-tmp-") as tmp:
         root = Path(tmp); make_tree(root)
@@ -58,8 +62,39 @@ def t_ext_and_json():
         obj = json.loads(out)
         assert code == 0 and obj["file_count"] == 1 and obj["extensions"] == [".pyi"], obj
         assert list(obj.keys()) == sorted(obj.keys()), obj
+        # c.txt contains valid Python, so --ext .txt parses and finds it
         code, out, _ = capture([str(root), "--ext", ".txt"])
-        assert code == 1 and out == "", (code, out)
+        assert code == 0 and out.splitlines() == ["c.txt:1:def not_python"], (code, out)
+
+
+def t_no_nested_and_names_only():
+    with tempfile.TemporaryDirectory(prefix="po-tmp-") as tmp:
+        root = Path(tmp); make_tree(root)
+        # API + --no-nested text: only dotted-free qualified names
+        r = po.outline(str(root), no_nested=True)
+        assert [d["name"] for d in r["definitions"]] == TOP_NAMES, r
+        assert r["definition_count"] == 3 and r["file_count"] == 2, r
+        code, out, _ = capture([str(root), "--no-nested"])
+        assert code == 0 and out.splitlines() == ["a.py:1:def top", "a.py:6:class Foo", "sub/d.pyi:1:def stub"], (code, out)
+        # --names-only text: bare qualified names, same sorted order
+        code, out, _ = capture([str(root), "--names-only"])
+        assert code == 0 and out.splitlines() == ALL_NAMES, (code, out)
+        # combination
+        code, out, _ = capture([str(root), "--no-nested", "--names-only"])
+        assert code == 0 and out.splitlines() == TOP_NAMES, (code, out)
+        code, out, _ = capture([str(root), "--names-only", "--no-nested", "--json"])
+        obj = json.loads(out)
+        assert code == 0 and [d["name"] for d in obj["definitions"]] == TOP_NAMES, obj
+        assert obj["definition_count"] == 3 and list(obj.keys()) == sorted(obj.keys()), obj
+        # --names-only does not change --json shape/content
+        code, out, _ = capture([str(root), "--names-only", "--json"])
+        obj = json.loads(out)
+        assert code == 0 and [d["name"] for d in obj["definitions"]] == ALL_NAMES, obj
+        assert set(obj.keys()) == {"extensions", "files_scanned", "file_count", "definition_count", "definitions"}, obj
+        # exits unchanged under filters: empty dir -> 1 even with both flags
+        (root / "empty").mkdir()
+        assert capture([str(root / "empty"), "--no-nested", "--names-only"])[0] == 1
+        assert capture([str(root), "--no-nested", "--bogus"])[0] == 2
 
 
 def t_none_and_exits():
@@ -78,7 +113,7 @@ def t_none_and_exits():
 def t_readme_and_no_network():
     text = (BASE / "README.md").read_text(encoding="utf-8")
     assert text.startswith("# py-outline-632"), text[:80]
-    for token in ("UNTESTED", "python3 self_test.py", "py_outline.py", "Exit codes"):
+    for token in ("UNTESTED", "python3 self_test.py", "py_outline.py", "Exit codes", "--no-nested", "--names-only"):
         assert token in text, token
     banned = ["url" + "lib", "requ" + "ests", "sock" + "et", "ht" + "tp.client"]
     for fname in ("py_outline.py", "self_test.py"):
@@ -87,7 +122,7 @@ def t_readme_and_no_network():
             assert bad not in src, (fname, bad)
 
 
-TESTS = [t_outline, t_ext_and_json, t_none_and_exits, t_readme_and_no_network]
+TESTS = [t_outline, t_ext_and_json, t_no_nested_and_names_only, t_none_and_exits, t_readme_and_no_network]
 
 
 def main():
