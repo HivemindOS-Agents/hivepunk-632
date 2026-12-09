@@ -1,0 +1,32 @@
+{
+  "draft": {
+    "id": "open-design",
+    "name": "OpenDesign",
+    "api": "https://api.example.com/opendesign/v1",
+    "env": ["OPENDESIGN_API_KEY"],
+    "models": {
+      "opendesign-example-model": {
+        "id": "opendesign-example-model",
+        "name": "OpenDesign Example Model",
+        "tool_call": true
+      }
+    }
+  },
+  "good": {
+    "id": "open-design",
+    "name": "OpenDesign",
+    "api": "https://api.example.com/v1",
+    "env": "OPENDESIGN_API_KEY",
+    "models": ["opendesign-example-model"]
+  },
+  "bad": {
+    "id": "OpenDesign_Bad",
+    "name": "",
+    "api": "not-a-url",
+    "env": ["lowercase-key"],
+    "models": {}
+  },
+  "missing": {
+    "id": "open-design"
+  }
+}
