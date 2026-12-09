@@ -31,6 +31,22 @@ Class matching is case/hyphen/underscore-insensitive and accepts
 aliases (`hose reel`, `shelf`). An unknown class is a bad-input
 error (exit 2), not a silent pass.
 
+## Offline app page (app/index.html)
+
+Open `app/index.html` directly in a browser (no server, no network).
+It is a single self-contained page with inline CSS/JS only: paste
+JSON assets or `physics:mass` text into the textarea (file-free,
+nothing uploaded), edit the per-class min/max kg fields (preset to
+the CLI defaults above, like `--config`), toggle `--json`-style
+output, and press Check masses. Its JavaScript mirrors the Python
+parsing, alias/unit handling and range logic, and reports each
+asset as clean (plausible), flagged (outside its range), or
+unknown (unrecognised class — the CLI treats a wholly unknown
+class as bad input, exit 2). The page shows the CLI-equivalent
+exit meaning (0 all plausible, 1 any flagged, 2 bad input/
+unknown class) as text; it does not call the Python file at
+runtime.
+
 ## Run
 
 ~~~
@@ -59,7 +75,8 @@ assuming one exact USD/export schema. fixtures.json holds small
 synthetic samples (clean / flagged / unknown class / text snippet),
 not package data. Whether a flagged mass is an authoring error vs
 a legitimate assembly total (e.g. shelf with contents) must be
-judged per package.
+judged per package. The app page was not browser-tested from here;
+self_test.py only checks its contents statically.
 
 Left for owner: check SELFTEST_OUTPUT.md after the host run, then
 tune ranges in mass_check.py / --config against the real packages.
