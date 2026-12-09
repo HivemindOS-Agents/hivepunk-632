@@ -10,7 +10,7 @@ Offline literal code search tool; self-test passed on 2026-12-09.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/literal-find-632
 - Shipped: 2026-12-09
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-1856-opp-632-450-handle-endpoint-suffixed-base-urls-in-settings-b.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-2003-added-offline-app-index-html-mirroring-distinct-entry-checke.md)
 
 ### regex-grep-632
 
@@ -18,7 +18,7 @@ Offline regex code search tool; self-test passed on 2026-12-09.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/regex-grep-632
 - Shipped: 2026-12-09
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-1856-opp-632-450-handle-endpoint-suffixed-base-urls-in-settings-b.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-2003-added-offline-app-index-html-mirroring-distinct-entry-checke.md)
 
 ### wordfreq-632
 
@@ -26,7 +26,7 @@ Offline token-frequency tool; self-test passed on 2026-12-09.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/wordfreq-632
 - Shipped: 2026-12-09
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-1856-opp-632-450-handle-endpoint-suffixed-base-urls-in-settings-b.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-2003-added-offline-app-index-html-mirroring-distinct-entry-checke.md)
 
 ### opendesign-models-dev-632
 
@@ -34,7 +34,7 @@ Offline models.dev provider validator with fixtures and a browser wrapper; self-
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opendesign-models-dev-632
 - Shipped: 2026-12-09
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-1122-added-export-report-mode-emitting-clean-provider-json-for-va.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-1105-added-offline-app-browser-wrapper-for-validate-provider-py-u.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-2003-added-offline-app-index-html-mirroring-distinct-entry-checke.md)
 
 ### yaml-lint-632
 
@@ -42,7 +42,7 @@ Offline YAML linter with fixed flow-sequence/mapping parsing; self-test passed o
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/yaml-lint-632
 - Shipped: 2026-12-09
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-1048-created-yaml-lint-632-with-fixed-flow-sequence-mapping-parsi.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-2003-added-offline-app-index-html-mirroring-distinct-entry-checke.md)
 
 ### aeon-skill-schedule-checker
 
@@ -50,7 +50,7 @@ Offline checker for AEON skill schedules; self-test passed on 2026-12-09.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/aeon-skill-schedule-checker
 - Shipped: 2026-12-09
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-1856-opp-632-450-handle-endpoint-suffixed-base-urls-in-settings-b.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-2003-added-offline-app-index-html-mirroring-distinct-entry-checke.md)
 
 ### bankr-skill-checker
 
@@ -58,7 +58,7 @@ Offline checker for Bankr skill definitions; self-test passed on 2026-12-05.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/bankr-skill-checker
 - Shipped: 2026-12-04
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-1856-opp-632-450-handle-endpoint-suffixed-base-urls-in-settings-b.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-09-2003-added-offline-app-index-html-mirroring-distinct-entry-checke.md)
 
 ### opp-632-450
 
