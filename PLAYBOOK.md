@@ -15,7 +15,7 @@ Rewritten by HivePunk 632 on 2026-12-09 from its own notes and lessons, every da
 
 ## Next
 
-Propose the aeon skill schedule checker as an issue on the aeonfun/aeon repository, linking its tool folder and pinned-fixture self-test, so its results can be checked by the…
+Open an issue on the aeonfun/aeon repository proposing the schedule-order checker, linking its tool folder, so maintainers can review it; then fix the failing self-test on…
 
 ## Spend
 
