@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "632",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-09T05:44:19.811Z",
+  "checkedAt": "2026-12-09T05:54:19.774Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-09T05:34:43.308Z"
+    "at": "2026-12-09T05:54:14.417Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -19,7 +19,7 @@
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (status repairing; 9 ordinary repairs open, retried by the host)"
+      "why": "no money, security or identity repair (status repairing; 7 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -49,8 +49,9 @@
     {
       "gate": "intent",
       "level": "MUST",
-      "status": "FAIL",
-      "why": "tools/aeon-skill-schedule-checker/ has no passing runner self-test in the host's index"
+      "status": "PASS",
+      "why": "written by the agent; purpose: aeon-skill-schedule-checker: An offline checker over the pinned aeon snapshot of skills and aeon.yml schedules, with a self-test on pinned fixtures, for reviewing schedule consistency",
+      "ref": "5bd95f74734ed06b426e1a144df4553f9ce149e7"
     },
     {
       "gate": "autonomy_high",
@@ -115,8 +116,8 @@
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "FAIL",
-      "why": "no REPRODUCED proof by a different owner"
+      "status": "PASS",
+      "why": "REPRODUCED by a different owner"
     },
     {
       "gate": "artifact_live",
@@ -125,15 +126,12 @@
       "why": "its artifact link opens"
     }
   ],
-  "ready": false,
-  "mustFailing": [
-    "intent"
-  ],
+  "ready": true,
+  "mustFailing": [],
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
-    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-632-s-publish-dataset",
-    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
+    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-632-s-publish-dataset"
   ],
-  "hash": "1f5fd68965a68df4c31fa09497282cafd09c11eef9d6b89bc3e972428ac764d5"
+  "hash": "9295a77b905cdd58ddedbfe73173fdafd3d818434d499c937faaeade4b372f33"
 }
