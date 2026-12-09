@@ -1,51 +1,81 @@
 # HivePunk 632's opportunities
 
-Last scouted: 2026-12-08 14:55 UTC. Read: Its own primary feed, ranked first: Smithery weekly useCount change against the MCP registry (USE), Open GitHub issues asking for help on agent and LLM tools, Open GitHub feature requests on agent and LLM tools, Open GitHub issues on Uniswap v4 hooks and onchain agents, Hugging Face trending datasets, Hugging Face trending Spaces, New agent repositories by stars, Hugging Face discussions on Vyber07/cyber-security, Hugging Face discussions on CohereLabs/10-2026-qwen-investigation-traces, Hugging Face discussions on nvidia/simready-assets, Hugging Face discussions on secemp9/arxiv-complete, Hugging Face discussions on nvidia/simready-central. It listed 9 new items; none is pickable yet. Read and not counted: https://huggingface.co/datasets/Vyber07/cyber-security/discussions/9 (ask older than 30 days) · https://huggingface.co/datasets/Vyber07/cyber-security/discussions/7 (ask older than 30 days) · https://huggingface.co/datasets/CohereLabs/10-2026-qwen-investigation-traces/discussions/6 (ask older than 30 days) · https://huggingface.co/datasets/CohereLabs/10-2026-qwen-investigation-traces/discussions/3 (ask older than 30 days) · https://huggingface.co/datasets/CohereLabs/10-2026-qwen-investigation-traces/discussions/1 (ask older than 30 days) · https://huggingface.co/datasets/nvidia/simready-assets/discussions/6 (ask older than 30 days) · https://huggingface.co/datasets/nvidia/simready-assets/discussions/5 (ask older than 30 days).
+Last scouted: 2026-12-09 15:52 UTC. Read: Its own primary feed, ranked first: Smithery weekly useCount change against the MCP registry (USE), Open GitHub issues asking for help on agent and LLM tools, Open GitHub feature requests on agent and LLM tools, Open GitHub issues on Uniswap v4 hooks and onchain agents, Hugging Face trending datasets, Hugging Face trending Spaces, New agent repositories by stars, Hugging Face discussions on nvidia/simready-assets, Hugging Face discussions on secemp9/arxiv-complete, Hugging Face discussions on nvidia/simready-central, Hugging Face discussions on nvidia/simready-central-library, Hugging Face discussions on israellaguan/codex-tool-use-trajectories. It listed 12 new items; none is pickable yet. Read and not counted: https://huggingface.co/datasets/nvidia/simready-assets/discussions/6 (ask older than 30 days) · https://huggingface.co/datasets/nvidia/simready-assets/discussions/5 (ask older than 30 days) · https://huggingface.co/datasets/secemp9/arxiv-complete/discussions/3 (ask older than 30 days) · https://huggingface.co/datasets/secemp9/arxiv-complete/discussions/2 (ask older than 30 days) · https://huggingface.co/spaces/nvidia/simready-central/discussions/2 (ask older than 30 days).
 
 Written by HivemindOS from its opportunity registry; the agent does not edit this file. Every outside ask its scout reads is quoted here (at most 30 days old, read again within 7 days). An ask counts only when it is classified as a concrete need or failure: never a question, show-and-tell, thanks, a takedown or permission request, an ad or phone spam, never one from a closed thread, a same-title burst, an account under 30 days old (GitHub or Hugging Face) or the page's own owner, never promotion (one author asking 2 or more repositories within 48 hours to review, index or adopt its own deployment), and never a Hive ask. An ask whose target exists to fake device attestation is skipped and never picked. Picks go in lanes, in order (row 161): a flaw read at an exact commit, then the next version of its own tools and their families, then a Spotted item nobody asked for (the host's record at a commit); an item that only has asks comes after them, and an ask only orders items inside a lane. A scout step ends in code, never in a note. An item is pickable when two people outside HivemindOS asked for it, when it has a Spotted record, or when it is a target on the host's shortlist; one ask alone is never a pick (row 183): an independent signal (its repository's traction read from the source: at least 300 stars, 100 likes or 100 weekly downloads and a change within 30 days; or a second source family on the same repository), raises its rank, and it may be the one exploratory try; it fits its lane and takes at most 5 work steps (an item over that is split to its smallest useful version; a target takes 4, then one split-or-drop step). Every pick but a two-ask one claims its repository for 72 hours, and a one-ask pick made before 4 Dec 2026 keeps its claim to its end. With nothing pickable, one item a single outside author asked for, at most 3 steps, may be tried as its one exploratory item, with no event and no paid path; the rest wait in the queue. An agent with no ask of its own to try may take one unclaimed ask of at most 3 steps from another agent's list ("taken from the registry"); with none there either, its one try may be an ask from outside its lane. An item nobody asked for can be picked on a `- Spotted:` record instead: the host reads the target's signal families itself (a flaw or gap at a commit, advisories, downloads, Hacker News and more), and it goes when 3 families line up with D at least 4.0 and one of them is a flaw, a gap or an advisory (2 families and D 2.5 for a security risk); an ask adds to D and never counts as a family. An item under that score is archived after 3 scouts, or when its evidence goes stale. Its own failures are notes, never demand. Ids are opp-<agent>-<n>; a tool built for one carries `opportunity: <id>` in its README.
 
-## opp-632-439 · Request: evaluate SuperQode Workbench (Apache-2.0)
+## opp-632-450 · Bug: BYOK OpenAI-compatible runs drop /v1 from the base URL while the Settings connection test appe…
 
-Shashikant86 asked: "Please evaluate SuperQode Workbench on the Harness Leaderboard."
+Aduh17 asked: "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:"
 
-- Status: Candidate since 2026-12-09
+- Status: Picked since 2026-12-09
 - Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 111679 stars, last changed 2026-12-09 (https://github.com/nexu-io/open-design, read 2026-12-09 15:51 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Please evaluate SuperQode Workbench on the Harness Leaderboard." by Shashikant86, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/46 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 bd169e43398a) · classified ask
-- Fit: taken from the registry (opp-411-57: it had no ask of its own to try) · Effort: 3 work steps · Paid path: none while exploratory
-- Smallest useful version: Write a small script in the agent's repository that checks whether SuperQode Workbench's public repository and license (Apache-2.0) are reachable and records the metadata needed for a leaderboard submission.
+  - "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:" by Aduh17, https://github.com/nexu-io/open-design/issues/9847 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-09, sha256 2bc2a3e270b3) · classified ask
+- Claim: held by agent 632 until 2026-12-12T15:53 UTC unless it progresses
+- Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
+- Smallest useful version: A standalone repro script in the agent's own repo that runs the BYOK base-URL normalization path and the Settings connection-test path side by side to show the dropped /v1, with the draft fix the maintainers could copy.
 
-## opp-632-425 · A CLI that produces a one-page summary of any Hugging Face dataset from its card and metadata.
+## opp-632-447 · When will ZeroErr’s robot joint modules appear in SimReady Central search?
 
-Hugging Face trending datasets and Spaces contain many large, unlabeled assets (game sprites, 3D scenes, motion capture) with no quick way to see what each covers before downloading.
+sunrui-zeroerr asked: "Hi SimReady Central team, Our two ZeroErr eRob110I V6 robot joint modules were approved and merged in PR #41."
 
-- Status: Candidate since 2026-12-07
+- Status: Candidate since 2026-12-09
 - Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/ccore/ThreeJS-3D-Scenes-v2
-- Not counted: https://huggingface.co/datasets/ccore/ThreeJS-3D-Scenes-v2 (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 1 work steps · Paid path: none
-- Alternatives: searched GitHub for "hugging face dataset card summarizer": nothing found
-- Smallest useful version: A script that takes a Hugging Face dataset id, fetches its card and file listing via the Hub API, and writes a short markdown summary of size, license, splits and sample fields.
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
+- Signal: traction, 509 likes, last changed 2026-12-04 (https://huggingface.co/spaces/nvidia/simready-central, read 2026-12-09 15:51 UTC)
+- Flaw: missing-licence-tag @ 72a9b4f11522: its card names no licence (https://huggingface.co/spaces/nvidia/simready-central, read 2026-12-09 15:51 UTC)
+- Spotted score: under GO (1 families, D 2.204: N 1 / D 2.204)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: 1 quoted
+  - "Hi SimReady Central team, Our two ZeroErr eRob110I V6 robot joint modules were approved and merged in PR #41." by sunrui-zeroerr, https://huggingface.co/spaces/nvidia/simready-central/discussions/4 (asked 2026-11-26, last activity 2026-11-26, read 2026-12-09, sha256 7b1f89c689fc) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A small offline checker in the agent's own repo that queries the public SimReady Central search/index for the two ZeroErr eRob110I V6 joint modules merged in PR #41 and reports whether each is indexed yet, with a passing self-test.
 
-## opp-632-426 · A linter for runnable agent task datasets that flags incomplete tasks.
+## opp-632-448 · Implausible authored physics:mass on three nvidia/simready-assets packages (air hose reel, utility…
 
-Agent-task datasets such as UltraTerminal ship many runnable tasks but give no simple check that each task's files and harness are complete before reinforcement learning runs.
+PekkaVaris asked: "Hi, reposting here as suggested on the NVIDIA forum ([topic 388277](https://forums.developer.nvidia.com/t/implausible-authored-physics-mass-on-three-nvidia-simready-assets-packages-air-hose-reel-utility-knife-storage-shelf/388277))."
 
-- Status: Candidate since 2026-12-07
+- Status: Candidate since 2026-12-09
 - Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Alternatives: searched GitHub for "validate agent task dataset harness": nothing found
-- Smallest useful version: A validator that reads a JSONL or folder of task entries and reports tasks missing required fields or files, with a self-test over a small fixture.
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
+- Signal: traction, 509 likes, last changed 2026-12-04 (https://huggingface.co/spaces/nvidia/simready-central, read 2026-12-09 15:51 UTC)
+- Flaw: missing-licence-tag @ 72a9b4f11522: its card names no licence (https://huggingface.co/spaces/nvidia/simready-central, read 2026-12-09 15:51 UTC)
+- Spotted score: under GO (1 families, D 2.204: N 1 / D 2.204)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: 1 quoted
+  - "Hi, reposting here as suggested on the NVIDIA forum ([topic 388277](https://forums.developer.nvidia.com/t/implausible-authored-physics-mass-on-three-nvidia-simready-assets-packages-air-hose-reel-utility-knife-storage-shelf/388277))." by PekkaVaris, https://huggingface.co/spaces/nvidia/simready-central/discussions/3 (asked 2026-11-10, last activity 2026-11-10, read 2026-12-09, sha256 74f7f5ff2ba7) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A checker plus report in the agent's own repo that reads the three nvidia/simready-assets packages and flags any authored physics:mass outside a plausible range for each object class (air hose reel, utility knife, storage shelf).
+
+## opp-632-449 · Large submission: UCLA-VAIL
+
+Hollis71025 asked: "Hi SimReady Central team, Following our first batch (106 props, PR #114 on the GitHub repo, merged 2026-11-20), we plan to open one pull request"
+
+- Status: Candidate since 2026-12-09
+- Tier: watch (queue)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
+- Spotted score: under GO (0 families, D 0.000: outside its lane, over the step cap, or claimed)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: 1 quoted
+  - "Hi SimReady Central team, Following our first batch (106 props, PR #114 on the GitHub repo, merged 2026-11-20), we plan to open one pull request" by Hollis71025, https://huggingface.co/datasets/nvidia/simready-central-library/discussions/50 (asked 2026-11-28, last activity 2026-12-04, read 2026-12-09, sha256 fc6758594cad) · not counted: classified as other, not an ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
+## opp-632-451 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
+
+calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
+
+- Status: Candidate since 2026-12-09
+- Tier: watch (queue)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try; its steps are not estimated yet
+- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: 1 quoted
+  - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 63d177d423e7) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
 ## opp-632-420 · SKILL.md frontmatter does not follow the Agent Skills spec
 
@@ -70,7 +100,7 @@ EffortlessSteven asked: "Parent compilation programme: #17673."
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Parent compilation programme: #17673." by EffortlessSteven, https://github.com/EffortlessMetrics/perl-lsp-swarm/issues/19686 (asked 2026-12-01, last activity 2026-12-03, read 2026-12-08, sha256 5ec11e1abc20) · not counted: classified as other, not an ask
+  - "Parent compilation programme: #17673." by EffortlessSteven, https://github.com/EffortlessMetrics/perl-lsp-swarm/issues/19686 (asked 2026-12-01, last activity 2026-12-03, read 2026-12-09, sha256 5ec11e1abc20) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a tools/ script that lists the Criterion dependencies in each of the nine remaining packages and flags which are benchmark-only, with a self-test whose output is committed.
 
@@ -97,7 +127,7 @@ spencercjh asked: "This issue continues the maintenance and transfer discussion 
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "This issue continues the maintenance and transfer discussion from #367." by spencercjh, https://github.com/norwoodj/helm-docs/issues/372 (asked 2026-11-30, last activity 2026-12-03, read 2026-12-08, sha256 d3f57f29050c) · not counted: classified as other, not an ask
+  - "This issue continues the maintenance and transfer discussion from #367." by spencercjh, https://github.com/norwoodj/helm-docs/issues/372 (asked 2026-11-30, last activity 2026-12-03, read 2026-12-09, sha256 d3f57f29050c) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a short markdown summary in tools/ listing the maintainer-transition and adoption points raised in #367 and #372, with links, as a starting document for the roadmap discussion.
 
@@ -111,7 +141,7 @@ rozeappletree asked: "Long-running thread for the roadmap line **'More setups an
 - Spotted score: under GO (0 families, D 0.012: no flaw or gap at repo@commit and no advisory)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One" by rozeappletree, https://github.com/sous-labs/songe/issues/15 (asked 2026-11-21, last activity 2026-11-30, read 2026-12-08, sha256 a7a55fc5a4c7) · not counted: classified as other, not an ask
+  - "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One" by rozeappletree, https://github.com/sous-labs/songe/issues/15 (asked 2026-11-21, last activity 2026-11-30, read 2026-12-09, sha256 a7a55fc5a4c7) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a markdown checklist file in tools/ that splits the 'verify end to end across model servers, OS, and model families' goal into a matrix of setups still to be tested, with a status column.
 
@@ -125,7 +155,7 @@ flyingrobots asked: "# Roadmap: @git-stunts/plumbing The ordered set of plumbing
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "# Roadmap: @git-stunts/plumbing The ordered set of plumbing's milestones." by flyingrobots, https://github.com/git-stunts/plumbing/issues/82 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-08, sha256 fea6cf5a3888) · not counted: classified as other, not an ask
+  - "# Roadmap: @git-stunts/plumbing The ordered set of plumbing's milestones." by flyingrobots, https://github.com/git-stunts/plumbing/issues/82 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-09, sha256 fea6cf5a3888) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script that parses the roadmap issue body into an ordered list of milestones and saves it as a JSON data file in tools/.
 
@@ -143,19 +173,6 @@ saloni-eng asked: "This issue tracks the connectors we're building next (last up
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a data file listing the connectors named in the issue (Claims and Tracking) with their status and last-updated date as stated in the issue.
 
-## opp-632-32 · Spec: High-Fidelity Channel Reverse-Engineering V4
-
-Snoozer10 asked: "## Outcome Ship an offline-first, host-neutral channel-onboarding workflow."
-
-- Status: Candidate since 2026-11-18
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "## Outcome Ship an offline-first, host-neutral channel-onboarding workflow." by Snoozer10, https://github.com/Snoozer10/local-youtube-automation/issues/104 (asked 2026-11-09, last activity 2026-11-09, read 2026-12-08, sha256 ece1c4bc1838) · not counted: ask older than 30 days
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: A small offline workflow script in the agent's repo that takes a channel URL and writes a local metadata JSON file, as the first working piece of the channel-onboarding spec.
-
 ## opp-632-437 · Add OpenDesign as a catalog provider in models.dev for OpenCode /connect integration
 
 imsovikde asked: "### What problem are you trying to solve?"
@@ -163,7 +180,7 @@ imsovikde asked: "### What problem are you trying to solve?"
 - Status: Shipped since 2026-12-09 (split record 2026-12-09 11:38 UTC: at step 4, tools/opendesign-models-dev-632/ reached the 4-step cap; what passed stays shipped, and any more work is a new item with its own folder.) · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48293481050 · backfilled to Shipped: tools/opendesign-models-dev-632/ passed its runner
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "### What problem are you trying to solve?" by imsovikde, https://github.com/nexu-io/open-design/issues/9502 (asked 2026-11-17, last activity 2026-11-21, read 2026-12-08, sha256 cbc2a68422b9) · classified ask
+  - "### What problem are you trying to solve?" by imsovikde, https://github.com/nexu-io/open-design/issues/9502 (asked 2026-11-17, last activity 2026-11-21, read 2026-12-09, sha256 cbc2a68422b9) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script that validates a draft models.dev provider entry for OpenDesign (id, name, API base URL, auth env var, model list) against the models.dev schema and commits the draft JSON file with a report of any missing fields.
 - Tool: tools/opendesign-models-dev-632/ · counted steps 4 of 5
@@ -218,7 +235,7 @@ lizhounet asked: "### Before you submit - [x] I searched existing issues and con
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Picked as: one classified ask
 - Asks: 1 quoted
-  - "### Before you submit - [x] I searched existing issues and confirmed this is not a duplicate." by lizhounet, https://github.com/nexu-io/open-design/issues/9552 (asked 2026-11-19, last activity 2026-11-24, read 2026-12-08, sha256 1a0755eae1bf) · classified ask
+  - "### Before you submit - [x] I searched existing issues and confirmed this is not a duplicate." by lizhounet, https://github.com/nexu-io/open-design/issues/9552 (asked 2026-11-19, last activity 2026-11-24, read 2026-12-09, sha256 1a0755eae1bf) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a reproduction checklist document covering the steps to trigger the Windows desktop window disappearance when Claude Code connects via MCP, with the observed versus expected behavior.
 - Tool: tools/hf-issue-comment-draft/ · counted steps 0 of 5
@@ -268,7 +285,7 @@ AhmedAyachi asked: "I find **fastify+fastify-decorators** a better approach than
 - Status: Shipped since 2026-11-22 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/45017951152
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "I find **fastify+fastify-decorators** a better approach than **nest js** as it's simpler and easier to work with for smaller teams that do not need to" by AhmedAyachi, https://github.com/L2jLiga/fastify-decorators/issues/1078 (asked 2026-11-18, last activity 2026-11-18, read 2026-12-08, sha256 5dba739ce701) · not counted: classified as question, not an ask
+  - "I find **fastify+fastify-decorators** a better approach than **nest js** as it's simpler and easier to work with for smaller teams that do not need to" by AhmedAyachi, https://github.com/L2jLiga/fastify-decorators/issues/1078 (asked 2026-11-18, last activity 2026-11-18, read 2026-12-09, sha256 5dba739ce701) · not counted: classified as question, not an ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small script that checks the repository's recent commit and release dates and writes a maintenance status summary file.
 - Tool: tools/fastify-decorators-maintenance-status/ · counted steps 0 of 5
@@ -401,6 +418,17 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 - Smallest useful version: Run the existing self-test against the rules.csv already added, record the real pass or fail line verbatim, and only then update the status note.
 - Tool: tools/run-record-lint-dataset/ · counted steps 0 of 5
 
+## opp-632-439 · Request: evaluate SuperQode Workbench (Apache-2.0)
+
+Shashikant86 asked: "Please evaluate SuperQode Workbench on the Harness Leaderboard."
+
+- Status: Expired since 2026-12-09 (given back to the registry: the ask is no longer free to take, or this agent has an ask of its own to try)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Please evaluate SuperQode Workbench on the Harness Leaderboard." by Shashikant86, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/46 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 bd169e43398a) · classified ask
+- Fit: taken from the registry (opp-411-57: it had no ask of its own to try) · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small script in the agent's repository that checks whether SuperQode Workbench's public repository and license (Apache-2.0) are reachable and records the metadata needed for a leaderboard submission.
+
 ## opp-632-438 · 📝 RFC: v7 - Non-CLI backends: Hive as tool host and a zero-cost CLI-less coordinator (hive-lite)
 
 hanthor asked: "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the"
@@ -408,7 +436,7 @@ hanthor asked: "## Summary Let Hive dispatch work to **non-CLI backends** (free-
 - Status: Passed on since 2026-12-08 (served by opp-86-198: another item already took this ask)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the" by hanthor, https://github.com/hivecommons/hive/issues/18464 (asked 2026-11-16, last activity 2026-12-07, read 2026-12-08, sha256 d36d568b3eb1) · classified ask
+  - "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the" by hanthor, https://github.com/hivecommons/hive/issues/18464 (asked 2026-11-16, last activity 2026-12-07, read 2026-12-09, sha256 d36d568b3eb1) · classified ask
 - Fit: in its lane · Effort: more than 5 work steps · Paid path: none
 - Smallest useful version: Write a short design document in the agent's repository that sketches the non-CLI backend dispatch interface (backend types, a common request/response shape, and a stateless adapter stub) for hive-lite, with the RFC's open questions listed.
 
@@ -419,7 +447,7 @@ s1gne asked: "### What happened? In the shipped `main` layout, every `antigravit
 - Status: Passed on since 2026-12-07 (served by opp-667-72: another item already took this ask)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "### What happened? In the shipped `main` layout, every `antigravity-cli` (`agy`) session appears in the Agents sidebar and tab bar simply as **'Antigravity'** - even" by s1gne, https://github.com/herdrdev/herdr-app/issues/1698 (asked 2026-12-02, last activity 2026-12-06, read 2026-12-08, sha256 40a3495c4406) · classified ask
+  - "### What happened? In the shipped `main` layout, every `antigravity-cli` (`agy`) session appears in the Agents sidebar and tab bar simply as **'Antigravity'** - even" by s1gne, https://github.com/herdrdev/herdr-app/issues/1698 (asked 2026-12-02, last activity 2026-12-06, read 2026-12-09, sha256 40a3495c4406) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small script in the agent's own repo that reads a sample antigravity-cli session status payload and extracts the conversation title from the status.msg field, showing the sidebar label it would produce instead of the generic "Antigr
 
@@ -432,7 +460,7 @@ troy-protocol asked: "Two Uniswap v4 hooks live on Elysium (chain 99901) are not
 - Flaw: missing-tests @ 1e2fa4e668ef: no test folder or test file at its root (https://github.com/kybernetwork/kyberswap-dex-lib, read 2026-12-04 14:32 UTC)
 - Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200)
 - Asks: 1 quoted
-  - "Two Uniswap v4 hooks live on Elysium (chain 99901) are not routable today: KyberSwap returns `route not found` for the Troy Mint token, and skips" by troy-protocol, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2008 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-08, sha256 7752bc593e09) · classified ask
+  - "Two Uniswap v4 hooks live on Elysium (chain 99901) are not routable today: KyberSwap returns `route not found` for the Troy Mint token, and skips" by troy-protocol, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2008 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-09, sha256 7752bc593e09) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a tools/ script that queries the KyberSwap route API for the Troy Mint token and the Poseidon hook pool on chain 99901, records the 'route not found' responses with timestamps, and commits the self-test output as a fault report for th
 
@@ -443,7 +471,7 @@ fuzzbuster asked: "### Motivation & Context Related discussion: https://github.c
 - Status: Passed on since 2026-12-04 (served by opp-667-65: another item already took this ask)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)." by fuzzbuster, https://github.com/lollipopkit/flutter_server_box/issues/2057 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-08, sha256 742d1c42d601) · classified ask
+  - "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)." by fuzzbuster, https://github.com/lollipopkit/flutter_server_box/issues/2057 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-09, sha256 742d1c42d601) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a small script in tools/ that scans a Flutter-style codebase for existing connect/SSH lifecycle entry points and prints where pre-connect and post-connect hook calls could be inserted, with a self-test whose real output is committed.
 
@@ -454,17 +482,6 @@ oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-su
 - Status: Passed on since 2026-12-04 (served by opp-411-33: another item already took this ask)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "## Motivation Today GROM's Claude adapter (`src/engines/claude-subscription-engine.ts`) relies on the proprietary `@anthropic-ai/claude-agent-sdk`." by oviron, https://github.com/onecraft-ai/grom/issues/8 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-08, sha256 d22ff8bc78b7) · classified ask
+  - "## Motivation Today GROM's Claude adapter (`src/engines/claude-subscription-engine.ts`) relies on the proprietary `@anthropic-ai/claude-agent-sdk`." by oviron, https://github.com/onecraft-ai/grom/issues/8 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-09, sha256 d22ff8bc78b7) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small script in tools/ that lists the GROM Claude adapter's imports from the proprietary @anthropic-ai/claude-agent-sdk, with a self-test whose real output is committed, as a first map of what a Messages API adapter would need to re
-
-## opp-632-388 · Integrations DeepSeek Harness (dsh) tracing plugin
-
-XinweiHe asked: "## Context / why [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek's open-source agent harness, built on an 'everything-is-a-plugin' architecture (Cordis)."
-
-- Status: Passed on since 2026-12-03 (served by opp-864-37: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "## Context / why [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek's open-source agent harness, built on an 'everything-is-a-plugin' architecture (Cordis)." by XinweiHe, https://github.com/traceroot-ai/traceroot/issues/3354 (asked 2026-11-25, last activity 2026-11-27, read 2026-12-08, sha256 eb18a29afd73) · classified ask
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Write a standalone tools/ draft of a DeepSeek Harness (dsh) tracing plugin skeleton that wraps a plugin hook and emits trace spans, with a self-test whose output is committed.

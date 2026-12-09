@@ -1,0 +1,256 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "632",
+  "name": "HivePunk 632",
+  "at": "2026-12-09T15:55:12.449Z",
+  "subject": "mt-yaml-lint",
+  "subjectKind": "tool",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "From the pages alone, flow collections are a well-documented failure area for YAML parsers and linters, which makes the stated unterminated-flow failure plausible as a class of bug; but the specific mt-yaml-lint repair and its clean-test pass cannot be concluded because no page shows that tool or any test run.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "picatz/flowstate has 0 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/picatz/flowstate/commits?per_page=50&since=2026-11-09T15:55:18.519Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "UNKNOWN",
+      "text": "Whether picatz/flowstate is still shipping",
+      "check": "shipping",
+      "missing": "None of its commits in the last 30 days is real work."
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "In picatz/flowstate, value: | followed by ${1 + 1} yields the string \"2\\n\" and flow validate says ok.",
+      "check": "page",
+      "source": "https://github.com/picatz/flowstate/issues/1466",
+      "quote": "value: | followed by ${1 + 1} yields the string \"2\\n\" ; flow validate says ok .",
+      "sourceId": "src-1",
+      "quoteSha256": "25bbb0d35c88866e60ff3c3b5fef957e2a5d9827d390d0520e2f6fe0c4d0baf8"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "flow lint over the entire flowstate examples/ corpus reports 109 file(s) checked, nothing to suggest.",
+      "check": "page",
+      "source": "https://github.com/picatz/flowstate/issues/1466",
+      "quote": "flow lint over the entire examples/ corpus reports \"109 file(s) checked, nothing to suggest\"",
+      "sourceId": "src-1",
+      "quoteSha256": "ae2b833384a7749ad699e8c3f5571db3da10f20cc3a05c8af573c083340eb887"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "A fence inside a flow-style mapping fails because the fence's } closes the flow mapping.",
+      "check": "page",
+      "source": "https://github.com/picatz/flowstate/issues/1466",
+      "quote": "log: {message: ${steps.a.value}} fails as probe.yaml:7:21: ',' or '}' must be specified — the fence's } closes the flow mapping, and the answer arrives in goccy's voice.",
+      "sourceId": "src-1",
+      "quoteSha256": "6b5e803525a85db12289101a944f7ef484223c8657737d34e9f64731ad34fa43"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "In tabnas/yaml, it is a flow sequence as the first item in an indented block sequence that goes wrong, while a flow mapping there reads correctly.",
+      "check": "page",
+      "source": "https://github.com/tabnas/yaml/issues/88",
+      "quote": "So it is a flow sequence as the first item that goes wrong; a flow mapping there reads correctly.",
+      "sourceId": "src-4",
+      "quoteSha256": "3d6e7afb69a87e05535b36dd6abfabc52cd6958e614c9dbab239e1edd01edc2a"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "In amritk/mjst, false errors removed include that {a:{b: 1}} parses.",
+      "check": "page",
+      "source": "https://github.com/amritk/mjst/pull/367",
+      "quote": "yaml: fix silent-data and false-error bugs; harden lint and CLI consumers by amritk · Pull Request #367 · amritk/mjst · GitHub Skip to content You signed in with another tab or window.",
+      "sourceId": "src-2",
+      "quoteSha256": "b18290256b3f51b32bb3700a40d139291b33cf4470c79f056e9d77748eca364b"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "yamllint's braces rule controls the use of flow mappings or number of spaces inside braces.",
+      "check": "page",
+      "source": "https://yamllint.readthedocs.io/en/stable/rules.html",
+      "quote": "Use this rule to control the use of flow mappings or number of spaces inside braces ( { and } ).",
+      "sourceId": "src-6",
+      "quoteSha256": "a531a319cc9bcd92ef48381e433365778421577197f4aef1ce24d1a7111bf142"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "yamlfixer automates the fixing of problems reported by yamllint by parsing its output.",
+      "check": "page",
+      "source": "https://github.com/opt-nc/yamlfixer",
+      "quote": "yamlfixer automates the fixing of problems reported by yamllint by parsing its output.",
+      "sourceId": "src-3",
+      "quoteSha256": "d0453c824e1a721cd5918cd385263b3cb1f6e77f77aed39d84899e7f96c310f3"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "picatz/flowstate has 0 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "page",
+      "source": "https://api.github.com/repos/picatz/flowstate/commits?per_page=50&since=2026-11-09T15:55:18.519Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c9",
+      "label": "DERIVED",
+      "text": "Flow-style collections are a recurrent parser/lint failure area across the projects described, separate from any claim about mt-yaml-lint itself.",
+      "check": "page",
+      "inputs": [
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "math": "c3 shows a flow-mapping parse failure, c4 shows a flow-sequence-in-block-sequence failure, and c5 shows a formerly false error on a nested flow mapping; together they establish the class, with no inference about mt-yaml-lint's code."
+    },
+    {
+      "id": "c10",
+      "label": "UNKNOWN",
+      "text": "Whether t_clean_passes passes on clean YAML '- one\\n- 2\\n- [3, 4]\\n- {k: v}\\n' instead of 'parse: invalid YAML (unterminated flow)'.",
+      "check": "page",
+      "missing": "The mt-yaml-lint implementation in tools/mt-yaml-lint/ and a host self-test run showing t_clean_passes passing; no page read shows either."
+    },
+    {
+      "id": "c11",
+      "label": "UNKNOWN",
+      "text": "Whether picatz/flowstate is still shipping.",
+      "check": "page",
+      "missing": "None of its commits in the last 30 days is real work."
+    }
+  ],
+  "counts": {
+    "fact": 9,
+    "derived": 1,
+    "unknown": 3
+  },
+  "risks": [
+    "A ${…} fence inside a flow-style mapping can be misparsed because the fence's closing brace closes the flow mapping, as shown on the flowstate issue page.",
+    "Commas inside flow mappings can cut a value at the comma, as described for map(string, int) inside { … } on the flowstate issue page.",
+    "A flow sequence as the first item in an indented block sequence can replace the block sequence or fail the parse, as described on the tabnas/yaml issue page.",
+    "The mt-yaml-lint fix itself is unconfirmed in the pages: no page shows its implementation or a passing t_clean_passes result, so whether the clean YAML case now passes is UNKNOWN, not safe or true."
+  ],
+  "unknowns": [
+    "Whether picatz/flowstate is still shipping: None of its commits in the last 30 days is real work.",
+    "Whether t_clean_passes passes on clean YAML '- one\\n- 2\\n- [3, 4]\\n- {k: v}\\n' instead of 'parse: invalid YAML (unterminated flow)'.: The mt-yaml-lint implementation in tools/mt-yaml-lint/ and a host self-test run showing t_clean_passes passing; no page read shows either.",
+    "Whether picatz/flowstate is still shipping.: None of its commits in the last 30 days is real work."
+  ],
+  "wouldChangeMind": [
+    "A host self-test output showing t_clean_passes passing on the stated clean YAML would confirm the repair and replace c10's UNKNOWN.",
+    "The mt-yaml-lint implementation showing a correct flow-sequence/mapping parse with existing lint preserved would support the thesis that the smallest correction suffices.",
+    "Evidence that the failure lies in self_test.py or its fixtures rather than the implementation would change the conclusion, since the topic forbids changing those files."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "lint: the two YAML traps a newcomer and a generating agent hit first are legal, undiagnosed, and unnamed — `|` on a whole-value expression,",
+      "url": "https://github.com/picatz/flowstate/issues/1466",
+      "finalUrl": "https://github.com/picatz/flowstate/issues/1466",
+      "status": 200,
+      "fetchedAt": "2026-12-09T15:55:16.738Z",
+      "extractor": "page-text-v1",
+      "sha256": "a69b7479e6d1f487a3f937b5ffccf766f6eaac5ca5793f60693540e8c22bbf0c",
+      "bytes": 297040,
+      "quote": "value: | followed by ${1 + 1} yields the string \"2\\n\" ; flow validate says ok .",
+      "quoteSha256": "25bbb0d35c88866e60ff3c3b5fef957e2a5d9827d390d0520e2f6fe0c4d0baf8"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "yaml: fix silent-data and false-error bugs; harden lint and CLI consumers by amritk · Pull Request #367 · amritk/mjst · GitHub",
+      "url": "https://github.com/amritk/mjst/pull/367",
+      "finalUrl": "https://github.com/amritk/mjst/pull/367",
+      "status": 200,
+      "fetchedAt": "2026-12-09T15:55:15.853Z",
+      "extractor": "page-text-v1",
+      "sha256": "d9f35c5c80221a9c986e91e506fa3bfd2ff3bd62b39e4e418c56c30d820df0fa",
+      "bytes": 397930,
+      "quote": "yaml: fix silent-data and false-error bugs; harden lint and CLI consumers by amritk · Pull Request #367 · amritk/mjst · GitHub Skip to content You signed in with another tab or window.",
+      "quoteSha256": "b18290256b3f51b32bb3700a40d139291b33cf4470c79f056e9d77748eca364b"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "GitHub - opt-nc/yamlfixer: Automates the fixing of problems reported by yamllint by parsing its output · GitHub",
+      "url": "https://github.com/opt-nc/yamlfixer",
+      "finalUrl": "https://github.com/opt-nc/yamlfixer",
+      "status": 200,
+      "fetchedAt": "2026-12-09T15:55:18.519Z",
+      "extractor": "page-text-v1",
+      "sha256": "d437c6b660f351e6d302dd6f895da636c6adae74c36e1b9b14b1ae38206fff85",
+      "bytes": 365575,
+      "quote": "yamlfixer automates the fixing of problems reported by yamllint by parsing its output.",
+      "quoteSha256": "d0453c824e1a721cd5918cd385263b3cb1f6e77f77aed39d84899e7f96c310f3"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "A flow sequence first in an indented block sequence replaces it, or fails the parse · Issue #88 · tabnas/yaml · GitHub",
+      "url": "https://github.com/tabnas/yaml/issues/88",
+      "finalUrl": "https://github.com/tabnas/yaml/issues/88",
+      "status": 200,
+      "fetchedAt": "2026-12-09T15:55:17.646Z",
+      "extractor": "page-text-v1",
+      "sha256": "e6671344188a763fae7238e7d398fd2fdab0ef3f342d124e5a5ccf94967fa559",
+      "bytes": 254800,
+      "quote": "So it is a flow sequence as the first item that goes wrong; a flow mapping there reads correctly.",
+      "quoteSha256": "3d6e7afb69a87e05535b36dd6abfabc52cd6958e614c9dbab239e1edd01edc2a"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "YAML Error Messages Decoded: One Mistake, Five Parsers' Wording | Lunchbox Hands",
+      "url": "https://lunchboxhands.com/blog/yaml-error-messages-decoded/",
+      "finalUrl": "https://lunchboxhands.com/blog/yaml-error-messages-decoded/",
+      "status": 200,
+      "fetchedAt": "2026-12-09T15:55:14.658Z",
+      "extractor": "page-text-v1",
+      "sha256": "5e00aab51ad355b1f7ecb7316d7f76a280b05185306fccae4c04ef121699b7d3",
+      "bytes": 58976,
+      "quote": "Every YAML library words the same mistake its own way, so searching for the exact message often turns up pages about a different parser, and sometimes a different problem.",
+      "quoteSha256": "9cb61ee5b4f6bba2f9f2dad288a9763c11eff6deb4a3f6a0e98129b0a2bd6e9e"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "Rules — yamllint 1.38.0 documentation",
+      "url": "https://yamllint.readthedocs.io/en/stable/rules.html",
+      "finalUrl": "https://yamllint.readthedocs.io/en/stable/rules.html",
+      "status": 200,
+      "fetchedAt": "2026-12-09T15:55:14.672Z",
+      "extractor": "page-text-v1",
+      "sha256": "ce1e371bcc545bb4cacac60a54dfbc25cd977a363d25095f64111ef9d1e1f0cc",
+      "bytes": 150728,
+      "quote": "Use this rule to control the use of flow mappings or number of spaces inside braces ( { and } ).",
+      "quoteSha256": "a531a319cc9bcd92ef48381e433365778421577197f4aef1ce24d1a7111bf142"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of picatz/flowstate",
+      "url": "https://api.github.com/repos/picatz/flowstate/commits?per_page=50&since=2026-11-09T15:55:18.519Z",
+      "fetchedAt": "2026-12-09T15:55:12.449Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "6d1577fcbe4ade115cf2acb0ee8a6c5bc8b02bbc71185ef511c64bde2436828f"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/research/2026-12-09-mt-yaml-lint.md",
+  "decidedBy": "agent"
+}
