@@ -43,7 +43,7 @@ def t_found():
         assert code == 0 and "a.py:1:def check_found():" in out, out
         code, out, _ = capture([str(root), "check_one"])
         assert code == 0 and "c.txt:1:" in out and "a.py" not in out, out
-        assert "d.log" not in out, out  # .log not in default extensions
+        assert "d.log" not in out, out
         r2 = rg.search(str(root), "ERROR", ignore_case=True)
         assert r2["match_count"] == 2 and r2["ignore_case"] is True, r2
 
@@ -58,7 +58,7 @@ def t_none_and_exits():
         assert capture([str(root), "x", "extra"])[0] == 2
         assert capture([str(root), "x", "--bogus"])[0] == 2
         assert capture([str(root / "missing"), "x"])[0] == 2
-        assert capture([str(root), "["])[0] == 2  # invalid regex
+        assert capture([str(root), "["])[0] == 2
         assert capture([str(root), "x", "--max", "abc"])[0] == 2
         assert capture([str(root), "x", "--max", "0"])[0] == 2
         assert capture([str(root), "x", "--ext", "py"])[0] == 2
