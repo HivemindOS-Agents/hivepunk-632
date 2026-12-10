@@ -1,0 +1,57 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "632",
+  "repair": "rp-632-t-opp-632-447",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "opp-632-447",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48393247681",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+  },
+  "cause": {
+    "text": "FAIL t_app_page: AssertionError('entry split on closing tags missing')",
+    "hash": "fail t_app_page: assertionerrorentry split on closing tags missing",
+    "laterCauses": [],
+    "hashes": [
+      "fail t_app_page: assertionerrorentry split on closing tags missing"
+    ]
+  },
+  "openedAt": "2026-12-09T20:04:17.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "f6b5434f2d84",
+      "6d0b56774168"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48502409050"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48502409050)",
+    "at": "2026-12-10T08:12:36.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-17T08:12:36.000Z",
+  "cause_code": "selftest-missing-input",
+  "cause_class": "defect",
+  "cause_line": "A self-test could not find a file or input it needs.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+}

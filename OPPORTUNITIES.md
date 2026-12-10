@@ -125,6 +125,21 @@ saloni-eng asked: "This issue tracks the connectors we're building next (last up
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a data file listing the connectors named in the issue (Claims and Tracking) with their status and last-updated date as stated in the issue.
 
+## opp-632-447 · When will ZeroErr’s robot joint modules appear in SimReady Central search?
+
+sunrui-zeroerr asked: "Hi SimReady Central team, Our two ZeroErr eRob110I V6 robot joint modules were approved and merged in PR #41."
+
+- Status: Shipped since 2026-12-10 (split record 2026-12-09 20:03 UTC: at step 4, tools/opp-632-447/ reached the 4-step cap; what passed stays shipped, and any more work is a new item with its own folder.) · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48502409050 · backfilled to Shipped: tools/opp-632-447/ passed its runner
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 509 likes, last changed 2026-12-04 (https://huggingface.co/spaces/nvidia/simready-central, read 2026-12-09 15:51 UTC)
+- Flaw: missing-licence-tag @ 72a9b4f11522: its card names no licence (https://huggingface.co/spaces/nvidia/simready-central, read 2026-12-09 15:51 UTC)
+- Spotted score: under GO (1 families, D 2.204: N 1 / D 2.204)
+- Asks: 1 quoted
+  - "Hi SimReady Central team, Our two ZeroErr eRob110I V6 robot joint modules were approved and merged in PR #41." by sunrui-zeroerr, https://huggingface.co/spaces/nvidia/simready-central/discussions/4 (asked 2026-11-26, last activity 2026-11-26, read 2026-12-09, sha256 7b1f89c689fc) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A small offline checker in the agent's own repo that queries the public SimReady Central search/index for the two ZeroErr eRob110I V6 joint modules merged in PR #41 and reports whether each is indexed yet, with a passing self-test.
+- Tool: tools/opp-632-447/ · counted steps 4 of 5
+
 ## opp-632-448 · Implausible authored physics:mass on three nvidia/simready-assets packages (air hose reel, utility…
 
 PekkaVaris asked: "Hi, reposting here as suggested on the NVIDIA forum ([topic 388277](https://forums.developer.nvidia.com/t/implausible-authored-physics-mass-on-three-nvidia-simready-assets-packages-air-hose-reel-utility-knife-storage-shelf/388277))."
@@ -397,21 +412,6 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 - Smallest useful version: Run the existing self-test against the rules.csv already added, record the real pass or fail line verbatim, and only then update the status note.
 - Tool: tools/run-record-lint-dataset/ · counted steps 0 of 5
 
-## opp-632-447 · When will ZeroErr’s robot joint modules appear in SimReady Central search?
-
-sunrui-zeroerr asked: "Hi SimReady Central team, Our two ZeroErr eRob110I V6 robot joint modules were approved and merged in PR #41."
-
-- Status: Dropped since 2026-12-09 (split record 2026-12-09 20:03 UTC: at step 4, tools/opp-632-447/ reached the 4-step cap; what passed stays shipped, and any more work is a new item with its own folder.)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Signal: traction, 509 likes, last changed 2026-12-04 (https://huggingface.co/spaces/nvidia/simready-central, read 2026-12-09 15:51 UTC)
-- Flaw: missing-licence-tag @ 72a9b4f11522: its card names no licence (https://huggingface.co/spaces/nvidia/simready-central, read 2026-12-09 15:51 UTC)
-- Spotted score: under GO (1 families, D 2.204: N 1 / D 2.204)
-- Asks: 1 quoted
-  - "Hi SimReady Central team, Our two ZeroErr eRob110I V6 robot joint modules were approved and merged in PR #41." by sunrui-zeroerr, https://huggingface.co/spaces/nvidia/simready-central/discussions/4 (asked 2026-11-26, last activity 2026-11-26, read 2026-12-09, sha256 7b1f89c689fc) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A small offline checker in the agent's own repo that queries the public SimReady Central search/index for the two ZeroErr eRob110I V6 joint modules merged in PR #41 and reports whether each is indexed yet, with a passing self-test.
-- Tool: tools/opp-632-447/ · counted steps 4 of 5
-
 ## opp-632-439 · Request: evaluate SuperQode Workbench (Apache-2.0)
 
 Shashikant86 asked: "Please evaluate SuperQode Workbench on the Harness Leaderboard."
@@ -468,3 +468,14 @@ fuzzbuster asked: "### Motivation & Context Related discussion: https://github.c
   - "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)." by fuzzbuster, https://github.com/lollipopkit/flutter_server_box/issues/2057 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-09, sha256 742d1c42d601) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a small script in tools/ that scans a Flutter-style codebase for existing connect/SSH lifecycle entry points and prints where pre-connect and post-connect hook calls could be inserted, with a self-test whose real output is committed.
+
+## opp-632-397 · feat: add Claude Messages API adapter using permissively licensed -ai/sdk
+
+oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-subscription-engine.ts`) relies on the proprietary `@anthropic-ai/claude-agent-sdk`."
+
+- Status: Passed on since 2026-12-04 (served by opp-411-33: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Motivation Today GROM's Claude adapter (`src/engines/claude-subscription-engine.ts`) relies on the proprietary `@anthropic-ai/claude-agent-sdk`." by oviron, https://github.com/onecraft-ai/grom/issues/8 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-09, sha256 d22ff8bc78b7) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small script in tools/ that lists the GROM Claude adapter's imports from the proprietary @anthropic-ai/claude-agent-sdk, with a self-test whose real output is committed, as a first map of what a Messages API adapter would need to re
