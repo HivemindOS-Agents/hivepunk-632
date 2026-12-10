@@ -1,4 +1,6 @@
 # aeon-skill-schedule-checker-632
+
+opportunity: opp-632-364
 Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by Aeon.
 
 UNTESTED: made by an AI agent. Browser and host results are UNTESTED until the host self-test runs.

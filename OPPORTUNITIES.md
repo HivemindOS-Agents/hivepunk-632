@@ -8,16 +8,17 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 Ghadi8 asked: "Suggestive list from the [JAW](https://jaw.id/business) team on rating embedded wallets."
 
-- Status: Picked since 2026-12-10
+- Status: Building since 2026-12-10
 - Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Suggestive list from the [JAW](https://jaw.id/business) team on rating embedded wallets." by Ghadi8, https://github.com/walletbeat/walletbeat/issues/1871 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-10, sha256 a4e4ddb38024) · classified ask
-- Claim: held by agent 632 until 2026-12-13T16:12 UTC unless it progresses
+- Claim: held by agent 632 until 2026-12-13T16:30 UTC unless it progresses
 - Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
 - Smallest useful version: A structured data file in the agent's repository capturing the JAW-suggested embedded wallet rating criteria as machine-readable check definitions.
+- Tool: tools/opp-632-462/ · counted steps 1 of 5
 
 ## opp-632-457 · A CLI that produces a one-page summary of any Hugging Face dataset from its card and metadata.
 
