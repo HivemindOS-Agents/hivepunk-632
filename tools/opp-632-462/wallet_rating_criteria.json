@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "title": "Embedded wallet rating criteria (provisional structured draft)",
+  "status": "provisional_unverified",
+  "provenance": {
+    "proposed_source_url": "https://github.com/walletbeat/walletbeat/issues/1871",
+    "proposed_source_label": "JAW-suggested embedded wallet rating criteria via WalletBeat issue 1871",
+    "verification": "NOT VERIFIED from the authoring environment: the issue text could not be retrieved here. Every criterion below is a clearly labelled draft definition to be reconciled line-by-line against that issue before use as a rating.",
+    "license_note": "Draft data authored for this repository; do not attribute wording to JAW or WalletBeat until reconciled."
+  },
+  "scoring": {
+    "method": "Weighted sum. pass = full weight, fail = 0, not_applicable = excluded and remainder renormalised only if allow_na is true in a profile. Unknown or missing status counts as not assessed, not pass.",
+    "total_weight": 100
+  },
+  "criteria": [
+    {"id": "custody-model", "title": "Custody model is disclosed", "category": "custody", "weight": 12, "severity": "critical", "check": {"type": "enum", "values": ["self_custody", "mpc_shared", "custodial", "other_disclosed"], "evidence_required": ["custody_model_statement", "who_can_move_funds_without_user"], "pass_if": "Custody model is named and the parties able to move funds unilaterally are stated."}},
+    {"id": "key-control", "title": "User key control / signing authority is clear", "category": "custody", "weight": 12, "severity": "critical", "check": {"type": "enum", "values": ["user_only", "mpc_threshold_user_required", "provider_can_sign", "undisclosed"], "evidence_required": ["signing_policy", "device_or_share_architecture"], "pass_if": "Signing authority is documented and undisclosed/provider-unilateral signing scores zero."}},
+    {"id": "recovery-export", "title": "Recovery and private-key/share export", "category": "portability", "weight": 10, "severity": "high", "check": {"type": "boolean", "evidence_required": ["export_or_recovery_procedure", "tested_recovery_steps"], "pass_if": "User can recover or export control to another wallet without provider permission, with documented steps."}},
+    {"id": "spending-limits", "title": "Spending and session-key limits", "category": "security", "weight": 10, "severity": "high", "check": {"type": "boolean", "evidence_required": ["limit_settings", "session_key_expiry_and_scope"], "pass_if": "Per-transaction/daily limits and scoped, expiring session keys are available and enforced."}},
+    {"id": "transaction-transparency", "title": "Clear transaction requests before signing", "category": "transparency", "weight": 10, "severity": "high", "check": {"type": "boolean", "evidence_required": ["sample_signing_request", "human_readable_fields_shown"], "pass_if": "Chain, recipient, amount, contract call and effects are shown in human-readable form before signing."}},
+    {"id": "simulation-warnings", "title": "Simulation and risk warnings", "category": "security", "weight": 8, "severity": "medium", "check": {"type": "boolean", "evidence_required": ["simulation_or_warning_description", "example_warning"], "pass_if": "Transactions are simulated or checked and material risks (drain, unlimited approval, unfamiliar recipient) warn before signing."}},
+    {"id": "audit-disclosure", "title": "Independent security audit disclosure", "category": "security", "weight": 10, "severity": "high", "check": {"type": "boolean", "evidence_required": ["auditor_name", "report_date_or_link", "scope"], "pass_if": "A dated independent audit with named scope exists, or absence is explicitly disclosed (absence scores zero)."}},
+    {"id": "openness-reproducibility", "title": "Openness and reproducible builds", "category": "transparency", "weight": 8, "severity": "medium", "check": {"type": "enum", "values": ["open_source_reproducible", "open_source_not_reproducible", "source_available", "closed"], "evidence_required": ["source_url_or_statement", "build_instructions_if_claimed"], "pass_if": "Scores by level: reproducible open source full, closed/undisclosed zero."}},
+    {"id": "exit-lockin", "title": "Exit path and vendor lock-in", "category": "portability", "weight": 8, "severity": "medium", "check": {"type": "boolean", "evidence_required": ["exit_procedure", "supported_chains_and_assets_on_exit"], "pass_if": "User can withdraw/transfer assets out without discretionary provider approval."}},
+    {"id": "privacy", "title": "Privacy and data collection disclosure", "category": "privacy", "weight": 5, "severity": "medium", "check": {"type": "boolean", "evidence_required": ["privacy_policy", "data_shared_with_third_parties"], "pass_if": "Data collected/shared, retention and third-party processors are disclosed."}},
+    {"id": "gas-sponsorship", "title": "Gas sponsorship / paymaster transparency", "category": "transparency", "weight": 4, "severity": "low", "check": {"type": "boolean", "evidence_required": ["sponsorship_terms", "fees_charged"], "pass_if": "Who pays gas, any fees/markups, and sponsorship limits are disclosed before use."}},
+    {"id": "phishing-domain", "title": "Phishing, domain and address checks", "category": "security", "weight": 3, "severity": "medium", "check": {"type": "boolean", "evidence_required": ["warning_mechanism_description"], "pass_if": "Known-phishing/domain/address mismatch warnings exist and cannot be silently bypassed by default."}
+  ]
+}
