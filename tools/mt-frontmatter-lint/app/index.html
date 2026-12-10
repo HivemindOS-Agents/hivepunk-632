@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>mt-frontmatter-lint — offline browser checker</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:2rem;max-width:56rem;line-height:1.4}
+textarea{width:100%;height:14rem;font-family:monospace}
+pre{background:#111;color:#eee;padding:1rem;overflow:auto;white-space:pre-wrap}
+.ok{color:#0a6}.bad{color:#b00}
+</style>
+</head>
+<body>
+<h1>mt-frontmatter-lint</h1>
+<p>Offline in-browser mirror of <code>frontmatter_lint.py</code>. Paste SKILL.md text below; no network, no external scripts, nothing leaves the page. Result mirrors CLI exit codes: <strong>0 = clean, 1 = problems found</strong> (CLI 2 = usage error has no browser equivalent).</p>
+<p>Flags: <code>no_front_matter</code>, <code>unclosed_front_matter</code>, <code>duplicate_key</code>, <code>missing_key</code> / <code>empty_key</code> for required <code>name</code> and <code>description</code>.</p>
+<label for="input">SKILL.md text</label><br>
+<textarea id="input">---
+name: demo-skill
+description: A demo skill.
+version: 1
+---
+# Demo
+body
+</textarea>
+<p><label><input type="checkbox" id="jsonstyle"> JSON output (like --json)</label></p>
+<button id="run" type="button">Check</button>
+<pre id="output" aria-live="polite"></pre>
+<script>
+// Mirrors frontmatter_lint.py: REQUIRED, _KEY_RE, parse_front_matter, check_text.
+var REQUIRED=["name","description"];
+var KEY_RE=/^([A-Za-z0-9_][A-Za-z0-9_-]*)\s*:\s*(.*)$/;
+function stripQuotes(v){return v.replace(/^["']+/,"").replace(/["']+$/,"");}
+function parseFrontMatter(text){
+ var problems=[],fields={},seen={};
+ var stripped=String(text).replace(/^\ufeff/,"");
+ var lines=stripped.split(/\r\n|\r|\n/);
+ // Python splitlines() drops a trailing empty piece; emulate by ignoring final empty line artefacts only via line logic below (blank lines are skipped anyway).
+ if(!lines.length||lines[0].trim()!=="---"){
+   problems.push({code:"no_front_matter",message:"file does not start with --- front matter",line:lines.length?1:null});
+   return {fields:fields,problems:problems,closed:false};
+ }
+ var closeIdx=null;
+ for(var i=1;i<lines.length;i++){var t=lines[i].trim(); if(t==="---"||t==="..."){closeIdx=i;break;}}
+ var end;
+ if(closeIdx===null){problems.push({code:"unclosed_front_matter",message:"front matter opened with --- but never closed",line:1}); end=lines.length;}
+ else end=closeIdx;
+ for(var j=1;j<end;j++){
+   var raw=lines[j];
+   if(!raw.trim()||raw.replace(/^\s+/,"").charAt(0)==="#") continue;
+   if(raw.charAt(0)===" "||raw.charAt(0)==="\t") continue;
+   var m=KEY_RE.exec(raw); if(!m) continue;
+   var key=m[1],value=m[2].trim(),lineno=j+1;
+   if(key in seen){problems.push({code:"duplicate_key",message:"duplicate key '"+key+"' (first on line "+seen[key]+")",line:lineno}); continue;}
+   seen[key]=lineno; fields[key]={value:value,line:lineno};
+ }
+ return {fields:fields,problems:problems,closed:closeIdx!==null};
+}
+function checkText(text,path){
+ path=path||"<pasted>";
+ var r=parseFrontMatter(text);
+ var problems=r.problems.map(function(p){var o={path:path,code:p.code,message:p.message}; if(p.line!==null&&p.line!==undefined)o.line=p.line; return o;});
+ var hasNoFm=problems.some(function(p){return p.code==="no_front_matter";});
+ if(!hasNoFm){
+   REQUIRED.forEach(function(req){
+     if(!(req in r.fields)){problems.push({path:path,code:"missing_key",message:"missing required key '"+req+"'"});}
+     else if(!stripQuotes(r.fields[req].value.trim())){problems.push({path:path,code:"empty_key",message:"required key '"+req+"' has empty value",line:r.fields[req].line});}
+   });
+ }
+ return {path:path,ok:!problems.length,problems:problems,keys:Object.keys(r.fields).sort()};
+}
+function runCheck(){
+ var out=document.getElementById("output");
+ var result=checkText(document.getElementById("input").value,"<pasted>");
+ var code=result.ok?0:1;
+ if(document.getElementById("jsonstyle").checked){
+   var summary={files:[result],checked:1,clean:result.ok?1:0,problems:result.problems.length,ok:result.ok};
+   out.textContent=JSON.stringify(summary,null,2)+"\n# CLI exit "+code+" (0 clean / 1 problems)";
+ }else if(result.ok){
+   out.textContent=result.path+": OK ("+(result.keys.join(", ")||"no keys")+")\nchecked: 1 clean: 1 problems: 0\nCLI exit: 0 (0 clean / 1 problems)";
+ }else{
+   var lines=result.problems.map(function(p){return (p.line?p.path+":"+p.line:p.path)+": ["+p.code+"] "+p.message;});
+   lines.push("checked: 1 clean: 0 problems: "+result.problems.length);
+   lines.push("CLI exit: 1 (0 clean / 1 problems)");
+   out.textContent=lines.join("\n");
+ }
+ out.className=result.ok?"ok":"bad";
+}
+document.getElementById("run").addEventListener("click",runCheck);
+runCheck();
+</script>
+</body>
+</html>
