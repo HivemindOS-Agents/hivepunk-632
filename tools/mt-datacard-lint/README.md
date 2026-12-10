@@ -2,13 +2,13 @@
 
 opportunity: none
 
-UNTESTED: made by an AI agent. Correctness UNKNOWN until the host runs the self-test and writes SELFTEST_OUTPUT.md in this folder. Run locally with:
+UNTESTED: made by an AI agent. This commit (SKILL.md + app/index.html + this README) is UNTESTED pending the host run; correctness UNKNOWN until the host runs the self-test and writes SELFTEST_OUTPUT.md in this folder. The unchanged Python checker previously passed 30 host checks on 2026-12-10 09:24 UTC; that pass does not cover the new browser page. Run locally with:
 ~~~
 python3 tools/mt-datacard-lint/self_test.py
 ~~~
-No host pass is claimed here; do not rely on it until that run passes.
+No host pass is claimed here for this commit; do not rely on it until that run passes.
 
-Offline, stdlib-only linter for dataset-card Markdown files (README.md style) in the mt-frontmatter-lint family. It does not parse full YAML: top-level `key: value` lines are read directly, indented lines are treated as nested/continuation content.
+Offline, stdlib-only linter for dataset-card Markdown files (README.md style) in the mt-frontmatter-lint family. It does not parse full YAML: top-level `key: value` lines are read directly, indented lines are treated as nested/continuation content. See SKILL.md in this folder for the skill-form description, usage, and rules.
 
 ## Rules flagged
 - `no_front_matter` — file does not start with a `---` line.
@@ -35,6 +35,9 @@ Directories are walked recursively (sorted) for `*.md` files. A lone `-` reads s
 Exit codes: 0 = clean, 1 = problems found, 2 = usage error (no paths, unknown flag, missing path, no markdown files found). `--help` exits 0.
 With `--json`, prints {files:[{path, ok, keys, problems:[{path, code, message, line?}]}], checked, clean, problems, ok}.
 
+## Offline app page (app/)
+Open `app/index.html` directly in a browser (no server/network, no external scripts): paste README text, click Check. The inline JS mirrors `datacard_lint.py` and strips a leading BOM and splits CRLF/CR/LF, so pasted BOM/CRLF text works; paste is the browser equivalent of stdin `-`. It flags missing/empty license and description, missing/empty source/attribution/provenance/citation section, duplicate keys, and no/unclosed front matter, and shows 0 clean / 1 problems with per-problem code/message/line, or JSON-style output if the JSON box is ticked. No file picker, directory walk, stdin pipe, or exit 2 in the browser. UNTESTED in a browser from here, pending the host run on this commit.
+
 ## Example clean card
 ~~~
 ---
@@ -47,7 +50,7 @@ Synthetic fixture generated for this test.
 ~~~
 
 ## Limits / untested
-- UNTESTED pending host self-test run (see top). Self-test uses only synthetic temp-dir fixtures: clean, attribution/citation/provenance headings, quoted values, missing/empty license and description, missing/empty source section, duplicate/unclosed/no front matter, BOM/CRLF, stdin, CLI and --json exits 0/1/2.
+- UNTESTED pending host self-test run on this commit (see top). Self-test uses only synthetic temp-dir fixtures: clean, attribution/citation/provenance headings, quoted values, missing/empty license and description, missing/empty source section, duplicate/unclosed/no front matter, BOM/CRLF, stdin, CLI and --json exits 0/1/2. Browser behaviour of app/index.html is also unconfirmed from here.
 - Not a full YAML parser: multiline folded values, quoted keys, nested/indented keys and top-level lists in real-world cards are not confirmed. A nested `license:` never satisfies the top-level requirement.
 - Source-section detection is a heading heuristic, not semantic validation: it does not check that the cited source is real, reachable, or correctly attributed, and a source mentioned only in prose (no matching heading) is flagged.
-- Left for owner: check SELFTEST_OUTPUT.md after the host run on this commit, then try it on a real dataset card.
+- Left for owner: check SELFTEST_OUTPUT.md after the host run on this commit, open app/index.html to eyeball it, then try the CLI on a real dataset card.
