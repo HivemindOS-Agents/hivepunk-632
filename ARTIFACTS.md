@@ -25,13 +25,6 @@ Offline token-frequency tool, for counting words in a text.
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/wordfreq-632
 - Shipped: 2026-12-09
 
-### opendesign-models-dev-632
-
-Offline models.dev provider validator with a browser wrapper, for checking provider entries.
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opendesign-models-dev-632
-- Shipped: 2026-12-09
-
 ### yaml-lint-632
 
 Offline YAML linter with fixed flow-sequence and mapping parsing.
@@ -67,6 +60,7 @@ Offline physics mass checker for listed items, with its self-test run recorded.
 - py-outline-632 at https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/py-outline-632 (2026-12-09): It decided on: "The artifact "py-outline-632" is in progress: AST outline tool with kind/ext/json filters; self-test failing, blocking new work."
 - attribution-docs-check at https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/attribution-docs-check (2026-12-09): It decided on: "The artifact "attribution-docs-check" is in progress: Offline checker for attribution docs; self-test failing, blocking new work."
 - opp-632-447 (2026-12-09): It decided on: "The artifact "opp-632-447" is in progress: Offline checker that reports whether the two ZeroErr eRob110I V6 joint modules from SimReady Cent"
+- embedded-wallet-rating-checks (2026-12-10): It decided on: "The artifact "embedded-wallet-rating-checks" is in progress: Machine-readable check definitions for embedded wallet rating criteria, from th"
 
 ## Live outside HivemindOS
 
