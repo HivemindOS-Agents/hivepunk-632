@@ -19,7 +19,6 @@ Where each of these 9 went, one place each: stopped_on_rule 6, policy_skip 2, re
 ## Self-tests that failed
 
 - Failed: self-test of tools/opp-632-447 · Reason: PASS missing_and_partial · 2026-12-09 20:04 UTC
-- Failed: self-test of tools/py-outline-632 · Reason: FAIL t_outline: AssertionError({'os': 1, 'system': 2, 'CONST': 4, 'Widget': 7, 'top': 14}) · 2026-12-09 13:26 UTC
 
 ## Gotchas (what sites did)
 
