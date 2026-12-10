@@ -1,0 +1,33 @@
+{
+  "_about": "Example profile fixtures for check_criteria.py. Each value below (complete_pass, incomplete, invalid_unknown_id) is a standalone profile JSON: one entry per criterion id in wallet_rating_criteria.json. self_test.py materialises each into a temp file and scores it via the CLI/--json. Fictional example evidence strings only; not assessments of any real wallet.",
+  "complete_pass": {
+    "custody-model": {"status": "pass", "evidence": ["example: custody model statement"]},
+    "key-control": {"status": "pass", "evidence": ["example: signing policy"]},
+    "recovery-export": {"status": "pass", "evidence": ["example: export/recovery procedure"]},
+    "spending-limits": {"status": "pass", "evidence": ["example: limit settings"]},
+    "transaction-transparency": {"status": "pass", "evidence": ["example: sample signing request"]},
+    "simulation-warnings": {"status": "pass", "evidence": ["example: example warning"]},
+    "audit-disclosure": {"status": "pass", "evidence": ["example: audit report link"]},
+    "openness-reproducibility": {"status": "pass", "evidence": ["example: source URL"]},
+    "exit-lockin": {"status": "pass", "evidence": ["example: exit procedure"]},
+    "privacy": {"status": "pass", "evidence": ["example: privacy policy"]},
+    "gas-sponsorship": {"status": "pass", "evidence": ["example: sponsorship terms"]},
+    "phishing-domain": {"status": "pass", "evidence": ["example: warning mechanism description"]}
+  },
+  "incomplete": {
+    "custody-model": {"status": "pass", "evidence": ["example: custody model statement"]},
+    "key-control": {"status": "pass", "evidence": ["example: signing policy"]},
+    "recovery-export": {"status": "pass", "evidence": ["example: export/recovery procedure"]},
+    "transaction-transparency": {"status": "fail", "evidence": []},
+    "simulation-warnings": {"status": "pass", "evidence": ["example: example warning"]},
+    "audit-disclosure": {"status": "pass", "evidence": []},
+    "openness-reproducibility": {"status": "fail", "evidence": []},
+    "exit-lockin": {"status": "pass", "evidence": ["example: exit procedure"]},
+    "gas-sponsorship": {"status": "pass", "evidence": ["example: sponsorship terms"]},
+    "phishing-domain": {"status": "pass", "evidence": ["example: warning mechanism description"]}
+  },
+  "invalid_unknown_id": {
+    "custody-model": {"status": "pass", "evidence": ["example: custody model statement"]},
+    "bogus-criterion": {"status": "pass", "evidence": ["example: unknown id should be rejected"]}
+  }
+}
