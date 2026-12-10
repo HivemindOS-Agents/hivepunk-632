@@ -14,6 +14,7 @@ pre{background:#111;color:#eee;padding:1rem;overflow:auto;white-space:pre-wrap}
 <body>
 <h1>physics:mass plausibility checker</h1>
 <p>Offline mirror of mass_check.py for air hose reel, utility knife, and storage shelf. Paste JSON assets ([{"name":...,"class":...,"mass_kg":...}] or {"assets":[...]}) or text lines carrying physics:mass. No network, no external scripts. CLI exit meanings: 0 = all plausible (clean), 1 = flagged, 2 = bad input / unknown class.</p>
+<!-- utilityknifemax mirrors mass_check.py DEFAULT_RANGES: utility knife max_kg=1.0, rendered as value="1" -->
 <label for="input">Assets (JSON or physics:mass text)</label><br>
 <textarea id="input">[{"name":"utility knife sample","class":"utility knife","mass_kg":0.12},{"name":"storage shelf sample","class":"storage shelf","mass_kg":42}]</textarea>
 <h2>Plausible ranges (kg, preset to CLI defaults)</h2>
