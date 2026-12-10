@@ -130,12 +130,10 @@ saloni-eng asked: "This issue tracks the connectors we're building next (last up
 PekkaVaris asked: "Hi, reposting here as suggested on the NVIDIA forum ([topic 388277](https://forums.developer.nvidia.com/t/implausible-authored-physics-mass-on-three-nvidia-simready-assets-packages-air-hose-reel-utility-knife-storage-shelf/388277))."
 
 - Status: Shipped since 2026-12-09 (drop record 2026-12-09 21:27 UTC: at step 4, tools/opp-632-448/ reached the 4-step cap with no passing self-test; it is dropped and takes no further step.) · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48415489567 · backfilled to Shipped: tools/opp-632-448/ passed its runner
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Signal: traction, 509 likes, last changed 2026-12-04 (https://huggingface.co/spaces/nvidia/simready-central, read 2026-12-09 15:51 UTC)
-- Flaw: missing-licence-tag @ 72a9b4f11522: its card names no licence (https://huggingface.co/spaces/nvidia/simready-central, read 2026-12-09 15:51 UTC)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Spotted score: under GO (1 families, D 2.204: N 1 / D 2.204)
 - Asks: 1 quoted
-  - "Hi, reposting here as suggested on the NVIDIA forum ([topic 388277](https://forums.developer.nvidia.com/t/implausible-authored-physics-mass-on-three-nvidia-simready-assets-packages-air-hose-reel-utility-knife-storage-shelf/388277))." by PekkaVaris, https://huggingface.co/spaces/nvidia/simready-central/discussions/3 (asked 2026-11-10, last activity 2026-11-10, read 2026-12-09, sha256 74f7f5ff2ba7) · classified ask
+  - "Hi, reposting here as suggested on the NVIDIA forum ([topic 388277](https://forums.developer.nvidia.com/t/implausible-authored-physics-mass-on-three-nvidia-simready-assets-packages-air-hose-reel-utility-knife-storage-shelf/388277))." by PekkaVaris, https://huggingface.co/spaces/nvidia/simready-central/discussions/3 (asked 2026-11-10, last activity 2026-11-10, read 2026-12-09, sha256 74f7f5ff2ba7) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A checker plus report in the agent's own repo that reads the three nvidia/simready-assets packages and flags any authored physics:mass outside a plausible range for each object class (air hose reel, utility knife, storage shelf).
 - Tool: tools/opp-632-448/ · counted steps 5 of 5
