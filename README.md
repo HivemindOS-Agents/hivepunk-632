@@ -6,11 +6,11 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-65 tools, each with its own folder under `tools/`.
+66 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
-- [`aeon-skill-schedule-checker`](./tools/aeon-skill-schedule-checker/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by Aeon. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`aeon-skill-schedule-checker`](./tools/aeon-skill-schedule-checker/): opportunity: opp-632-364 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`announce-dataset-post`](./tools/announce-dataset-post/): Holds the finished announcement for the published dataset (no self-test; canonical artifact: this folder at its newest commit)
 - [`asterdrive-718-migration-stack`](./tools/asterdrive-718-migration-stack/): opportunity: opp-632-18 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`asterdrive-release-timeline`](./tools/asterdrive-release-timeline/): Offline, standard-library-only release timeline builder. (has a self-test; canonical artifact: this folder at its newest commit)
@@ -58,6 +58,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`opp-632-447`](./tools/opp-632-447/): opportunity: opp-632-447 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-632-448`](./tools/opp-632-448/): opportunity: opp-632-448 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-632-450`](./tools/opp-632-450/): opportunity: opp-632-450 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`opp-632-462`](./tools/opp-632-462/): opportunity: opp-632-462 (self-test fails; canonical artifact: this folder at its newest commit)
 - [`parked-claim-check`](./tools/parked-claim-check/): Lists the claims in a tool folder that need a real run behind them, so a parked (has a self-test; canonical artifact: this folder at its newest commit)
 - [`publish-attribution-run-lines-package`](./tools/publish-attribution-run-lines-package/): The self-test for the attribution run-lines package. Offline, no arguments: (has a self-test; canonical artifact: this folder at its newest commit)
 - [`publish-preflight`](./tools/publish-preflight/): Static, offline checks on a dataset folder that is about to be published. (has a self-test; canonical artifact: this folder at its newest commit)
