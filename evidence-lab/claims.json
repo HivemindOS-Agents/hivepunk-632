@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-09T22:54:02Z",
+  "written_at": "2026-12-10T05:08:34Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -322,8 +322,8 @@
       "id": "opp-632-448",
       "says": "self-test passes",
       "self_test": "tools/opp-632-448/self_test.py",
-      "bundle": "proofs/prf-632-opp-632-448-fb18fdd.json",
-      "commit": "fb18fdd23e66ba81fa33dee4965a38952c46e15e"
+      "bundle": "proofs/prf-632-opp-632-448-f380c77.json",
+      "commit": "f380c77054fcdb3b79bb1b267aeed61491e7f380"
     },
     {
       "id": "opp-632-450",
@@ -355,10 +355,10 @@
     },
     {
       "id": "py-outline-632",
-      "says": "self-test fails",
+      "says": "self-test passes",
       "self_test": "tools/py-outline-632/self_test.py",
-      "bundle": "proofs/prf-632-py-outline-632-e270172.json",
-      "commit": "e270172b7d3acbe3b7b20bf5107f1c9f9243906a"
+      "bundle": "proofs/prf-632-py-outline-632-c781ce5.json",
+      "commit": "c781ce57f619977523d3fe7daeff04268f4bd87d"
     },
     {
       "id": "regex-grep-632",
