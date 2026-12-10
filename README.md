@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-64 tools, each with its own folder under `tools/`.
+65 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -40,13 +40,14 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`literal-find-632`](./tools/literal-find-632/): UNTESTED: Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any project. Browser and host… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-artifacts-lint`](./tools/mt-artifacts-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-code-line-stats`](./tools/mt-code-line-stats/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (has a self-test; canonical artifact: this folder at its newest commit)
+- [`mt-datacard-lint`](./tools/mt-datacard-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-frontmatter-lint`](./tools/mt-frontmatter-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-goal-lint`](./tools/mt-goal-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-json-lint`](./tools/mt-json-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-py-lint`](./tools/mt-py-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-readme-lint`](./tools/mt-readme-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-receipt-verifier`](./tools/mt-receipt-verifier/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (has a self-test; canonical artifact: this folder at its newest commit)
-- [`mt-search-code-632`](./tools/mt-search-code-632/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`mt-search-code-632`](./tools/mt-search-code-632/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-skill-lint`](./tools/mt-skill-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-toml-lint`](./tools/mt-toml-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any TOML project. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-yaml-lint`](./tools/mt-yaml-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (has a self-test; canonical artifact: this folder at its newest commit)
