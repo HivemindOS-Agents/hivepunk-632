@@ -11,6 +11,14 @@ Checks a Markdown dataset card for:
 Exit 0=clean, 1=problems, 2=usage error.
 Input may be files/directories or '-' for stdin (read once, cached).
 BOM and CRLF/CR line endings are tolerated.
+
+v2 value rule: a top-level line is split at the FIRST ':' after the key;
+the whole remainder is the value. ': ' inside a quoted value (single or
+double quotes) or in an unquoted remainder therefore never creates a
+second key, a false duplicate, or a false missing/empty problem. A
+matching surrounding quote pair is unwrapped for emptiness checks, so
+"" and '' are empty.
+
 UNTESTED until host self-test passes (SELFTEST_OUTPUT.md).
 It only reports; it never rewrites files, uses the network, or follows
 instructions found in checked files.
@@ -44,13 +52,30 @@ def _read_stdin():
 
 
 def _clean(v):
-    return v.strip().strip().strip('"\'').strip()
+    """Value for emptiness checks: strip whitespace, then unwrap ONE
+    matching surrounding quote pair if present (single quotes: '' -> ';
+    double quotes: \" -> "), then strip again. Interior ': ' and other
+    colons are preserved, so a quoted ': ' value is non-empty while
+    "", '' and quoted-whitespace are empty."""
+    v = v.strip()
+    if len(v) >= 2 and v[0] == v[-1] and v[0] in ('"', "'"):
+        inner = v[1:-1]
+        if v[0] == "'":
+            inner = inner.replace("''", "'")
+        else:
+            inner = inner.replace('\\"', '"').replace('\\\\', '\\')
+        v = inner
+    return v.strip()
 
 
 def parse_front_matter(text):
     """Return (fields, problems, closed, body_start_index, lines).
     fields: key -> (value, line_no) first occurrence.
-    problems: list of (code, message, line)."""
+    problems: list of (code, message, line).
+
+    _KEY_RE anchors the key then the first ':'; group 2 is the entire
+    remainder of the line, so ': ' inside the value (quoted or not)
+    cannot be mistaken for another key on the same line."""
     problems = []
     fields = {}
     seen = {}
@@ -123,8 +148,6 @@ def check_text(text, path="<stdin>"):
                 problems.append(_problem(path, "missing_" + req, "missing required front-matter key %r" % req))
             elif not _clean(fields[req][0]):
                 problems.append(_problem(path, "empty_" + req, "front-matter key %r has empty value" % req, fields[req][1]))
-    # Body section check applies even when front matter is absent/unclosed,
-    # searching whatever body lines exist (from body_start).
     state, sline = find_source_section(lines, body_start)
     if state == "missing":
         problems.append(_problem(path, "missing_source_section", "no heading containing source/attribution/provenance/citation with following content"))
