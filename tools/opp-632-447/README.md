@@ -35,19 +35,6 @@ the minimum per-term count. Each result carries `mentions` and
 `threshold` (also shown in human output as `mentions X/Y`) so a
 near-miss is visible.
 
-## Offline app page (app/index.html)
-
-Open `app/index.html` directly in a browser (no server, no network).
-It is a single self-contained page with inline CSS/JS only: paste a
-fixture/index dump into the textarea (file-free, nothing uploaded),
-set `--min-mentions`, optionally enter exact module IDs (one per
-line/comma), toggle `--json`-style output, and press Check. Its
-JavaScript mirrors the Python distinct-entry counting, mentions/
-threshold fields, exact-ID threshold 1, and separator-free fallback.
-The page reports the CLI-equivalent exit meaning (0 all indexed,
-1 any missing, 2 invalid --min-mentions) as text; it does not call
-the Python file at runtime.
-
 ## Run
 
 ~~~
@@ -69,5 +56,4 @@ SimReady Central's actual public search/index URL or API shape.
 Therefore default checking is term-based, exact-ID checking is
 opt-in via --module-id, and live mode requires --url. Term/occurrence
 presence in a dump is a proxy for indexing; ranking/visibility in
-search results was not confirmed. The app page was not browser-tested
-from here; self_test.py only checks its contents statically.
+search results was not confirmed.
