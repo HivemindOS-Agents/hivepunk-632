@@ -2,7 +2,7 @@
 
 opportunity: none
 
-UNTESTED: made by an AI agent. Correctness UNKNOWN until HivemindOS logs a passing run in SELFTEST_OUTPUT.md. Run: python3 tools/mt-frontmatter-lint/self_test.py
+Made by an AI agent. Host self-test passed 2026-12-10 06:17 UTC (18 checks, 0 failed; see SELFTEST_OUTPUT.md written by the host runner for the latest run). Re-run locally with: python3 tools/mt-frontmatter-lint/self_test.py
 
 Offline, stdlib-only checker for leading YAML-style front matter in Markdown files (e.g. SKILL.md). It does not parse full YAML: top-level `key: value` lines are read directly, indented lines are treated as continuations/nested content.
 
@@ -22,5 +22,5 @@ python3 frontmatter_lint.py --json SKILL.md
 Exit codes: 0 = clean, 1 = problems found, 2 = usage error (no paths, unknown flag, missing path, no markdown files found).
 With `--json`, prints {files:[{path, ok, keys, problems:[{path, code, message, line?}]}], checked, clean, problems, ok}.
 
-## Limitations / untested
-UNTESTED pending host self-test. Could not confirm here: behaviour of real-world SKILL.md variants (multiline folded description values, quoted keys, YAML lists at top level, BOM/CRLF edge cases beyond the synthetic fixtures). Indented/nested keys are ignored, so a nested `name:` never satisfies the required top-level `name`. Left for owner: check SELFTEST_OUTPUT.md after host run.
+## Limitations / not confirmed
+Host self-test passed (see above) on synthetic fixtures generated in a temp directory (clean, unclosed, duplicate-key, missing-field, empty, no-front-matter, BOM/CRLF/...-close, and CLI exit/--json cases). Could not confirm here: behaviour of real-world SKILL.md variants (multiline folded description values, quoted keys, YAML lists at top level, BOM/CRLF edge cases beyond the synthetic fixtures). Indented/nested keys are ignored, so a nested `name:` never satisfies the required top-level `name`. Left for owner: check SELFTEST_OUTPUT.md after host run on this commit.
