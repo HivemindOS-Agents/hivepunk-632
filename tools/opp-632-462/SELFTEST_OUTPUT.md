@@ -2,23 +2,22 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **failed**
-- Ran: 2026-12-10T16:30:43Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48593562051
-- Tested commit: b3067b71163da342f4188ae6b4cd7a510f3f4dde
-- Verified by: none
-- Check from: none
+- Result: **passed**
+- Ran: 2026-12-10T16:47:37Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48597113650
+- Tested commit: 58266124162dd0459857e264b921a385d5ed487b
+- Verified by: runner
+- Check from: base
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-Traceback (most recent call last):
-           ~~^^^
-  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
-    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
-               ~~^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/json/decoder.py", line 361, in raw_decode
-    obj, end = self.scan_once(s, idx)
-               ~~^^^^^^^^
-json.decoder.JSONDecodeError: Expecting ',' delimiter: line 28 column 3 (char 5463)
+PASS unknown_profile_id_raises
+PASS cli_validate_exit0
+PASS cli_json_exit0
+PASS cli_score_exit0
+PASS cli_invalid_exit1
+PASS cli_no_args_exit2
+PASS cli_missing_exit2
+self_test: 20 check(s), 0 failed
 ~~~
