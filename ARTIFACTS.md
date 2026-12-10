@@ -53,6 +53,13 @@ Offline physics mass checker for listed items, with its self-test run recorded.
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-448
 - Shipped: 2026-12-09
 
+### mt-datacard-lint
+
+A tool in its repository whose self-test passed on 2026-12-10; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-datacard-lint
+- Shipped: 2026-12-10
+
 ## Set aside
 
 - SAS claim check file (2026-11-22): It decided on: "The artifact "SAS claim check file" is in progress: A check file recording the SAS phone number as an unverified third-party claim, for the "
