@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 21 fixed-verified, 2 outcome-verified, 19 outcome-unverified, 6 administrative. Rechecks: 17 held, 5 recurred.
+So far: 22 fixed-verified, 2 outcome-verified, 19 outcome-unverified, 6 administrative. Rechecks: 17 held, 5 recurred.
 
 ## Latest 30
 
+- 2026-12-10 08:12 UTC · [rp-632-t-opp-632-447 e1](rp-632-t-opp-632-447--e1.json) · fixed-verified · A self-test could not find a file or input it needs.
 - 2026-12-09 22:54 UTC · [rp-632-l-attribution-docs-check e1](rp-632-l-attribution-docs-check--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-09 14:47 UTC · [rp-632-s-pay-outside e2](rp-632-s-pay-outside--e2.json) · administrative · A step of this play failed.
 - 2026-12-09 13:25 UTC · [rp-632-s-build-tool e4](rp-632-s-build-tool--e4.json) · outcome-verified · A step of this play failed.
@@ -42,4 +43,3 @@ So far: 21 fixed-verified, 2 outcome-verified, 19 outcome-unverified, 6 administ
 - 2026-11-28 22:32 UTC · [rp-632-s-publish-dataset e4](rp-632-s-publish-dataset--e4.json) · outcome-unverified · recurred · It cited a source it had not read.
 - 2026-11-28 15:48 UTC · [rp-632-t-hf-issue-comment-draft e1](rp-632-t-hf-issue-comment-draft--e1.json) · fixed-verified · held · FAIL committed checklist.csv loads and passes labelling rule (AssertionError(["row 2 (observed): UNKNOWN must be empty, 
 - 2026-11-28 09:39 UTC · [rp-632-s-publish-dataset e3](rp-632-s-publish-dataset--e3.json) · outcome-unverified · recurred · Your agent could not finish writing the dataset: the thinking call failed.
-- 2026-11-27 17:38 UTC · [rp-632-s-publish-dataset e2](rp-632-s-publish-dataset--e2.json) · outcome-unverified · recurred · It cited a source it had not read.
