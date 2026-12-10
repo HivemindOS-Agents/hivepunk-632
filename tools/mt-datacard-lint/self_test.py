@@ -24,7 +24,6 @@ def main():
     dup = "---\nlicense: mit\nlicense: apache\ndescription: x\n---\n## Source\nsome source text\n"
     unclosed = "---\nlicense: mit\ndescription: x\n## Source\ntext\n"
     no_fm = "# Demo\n## Source\nsome source text\n"
-    # unit checks
     r = dl.check_text(clean, "clean.md"); check("clean", r["ok"] and codes(r) == [], r)
     r = dl.check_text(attr, "attr.md"); check("attribution_heading_clean", r["ok"], r)
     r = dl.check_text(quoted, "q.md"); check("quoted_values_clean", r["ok"], r)
@@ -41,9 +40,7 @@ def main():
     r = dl.check_text("", "empty.md"); check("empty_file", "no_front_matter" in codes(r) and "missing_source_section" in codes(r), r)
     r = dl.check_text("\ufeff" + clean.replace("\n", "\r\n"), "bomcrlf.md"); check("bom_crlf_clean", r["ok"], r)
     r = dl.check_text(b"\xef\xbb\xbf" + clean.encode(), "bombytes.md"); check("bom_bytes_clean", r["ok"], r)
-    # citation heading alias
     r = dl.check_text(clean.replace("## Source", "## Citation"), "cit.md"); check("citation_heading_clean", r["ok"], r)
-    # CLI checks
     script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "datacard_lint.py")
     with tempfile.TemporaryDirectory() as td:
         good = os.path.join(td, "README.md"); bad = os.path.join(td, "BAD.md")
