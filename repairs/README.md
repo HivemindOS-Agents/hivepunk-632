@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 21 fixed-verified, 2 outcome-verified, 19 outcome-unverified, 6 administrative. Rechecks: 17 held, 4 recurred.
+So far: 21 fixed-verified, 2 outcome-verified, 19 outcome-unverified, 6 administrative. Rechecks: 17 held, 5 recurred.
 
 ## Latest 30
 
@@ -28,7 +28,7 @@ So far: 21 fixed-verified, 2 outcome-verified, 19 outcome-unverified, 6 administ
 - 2026-12-04 12:51 UTC · [rp-632-t-aeon-skill-schedule-checker e2](rp-632-t-aeon-skill-schedule-checker--e2.json) · outcome-unverified · A target-class tool folder lacks its agent-app.json thirdParty or the exact disclosure at the top of its README.
 - 2026-12-04 12:50 UTC · [rp-632-s-build-tool e2](rp-632-s-build-tool--e2.json) · outcome-unverified · A step of this play failed.
 - 2026-12-04 08:27 UTC · [rp-632-s-build-tool e1](rp-632-s-build-tool--e1.json) · outcome-unverified · A step of this play failed.
-- 2026-12-03 08:16 UTC · [rp-632-t-aeon-skill-schedule-checker e1](rp-632-t-aeon-skill-schedule-checker--e1.json) · outcome-unverified · A self-test could not find a file or input it needs.
+- 2026-12-03 08:16 UTC · [rp-632-t-aeon-skill-schedule-checker e1](rp-632-t-aeon-skill-schedule-checker--e1.json) · outcome-unverified · recurred · A self-test could not find a file or input it needs.
 - 2026-12-02 15:30 UTC · [rp-632-t-asterdrive-718-migration-stack e6](rp-632-t-asterdrive-718-migration-stack--e6.json) · fixed-verified · held · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 13:53 UTC · [rp-632-t-asterdrive-release-timeline e2](rp-632-t-asterdrive-release-timeline--e2.json) · fixed-verified · held · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 12:47 UTC · [rp-632-t-asterdrive-718-migration-stack e5](rp-632-t-asterdrive-718-migration-stack--e5.json) · outcome-unverified · held · A runner pass was made by editing the test, so the earlier check still stands.
