@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>opp-632-462 — offline criteria checker/scorer</title>
+<style>body{font-family:system-ui,sans-serif;margin:2rem;max-width:64rem}textarea{width:100%;height:12rem}pre{background:#111;color:#eee;padding:1rem;overflow:auto}label{display:block;margin:.5rem 0}button{margin:.5rem .5rem .5rem 0}</style>
+</head>
+<body>
+<h1>opp-632-462 — criteria validator / scorer</h1>
+<p>Offline, in-browser mirror of <code>check_criteria.py</code>. Paste criteria JSON and, optionally, a profile JSON. No network; nothing leaves this page. Criteria wording is a provisional unverified draft (see SKILL.md / README.md) — not confirmed JAW / WalletBeat issue 1871 wording.</p>
+<label for="criteria">Criteria JSON</label>
+<textarea id="criteria" aria-label="Criteria JSON">{"schema_version":1,"title":"Sample","status":"provisional_unverified","criteria":[{"id":"custody-model","title":"Custody model is disclosed","category":"custody","weight":60,"severity":"critical","check":{"type":"enum","values":["self_custody","custodial"],"evidence_required":["custody_model_statement"],"pass_if":"Custody model is named."}},{"id":"privacy","title":"Privacy disclosure","category":"privacy","weight":40,"severity":"medium","check":{"type":"boolean","evidence_required":["privacy_policy"],"pass_if":"Data collection is disclosed."}}]}</textarea>
+<label for="profile">Profile JSON (optional, may be blank)</label>
+<textarea id="profile" aria-label="Profile JSON">{"custody-model":{"status":"pass","evidence":["custody statement"]},"privacy":{"status":"fail","evidence":[]}}</textarea>
+<label><input type="checkbox" id="json"> JSON output</label>
+<button id="run" type="button">Validate / score</button>
+<pre id="out" aria-live="polite"></pre>
+<script>
+"use strict";
+var ID_RE = /^[a-z0-9][a-z0-9_-]*$/;
+var SEV = {critical:true, high:true, medium:true, low:true};
+function isObj(x){ return x !== null && typeof x === "object" && !Array.isArray(x); }
+function validate(data){
+  var errors = [];
+  if (!isObj(data)) return ["top level must be an object"];
+  if (data.schema_version !== 1) errors.push("schema_version must be 1");
+  var crit = data.criteria;
+  if (!Array.isArray(crit) || !crit.length) return errors.concat(["criteria must be a non-empty list"]);
+  var seen = {}, total = 0;
+  crit.forEach(function(c, i){
+    var where = "criteria[" + i + "]";
+    if (!isObj(c)){ errors.push(where + ": must be an object"); return; }
+    var cid = c.id;
+    if (typeof cid !== "string" || !ID_RE.test(cid || "")) errors.push(where + ": id missing/invalid");
+    else if (seen[cid]) errors.push(where + ": duplicate id " + cid);
+    else seen[cid] = true;
+    ["title","category"].forEach(function(f){ if (typeof c[f] !== "string" || !c[f].trim()) errors.push(where + ": " + f + " missing/empty"); });
+    var w = c.weight;
+    if (typeof w !== "number" || w !== w || w <= 0) errors.push(where + ": weight must be a positive number"); else total += w;
+    if (!SEV[c.severity]) errors.push(where + ": severity must be critical/high/medium/low");
+    var chk = c.check;
+    if (!isObj(chk)){ errors.push(where + ": check must be an object"); return; }
+    if (chk.type !== "boolean" && chk.type !== "enum") errors.push(where + ": check.type must be boolean/enum");
+    if (chk.type === "enum"){
+      var vals = chk.values, uniq = {};
+      if (Array.isArray(vals)) vals.forEach(function(v){ uniq[v] = true; });
+      if (!Array.isArray(vals) || vals.length < 2 || Object.keys(uniq).length !== vals.length || !vals.every(function(v){ return typeof v === "string" && v; })) errors.push(where + ": enum values must be >=2 unique non-empty strings");
+    }
+    var ev = chk.evidence_required;
+    if (!Array.isArray(ev) || !ev.length || !ev.every(function(x){ return typeof x === "string" && x.trim(); })) errors.push(where + ": evidence_required must be non-empty strings");
+    if (typeof chk.pass_if !== "string" || !chk.pass_if.trim()) errors.push(where + ": pass_if missing/empty");
+  });
+  if (Math.abs(total - 100) > 1e-9) errors.push("weights sum to " + total + ", expected 100");
+  return errors;
+}
+function score(data, profile){
+  if (!isObj(profile)) throw new Error("profile must be an object");
+  var byId = {};
+  data.criteria.forEach(function(c){ byId[c.id] = c; });
+  var unknown = Object.keys(profile).filter(function(k){ return !byId[k]; }).sort();
+  if (unknown.length) throw new Error("unknown criterion ids: " + unknown.join(", "));
+  var earned = 0, possible = 0, rows = [];
+  data.criteria.forEach(function(c){
+    var entry = profile[c.id];
+    var status = isObj(entry) ? entry.status : null;
+    var ev = isObj(entry) ? entry.evidence : null;
+    var hasEv = Array.isArray(ev) && ev.length > 0 && ev.every(function(x){ return typeof x === "string" && x.trim(); });
+    if (["pass","fail","not_applicable"].indexOf(status) === -1){ rows.push({id:c.id, status:"not_assessed", weight:c.weight, evidence_ok:!!hasEv}); return; }
+    if (status === "pass" && !hasEv){ rows.push({id:c.id, status:"pass_without_evidence", weight:c.weight, evidence_ok:false}); return; }
+    rows.push({id:c.id, status:status, weight:c.weight, evidence_ok:!!hasEv});
+    if (status !== "not_applicable"){ possible += c.weight; if (status === "pass") earned += c.weight; }
+  });
+  var complete = rows.every(function(r){ return ["pass","fail","not_applicable"].indexOf(r.status) !== -1; });
+  var pct = possible ? 100.0 * earned / possible : 0.0;
+  return {earned:earned, possible:possible, percent:Math.round(pct*100)/100, complete:complete, rows:rows};
+}
+function run(){
+  var out = document.getElementById("out");
+  var result = {ok:true, errors:[], criteria:0, provenance_status:null};
+  var data = null, scored = null, errors = [];
+  try { data = JSON.parse(document.getElementById("criteria").value.replace(/^\uFEFF/, "")); }
+  catch (e) { errors.push("criteria JSON parse error: " + e.message); }
+  if (data) {
+    errors = validate(data);
+    result.criteria = Array.isArray(data.criteria) ? data.criteria.length : 0;
+    result.provenance_status = isObj(data) ? (data.status || null) : null;
+    var ptxt = document.getElementById("profile").value.trim();
+    if (!errors.length && ptxt) {
+      try { scored = score(data, JSON.parse(ptxt.replace(/^\uFEFF/, ""))); }
+      catch (e) { errors.push(e.message); }
+    }
+  }
+  result.ok = !errors.length;
+  result.errors = errors;
+  if (scored) result.score = scored;
+  var incomplete = scored && !scored.complete;
+  var exitStyle = (!result.ok || incomplete) ? 1 : 0;
+  out.textContent = "";
+  if (document.getElementById("json").checked) { out.textContent = JSON.stringify(result, null, 2); return; }
+  var lines = [];
+  if (result.ok && !incomplete) lines.push("OK: " + result.criteria + " criteria, weights sum to 100, provenance_status=" + result.provenance_status + " (exit-style 0)");
+  else lines.push("NOT OK (exit-style 1)");
+  errors.forEach(function(e){ lines.push("error: " + e); });
+  if (scored) lines.push("score: " + scored.earned.toFixed(2) + "/" + scored.possible.toFixed(2) + " (" + scored.percent.toFixed(2) + "%) complete=" + scored.complete);
+  out.textContent = lines.join("\n");
+}
+document.getElementById("run").addEventListener("click", run);
+</script>
+</body>
+</html>
