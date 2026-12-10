@@ -43,10 +43,19 @@ Prints one object: `{files:[{path, ok, keys, problems:[{path, code, message, lin
 
 When front matter is absent, license/description are not also flagged (only `no_front_matter`), but the body source-section check still runs.
 
+## v2 value rule: ': ' inside a value
+A top-level line is split at the FIRST `:` after the key; the whole remainder is the value. A `: ` inside a quoted value never creates a second key or a false duplicate/missing problem:
+~~~
+license: "Apache-2.0: see LICENSE"    # clean, one license key
+description: 'Benchmarks: compare speeds'  # clean
+license: Apache-2.0: see LICENSE      # tolerated here, invalid strict YAML
+~~~
+For emptiness, ONE matching surrounding quote pair is unwrapped: `""`, `''` and `"  "` are empty; `": "` is non-empty. A genuine repeated top-level key line is still `duplicate_key`.
+
 ## Offline browser app
-`app/index.html` (open directly, no server/network) mirrors this logic in-browser: paste README text, click Check, and see 0 clean / 1 problems, per-problem code/message/line, or JSON-style output if ticked. Paste is the browser equivalent of stdin `-`; there is no file picker, directory walk, or exit 2 in the browser.
+`app/index.html` (open directly, no server/network) mirrors this logic in-browser: paste README text, click Check, and see 0 clean / 1 problems, per-problem code/message/line, or JSON-style output if ticked. Paste is the browser equivalent of stdin `-`; there is no file picker, directory walk, or exit 2 in the browser. app/index.html was unchanged in v2; the explicit matching-quote unwrapping is not yet mirrored there.
 
 ## Limits
-- Not a full YAML parser: top-level `key: value` lines are read directly; indented/nested and multiline folded values, quoted keys, and top-level lists are not handled. A nested `license:` never satisfies the top-level requirement.
+- Not a full YAML parser: top-level `key: value` lines are read directly; indented/nested and multiline folded values, quoted keys, and top-level lists are not handled. A nested `license:` never satisfies the top-level requirement. An unquoted value containing `: ` is invalid strict YAML (yaml.safe_load rejects/misreads it) — quote such values in real cards; this linter only tolerates them by taking the whole remainder.
 - Source-section detection is a heading heuristic, not semantic validation: it does not check that a cited source is real, reachable, or correctly attributed, and a source mentioned only in prose (no matching heading) is flagged.
 - UNTESTED status and host self-test state are recorded in README.md / SELFTEST_OUTPUT.md in this folder.
