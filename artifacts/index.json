@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-10T16:35:05.775Z",
+  "at": "2026-12-10T17:25:26.549Z",
   "tools": [
     {
       "tool": "literal-find-632",
@@ -40,7 +40,7 @@
     {
       "tool": "opp-632-462",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-462",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "py-outline-632",
