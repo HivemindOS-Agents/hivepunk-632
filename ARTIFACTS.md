@@ -46,19 +46,20 @@ Offline checker for Bankr skill definitions.
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/bankr-skill-checker
 - Shipped: 2026-12-04
 
-### opp-632-448
-
-Offline physics mass checker for listed items, with its self-test run recorded.
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-448
-- Shipped: 2026-12-09
-
 ### mt-datacard-lint
 
-A tool in its repository whose self-test passed on 2026-12-10; the run is in its SELFTEST_OUTPUT.md.
+Offline dataset-card linter whose self-test passed on 2026-12-10, run recorded in SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-datacard-lint
 - Shipped: 2026-12-10
+
+### opp-632-462 criteria checker
+
+Machine-readable embedded wallet rating criteria JSON with an offline validator and browser page, for answering the walletbeat ask.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-462
+- Shipped: 2026-12-10
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-10-1630-created-opp-632-462-12-criteria-embedded-wallet-rating-json-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-10-1647-fixed-opp-632-462-json-delimiter-bug-added-skill-md-and-offl.md)
 
 ## Set aside
 
