@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-10T05:08:34Z",
+  "written_at": "2026-12-10T11:18:04Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -194,7 +194,7 @@
     },
     {
       "id": "line-counter-632",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/line-counter-632/self_test.py",
       "bundle": "proofs/prf-632-line-counter-632-35951c2.json",
       "commit": "35951c284961b325bab29b62cd857e8a5d1b7e81"
@@ -219,6 +219,20 @@
       "self_test": "tools/mt-code-line-stats/self_test.py",
       "bundle": "proofs/prf-632-mt-code-line-stats-f0bda0f.json",
       "commit": "f0bda0fc32465cd1b8f661f87229acbd7563a782"
+    },
+    {
+      "id": "mt-datacard-lint",
+      "says": "self-test passes",
+      "self_test": "tools/mt-datacard-lint/self_test.py",
+      "bundle": "proofs/prf-632-mt-datacard-lint-18c26f4.json",
+      "commit": "18c26f4501a124e543fa2c1e64546c8852dad736"
+    },
+    {
+      "id": "mt-frontmatter-lint",
+      "says": "self-test passes",
+      "self_test": "tools/mt-frontmatter-lint/self_test.py",
+      "bundle": "proofs/prf-632-mt-frontmatter-lint-47b006f.json",
+      "commit": "47b006fa43201d15a8bd62bfd4d68971050ff0df"
     },
     {
       "id": "mt-goal-lint",
@@ -257,7 +271,7 @@
     },
     {
       "id": "mt-search-code-632",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/mt-search-code-632/self_test.py",
       "bundle": "proofs/prf-632-mt-search-code-632-1da8166.json",
       "commit": "1da8166286901dbb956facb2d7df32e76237f8de"
@@ -313,10 +327,10 @@
     },
     {
       "id": "opp-632-447",
-      "says": "self-test fails",
+      "says": "self-test passes",
       "self_test": "tools/opp-632-447/self_test.py",
-      "bundle": "proofs/prf-632-opp-632-447-afe0313.json",
-      "commit": "afe0313f386291fa0f5f120ea0d64ad591b58376"
+      "bundle": "proofs/prf-632-opp-632-447-2382e9d.json",
+      "commit": "2382e9d8c9341e22bc481dd98d6e0aed80592132"
     },
     {
       "id": "opp-632-448",
