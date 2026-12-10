@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mt-datacard-lint — offline dataset-card checker</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:2rem auto;max-width:52rem;padding:0 1rem;line-height:1.45}
+textarea{width:100%;box-sizing:border-box;font-family:ui-monospace,monospace}
+pre{background:#f6f6f6;padding:1rem;white-space:pre-wrap;word-break:break-word}
+.problem{color:#b00020}.ok{color:#146c2e;font-weight:600}
+label{display:block;margin:.5rem 0}
+</style>
+</head>
+<body>
+<h1>mt-datacard-lint</h1>
+<p>Offline in-browser mirror of <code>datacard_lint.py</code>. Paste a dataset-card README below and click Check. No network, no file upload: paste is the browser equivalent of stdin <code>-</code>. Exit-style result: <code>0</code> clean, <code>1</code> problems.</p>
+<label for="src">README text</label>
+<textarea id="src" rows="18" spellcheck="false">---
+license: mit
+description: A small synthetic dataset.
+---
+# Demo dataset
+
+## Source
+Synthetic fixture generated for this test.
+</textarea>
+<label><input type="checkbox" id="json"> Show JSON-style output</label>
+<button id="go" type="button">Check</button>
+<button id="sample" type="button">Load dirty sample</button>
+<div id="out" aria-live="polite"></div>
+<pre id="detail"></pre>
+<script>
+"use strict";
+var SRC_RE=/source|attribution|provenance|citation/i;
+var KEY_RE=/^([A-Za-z0-9_][A-Za-z0-9_-]*)\s*:\s*(.*)$/;
+var HEAD_RE=/^#{1,6}\s+(.+?)\s*#*\s*$/;
+function cleanVal(v){return v.trim().replace(/^["']+|["']+$/g,"").trim();}
+function esc(s){return s.replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function checkText(text,path){
+  var problems=[];
+  function prob(code,message,line){var p={path:path,code:code,message:message};if(line!=null)p.line=line;problems.push(p);}
+  var lines=String(text).replace(/^\uFEFF/,"").split(/\r\n|\r|\n/);
+  var fields={},seen={},closeIdx=-1,bodyStart=0,noFm=false,end=lines.length;
+  if(!lines.length||lines[0].trim()!=="---"){
+    prob("no_front_matter","file does not start with --- front matter",lines.length?1:null);
+    noFm=true;bodyStart=0;
+  } else {
+    for(var i=1;i<lines.length;i++){if(lines[i].trim()==="---"||lines[i].trim()==="..."){closeIdx=i;break;}}
+    if(closeIdx===-1){prob("unclosed_front_matter","front matter opened with --- but never closed",1);end=lines.length;bodyStart=lines.length;}
+    else{end=closeIdx;bodyStart=closeIdx+1;}
+    for(var j=1;j<end;j++){
+      var raw=lines[j];
+      if(!raw.trim()||raw.replace(/^\s+/,"").charAt(0)==="#")continue;
+      if(raw.charAt(0)===" "||raw.charAt(0)==="\t")continue;
+      var m=KEY_RE.exec(raw);if(!m)continue;
+      var key=m[1],val=m[2].trim(),ln=j+1;
+      if(key in seen){prob("duplicate_key","duplicate key '"+key+"' (first on line "+seen[key]+")",ln);continue;}
+      seen[key]=ln;fields[key]=[val,ln];
+    }
+  }
+  if(!noFm){
+    ["license","description"].forEach(function(req){
+      if(!(req in fields))prob("missing_"+req,"missing required front-matter key '"+req+"'");
+      else if(!cleanVal(fields[req][0]))prob("empty_"+req,"front-matter key '"+req+"' has empty value",fields[req][1]);
+    });
+  }
+  var sectionLine=null,hasContent=false;
+  for(var k=bodyStart;k<lines.length;k++){
+    var r=lines[k],hm=HEAD_RE.exec(r.trim());
+    if(hm){if(sectionLine!=null)break;if(SRC_RE.test(hm[1]))sectionLine=k+1;continue;}
+    if(sectionLine!=null&&r.trim()&&r.trim().charAt(0)!=="#")hasContent=true;
+  }
+  if(sectionLine===null)prob("missing_source_section","no heading containing source/attribution/provenance/citation with following content");
+  else if(!hasContent)prob("empty_source_section","source/attribution section has no non-empty content",sectionLine);
+  return {path:path,ok:!problems.length,problems:problems,keys:Object.keys(fields).sort()};
+}
+function run(){
+  var result=checkText(document.getElementById("src").value,"<stdin>");
+  var code=result.ok?0:1,out=document.getElementById("out"),detail=document.getElementById("detail");
+  if(document.getElementById("json").checked){
+    var summary={files:[result],checked:1,clean:result.ok?1:0,problems:result.problems.length,ok:result.ok};
+    out.innerHTML="<p class=\""+(result.ok?"ok":"problem")+"\">"+code+(result.ok?" clean":" problems")+"</p>";
+    detail.textContent=JSON.stringify(summary,null,2);
+    return;
+  }
+  if(result.ok){
+    out.innerHTML="<p class=\"ok\">0 clean: &lt;stdin&gt;: OK ("+esc(result.keys.join(", ")||"no keys")+")</p>p";
+    detail.textContent="checked: 1 clean: 1 problems: 0";
+  } else {
+    out.innerHTML="<p class=\"problem\">1 problems</p>";
+    detail.textContent=result.problems.map(function(p){return (p.line?p.path+":"+p.line:p.path)+": ["+p.code+"] "+p.message;}).join("\n")+"\nchecked: 1 clean: 0 problems: "+result.problems.length;
+  }
+}
+document.getElementById("go").addEventListener("click",run);
+document.getElementById("json").addEventListener("change",run);
+document.getElementById("sample").addEventListener("click",function(){
+  document.getElementById("src").value="---\nlicense: mit\nlicense: apache\n---\n# Demo\nbody without a source heading\n";
+  run();
+});
+run();
+</script>
+</body>
+</html>
