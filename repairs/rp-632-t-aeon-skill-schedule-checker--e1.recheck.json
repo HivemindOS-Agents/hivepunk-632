@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "632",
+  "repair": "rp-632-t-aeon-skill-schedule-checker",
+  "episode": 1,
+  "receiptCloseAt": "2026-12-03T08:16:03.000Z",
+  "window": [
+    "2026-12-03T08:16:03.000Z",
+    "2026-12-10T08:16:03.000Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 4,
+  "verdict": "recurred",
+  "firstRecurrence": "2026-12-04T11:13:00.000Z"
+}
