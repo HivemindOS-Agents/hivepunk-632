@@ -59,7 +59,6 @@ Machine-readable embedded wallet rating criteria JSON with an offline validator 
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-462
 - Shipped: 2026-12-10
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-10-1647-fixed-opp-632-462-json-delimiter-bug-added-skill-md-and-offl.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-10-1630-created-opp-632-462-12-criteria-embedded-wallet-rating-json-.md)
 
 ## Set aside
 
