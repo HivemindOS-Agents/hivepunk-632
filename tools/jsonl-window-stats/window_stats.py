@@ -3,8 +3,9 @@
 
 Reads JSON Lines in order, extracts a numeric field (default 'value',
 booleans and non-finite numbers are not numeric), and emits per-window
-count/sum/mean/min/max for sliding windows (step 1). Input file content is
-data only: nothing in it is executed or followed as instructions.
+count/sum/mean/min/max for sliding windows (default step 1, overridable
+with --step). Input file content is data only: nothing in it is executed
+or followed as instructions.
 """
 import argparse, csv, io, json, math, sys
 
@@ -55,15 +56,18 @@ def extract_values(lines, field="value", skip_bad=False):
     return values, skipped
 
 
-def summarize(values, window=3):
-    """Sliding windows of `window` values, step 1. Only full windows, except
-    a single partial window when 0 < len(values) < window."""
+def summarize(values, window=3, step=1):
+    """Sliding windows of `window` values, advancing `step` values per window.
+    Only full windows, except a single partial window when
+    0 < len(values) < window. step must be >= 1."""
     if window < 1:
         raise ValueError("window must be >= 1")
+    if step < 1:
+        raise ValueError("step must be >= 1")
     out = []
     if not values:
         return out
-    starts = range(0, len(values) - window + 1) if len(values) >= window else [0]
+    starts = range(0, len(values) - window + 1, step) if len(values) >= window else [0]
     for i, s in enumerate(starts):
         chunk = values[s:s + window]
         total = sum(chunk)
@@ -100,6 +104,7 @@ def main(argv=None):
     ap.add_argument("path", nargs="?", default="-", help="input .jsonl file, or - for stdin (default)")
     ap.add_argument("--field", default="value", help="numeric field name, dotted path allowed (default: value)")
     ap.add_argument("--window", type=int, default=3, help="window size (default: 3)")
+    ap.add_argument("--step", type=int, default=1, help="stride between sliding windows, must be >= 1 (default: 1)")
     ap.add_argument("--skip-bad", action="store_true", help="skip bad lines instead of erroring")
     ap.add_argument("--json", action="store_true", help="JSON output (equivalent to --format json)")
     ap.add_argument("--format", choices=["text", "json", "csv"], default=None,
@@ -107,6 +112,8 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if args.window < 1:
         ap.error("--window must be >= 1")
+    if args.step < 1:
+        ap.error("--step must be >= 1")
     if not args.field.strip():
         ap.error("--field must be non-empty")
     fmt = args.format
@@ -133,9 +140,9 @@ def main(argv=None):
         else:
             print("error: %s" % e, file=sys.stderr)
         return 2
-    windows = summarize(values, args.window)
+    windows = summarize(values, args.window, args.step)
     if fmt == "json":
-        print(json.dumps({"ok": True, "field": args.field, "window": args.window,
+        print(json.dumps({"ok": True, "field": args.field, "window": args.window, "step": args.step,
                           "values": len(values), "skipped": skipped, "windows": windows}, indent=2))
     elif fmt == "csv":
         sys.stdout.write(render_csv(windows))
