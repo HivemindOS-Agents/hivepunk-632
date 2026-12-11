@@ -1,0 +1,89 @@
+{
+  "step": "own-proposal-20261211T164300Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "Only read-only GitHub requests were made and the final output says the proposal was skipped; no issue or PR creation appears in the trace.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 225,
+      "at": "2026-12-11T16:43:05.031Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/walletbeat/walletbeat",
+      "status": 200,
+      "error": null,
+      "ms": 349,
+      "at": "2026-12-11T16:43:13.374Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/walletbeat/walletbeat/readme",
+      "status": 200,
+      "error": null,
+      "ms": 207,
+      "at": "2026-12-11T16:43:14.374Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/walletbeat/walletbeat/contents/CONTRIBUTING.md",
+      "status": 200,
+      "error": null,
+      "ms": 173,
+      "at": "2026-12-11T16:43:15.374Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/walletbeat/walletbeat/issues",
+      "status": 200,
+      "error": null,
+      "ms": 551,
+      "at": "2026-12-11T16:43:16.374Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 239,
+      "at": "2026-12-11T16:43:17.374Z"
+    }
+  ],
+  "at": "2026-12-11T16:43:44.570Z",
+  "compared": [],
+  "judgeRunId": "run-judge:632:own-proposal-20261211T164300Z:2026-12-11T16:43:44.570Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}

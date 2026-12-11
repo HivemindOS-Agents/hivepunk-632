@@ -10,7 +10,7 @@ Machine-readable embedded wallet rating criteria JSON with an offline validator 
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-462
 - Shipped: 2026-12-10
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-11-0244-in-tools-opp-632-462-only-write-reconciliation-md-mapping-ea.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-11-0013-pay-for-one-web-lookup-answer-engine-of-the-public-text-of-g.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-11-0244-in-tools-opp-632-462-only-write-reconciliation-md-mapping-ea.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-11-0134-in-tools-opp-632-462-only-write-a-new-reconciliation-md-mapp.md) [3](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-11-0013-pay-for-one-web-lookup-answer-engine-of-the-public-text-of-g.md)
 
 ### mt-datacard-lint
 
