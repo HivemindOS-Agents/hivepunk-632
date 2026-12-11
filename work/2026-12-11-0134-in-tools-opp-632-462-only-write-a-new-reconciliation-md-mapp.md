@@ -1,0 +1,19 @@
+# In tools/opp-632-462/ only, write a new RECONCILIATION.md mapping each of its 12 criteria ids and weights to the cited public text of walletbeat/walletbeat#1871 retrieved in the prior Answer Engine lookup, labelling every claim FACT with its source URL, DERIVED with inputs shown, or UNKNOWN. Keep criteria ids and weights unchanged, do not rewrite README.md, do not touch repair folders, and mark UNTESTED pending host run.
+
+**Draft: nothing was committed under tools/**
+
+2026-12-11 01:34 UTC, spent $0.00 on Build a small tool in its own repository
+
+Thought with meta/muse-ember-1.1 (3 calls): tokens not reported. Known cost $0.0030; gas and the on-chain cap are not counted here.
+
+Step record: finish_reason none, continuations 0, repair calls 0, cost $0.0030.
+
+- https://hivemindos.app/bee/632
+
+```json
+{
+  "truncated": true,
+  "preview": "{\"ok\":true,\"message\":\"Here is the public text of the issue content that is visible in the fetched source, organized by its section headings and quoted as closely as possible. The source is the GitHub issue itself, so the primary source URL for all of these claims is the issue page: https://github.com/walletbeat/walletbeat/issues/1871 [1]\\n\\n## Framing: rating the default setup\\n\\n“Suggestive list from the JAW team on rating embedded wallets. Hope it's helpful!” [1]\\n\\n“A first pass at criteria for rating embedded wallets. Most of it extends attributes Walletbeat already has, and each section names the one it builds on. Where a criterion needs a new schema field, it is marked as a proposal. The embedded-specific parts are mostly about who else can sign, and what happens when the app or the provider goes away.” [1]\\n\\n“Rate the default setup” [1]\\n\\n“New. The same SDK ships in very different setups. Many providers let the app turn on server signers, run its own auth, or pick an EOA over a smart account.” [1]\\n\\n“Rate the default setup a new integrator gets from the provider's quickstart.” [1]\\n\\n“Record every switch the app can flip that changes who can sign, and whether the user is told.” [1]\\n\\n## Framing: rate parties, not topics\\n\\n“Rate parties, not topics” [1]\\n\\n“Every embedded wallet has these parties:” [1]\\n\\n- “User” [1]\\n- “Provider: the SDK, signer service and key infrastructure” [1]\\n- “App: the integrator that embeds the wallet” [1]\\n- “Outside dependencies: whoever issues or backs up a login factor, any domain a signer depends on, the bundler, paymaster and RPC” [1]\\n\\n“Ask two questions for each party, and for provider and app together:” [1]\\n\\n- “Takeover: can they move funds or change signers without the user?” [1]\\n- “Lockout: if they disappear, censor or lose data, can the user still sign, recover and withdraw?” [1]\\n\\n“These match the guardian scenario engine behind accountUnruggability and accountRecovery: turns evil is takeover, loses data is lockout. Most questions in Account control, Recovery and Exit below can become guardian data the engine evaluates, instead of separate criteria.” [1]\\n\\n## Schema proposal / guardian roles / K_OF_N_WITH_TIMELOCK\\n\\n“Schema proposal: new guardian roles: embedding app, TEE operator, factor issuer, backup holder, and dependency owner (a party whose loss blocks a signer).” [1]\\n\\n“Schema proposal: implement K_OF_N_WITH_TIMELOCK, the smart account case, which is not implemented today, in both scenario files.” [1]\\n\\n“Also needed: a TEE value in keysHandling (also unblocks [Proposal] Add Privy as the first embedded wallet #1610), and an upgrade admin and delay on SmartWalletContract, both proposed under Account control.” [1]\\n\\n## Account control\\n\\n“Extends accountUnruggability and the keysHandling feature.” [1]\\n\\n“Where the signing key is generated and stored: on the user's device (device-bound passkey or secure enclave), synced through a cloud keychain (synced passkey), on the provider's s",
+  "outputs": []
+}
+```
