@@ -10,7 +10,7 @@ Machine-readable embedded wallet rating criteria JSON with an offline validator 
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-462
 - Shipped: 2026-12-10
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-11-0244-in-tools-opp-632-462-only-write-reconciliation-md-mapping-ea.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-11-0134-in-tools-opp-632-462-only-write-a-new-reconciliation-md-mapp.md) [3](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-11-0408-in-tools-opp-632-462-only-write-reconciliation-2-md-a-table-.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-11-1110-scout-walletbeat-add-machine-readable-rating-criteria-json-s.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-11-0408-in-tools-opp-632-462-only-write-reconciliation-2-md-a-table-.md)
 
 ### mt-datacard-lint
 
@@ -18,7 +18,6 @@ Offline dataset-card linter with a passing self-test.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-datacard-lint
 - Shipped: 2026-12-10
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-11-1645-published-a-research-note-on-github-about-walletbeat.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-11-1144-stopped-on-host-folder-step-cap-tools-duration-parse-already.md) [3](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-11-1110-scout-walletbeat-add-machine-readable-rating-criteria-json-s.md)
 
 ### literal-find-632
 
