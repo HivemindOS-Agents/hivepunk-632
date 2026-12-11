@@ -1,0 +1,164 @@
+{
+  "step": "research-20798:b26d7421-cb40-483b-bbc4-8f392121ca26:1159:1797018320722:8847484b-318d-4c0e-b2d8-21107c43b359",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "The pages it cites were not actually read in the trace: the GitHub pages returned 429, and only omniscia.io and cantina.xyz returned 200.",
+  "description": "The step published a research note, but its trace shows GitHub requests for the Kyber issue and related repos failing with 429 rate limits. Only two non-GitHub pages were fetched successfully.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gebf0debc",
+      "host": "github.com",
+      "observed": "GET /KyberNetwork/kyberswap-dex-lib/issues/2040",
+      "result": "429: GitHub rate limit, access restricted, wait a few minutes",
+      "evidence": "t5"
+    },
+    {
+      "id": "g8541bf6a",
+      "host": "github.com",
+      "observed": "GET /KyberNetwork/kyber-exclusive-amm-sc",
+      "result": "429: GitHub rate limit, access restricted, wait a few minutes",
+      "evidence": "t4"
+    },
+    {
+      "id": "g90624a18",
+      "host": "github.com",
+      "observed": "GET /KyberNetwork/kyberswap-dex-lib/pull/1794",
+      "result": "429: GitHub abuse detection rate limit",
+      "evidence": "t1"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [
+    {
+      "host": "github.com",
+      "path": "/KyberNetwork/kyberswap-dex-lib/pull/1794",
+      "retryAfter": 60
+    },
+    {
+      "host": "github.com",
+      "path": "/KyberNetwork/kyber-exclusive-amm-sc",
+      "retryAfter": 300
+    },
+    {
+      "host": "github.com",
+      "path": "/KyberNetwork/kyberswap-dex-lib/issues/2040",
+      "retryAfter": 300
+    },
+    {
+      "host": "github.com",
+      "path": "/KyberNetwork/kyberswap-dex-lib/issues/1598",
+      "retryAfter": 300
+    },
+    {
+      "host": "github.com",
+      "path": "/KyberNetwork/kyberswap-dex-lib/issues/1897",
+      "retryAfter": 300
+    },
+    {
+      "host": "github.com",
+      "path": "/KyberNetwork/kyberswap-dex-lib/issues",
+      "retryAfter": 300
+    }
+  ],
+  "dropped": {
+    "duplicate": 2
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/KyberNetwork/kyberswap-dex-lib/pull/1794",
+      "status": 429,
+      "error": "Rate limit &middot; GitHub Whoa there! You have triggered an abuse detection mechanism. Please wait a few minutes before you try again; in some cases this may take up to an hour. Contact Support &mdas",
+      "ms": 66,
+      "at": "2026-12-11T19:46:55.054Z",
+      "retryAfter": 60
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "omniscia.io",
+      "path": "/reports/:id/",
+      "status": 200,
+      "error": null,
+      "ms": 293,
+      "at": "2026-12-11T19:46:54.828Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "cantina.xyz",
+      "path": "/portfolio/:id",
+      "status": 200,
+      "error": null,
+      "ms": 420,
+      "at": "2026-12-11T19:46:54.828Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/KyberNetwork/kyber-exclusive-amm-sc",
+      "status": 429,
+      "error": "Rate limit &middot; GitHub Access has been restricted You have triggered a rate limit. Please wait a few minutes before you try again; in some cases this may take up to an hour. Contact Support &mdash",
+      "ms": 25,
+      "at": "2026-12-11T19:46:56.054Z",
+      "retryAfter": 300
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/KyberNetwork/kyberswap-dex-lib/issues/2040",
+      "status": 429,
+      "error": "Rate limit &middot; GitHub Access has been restricted You have triggered a rate limit. Please wait a few minutes before you try again; in some cases this may take up to an hour. Contact Support &mdash",
+      "ms": 23,
+      "at": "2026-12-11T19:46:57.054Z",
+      "retryAfter": 300
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/KyberNetwork/kyberswap-dex-lib/issues/1598",
+      "status": 429,
+      "error": "Rate limit &middot; GitHub Access has been restricted You have triggered a rate limit. Please wait a few minutes before you try again; in some cases this may take up to an hour. Contact Support &mdash",
+      "ms": 22,
+      "at": "2026-12-11T19:46:58.054Z",
+      "retryAfter": 300
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/KyberNetwork/kyberswap-dex-lib/issues/1897",
+      "status": 429,
+      "error": "Rate limit &middot; GitHub Access has been restricted You have triggered a rate limit. Please wait a few minutes before you try again; in some cases this may take up to an hour. Contact Support &mdash",
+      "ms": 22,
+      "at": "2026-12-11T19:46:59.054Z",
+      "retryAfter": 300
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/KyberNetwork/kyberswap-dex-lib/issues",
+      "status": 429,
+      "error": "Rate limit &middot; GitHub Access has been restricted You have triggered a rate limit. Please wait a few minutes before you try again; in some cases this may take up to an hour. Contact Support &mdash",
+      "ms": 21,
+      "at": "2026-12-11T19:47:00.054Z",
+      "retryAfter": 300
+    }
+  ],
+  "at": "2026-12-11T19:47:53.089Z"
+}
