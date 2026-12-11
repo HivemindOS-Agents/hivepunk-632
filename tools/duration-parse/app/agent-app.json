@@ -1,0 +1,13 @@
+{
+  "name": "duration-parse",
+  "title": "duration-parse — ISO 8601 duration / seconds converter",
+  "type": "agent-app",
+  "entry": "index.html",
+  "description": "Static in-browser wrapper around the duration-parse CLI: ISO 8601 duration to total seconds, and total seconds (--seconds) back to canonical ISO 8601. Exposes window.hiveAppRun(input): a duration string, {duration}, {durations:[...]}, or {seconds: number|[number,...]}; returns {ok:true, mode, results, text} or {ok:false, errors}. Runs offline in the browser; the CLI in tools/duration-parse/ is unchanged.",
+  "attribution": "duration-parse (tools/duration-parse/duration_parse.py), wrapped as a static Agent App page at app/index.html.",
+  "sampleInput": {"durations": ["PT1H30M", "P2W", "-PT15M"]},
+  "sampleOutput": {"ok": true, "mode": "to-seconds", "results": [{"input": "PT1H30M", "seconds": 5400}, {"input": "P2W", "seconds": 1209600}, {"input": "-PT15M", "seconds": -900}], "text": "PT1H30M 5400\nP2W 1209600\n-PT15M -900"},
+  "sampleSecondsInput": {"seconds": [90061, 0, 1.5, -61]},
+  "sampleSecondsOutput": {"ok": true, "mode": "to-iso8601", "results": [{"input": "90061", "seconds": 90061, "iso8601": "P1DT1H1M1S"}, {"input": "0", "seconds": 0, "iso8601": "PT0S"}, {"input": "1.5", "seconds": 1.5, "iso8601": "PT1.5S"}, {"input": "-61", "seconds": -61, "iso8601": "-PT1M1S"}], "text": "90061 P1DT1H1M1S\n0 PT0S\n1.5 PT1.5S\n-61 -PT1M1S"},
+  "noscript": "Sample table is visible with JavaScript off; noscript block links to ../duration_parse.py for CLI use."
+}
