@@ -4,59 +4,22 @@ opportunity: opp-632-471
 ask: https://github.com/jaegertracing/jaeger-ui/issues/4936
 flaw: missing-tests @ e3206e7daaf25c7b58d105217274b7366dfe2ecf
 
-A single static HTML mockup for https://github.com/jaegertracing/jaeger-ui/issues/4936
-("Design a conversation view for GenAI traces").
+Static HTML mockup: two fictional GenAI conversations as ordered turns, each turn linked to its span(s) and each span back to its turn(s). Conversation 1: system, user, assistant tool-call, tool result, assistant final. Conversation 2: lookup_ticket attempt 1 times out (tool-error turn on ERROR span), retry on a new span succeeds, final answer distinguishes retry from failure.
 
-## What it is
-`index.html` lays out two fictional GenAI conversations as ordered turns,
-each turn linked (`<a href="#span-…">`) to its trace span(s) and each span
-in a Trace spans section linked back (`<a href="#turn-…">`) to its turn(s):
-
-- **Conversation 1** (`turn-1`..`turn-5`, `span-root`, `span-1`..`span-3`) —
-  unchanged from the first version: 1 system, 2 user, 3 assistant tool-call,
-  4 tool result, 5 assistant final. A span shared by a tool call and its
-  result (`span-2`, turns 3–4) shows the many-to-one case.
-- **Conversation 2** (`c2-turn-1`..`c2-turn-7`, `c2-span-root`,
-  `c2-span-1`..`c2-span-4`) — a support lookup where the first
-  `lookup_ticket` attempt times out: turn 4 is a tool-error turn on
-  `c2-span-2` (`execute_tool`, `error=true`, status `ERROR`, attempt 1);
-  turn 5 is the assistant's retry with corrected arguments on a new span
-  `c2-span-3` (attempt 2, `retryOf=c2-span-2`, OK); turn 6 is its result and
-  turn 7 the final answer, which explicitly distinguishes the retry result
-  from the failed attempt. Proposed mapping: a retry is a new `execute_tool`
-  span (not a re-opening of the failed one), so the failed span keeps its
-  ERROR status even though the root recovers.
-
-An embedded JSON fixture (`#conversation-fixture`) mirrors the DOM: a
-`conversations` array holding both conversations, plus the original
-top-level `turns`/`spans` for conversation 1, so the mapping can be checked
-mechanically.
+## New: latency/token badges + span attributes
+- Every turn shows a latency badge (linked span duration, e.g. 0.8s) and, for chat turns, token badges (in 42 tok / out 37 tok). DOM carries data-latency-ms, data-input-tokens, data-output-tokens (empty = not applicable); the embedded JSON fixture carries latencyMs/inputTokens/outputTokens (null = not applicable). Turn values must equal their linked span's values (a tool call and its result share one span, so they share its latency).
+- Every span has a Span attributes detail section (key/value list: model, usage tokens, tool name/arguments, error/status, retry_of, etc.), mirrored in data-* fields and an attributes object in the fixture.
+- Fixture totals: conv1 span latency sums to 6700ms, tokens 42 in / 37 out; conv2 sums to 8000ms, tokens 38 in / 44 out. The self-test checks these.
+- Embedded JSON (#conversation-fixture) mirrors the DOM: conversations array for both, plus top-level turns/spans mirroring conversation 1.
 
 ## Usage
-Open the file in any browser — no server, no network, no build:
 ~~~
-python3 -m http.server   # optional, in this folder
-# then open http://localhost:8000/  — or simply open index.html directly
-python3 self_test.py     # stdlib-only check of anchors/links (exit 0 = pass)
+python3 -m http.server   # optional, in this folder, or open index.html directly
+python3 self_test.py     # stdlib-only check (exit 0 = pass)
 ~~~
-Plain anchor links work with JavaScript off; the tiny inline script
-only adds a highlight class to the linked target on click.
+Anchor links work with JavaScript off; inline script only highlights the linked target.
 
 ## Untested limits
-- UNTESTED pending host run of `self_test.py`; no pass is claimed here
-  without real run output. The browser JavaScript was not executed in
-  a browser here.
-- Mockup only: not integrated with Jaeger UI, makes no Jaeger API
-  calls, and all conversation text, span names, models, durations and
-  token counts are invented samples. Real GenAI semantic-convention
-  attribute names and event shapes must be confirmed against a real
-  trace before building on this mapping.
-- Two conversations, each with its own root span; the retry is a single
-  linear retry (no branching, no multiple retries, no streaming chunks,
-  attachments, or pagination are shown). Conversation 2 ids are prefixed
-  `c2-` to avoid collisions; a real implementation would key turns/spans
-  by trace/span ids, not position.
-- `self_test.py` checks this file's internal consistency for both
-  conversations (order, anchors, bidirectional links, embedded JSON vs
-  DOM, and the tool-error/retry spans); it does not validate against
-  Jaeger UI code or the issue's eventual spec.
+- UNTESTED pending host run of self_test.py; no pass claimed here. Browser JS not executed in a browser here.
+- Mockup only: not integrated with Jaeger UI, no API calls, all text/durations/tokens invented. Real GenAI semantic-convention attribute names must be confirmed against a real trace.
+- Two linear conversations, one retry, no branching/streaming/attachments/pagination. Badges copy the linked span's values; per-turn intrinsic timing (e.g. a turn's own offset) is not modelled. Self-test checks internal consistency only, not Jaeger UI code or the eventual spec.
