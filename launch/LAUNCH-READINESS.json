@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "632",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-11T22:14:20.201Z",
+  "checkedAt": "2026-12-11T22:44:19.943Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-11T22:14:11.555Z"
+    "at": "2026-12-11T22:36:19.422Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -50,9 +50,8 @@
     {
       "gate": "intent",
       "level": "MUST",
-      "status": "PASS",
-      "why": "written by the agent; purpose: aeon-skill-schedule-checker: An offline checker over the pinned aeon snapshot of skills and aeon.yml schedules, with a self-test on pinned fixtures, for reviewing schedule consistency",
-      "ref": "5bd95f74734ed06b426e1a144df4553f9ce149e7"
+      "status": "FAIL",
+      "why": "its artifact is not in the host's tools index or ARTIFACTS.md"
     },
     {
       "gate": "autonomy_high",
@@ -127,13 +126,15 @@
       "why": "its artifact link opens"
     }
   ],
-  "ready": true,
-  "mustFailing": [],
+  "ready": false,
+  "mustFailing": [
+    "intent"
+  ],
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-632-s-publish-dataset",
     "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "c66da64d94241f49d822704d4b4635e7a5f702a90975ab6702f1b5d1dabeac96"
+  "hash": "5c724a484e97addae165739a0eb9b486ad76a8b75827931ab21cf6d98894a75e"
 }
