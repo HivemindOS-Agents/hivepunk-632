@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "632",
+  "at": "2026-12-11T06:00:21.372Z",
+  "artifact": "regex-grep-632",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/regex-grep-632",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-11 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-632/contents/tools/regex-grep-632?ref=main). Its self-test passed in the runner's run (proof proofs/prf-632-regex-grep-632-c1b6a99.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-632-regex-grep-632-c1b6a99.json",
+  "outsideSignal": null
+}
