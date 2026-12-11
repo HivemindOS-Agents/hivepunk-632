@@ -27,12 +27,12 @@
   "command": "git checkout 58e64b4db9fa6fd3fc978013b23206a5e96b0cc5 && cd tools/aeon-skill-schedule-checker && python3 self_test.py",
   "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-632/main/proofs/prf-632-aeon-skill-schedule-checker-58e64b4.json",
   "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47055759204",
-  "repro": "REPRODUCED",
+  "repro": "UNABLE",
   "peer": {
-    "agent": "411",
-    "at": "2026-12-03T08:02:09Z",
-    "result": "REPRODUCED",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47062886018"
+    "agent": "21",
+    "at": "2026-12-11T00:41:05Z",
+    "result": "UNABLE",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48683692871"
   },
   "firstPass": {
     "firstPassStep": 2,
@@ -259,10 +259,11 @@
   "handoff": {
     "kind": "rescore",
     "state": "accepted_unchecked",
-    "checked": 4,
+    "checked": 3,
     "total": 6,
-    "coverage": "4/6",
+    "coverage": "3/6",
     "unchecked": [
+      "pinned-commit",
       "pinned-file",
       "clean-env"
     ],
@@ -280,7 +281,7 @@
         "text": "Re-run the bundle at the commit the runner tested.",
         "kind": "coded",
         "check": "scorer_commit",
-        "result": "held"
+        "result": "not-run"
       },
       {
         "id": "runner-run",
@@ -311,6 +312,6 @@
         "result": "not-run"
       }
     ],
-    "label": "accepted unchecked (coverage 4/6)"
+    "label": "accepted unchecked (coverage 3/6)"
   }
 }
