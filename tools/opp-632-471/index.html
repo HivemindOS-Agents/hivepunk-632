@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaeger UI issue 4936 mockup — GenAI conversation view</title>
+<style>
+:root{--ink:#1a1d21;--muted:#5b6470;--line:#c9d1d9;--bg:#fff;--panel:#f6f8fa;--accent:#0969da;--user:#eef4ff;--assistant:#f0f7ee;--tool:#fff6e0;--system:#f3eefc}
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;color:var(--ink);background:var(--bg);margin:0;line-height:1.5}
+header,main{max-width:62rem;margin:0 auto;padding:1rem 1.25rem}header{border-bottom:1px solid var(--line)}
+header p{color:var(--muted)}code{background:var(--panel);padding:.1rem .3rem;border-radius:.3rem}
+.notice{background:var(--panel);border:1px solid var(--line);border-radius:.5rem;padding:.75rem 1rem}
+.turn{border:1px solid var(--line);border-radius:.6rem;margin:.75rem 0;padding:.75rem 1rem;background:var(--bg)}
+.turn.user{background:var(--user)}.turn.assistant{background:var(--assistant)}.turn.tool{background:var(--tool)}.turn.system{background:var(--system)}
+.turn h3,.span h3{margin:.2rem 0 .4rem;font-size:1rem}.turn p{white-space:pre-wrap;margin:.4rem 0}
+.meta{color:var(--muted);font-size:.9rem}.span-links{font-size:.92rem}
+.span{border:1px solid var(--line);border-left:.35rem solid var(--accent);border-radius:.4rem;margin:.6rem 0;padding:.6rem .9rem;background:var(--bg)}
+.span table{border-collapse:collapse}.span th,.span td{border:1px solid var(--line);padding:.25rem .5rem;text-align:left;font-size:.92rem}
+.linked{outline:3px solid var(--accent);outline-offset:2px}footer{color:var(--muted);max-width:62rem;margin:0 auto;padding:1rem 1.25rem 2rem}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+<h1>GenAI conversation view — mockup</h1>
+<p>Static mockup for <a href="https://github.com/jaegertracing/jaeger-ui/issues/4936">jaegertracing/jaeger-ui#4936</a>: one conversation laid out as ordered turns, each turn linked to the trace span(s) that produced or consumed it, and each span linked back to its turn(s). Sample data below is fictional and illustrative only; it is not a real trace and this page is not integrated with Jaeger UI.</p>
+</header>
+<main>
+<p class="notice"><strong>How to read it:</strong> follow a turn&rsquo;s &ldquo;Span:&rdquo; link to jump to the span row; follow a span&rsquo;s &ldquo;Turn:&rdquo; link to jump back. Clicking a link also highlights the target. Everything works with JavaScript off (plain anchor links).</p>
+
+<section id="conversation" aria-label="Conversation">
+<h2>Conversation</h2>
+<ol style="list-style:none;padding:0;margin:0">
+<li id="turn-1" class="turn system" data-role="system" data-span-ids="span-root">
+  <h3>Turn 1 &mdash; system</h3>
+  <p>You are a release assistant. Summarise failures using only tool output; cite the span that produced each fact.</p>
+  <p class="span-links">Span: <a href="#span-root">span-root &middot; agent.run</a> <span class="meta">(root span of the trace)</span></p>
+</li>
+<li id="turn-2" class="turn user" data-role="user" data-span-ids="span-1">
+  <h3>Turn 2 &mdash; user</h3>
+  <p>Why did the deploy at 14:02 fail? Check the logs and give me a short verdict.</p>
+  <p class="span-links">Span: <a href="#span-1">span-1 &middot; chat</a> <span class="meta">(model call consuming this prompt)</span></p>
+</li>
+<li id="turn-3" class="turn assistant" data-role="assistant" data-span-ids="span-2">
+  <h3>Turn 3 &mdash; assistant (tool call)</h3>
+  <p>&ldquo;I&rsquo;ll fetch the deploy logs for 14:02.&rdquo; &rarr; <code>search_logs(query="deploy 14:02", level="error")</code></p>
+  <p class="span-links">Span: <a href="#span-2">span-2 &middot; execute_tool search_logs</a> <span class="meta">(tool execution invoked by this turn)</span></p>
+</li>
+<li id="turn-4" class="turn tool" data-role="tool" data-span-ids="span-2">
+  <h3>Turn 4 &mdash; tool result</h3>
+  <p>3 errors: <code>config missing: FEATURE_FLAG_X</code> for service <code>checkout</code> (trace sample, fictional).</p>
+  <p class="span-links">Span: <a href="#span-2">span-2 &middot; execute_tool search_logs</a> <span class="meta">(same span; this turn is its output)</span></p>
+</li>
+<li id="turn-5" class="turn assistant" data-role="assistant" data-span-ids="span-3">
+  <h3>Turn 5 &mdash; assistant (final)</h3>
+  <p>Verdict: the deploy failed because <code>FEATURE_FLAG_X</code> was missing in the <code>checkout</code> config. Fix the config and redeploy.</p>
+  <p class="span-links">Span: <a href="#span-3">span-3 &middot; chat</a> <span class="meta">(model call producing this answer)</span></p>
+</li>
+</ol>
+</section>
+
+<section id="spans" aria-label="Trace spans">
+<h2>Trace spans</h2>
+<article id="span-root" class="span" data-operation="agent.run" data-turn-ids="turn-1">
+  <h3>span-root &middot; <code>agent.run</code> <span class="meta">root &middot; 4.2s &middot; OK</span></h3>
+  <table><tr><th>Attribute</th><td><code>gen_ai.system</code></td><td>example-assistant (fictional)</td></tr></table>
+  <p class="span-links">Turn: <a href="#turn-1">turn-1 (system instruction)</a></p>
+</article>
+<article id="span-1" class="span" data-operation="chat" data-turn-ids="turn-2">
+  <h3>span-1 &middot; <code>chat</code> <span class="meta">child of span-root &middot; 0.8s &middot; OK</span></h3>
+  <table><tr><th>Attributes</th><td><code>gen_ai.request.model</code></td><td>example-model-a</td></tr><tr><th></th><td><code>gen_ai.usage.input_tokens</code></td><td>42</td></tr></table>
+  <p class="span-links">Turn: <a href="#turn-2">turn-2 (user prompt)</a></p>
+</article>
+<article id="span-2" class="span" data-operation="execute_tool" data-turn-ids="turn-3,turn-4">
+  <h3>span-2 &middot; <code>execute_tool search_logs</code> <span class="meta">child of span-root &middot; 1.1s &middot; OK</span></h3>
+  <table><tr><th>Attributes</th><td><code>gen_ai.tool.name</code></td><td>search_logs</td></tr><tr><th></th><td><code>error</code></td><td>false (tool ran; results contained errors)</td></tr></table>
+  <p class="span-links">Turns: <a href="#turn-3">turn-3 (tool call)</a>, <a href="#turn-4">turn-4 (tool result)</a></p>
+</article>
+<article id="span-3" class="span" data-operation="chat" data-turn-ids="turn-5">
+  <h3>span-3 &middot; <code>chat</code> <span class="meta">child of span-root &middot; 0.6s &middot; OK</span></h3>
+  <table><tr><th>Attributes</th><td><code>gen_ai.request.model</code></td><td>example-model-a</td></tr><tr><th></th><td><code>gen_ai.usage.output_tokens</code></td><td>37</td></tr></table>
+  <p class="span-links">Turn: <a href="#turn-5">turn-5 (final answer)</a></p>
+</article>
+</section>
+
+<script type="application/json" id="conversation-fixture">
+{"issue":"jaegertracing/jaeger-ui#4936","note":"fictional sample data","turns":[{"id":"turn-1","role":"system","spanIds":["span-root"]},{"id":"turn-2","role":"user","spanIds":["span-1"]},{"id":"turn-3","role":"assistant","spanIds":["span-2"]},{"id":"turn-4","role":"tool","spanIds":["span-2"]},{"id":"turn-5","role":"assistant","spanIds":["span-3"]}],"spans":[{"id":"span-root","operation":"agent.run","turnIds":["turn-1"]},{"id":"span-1","operation":"chat","turnIds":["turn-2"]},{"id":"span-2","operation":"execute_tool","turnIds":["turn-3","turn-4"]},{"id":"span-3","operation":"chat","turnIds":["turn-5"]}]}
+</script>
+</main>
+<footer>Mockup only: no network calls, no storage, sample data is invented. Proposed mapping: turn.order = position in the message list; turn.spanIds = spans whose input/output corresponds to that message (chat spans for prompt/completion, execute_tool spans for tool call+result).</footer>
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){document.querySelectorAll('.linked').forEach(function(el){el.classList.remove('linked');});var t=document.querySelector(a.getAttribute('href'));if(t)t.classList.add('linked');});});
+</script>
+</body>
+</html>
