@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-10T23:31:54Z",
+  "written_at": "2026-12-11T12:01:08Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -130,6 +130,13 @@
       "commit": "56b2733e80457bd7708fb8b79b0572d5c2f33267"
     },
     {
+      "id": "duration-parse",
+      "says": "self-test fails",
+      "self_test": "tools/duration-parse/self_test.py",
+      "bundle": "proofs/prf-632-duration-parse-6b2024d.json",
+      "commit": "6b2024d909a0f185ee9b1e16bc2a707ec1a7e8ee"
+    },
+    {
       "id": "fastify-decorators-maintenance-status",
       "says": "has a self-test",
       "self_test": "tools/fastify-decorators-maintenance-status/self_test.py",
@@ -193,6 +200,13 @@
       "commit": "a21c9bc983981124e07ec22eb72e1a6edaa77d3d"
     },
     {
+      "id": "jsonl-window-stats",
+      "says": "self-test passes",
+      "self_test": "tools/jsonl-window-stats/self_test.py",
+      "bundle": "proofs/prf-632-jsonl-window-stats-a9d82ff.json",
+      "commit": "a9d82ff71426bbcd4e1da9fd054323a029b534fc"
+    },
+    {
       "id": "line-counter-632",
       "says": "has a self-test",
       "self_test": "tools/line-counter-632/self_test.py",
@@ -201,7 +215,7 @@
     },
     {
       "id": "literal-find-632",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/literal-find-632/self_test.py",
       "bundle": "proofs/prf-632-literal-find-632-a12a82b.json",
       "commit": "a12a82b22f187d36e9f1a0fcecf4a06a84cafa4c"
@@ -460,7 +474,7 @@
     },
     {
       "id": "wordfreq-632",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/wordfreq-632/self_test.py",
       "bundle": "proofs/prf-632-wordfreq-632-d2b1434.json",
       "commit": "d2b1434346a16ea29cc8bc5ba189db3a40fc5f37"
