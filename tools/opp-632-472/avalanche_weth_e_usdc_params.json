@@ -1,0 +1,111 @@
+{
+  "id": "opp-632-472",
+  "title": "Avalanche WETH.e/USDC pool parameters for a propAMM Uniswap v4 hook — offline unverified draft",
+  "status": "UNKNOWN/unverified",
+  "verification": "UNKNOWN/unverified: offline draft only. Do not use for deployment, trading, or signing until every field is checked against authoritative on-chain/explorer sources by the owner.",
+  "ask": "https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040",
+  "sources": [
+    {
+      "label": "KyberSwap dex-lib issue 2040 (the ask)",
+      "url": "https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040",
+      "status": "UNKNOWN/unverified"
+    }
+  ],
+  "chain": {
+    "name": "Avalanche (C-Chain)",
+    "chainId": null,
+    "nativeCurrencySymbol": null,
+    "rpcEndpoint": null,
+    "blockExplorer": null,
+    "status": "UNKNOWN/unverified"
+  },
+  "tokens": [
+    {
+      "slot": "tokenA",
+      "symbol": "WETH.e",
+      "name": null,
+      "address": null,
+      "decimals": null,
+      "isNative": null,
+      "status": "UNKNOWN/unverified"
+    },
+    {
+      "slot": "tokenB",
+      "symbol": "USDC",
+      "name": null,
+      "address": null,
+      "decimals": null,
+      "isNative": null,
+      "status": "UNKNOWN/unverified"
+    }
+  ],
+  "pool": {
+    "pairLabel": "WETH.e/USDC",
+    "uniswapV4PoolManager": null,
+    "poolId": null,
+    "currency0": null,
+    "currency1": null,
+    "fee": null,
+    "tickSpacing": null,
+    "hooks": null,
+    "hookAddress": null,
+    "poolStateExists": null,
+    "status": "UNKNOWN/unverified"
+  },
+  "propAMMHook": {
+    "description": "Parameters a propAMM-style Uniswap v4 hook (signed off-chain fair-market quote, whitelisted caller, excess-output/Equilibrium Gains handling) would need; applicability to this pool is itself unverified.",
+    "hookContractAddress": null,
+    "whitelistedCallerMechanism": null,
+    "signedQuoteSigner": null,
+    "signedQuoteFormatAndExpiry": null,
+    "fairMarketRateSource": null,
+    "equilibriumGainsRecipient": null,
+    "equilibriumGainsSplitBps": null,
+    "swapRestrictions": null,
+    "status": "UNKNOWN/unverified"
+  },
+  "marketState": {
+    "sqrtPriceX96": null,
+    "tick": null,
+    "liquidity": null,
+    "reserve0": null,
+    "reserve1": null,
+    "lastUpdatedBlock": null,
+    "status": "UNKNOWN/unverified"
+  },
+  "parameters": [
+    {"key": "chain.name", "value": null, "status": "UNKNOWN/unverified", "neededFor": "Confirm the intended Avalanche network (C-Chain vs subnet)."},
+    {"key": "chain.chainId", "value": null, "status": "UNKNOWN/unverified", "neededFor": "RPC/explorer calls and signature domain checks."},
+    {"key": "chain.rpcEndpoint", "value": null, "status": "UNKNOWN/unverified", "neededFor": "Read-only pool/hook queries; endpoint choice is owner's."},
+    {"key": "tokens.WETH.e.address", "value": null, "status": "UNKNOWN/unverified", "neededFor": "Currency ordering, approvals, input-token identification."},
+    {"key": "tokens.WETH.e.decimals", "value": null, "status": "UNKNOWN/unverified", "neededFor": "Amount scaling in quotes and deltas."},
+    {"key": "tokens.USDC.address", "value": null, "status": "UNKNOWN/unverified", "neededFor": "Currency ordering, approvals, output-token identification."},
+    {"key": "tokens.USDC.decimals", "value": null, "status": "UNKNOWN/unverified", "neededFor": "Amount scaling in quotes and deltas."},
+    {"key": "pool.uniswapV4PoolManager", "value": null, "status": "UNKNOWN/unverified", "neededFor": "PoolManager contract used to locate/verify the pool."},
+    {"key": "pool.poolId", "value": null, "status": "UNKNOWN/unverified", "neededFor": "Exact PoolId (hash of currencies, fee, tickSpacing, hooks)."},
+    {"key": "pool.currency0", "value": null, "status": "UNKNOWN/unverified", "neededFor": "Sorted currency0; determines tokenA/tokenB slot."},
+    {"key": "pool.currency1", "value": null, "status": "UNKNOWN/unverified", "neededFor": "Sorted currency1; determines tokenA/tokenB slot."},
+    {"key": "pool.fee", "value": null, "status": "UNKNOWN/unverified", "neededFor": "PoolKey fee tier / dynamic-fee flag."},
+    {"key": "pool.tickSpacing", "value": null, "status": "UNKNOWN/unverified", "neededFor": "PoolKey tick spacing; required to recompute PoolId."},
+    {"key": "pool.hooks", "value": null, "status": "UNKNOWN/unverified", "neededFor": "PoolKey hooks address (zero vs propAMM hook)."},
+    {"key": "pool.hookAddress", "value": null, "status": "UNKNOWN/unverified", "neededFor": "Deployed hook contract for this pair, if any."},
+    {"key": "market.sqrtPriceX96", "value": null, "status": "UNKNOWN/unverified", "neededFor": "Current spot price; snapshot block/time must also be recorded."},
+    {"key": "market.tick", "value": null, "status": "UNKNOWN/unverified", "neededFor": "Current tick paired with sqrtPriceX96."},
+    {"key": "market.liquidity", "value": null, "status": "UNKNOWN/unverified", "neededFor": "Active liquidity at current tick."},
+    {"key": "market.reserve0", "value": null, "status": "UNKNOWN/unverified", "neededFor": "Pool currency0 balance / depth sanity check."},
+    {"key": "market.reserve1", "value": null, "status": "UNKNOWN/unverified", "neededFor": "Pool currency1 balance / depth sanity check."},
+    {"key": "propAMM.whitelistedCallerMechanism", "value": null, "status": "UNKNOWN/unverified", "neededFor": "How swap callers are restricted (e.g. aggregator whitelist) and its source of truth."},
+    {"key": "propAMM.signedQuoteSigner", "value": null, "status": "UNKNOWN/unverified", "neededFor": "Signer address(es) whose fair-market quotes the hook accepts."},
+    {"key": "propAMM.signedQuoteFormatAndExpiry", "value": null, "status": "UNKNOWN/unverified", "neededFor": "Signed payload fields, chain/pool binding, expiry and replay protection."},
+    {"key": "propAMM.fairMarketRateSource", "value": null, "status": "UNKNOWN/unverified", "neededFor": "Off-chain rate source and update cadence behind signed quotes."},
+    {"key": "propAMM.equilibriumGainsRecipient", "value": null, "status": "UNKNOWN/unverified", "neededFor": "Recipient of excess output above the signed fair rate, if applicable."},
+    {"key": "propAMM.equilibriumGainsSplitBps", "value": null, "status": "UNKNOWN/unverified", "neededFor": "Split/parameters for any excess-output handling, if applicable."}
+  ],
+  "ownerChecks": [
+    "Open the ask and confirm whether a WETH.e/USDC Avalanche pool exists, which PoolManager it uses, and whether any propAMM hook is attached.",
+    "From an explorer/RPC the owner trusts, read token addresses/decimals, recompute PoolId from the PoolKey, and read sqrtPriceX96/tick/liquidity at a recorded block.",
+    "Confirm hook permissions/whitelist/signer on the hook contract itself, not from a frontend or aggregator listing alone.",
+    "Replace each null value only with a sourced value, change that entry's status, and record source URL + block/date checked."
+  ],
+  "statusNote": "UNKNOWN/unverified across this file until ownerChecks are done. No address, price, or deployment is asserted here."
+}
