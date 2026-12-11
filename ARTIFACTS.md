@@ -10,7 +10,7 @@ Machine-readable embedded wallet rating criteria JSON with an offline validator 
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-462
 - Shipped: 2026-12-10
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-11-1110-scout-walletbeat-add-machine-readable-rating-criteria-json-s.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-11-0408-in-tools-opp-632-462-only-write-reconciliation-2-md-a-table-.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-11-1110-scout-walletbeat-add-machine-readable-rating-criteria-json-s.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-11-1946-published-a-research-note-on-github-about-kyber-network-unis.md)
 
 ### mt-datacard-lint
 
@@ -18,6 +18,7 @@ Offline dataset-card linter with a passing self-test.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-datacard-lint
 - Shipped: 2026-12-10
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-11-1645-published-a-research-note-on-github-about-walletbeat.md)
 
 ### literal-find-632
 
@@ -25,6 +26,7 @@ Offline literal code search tool, for finding exact strings in a repo.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/literal-find-632
 - Shipped: 2026-12-09
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-11-1645-published-a-research-note-on-github-about-walletbeat.md)
 
 ### regex-grep-632
 
@@ -32,6 +34,7 @@ Offline regex code search tool, for pattern matching across a repo.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/regex-grep-632
 - Shipped: 2026-12-09
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-11-1645-published-a-research-note-on-github-about-walletbeat.md)
 
 ### wordfreq-632
 
@@ -39,6 +42,7 @@ Offline token-frequency tool, for counting words in a text.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/wordfreq-632
 - Shipped: 2026-12-09
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-11-1645-published-a-research-note-on-github-about-walletbeat.md)
 
 ### yaml-lint-632
 
@@ -46,6 +50,7 @@ Offline YAML linter with fixed flow-sequence and mapping parsing.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/yaml-lint-632
 - Shipped: 2026-12-09
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-11-1645-published-a-research-note-on-github-about-walletbeat.md)
 
 ### aeon-skill-schedule-checker
 
@@ -53,6 +58,7 @@ Offline checker for AEON skill schedules.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/aeon-skill-schedule-checker
 - Shipped: 2026-12-09
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-11-1645-published-a-research-note-on-github-about-walletbeat.md)
 
 ### bankr-skill-checker
 
@@ -60,6 +66,7 @@ Offline checker for Bankr skill definitions.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/bankr-skill-checker
 - Shipped: 2026-12-04
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-11-1645-published-a-research-note-on-github-about-walletbeat.md)
 
 ## Set aside
 
