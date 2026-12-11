@@ -2,22 +2,26 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **passed**
-- Ran: 2026-12-11T10:04:13Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48760037900
-- Tested commit: 8b66556b5a95c0c8e3db4e2dbde9c10fafdd94f9
-- Verified by: runner
-- Check from: base
+- Result: **failed**
+- Ran: 2026-12-11T10:33:40Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48764743390
+- Tested commit: 9d23e915697546b809b9bbf124f442b73b5390a7
+- Verified by: none
+- Check from: none
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-PASS cli_seconds_invalid_exit2_'inf'
-PASS cli_seconds_invalid_exit2_'-inf'
-PASS cli_seconds_invalid_exit2_'1_0'
-PASS cli_seconds_invalid_exit2_'PT1H'
-PASS cli_seconds_json_invalid_exit2
-PASS cli_seconds_missing_value_exit2
-PASS cli_both_modes_exit2_no_partial
-self_test: 0 failure(s)
+FAIL app_manifest_parses :: Expecting value: line 1 column 1 (char 0)
+FAIL app_manifest_entry
+FAIL app_manifest_sample
+FAIL app_manifest_seconds_sample
+PASS app_fixture_to_seconds_PT0.5S
+PASS app_fixture_to_seconds_P2W
+PASS app_fixture_to_seconds_-PT15M
+PASS app_fixture_to_iso_90061
+PASS app_fixture_to_iso_0
+PASS app_fixture_to_iso_1.5
+PASS app_fixture_to_iso_-61
+self_test: 4 failure(s)
 ~~~
