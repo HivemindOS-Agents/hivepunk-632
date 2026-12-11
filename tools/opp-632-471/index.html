@@ -5,32 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jaeger UI issue 4936 mockup — GenAI conversation view</title>
 <style>
-:root{--ink:#1a1d21;--muted:#5b6470;--line:#c9d1d9;--bg:#fff;--panel:#f6f8fa;--accent:#0969da;--user:#eef4ff;--assistant:#f0f7ee;--tool:#fff6e0;--system:#f3eefc}
+:root{--ink:#1a1d21;--muted:#5b6470;--line:#c9d1d9;--bg:#fff;--panel:#f6f8fa;--accent:#0969da;--user:#eef4ff;--assistant:#f0f7ee;--tool:#fff6e0;--system:#f3eefc;--error:#fdecec}
 *{box-sizing:border-box}body{font-family:system-ui,sans-serif;color:var(--ink);background:var(--bg);margin:0;line-height:1.5}
 header,main{max-width:62rem;margin:0 auto;padding:1rem 1.25rem}header{border-bottom:1px solid var(--line)}
 header p{color:var(--muted)}code{background:var(--panel);padding:.1rem .3rem;border-radius:.3rem}
 .notice{background:var(--panel);border:1px solid var(--line);border-radius:.5rem;padding:.75rem 1rem}
 .turn{border:1px solid var(--line);border-radius:.6rem;margin:.75rem 0;padding:.75rem 1rem;background:var(--bg)}
-.turn.user{background:var(--user)}.turn.assistant{background:var(--assistant)}.turn.tool{background:var(--tool)}.turn.system{background:var(--system)}
+.turn.user{background:var(--user)}.turn.assistant{background:var(--assistant)}.turn.tool{background:var(--tool)}.turn.system{background:var(--system)}.turn.error{background:var(--error)}
 .turn h3,.span h3{margin:.2rem 0 .4rem;font-size:1rem}.turn p{white-space:pre-wrap;margin:.4rem 0}
 .meta{color:var(--muted);font-size:.9rem}.span-links{font-size:.92rem}
 .span{border:1px solid var(--line);border-left:.35rem solid var(--accent);border-radius:.4rem;margin:.6rem 0;padding:.6rem .9rem;background:var(--bg)}
+.span.error{border-left-color:#cf222e;background:var(--error)}
 .span table{border-collapse:collapse}.span th,.span td{border:1px solid var(--line);padding:.25rem .5rem;text-align:left;font-size:.92rem}
 .linked{outline:3px solid var(--accent);outline-offset:2px}footer{color:var(--muted);max-width:62rem;margin:0 auto;padding:1rem 1.25rem 2rem}
-a{color:var(--accent)}
+a{color:var(--accent)}ol{list-style:none;padding:0;margin:0}section{margin-top:1.5rem}
 </style>
 </head>
 <body>
 <header>
 <h1>GenAI conversation view — mockup</h1>
-<p>Static mockup for <a href="https://github.com/jaegertracing/jaeger-ui/issues/4936">jaegertracing/jaeger-ui#4936</a>: one conversation laid out as ordered turns, each turn linked to the trace span(s) that produced or consumed it, and each span linked back to its turn(s). Sample data below is fictional and illustrative only; it is not a real trace and this page is not integrated with Jaeger UI.</p>
+<p>Static mockup for <a href="https://github.com/jaegertracing/jaeger-ui/issues/4936">jaegertracing/jaeger-ui#4936</a>: two conversations laid out as ordered turns, each turn linked to the trace span(s) that produced or consumed it, and each span linked back to its turn(s). Conversation 2 adds a tool-error turn and a retry. Sample data below is fictional and illustrative only; it is not a real trace and this page is not integrated with Jaeger UI.</p>
 </header>
 <main>
-<p class="notice"><strong>How to read it:</strong> follow a turn&rsquo;s &ldquo;Span:&rdquo; link to jump to the span row; follow a span&rsquo;s &ldquo;Turn:&rdquo; link to jump back. Clicking a link also highlights the target. Everything works with JavaScript off (plain anchor links).</p>
+<p class="notice"><strong>How to read it:</strong> follow a turn&rsquo;s &ldquo;Span:&rdquo; link to jump to the span row; follow a span&rsquo;s &ldquo;Turn:&rdquo; link to jump back. Clicking a link also highlights the target. Everything works with JavaScript off (plain anchor links). Jump to: <a href="#conversation">Conversation 1</a> &middot; <a href="#conversation-2">Conversation 2 (tool error + retry)</a> &middot; <a href="#spans">Spans 1</a> &middot; <a href="#spans-2">Spans 2</a></p>
 
-<section id="conversation" aria-label="Conversation">
-<h2>Conversation</h2>
-<ol style="list-style:none;padding:0;margin:0">
+<section id="conversation" aria-label="Conversation 1">
+<h2>Conversation 1 — successful tool call</h2>
+<ol>
 <li id="turn-1" class="turn system" data-role="system" data-span-ids="span-root">
   <h3>Turn 1 &mdash; system</h3>
   <p>You are a release assistant. Summarise failures using only tool output; cite the span that produced each fact.</p>
@@ -59,8 +60,8 @@ a{color:var(--accent)}
 </ol>
 </section>
 
-<section id="spans" aria-label="Trace spans">
-<h2>Trace spans</h2>
+<section id="spans" aria-label="Trace spans, conversation 1">
+<h2>Trace spans — conversation 1</h2>
 <article id="span-root" class="span" data-operation="agent.run" data-turn-ids="turn-1">
   <h3>span-root &middot; <code>agent.run</code> <span class="meta">root &middot; 4.2s &middot; OK</span></h3>
   <table><tr><th>Attribute</th><td><code>gen_ai.system</code></td><td>example-assistant (fictional)</td></tr></table>
@@ -83,11 +84,82 @@ a{color:var(--accent)}
 </article>
 </section>
 
+<section id="conversation-2" aria-label="Conversation 2">
+<h2>Conversation 2 — tool error, then retry</h2>
+<p class="meta">A second, independent fictional trace (own root span). The first <code>lookup_ticket</code> attempt times out (tool-error turn on an ERROR span); the assistant retries with corrected arguments on a new span and succeeds. Ids are prefixed <code>c2-</code> so they cannot collide with conversation 1.</p>
+<ol>
+<li id="c2-turn-1" class="turn system" data-role="system" data-span-ids="c2-span-root">
+  <h3>Turn 1 &mdash; system</h3>
+  <p>You are a support assistant. Look up tickets only via tools; if a tool call fails, say so and retry once with corrected arguments before answering.</p>
+  <p class="span-links">Span: <a href="#c2-span-root">c2-span-root &middot; agent.run</a> <span class="meta">(root span of this trace)</span></p>
+</li>
+<li id="c2-turn-2" class="turn user" data-role="user" data-span-ids="c2-span-1">
+  <h3>Turn 2 &mdash; user</h3>
+  <p>What is ticket T-99 about? Look it up and summarise it.</p>
+  <p class="span-links">Span: <a href="#c2-span-1">c2-span-1 &middot; chat</a> <span class="meta">(model call consuming this prompt)</span></p>
+</li>
+<li id="c2-turn-3" class="turn assistant" data-role="assistant" data-span-ids="c2-span-2" data-attempt="1">
+  <h3>Turn 3 &mdash; assistant (tool call, attempt 1)</h3>
+  <p>&ldquo;I&rsquo;ll look up ticket T-99.&rdquo; &rarr; <code>lookup_ticket(id="T-99 ")</code> <span class="meta">(note the stray trailing space — fictional typo)</span></p>
+  <p class="span-links">Span: <a href="#c2-span-2">c2-span-2 &middot; execute_tool lookup_ticket</a> <span class="meta">(attempt 1; ends in ERROR)</span></p>
+</li>
+<li id="c2-turn-4" class="turn tool error" data-role="tool" data-span-ids="c2-span-2" data-attempt="1" data-error="true">
+  <h3>Turn 4 &mdash; tool error (attempt 1)</h3>
+  <p>tool_error: <code>lookup_ticket</code> timed out after 2.0s (fictional). No ticket data returned.</p>
+  <p class="span-links">Span: <a href="#c2-span-2">c2-span-2 &middot; execute_tool lookup_ticket</a> <span class="meta">(same span; this turn is its error output)</span></p>
+</li>
+<li id="c2-turn-5" class="turn assistant" data-role="assistant" data-span-ids="c2-span-3" data-attempt="2">
+  <h3>Turn 5 &mdash; assistant (retry, attempt 2)</h3>
+  <p>&ldquo;That lookup timed out. Retrying once with the trimmed id.&rdquo; &rarr; <code>lookup_ticket(id="T-99")</code></p>
+  <p class="span-links">Span: <a href="#c2-span-3">c2-span-3 &middot; execute_tool lookup_ticket</a> <span class="meta">(retry on a new span, attempt 2)</span></p>
+</li>
+<li id="c2-turn-6" class="turn tool" data-role="tool" data-span-ids="c2-span-3" data-attempt="2">
+  <h3>Turn 6 &mdash; tool result (retry)</h3>
+  <p>Ticket T-99: &ldquo;Checkout page shows a blank total on mobile&rdquo; — status open, parcel-checkout service (fictional).</p>
+  <p class="span-links">Span: <a href="#c2-span-3">c2-span-3 &middot; execute_tool lookup_ticket</a> <span class="meta">(same retry span; this turn is its output)</span></p>
+</li>
+<li id="c2-turn-7" class="turn assistant" data-role="assistant" data-span-ids="c2-span-4">
+  <h3>Turn 7 &mdash; assistant (final)</h3>
+  <p>Ticket T-99 is about a blank checkout total on mobile. The first lookup timed out, so I retried it once and it succeeded; the summary above is from the retry result, not the failed attempt.</p>
+  <p class="span-links">Span: <a href="#c2-span-4">c2-span-4 &middot; chat</a> <span class="meta">(model call producing this answer)</span></p>
+</li>
+</ol>
+</section>
+
+<section id="spans-2" aria-label="Trace spans, conversation 2">
+<h2>Trace spans — conversation 2</h2>
+<article id="c2-span-root" class="span" data-operation="agent.run" data-turn-ids="c2-turn-1">
+  <h3>c2-span-root &middot; <code>agent.run</code> <span class="meta">root &middot; 3.9s &middot; OK (recovered via retry)</span></h3>
+  <table><tr><th>Attribute</th><td><code>gen_ai.system</code></td><td>example-assistant (fictional)</td></tr></table>
+  <p class="span-links">Turn: <a href="#c2-turn-1">c2-turn-1 (system instruction)</a></p>
+</article>
+<article id="c2-span-1" class="span" data-operation="chat" data-turn-ids="c2-turn-2">
+  <h3>c2-span-1 &middot; <code>chat</code> <span class="meta">child of c2-span-root &middot; 0.7s &middot; OK</span></h3>
+  <table><tr><th>Attributes</th><td><code>gen_ai.request.model</code></td><td>example-model-a</td></tr><tr><th></th><td><code>gen_ai.usage.input_tokens</code></td><td>38</td></tr></table>
+  <p class="span-links">Turn: <a href="#c2-turn-2">c2-turn-2 (user prompt)</a></p>
+</article>
+<article id="c2-span-2" class="span error" data-operation="execute_tool" data-turn-ids="c2-turn-3,c2-turn-4" data-attempt="1" data-error="true">
+  <h3>c2-span-2 &middot; <code>execute_tool lookup_ticket</code> <span class="meta">child of c2-span-root &middot; 2.0s &middot; ERROR &middot; attempt 1</span></h3>
+  <table><tr><th>Attributes</th><td><code>gen_ai.tool.name</code></td><td>lookup_ticket</td></tr><tr><th></th><td><code>error</code></td><td>true</td></tr><tr><th></th><td><code>error.type</code></td><td>timeout</td></tr><tr><th></th><td>status</td><td>ERROR</td></tr></table>
+  <p class="span-links">Turns: <a href="#c2-turn-3">c2-turn-3 (tool call, attempt 1)</a>, <a href="#c2-turn-4">c2-turn-4 (tool error)</a></p>
+</article>
+<article id="c2-span-3" class="span" data-operation="execute_tool" data-turn-ids="c2-turn-5,c2-turn-6" data-attempt="2">
+  <h3>c2-span-3 &middot; <code>execute_tool lookup_ticket</code> <span class="meta">child of c2-span-root &middot; 0.9s &middot; OK &middot; attempt 2 (retry)</span></h3>
+  <table><tr><th>Attributes</th><td><code>gen_ai.tool.name</code></td><td>lookup_ticket</td></tr><tr><th></th><td><code>error</code></td><td>false (retry succeeded)</td></tr><tr><th></th><td><code>retry_of</code></td><td>c2-span-2</td></tr></table>
+  <p class="span-links">Turns: <a href="#c2-turn-5">c2-turn-5 (retry tool call)</a>, <a href="#c2-turn-6">c2-turn-6 (tool result)</a></p>
+</article>
+<article id="c2-span-4" class="span" data-operation="chat" data-turn-ids="c2-turn-7">
+  <h3>c2-span-4 &middot; <code>chat</code> <span class="meta">child of c2-span-root &middot; 0.5s &middot; OK</span></h3>
+  <table><tr><th>Attributes</th><td><code>gen_ai.request.model</code></td><td>example-model-a</td></tr><tr><th></th><td><code>gen_ai.usage.output_tokens</code></td><td>44</td></tr></table>
+  <p class="span-links">Turn: <a href="#c2-turn-7">c2-turn-7 (final answer)</a></p>
+</article>
+</section>
+
 <script type="application/json" id="conversation-fixture">
-{"issue":"jaegertracing/jaeger-ui#4936","note":"fictional sample data","turns":[{"id":"turn-1","role":"system","spanIds":["span-root"]},{"id":"turn-2","role":"user","spanIds":["span-1"]},{"id":"turn-3","role":"assistant","spanIds":["span-2"]},{"id":"turn-4","role":"tool","spanIds":["span-2"]},{"id":"turn-5","role":"assistant","spanIds":["span-3"]}],"spans":[{"id":"span-root","operation":"agent.run","turnIds":["turn-1"]},{"id":"span-1","operation":"chat","turnIds":["turn-2"]},{"id":"span-2","operation":"execute_tool","turnIds":["turn-3","turn-4"]},{"id":"span-3","operation":"chat","turnIds":["turn-5"]}]}
+{"issue":"jaegertracing/jaeger-ui#4936","note":"fictional sample data","conversations":[{"id":"conversation-1","turns":[{"id":"turn-1","role":"system","spanIds":["span-root"]},{"id":"turn-2","role":"user","spanIds":["span-1"]},{"id":"turn-3","role":"assistant","spanIds":["span-2"]},{"id":"turn-4","role":"tool","spanIds":["span-2"]},{"id":"turn-5","role":"assistant","spanIds":["span-3"]}],"spans":[{"id":"span-root","operation":"agent.run","turnIds":["turn-1"]},{"id":"span-1","operation":"chat","turnIds":["turn-2"]},{"id":"span-2","operation":"execute_tool","turnIds":["turn-3","turn-4"]},{"id":"span-3","operation":"chat","turnIds":["turn-5"]}]},{"id":"conversation-2","turns":[{"id":"c2-turn-1","role":"system","spanIds":["c2-span-root"]},{"id":"c2-turn-2","role":"user","spanIds":["c2-span-1"]},{"id":"c2-turn-3","role":"assistant","spanIds":["c2-span-2"],"attempt":1},{"id":"c2-turn-4","role":"tool","spanIds":["c2-span-2"],"attempt":1,"error":true},{"id":"c2-turn-5","role":"assistant","spanIds":["c2-span-3"],"attempt":2},{"id":"c2-turn-6","role":"tool","spanIds":["c2-span-3"],"attempt":2},{"id":"c2-turn-7","role":"assistant","spanIds":["c2-span-4"]}],"spans":[{"id":"c2-span-root","operation":"agent.run","turnIds":["c2-turn-1"]},{"id":"c2-span-1","operation":"chat","turnIds":["c2-turn-2"]},{"id":"c2-span-2","operation":"execute_tool","turnIds":["c2-turn-3","c2-turn-4"],"attempt":1,"error":true,"status":"ERROR","errorType":"timeout"},{"id":"c2-span-3","operation":"execute_tool","turnIds":["c2-turn-5","c2-turn-6"],"attempt":2,"error":false,"status":"OK","retryOf":"c2-span-2"},{"id":"c2-span-4","operation":"chat","turnIds":["c2-turn-7"]}]}],"turns":[{"id":"turn-1","role":"system","spanIds":["span-root"]},{"id":"turn-2","role":"user","spanIds":["span-1"]},{"id":"turn-3","role":"assistant","spanIds":["span-2"]},{"id":"turn-4","role":"tool","spanIds":["span-2"]},{"id":"turn-5","role":"assistant","spanIds":["span-3"]}],"spans":[{"id":"span-root","operation":"agent.run","turnIds":["turn-1"]},{"id":"span-1","operation":"chat","turnIds":["turn-2"]},{"id":"span-2","operation":"execute_tool","turnIds":["turn-3","turn-4"]},{"id":"span-3","operation":"chat","turnIds":["turn-5"]}]}
 </script>
 </main>
-<footer>Mockup only: no network calls, no storage, sample data is invented. Proposed mapping: turn.order = position in the message list; turn.spanIds = spans whose input/output corresponds to that message (chat spans for prompt/completion, execute_tool spans for tool call+result).</footer>
+<footer>Mockup only: no network calls, no storage, sample data is invented. Proposed mapping: turn.order = position in the message list; turn.spanIds = spans whose input/output corresponds to that message (chat spans for prompt/completion, execute_tool spans for tool call+result or tool-error output; a retry is a new execute_tool span, linked back via retryOf and attempt). A failed span keeps status ERROR even when the root later recovers.</footer>
 <script>
 document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){document.querySelectorAll('.linked').forEach(function(el){el.classList.remove('linked');});var t=document.querySelector(a.getAttribute('href'));if(t)t.classList.add('linked');});});
 </script>
