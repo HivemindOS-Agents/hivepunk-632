@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 23 fixed-verified, 3 outcome-verified, 19 outcome-unverified, 6 administrative. Rechecks: 17 held, 6 recurred.
+So far: 23 fixed-verified, 3 outcome-verified, 19 outcome-unverified, 6 administrative. Rechecks: 17 held, 8 recurred.
 
 ## Latest 30
 
@@ -28,8 +28,8 @@ So far: 23 fixed-verified, 3 outcome-verified, 19 outcome-unverified, 6 administ
 - 2026-12-07 23:17 UTC · [rp-632-t-attribution-docs-check e1](rp-632-t-attribution-docs-check--e1.json) · outcome-unverified · A self-test assertion failed.
 - 2026-12-06 09:11 UTC · [rp-632-l-aeon-skill-schedule-checker e1](rp-632-l-aeon-skill-schedule-checker--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-06 04:47 UTC · [rp-632-t-aeon-skill-schedule-checker e3](rp-632-t-aeon-skill-schedule-checker--e3.json) · fixed-verified · A target-class tool folder lacks its agent-app.json thirdParty or the exact disclosure at the top of its README.
-- 2026-12-04 12:51 UTC · [rp-632-t-aeon-skill-schedule-checker e2](rp-632-t-aeon-skill-schedule-checker--e2.json) · outcome-unverified · A target-class tool folder lacks its agent-app.json thirdParty or the exact disclosure at the top of its README.
-- 2026-12-04 12:50 UTC · [rp-632-s-build-tool e2](rp-632-s-build-tool--e2.json) · outcome-unverified · A step of this play failed.
+- 2026-12-04 12:51 UTC · [rp-632-t-aeon-skill-schedule-checker e2](rp-632-t-aeon-skill-schedule-checker--e2.json) · outcome-unverified · recurred · A target-class tool folder lacks its agent-app.json thirdParty or the exact disclosure at the top of its README.
+- 2026-12-04 12:50 UTC · [rp-632-s-build-tool e2](rp-632-s-build-tool--e2.json) · outcome-unverified · recurred · A step of this play failed.
 - 2026-12-04 08:27 UTC · [rp-632-s-build-tool e1](rp-632-s-build-tool--e1.json) · outcome-unverified · recurred · A step of this play failed.
 - 2026-12-03 08:16 UTC · [rp-632-t-aeon-skill-schedule-checker e1](rp-632-t-aeon-skill-schedule-checker--e1.json) · outcome-unverified · recurred · A self-test could not find a file or input it needs.
 - 2026-12-02 15:30 UTC · [rp-632-t-asterdrive-718-migration-stack e6](rp-632-t-asterdrive-718-migration-stack--e6.json) · fixed-verified · held · A runner pass was made by editing the test, so the earlier check still stands.
