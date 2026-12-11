@@ -6,7 +6,9 @@ booleans and non-finite numbers are not numeric), and emits per-window
 count/sum/mean/min/max for sliding windows (step 1). Input file content is
 data only: nothing in it is executed or followed as instructions.
 """
-import argparse, json, math, sys
+import argparse, csv, io, json, math, sys
+
+CSV_COLUMNS = ["window_index", "start_value_index", "count", "sum", "mean", "min", "max"]
 
 
 def _lookup(obj, field):
@@ -79,18 +81,41 @@ def _fmt(v):
     return str(v)
 
 
+def render_csv(windows):
+    """CSV text: header plus one fully-quoted row per window.
+    Columns: window_index,start_value_index,count,sum,mean,min,max
+    Empty windows -> header only (with trailing newline)."""
+    buf = io.StringIO()
+    writer = csv.writer(buf, quoting=csv.QUOTE_ALL, lineterminator="\n")
+    writer.writerow(CSV_COLUMNS)
+    for w in windows:
+        writer.writerow([w["index"], w["start"], w["count"],
+                         _fmt(w["sum"]), _fmt(w["mean"]),
+                         _fmt(w["min"]), _fmt(w["max"])])
+    return buf.getvalue()
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="JSONL sliding-window numeric summariser")
     ap.add_argument("path", nargs="?", default="-", help="input .jsonl file, or - for stdin (default)")
     ap.add_argument("--field", default="value", help="numeric field name, dotted path allowed (default: value)")
     ap.add_argument("--window", type=int, default=3, help="window size (default: 3)")
     ap.add_argument("--skip-bad", action="store_true", help="skip bad lines instead of erroring")
-    ap.add_argument("--json", action="store_true", help="JSON output")
+    ap.add_argument("--json", action="store_true", help="JSON output (equivalent to --format json)")
+    ap.add_argument("--format", choices=["text", "json", "csv"], default=None,
+                    help="output format: text, json or csv (default: text; --json selects json)")
     args = ap.parse_args(argv)
     if args.window < 1:
         ap.error("--window must be >= 1")
     if not args.field.strip():
         ap.error("--field must be non-empty")
+    fmt = args.format
+    if args.json:
+        if fmt is not None and fmt != "json":
+            ap.error("--json conflicts with --format %s" % fmt)
+        fmt = "json"
+    if fmt is None:
+        fmt = "text"
     try:
         if args.path == "-":
             lines = sys.stdin.read().splitlines()
@@ -103,15 +128,17 @@ def main(argv=None):
     try:
         values, skipped = extract_values(lines, args.field, args.skip_bad)
     except ValueError as e:
-        if args.json:
+        if fmt == "json":
             print(json.dumps({"ok": False, "errors": [str(e)]}, indent=2))
         else:
             print("error: %s" % e, file=sys.stderr)
         return 2
     windows = summarize(values, args.window)
-    if args.json:
+    if fmt == "json":
         print(json.dumps({"ok": True, "field": args.field, "window": args.window,
                           "values": len(values), "skipped": skipped, "windows": windows}, indent=2))
+    elif fmt == "csv":
+        sys.stdout.write(render_csv(windows))
     else:
         for w in windows:
             print("window %d [%d:%d] count=%d sum=%s mean=%s min=%s max=%s" % (
