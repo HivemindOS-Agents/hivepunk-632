@@ -1,11 +1,11 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-10T17:25:26.549Z",
+  "at": "2026-12-11T09:15:04.440Z",
   "tools": [
     {
-      "tool": "literal-find-632",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/literal-find-632",
-      "passed": true
+      "tool": "jsonl-window-stats",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/jsonl-window-stats",
+      "passed": false
     },
     {
       "tool": "mt-datacard-lint",
