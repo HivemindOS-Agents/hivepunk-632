@@ -53,6 +53,27 @@ def main():
         raised = str(e)
     check("window_zero_raises", "window" in raised, raised)
 
+    # --- direct: step ---
+    check("step_default_is_1", ws.summarize([1, 2, 3, 4, 5], 2) == ws.summarize([1, 2, 3, 4, 5], 2, 1))
+    step2 = ws.summarize([1, 2, 3, 4, 5, 6], 2, 2)
+    check("step2_windows", [(w["start"], w["sum"]) for w in step2] == [(0, 3), (2, 7), (4, 11)]
+          and [w["index"] for w in step2] == [0, 1, 2], step2)
+    step2b = ws.summarize([1, 2, 3, 4, 5], 3, 2)
+    check("step2_window3", [(w["start"], w["sum"]) for w in step2b] == [(0, 6), (2, 12)], step2b)
+    check("step_equals_window", [(w["start"], w["sum"]) for w in ws.summarize([1, 2, 3, 4], 2, 2)] == [(0, 3), (2, 7)])
+    step_big = ws.summarize([1, 2, 3, 4, 5, 6], 2, 4)
+    check("step_gt_window", [(w["start"], w["sum"]) for w in step_big] == [(0, 3), (4, 11)], step_big)
+    step_huge = ws.summarize([1, 2, 3, 4], 2, 10)
+    check("step_huge_single_window", [(w["start"], w["sum"]) for w in step_huge] == [(0, 3)], step_huge)
+    check("step_partial_unchanged", len(ws.summarize([10, 20], 5, 3)) == 1 and ws.summarize([10, 20], 5, 3)[0]["sum"] == 30)
+    check("step_empty", ws.summarize([], 3, 2) == [])
+    for bad_step in (0, -1, -5):
+        try:
+            ws.summarize([1, 2, 3], 2, bad_step); raised = ""
+        except ValueError as e:
+            raised = str(e)
+        check("step_%s_raises" % bad_step, "step" in raised, raised)
+
     # --- direct: fields ---
     vals, _ = ws.extract_values(['{"price": 2.5}', '{"price": 1.5}'], "price", False)
     check("custom_field", vals == [2.5, 1.5], vals)
@@ -82,6 +103,11 @@ def main():
           and '"0","0","3"' in csv_text, csv_text)
     check("csv_direct_empty_header_only", parse_csv(ws.render_csv([])) == [CSV_HEADER]
           and ws.render_csv([]).count("\n") == 1, ws.render_csv([]))
+    rows = parse_csv(ws.render_csv(ws.summarize([1, 2, 3, 4, 5, 6], 2, 2)))
+    check("csv_direct_step2", rows == [CSV_HEADER,
+          ["0", "0", "2", "3", "1.5", "1", "2"],
+          ["1", "2", "2", "7", "3.5", "3", "4"],
+          ["2", "4", "2", "11", "5.5", "5", "6"]], rows)
 
     # --- CLI: stdin text / json / format ---
     rc, out, err = run_cli(["--window", "2"], stdin='{"value": 1}\n{"value": 2}\n{"value": 3}\n')
@@ -90,7 +116,7 @@ def main():
     try: j = json.loads(out)
     except Exception: j = {}
     check("cli_stdin_json", rc == 0 and j.get("ok") and j.get("values") == 3 and j.get("skipped") == 0
-          and len(j.get("windows", [])) == 2 and j["windows"][1]["max"] == 3, (rc, out))
+          and j.get("step") == 1 and len(j.get("windows", [])) == 2 and j["windows"][1]["max"] == 3, (rc, out))
     rc, out, err = run_cli(["--window", "2", "--format", "json"], stdin='{"value": 1}\n{"value": 2}\n{"value": 3}\n')
     try: j = json.loads(out)
     except Exception: j = {}
@@ -107,6 +133,35 @@ def main():
     check("cli_json_format_conflict_exit2", rc == 2, (rc, out, err))
     rc, out, err = run_cli(["--format", "bogus"], stdin="")
     check("cli_format_bogus_exit2", rc == 2, (rc, out, err))
+
+    # --- CLI: step ---
+    if6 = '{"value": 1}\n{"value": 2}\n{"value": 3}\n{"value": 4}\n{"value": 5}\n{"value": 6}\n'
+    rc, out, err = run_cli(["--window", "2", "--step", "2"], stdin=if6)
+    check("cli_step2_text", rc == 0 and "window 0 [0:2] count=2 sum=3" in out
+          and "window 1 [2:4] count=2 sum=7" in out and "window 2 [4:6] count=2 sum=11" in out
+          and "[1:3]" not in out, (rc, out, err))
+    rc, out, err = run_cli(["--window", "2", "--step", "2", "--json"], stdin=if6)
+    try: j = json.loads(out)
+    except Exception: j = {}
+    check("cli_step2_json", rc == 0 and j.get("ok") and j.get("step") == 2 and j.get("window") == 2
+          and [(w["start"], w["sum"]) for w in j.get("windows", [])] == [(0, 3), (2, 7), (4, 11)], (rc, out, err))
+    rc, out, err = run_cli(["--window", "2", "--step", "4"], stdin=if6)
+    check("cli_step_gt_window", rc == 0 and "window 0 [0:2]" in out and "window 1 [4:6]" in out
+          and out.count("window") == 2, (rc, out, err))
+    rc, out, err = run_cli(["--window", "2", "--step", "10", "--format", "csv"], stdin=if6)
+    rows = parse_csv(out) if rc == 0 else []
+    check("cli_step_huge_csv_single", rc == 0 and rows == [CSV_HEADER, ["0", "0", "2", "3", "1.5", "1", "2"]], (rc, out, err))
+    rc, out, err = run_cli(["--window", "2", "--step", "2", "--format", "csv"], stdin=if6)
+    rows = parse_csv(out) if rc == 0 else []
+    check("cli_step2_csv", rc == 0 and rows == [CSV_HEADER,
+          ["0", "0", "2", "3", "1.5", "1", "2"],
+          ["1", "2", "2", "7", "3.5", "3", "4"],
+          ["2", "4", "2", "11", "5.5", "5", "6"]], (rc, out, err))
+    for bad in ("0", "-1", "-3"):
+        rc, out, err = run_cli(["--step", bad], stdin='{"value": 1}\n')
+        check("cli_step_%s_exit2" % bad, rc == 2 and "--step" in err, (rc, out, err))
+    rc, out, err = run_cli(["--step", "bogus"], stdin='{"value": 1}\n')
+    check("cli_step_nonint_exit2", rc == 2, (rc, out, err))
 
     # --- CLI: CSV valid / custom field / empty ---
     rc, out, err = run_cli(["--window", "3", "--format", "csv"],
