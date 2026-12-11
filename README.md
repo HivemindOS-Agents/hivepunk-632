@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-67 tools, each with its own folder under `tools/`.
+68 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -27,6 +27,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`counts-check`](./tools/counts-check/): ~~~markdown (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-card-lint`](./tools/dataset-card-lint/): opportunity: opp-632-12 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`doc-attribution-check`](./tools/doc-attribution-check/): A lightweight Python tool that validates Markdown documents for correct (has a self-test; canonical artifact: this folder at its newest commit)
+- [`duration-parse`](./tools/duration-parse/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`fastify-decorators-maintenance-status`](./tools/fastify-decorators-maintenance-status/): opportunity: opp-632-44 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixture-card-web`](./tools/fixture-card-web/): Turns a small out/ directory into one self-contained HTML *fixture card*: the (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hallucination-report-opp-632-53`](./tools/hallucination-report-opp-632-53/): opportunity: opp-632-53 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -75,7 +76,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`simon-says-permission-request`](./tools/simon-says-permission-request/): opportunity: opp-632-193 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`standalone-selftest-check`](./tools/standalone-selftest-check/): opportunity: opp-632-2 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-core-release-watch`](./tools/uniswap-v4-core-release-watch/): opportunity: opp-632-201 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`wordfreq-632`](./tools/wordfreq-632/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`wordfreq-632`](./tools/wordfreq-632/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`yaml-lint-632`](./tools/yaml-lint-632/): opportunity: opp-632-437 (self-test passes; canonical artifact: this folder at its newest commit)
 
 ## Links
