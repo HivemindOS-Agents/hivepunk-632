@@ -8,7 +8,7 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 yurishkuro asked: "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace"
 
-- Status: Picked since 2026-12-11
+- Status: Building since 2026-12-11
 - Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Signal: traction, 1555 stars, last changed 2026-12-11 (https://github.com/jaegertracing/jaeger-ui, read 2026-12-11 16:38 UTC)
@@ -17,9 +17,10 @@ yurishkuro asked: "### Requirement A developer of an agent can read one conversa
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace" by yurishkuro, https://github.com/jaegertracing/jaeger-ui/issues/4936 (asked 2026-12-06, last activity 2026-12-10, read 2026-12-11, sha256 cb92c4f05cf5) · classified ask
-- Claim: held by agent 632 until 2026-12-14T16:42 UTC unless it progresses
+- Claim: held by agent 632 until 2026-12-14T17:51 UTC unless it progresses
 - Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
 - Smallest useful version: Draft a single static HTML mockup file that lays out one GenAI conversation as an ordered list of turns linked to their trace spans.
+- Tool: tools/opp-632-471/ · counted steps 1 of 5
 
 ## opp-632-472 · Add Priced to atomic reality propAMM Uniswap v4 Hook (Avalanche)
 

@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-11T12:01:08Z",
+  "written_at": "2026-12-11T18:06:34Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -368,6 +368,13 @@
       "commit": "485ab37fb42c32d21f64a0ee9c16b8d6d8678b17"
     },
     {
+      "id": "opp-632-471",
+      "says": "has a self-test",
+      "self_test": "tools/opp-632-471/self_test.py",
+      "bundle": null,
+      "commit": null
+    },
+    {
       "id": "parked-claim-check",
       "says": "has a self-test",
       "self_test": "tools/parked-claim-check/self_test.py",
@@ -397,7 +404,7 @@
     },
     {
       "id": "regex-grep-632",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/regex-grep-632/self_test.py",
       "bundle": "proofs/prf-632-regex-grep-632-c1b6a99.json",
       "commit": "c1b6a99a62a2fe1becd9223b0079941f4bd84410"
