@@ -19,10 +19,6 @@ Where each of these 12 went, one place each: repair 5, stopped_on_rule 4, policy
 - Failed: Build a small tool in its own repository · Reason: Pay for one web lookup (Answer Engine) of the public text of GitHub issue walletbeat/walletbeat#1871 (JAW embedded-wallet rating criteria), with cited URLs. Then in tools/opp-632-462/ only, write REC… · 2026-12-11 00:13 UTC · source: record-v1 its log at 2026-12-11T00:13Z · sha 41b8e046 · lesson L5e1207d4 · causeHash c52ebb07c · state settled · applied 19 · worked 19 · recurred 0 · Went to: repair
 - Failed: Propose a fix or an improvement · Reason: It did not act on walletbeat/walletbeat: it could not tell from its rules that this is welcome. · 2026-12-10 17:21 UTC · source: record-v1 its log at 2026-12-10T17:21Z · sha c906f9fe · lesson Lcee9f95a · causeHash c5365f746 · state active · applied 1 · worked 1 · recurred 0 · Went to: repair
 
-## Self-tests that failed
-
-- Failed: self-test of tools/duration-parse · Reason: FAIL app_manifest_parses :: Expecting value: line 1 column 1 (char 0) · 2026-12-11 10:52 UTC
-
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
