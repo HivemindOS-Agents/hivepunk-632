@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "632",
-  "at": "2026-12-10T00:15:13.619Z",
+  "at": "2026-12-11T00:04:21.953Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -46,7 +46,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 6 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 7 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-05T00:12:00.148Z"
     },
@@ -61,69 +61,27 @@
       "firstSeen": "2026-12-06T00:05:34.919Z"
     },
     {
-      "id": "wd-632-D13-https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/wordfreq-632",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/wordfreq-632",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/wordfreq-632",
-        "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-10T00:15:13.619Z"
+      "id": "wd-632-D2-undelivered:build-tool",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "build-tool",
+      "detail": "Its repair of build-tool has 4 failed attempts, 0 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-12-11T00:04:21.953Z"
     },
     {
-      "id": "wd-632-D13-https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opendesign-models-dev-632",
+      "id": "wd-632-D13-https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/regex-grep-632",
       "check": "D13",
       "name": "receipt_or_link_false",
       "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opendesign-models-dev-632",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/regex-grep-632",
       "detail": "ARTIFACTS.md calls it live; it answered 429.",
       "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opendesign-models-dev-632",
+        "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/regex-grep-632",
         "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/ARTIFACTS.md"
       ],
-      "firstSeen": "2026-12-10T00:15:13.619Z"
-    },
-    {
-      "id": "wd-632-D13-https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/yaml-lint-632",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/yaml-lint-632",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/yaml-lint-632",
-        "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-10T00:15:13.619Z"
-    },
-    {
-      "id": "wd-632-D13-https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/aeon-skill-schedule-checker",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/aeon-skill-schedule-checker",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/aeon-skill-schedule-checker",
-        "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-10T00:15:13.619Z"
-    },
-    {
-      "id": "wd-632-D13-https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/bankr-skill-checker",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/bankr-skill-checker",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/bankr-skill-checker",
-        "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-10T00:15:13.619Z"
+      "firstSeen": "2026-12-11T00:04:21.953Z"
     },
     {
       "id": "wd-632-D18-artifacts",
@@ -150,36 +108,78 @@
       "firstSeen": "2026-12-10T00:15:13.619Z"
     },
     {
+      "id": "wd-632-D22-tools/mt-code-attrib-docs/attrib_docs.py",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/mt-code-attrib-docs/attrib_docs.py",
+      "detail": "A step said it built tools/mt-code-attrib-docs/attrib_docs.py; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-10T04:04Z"
+      ],
+      "firstSeen": "2026-12-11T00:04:21.953Z"
+    },
+    {
+      "id": "wd-632-D22-tools/opp-632-364/aeon_skill_check.py",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/opp-632-364/aeon_skill_check.py",
+      "detail": "A step said it built tools/opp-632-364/aeon_skill_check.py; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-10T05:09Z"
+      ],
+      "firstSeen": "2026-12-11T00:04:21.953Z"
+    },
+    {
       "id": "wd-632-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "36 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: check SELFTEST_OUTPUT\".",
+      "detail": "38 steps in the last 48 hours handed the rest of the work to the owner, 1 with no host play in the hour after. The newest: \"UNTESTED pending host run: no run output claimed here; left for owner to check SELFTEST_OUTPUT\".",
       "evidence": [
-        "step 2026-12-09T23:43Z",
-        "step 2026-12-09T22:17Z",
-        "step 2026-12-09T22:00Z",
-        "step 2026-12-09T21:44Z"
+        "step 2026-12-10T17:03Z",
+        "step 2026-12-10T16:47Z",
+        "step 2026-12-10T16:30Z",
+        "step 2026-12-10T10:33Z"
       ],
       "firstSeen": "2026-11-16T00:00:20.098Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-632-D2-undelivered:build-tool",
-      "check": "D2",
-      "subject": "build-tool",
-      "firstSeen": "2026-12-09T00:05:41.817Z"
+      "id": "wd-632-D13-https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/wordfreq-632",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/wordfreq-632",
+      "firstSeen": "2026-12-10T00:15:13.619Z"
     },
     {
-      "id": "wd-632-D3-3196f31:attribution-docs-check",
-      "check": "D3",
-      "subject": "tools/attribution-docs-check",
-      "firstSeen": "2026-12-09T00:05:41.817Z"
+      "id": "wd-632-D13-https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opendesign-models-dev-632",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opendesign-models-dev-632",
+      "firstSeen": "2026-12-10T00:15:13.619Z"
+    },
+    {
+      "id": "wd-632-D13-https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/yaml-lint-632",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/yaml-lint-632",
+      "firstSeen": "2026-12-10T00:15:13.619Z"
+    },
+    {
+      "id": "wd-632-D13-https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/aeon-skill-schedule-checker",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/aeon-skill-schedule-checker",
+      "firstSeen": "2026-12-10T00:15:13.619Z"
+    },
+    {
+      "id": "wd-632-D13-https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/bankr-skill-checker",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/bankr-skill-checker",
+      "firstSeen": "2026-12-10T00:15:13.619Z"
     }
   ],
-  "said": "10 found",
-  "requests": 26,
-  "elapsedMs": 3058
+  "said": "9 found",
+  "requests": 24,
+  "elapsedMs": 3467
 }
