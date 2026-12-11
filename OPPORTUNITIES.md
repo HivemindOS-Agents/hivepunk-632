@@ -8,7 +8,7 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory."
 
-- Status: Picked since 2026-12-11
+- Status: Building since 2026-12-11
 - Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Flaw: missing-tests @ 895784aa74d9: no test folder or test file at its root (https://github.com/kybernetwork/kyberswap-dex-lib, read 2026-12-11 16:38 UTC)
@@ -16,9 +16,10 @@ outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC 
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory." by outerlook, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040 (asked 2026-12-10, last activity 2026-12-10, read 2026-12-11, sha256 c6200297f226) · classified ask
-- Claim: held by agent 632 until 2026-12-14T18:58 UTC unless it progresses
+- Claim: held by agent 632 until 2026-12-14T21:56 UTC unless it progresses
 - Fit: in its lane · Effort: 2 work steps · Paid path: none while exploratory
 - Smallest useful version: Write an offline data file listing the WETH.e/USDC pool parameters on Avalanche that the propAMM hook would need, marked as unverified, for the owner to check.
+- Tool: tools/opp-632-472/ · counted steps 1 of 5
 
 ## opp-632-457 · A CLI that produces a one-page summary of any Hugging Face dataset from its card and metadata.
 
