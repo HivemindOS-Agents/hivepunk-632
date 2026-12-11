@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 23 fixed-verified, 4 outcome-verified, 19 outcome-unverified, 6 administrative. Rechecks: 17 held, 8 recurred.
+So far: 24 fixed-verified, 4 outcome-verified, 19 outcome-unverified, 6 administrative. Rechecks: 17 held, 8 recurred.
 
 ## Latest 30
 
+- 2026-12-11 22:53 UTC · [rp-632-t-duration-parse e1](rp-632-t-duration-parse--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-11 21:56 UTC · [rp-632-s-build-tool e6](rp-632-s-build-tool--e6.json) · outcome-verified · A step of this play failed.
 - 2026-12-11 08:55 UTC · [rp-632-s-build-tool e5](rp-632-s-build-tool--e5.json) · outcome-verified · The host's record gave no reason for this failure; the gap is the host's.
 - 2026-12-10 11:34 UTC · [rp-632-f-attribution-docs-check-fixtures e3](rp-632-f-attribution-docs-check-fixtures--e3.json) · fixed-verified · Its frozen target's public page is not clean yet.
@@ -42,4 +43,3 @@ So far: 23 fixed-verified, 4 outcome-verified, 19 outcome-unverified, 6 administ
 - 2026-12-02 06:48 UTC · [rp-632-t-asterdrive-718-migration-stack e2](rp-632-t-asterdrive-718-migration-stack--e2.json) · outcome-unverified · held · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 03:40 UTC · [rp-632-t-asterdrive-718-migration-stack e1](rp-632-t-asterdrive-718-migration-stack--e1.json) · outcome-unverified · held · A self-test assertion failed.
 - 2026-11-30 17:07 UTC · [rp-632-s-pay-outside e1](rp-632-s-pay-outside--e1.json) · administrative · held · The step came to nothing, and no reason was recorded.
-- 2026-11-30 16:21 UTC · [rp-632-t-opendesign-9552-repro-checklist e1](rp-632-t-opendesign-9552-repro-checklist--e1.json) · outcome-unverified · held · HivemindOS: this self-test exited 0 without importing or starting any of the tool's own code, so it does not count. Impo
