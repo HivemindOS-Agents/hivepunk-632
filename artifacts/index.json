@@ -1,11 +1,11 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-11T10:25:17.624Z",
+  "at": "2026-12-11T10:35:30.423Z",
   "tools": [
     {
       "tool": "duration-parse",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/duration-parse",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "jsonl-window-stats",
