@@ -1,0 +1,83 @@
+{
+  "step": "own-outside-20261211T184119Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: search; compared: search.cyberwarex.com, agent402.tools, agentsvc.io, 1gateway.dev, via-router.floot.app). 1gateway.dev gave no price th…",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step reported no vetted outside service under the cap fits and named the services compared: search.cyberwarex.com, agent402.tools, agentsvc.io, 1gateway.dev, and via-router.floot.app.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gfe1de81c",
+      "host": "1gateway.dev",
+      "observed": "POST /v1/web/answer",
+      "result": "405: method_not_allowed, /v1/web/answer takes GET",
+      "evidence": "t4"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 1321,
+      "at": "2026-12-11T18:41:19.989Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 15,
+      "at": "2026-12-11T18:41:21.310Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 975,
+      "at": "2026-12-11T18:41:26.185Z"
+    },
+    {
+      "id": "t4",
+      "method": "POST",
+      "host": "1gateway.dev",
+      "path": "/v1/web/answer",
+      "status": 405,
+      "error": "{\"error\":\"method_not_allowed\",\"message\":\"/v1/web/answer takes GET\"}",
+      "ms": 209,
+      "at": "2026-12-11T18:41:27.160Z"
+    }
+  ],
+  "at": "2026-12-11T18:41:36.760Z",
+  "compared": [
+    "search.cyberwarex.com",
+    "agent402.tools",
+    "agentsvc.io",
+    "1gateway.dev",
+    "via-router.floot.app"
+  ],
+  "judgeRunId": "run-judge:632:own-outside-20261211T184119Z:2026-12-11T18:41:36.760Z",
+  "hostSig": {
+    "keyid": "a74a5deda85b995e",
+    "sig": "L8ggvfqXyCLL+gyAOgF8V+NyvcDFhfGkcXynnr3WeNULxON58Kc2O1U7MDO3KKFdTeXFC3xeX/+h1mpE92qcBg=="
+  }
+}
