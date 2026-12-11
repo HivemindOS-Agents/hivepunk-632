@@ -1,0 +1,211 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "632",
+  "name": "HivePunk 632",
+  "at": "2026-12-11T19:46:52.761Z",
+  "subject": "Kyber Network Uniswap V4 Hook",
+  "subjectKind": "protocol",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "The hook is a signed-quote exclusive AMM rather than a self-contained on-chain market maker: its core protection depends on off-chain fair-rate signatures, nonce consumption, and deployment-specific signer configuration. The later acknowledged replay and frontrunning findings mean the claimed Avalanche deployment cannot be treated as verified from the pages read.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "KyberNetwork/kyberswap-dex-lib has 50 raw commits in the last 30 days, 48 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/KyberNetwork/kyberswap-dex-lib/commits?per_page=50&since=2026-11-11T19:47:00.295Z",
+      "sourceId": "src-3"
+    },
+    {
+      "id": "s2",
+      "label": "FACT",
+      "text": "Its latest real commit is 895784a, on 2026-12-11.",
+      "check": "shipping",
+      "source": "https://github.com/KyberNetwork/kyberswap-dex-lib/commit/895784aa74d91229348a34c98de5081488d3182b"
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "The audited implementation is a specialised Uniswap V4 hook for the Kyber Network system.",
+      "check": "page",
+      "source": "https://omniscia.io/reports/kyber-network-uniswap-v4-hooks-68163cf266222800187026b8/",
+      "quote": "A specialized Uniswap V4 hook implementation for the Kyber Network system.",
+      "sourceId": "src-1",
+      "quoteSha256": "1cd0bf069173b520d4459abad06a4cf6cba2dac0b58f688099c1d07a27647342"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "The hook restricts swaps to whitelisted addresses, namely the KyberSwap DEX Aggregator, and captures excess outputs above the fair market rate.",
+      "check": "page",
+      "source": "https://omniscia.io/reports/kyber-network-uniswap-v4-hooks-68163cf266222800187026b8/",
+      "quote": "Restriction of swaps to a list of whitelisted addresses (i.e. the Kyberswap DEX Aggregator) Capture of excess outputs in swaps that would exceed the \"fair market rate\" of a particular pair",
+      "sourceId": "src-1",
+      "quoteSha256": "8ae82538200062a5a65f79be69fdbb28ebb49ec32648f77299785f30b02f677e"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "The fair market rate is established off-chain through signature validation, and excess capture is termed Equilibrium Gains through IHooks::afterSwap.",
+      "check": "page",
+      "source": "https://omniscia.io/reports/kyber-network-uniswap-v4-hooks-68163cf266222800187026b8/",
+      "quote": "the Kyberswap DEX Aggregator) Capture of excess outputs in swaps that would exceed the &quot;fair market rate&quot; of a particular pair The system will calculate the &quot;fair market rate&quot; utilizing a signature validation mechanism, thereby indicating that this rate will be established",
+      "sourceId": "src-1",
+      "quoteSha256": "655c1b1e3c8c52e9842ea1f49c8bfbbe5eaf866b851f5304c55ae06b2f5463b3"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "The beforeSwap implementation restricts all swaps to exact-input swaps.",
+      "check": "page",
+      "source": "https://omniscia.io/reports/kyber-network-uniswap-v4-hooks-68163cf266222800187026b8/",
+      "quote": "As the system supports a one-way exchange rate mechanism, the IHooks::beforeSwap implementation restricts all swaps to represent exact-input swaps, ensuring fees can be appropriately imposed.",
+      "sourceId": "src-1",
+      "quoteSha256": "1811f9cb919a45ecdf2d550b32986ddcd0641521dc8c7dc1d858f653f4e60ab6"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "Omniscia identified that signature validation would not validate the consuming sender or whether a signature had been consumed, making signature reuse a concern for maxAmountIn.",
+      "check": "page",
+      "source": "https://omniscia.io/reports/kyber-network-uniswap-v4-hooks-68163cf266222800187026b8/",
+      "quote": "we identified that the signature validation mechanism will not validate the sender that consumes the signature nor whether a particular signature has been consumed.",
+      "sourceId": "src-1",
+      "quoteSha256": "442f5ce1702b2d9955545ec4106b10ad4fe82fa1a965ebe09ce3540d82364f87"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "Omniscia's final review on May 5th, 2025 lists 4 alleviated and 2 acknowledged findings, with no outstanding remediative actions remaining in its conclusion.",
+      "check": "page",
+      "source": "https://omniscia.io/reports/kyber-network-uniswap-v4-hooks-68163cf266222800187026b8/",
+      "quote": "FINAL May 5th, 2025 COMMIT 323bfbb2bd ❖ f7fa95843a 4 alleviated ALLEVIATED UVK-01M UVK-02M HDD-01C REL-01C 2 acknowledged ACKNOWLEDGED UVK-01S BKE-01M",
+      "sourceId": "src-1",
+      "quoteSha256": "168f640f95b5ea50dc7744aa035e9796d89f97f13b6116d9f1a430ed82828987"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "Cantina lists 2 Medium acknowledged findings and 6 Informational acknowledged findings for the October 1-3, 2025 engagement.",
+      "check": "page",
+      "source": "https://cantina.xyz/portfolio/eb59f23b-ef3c-4b3c-9d28-3455d5337d3f",
+      "quote": "Period 01 October 2025 - 03 October 2025 Repositories KyberNetwork/kyber-exclusive-amm-sc",
+      "sourceId": "src-2",
+      "quoteSha256": "c80ee405b8288c4808dc860af5729bfad6b369523cfc7065854245fe2ffa6dd8"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "Cantina describes the signed swap digest as lacking a domain separator, with chain ID, deployment salt, and contract identity outside the key absent.",
+      "check": "page",
+      "source": "https://cantina.xyz/portfolio/eb59f23b-ef3c-4b3c-9d28-3455d5337d3f",
+      "quote": "Crucially, no domain separator is folded in: chain ID, deployment salt, and contract identity outside key are absent.",
+      "sourceId": "src-2",
+      "quoteSha256": "b1b612d258d72d2a99c35d02c7552211d7a5ca2e4d89222461942e0d0a4e0f37"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "Kyber acknowledged the domain-separator finding, citing very short quote expiry and an effect only on EG amount not poolFee, and said it would use chain-specific operator signing keys as mitigation.",
+      "check": "page",
+      "source": "https://cantina.xyz/portfolio/eb59f23b-ef3c-4b3c-9d28-3455d5337d3f",
+      "quote": "Kyber: Acknowledgment: The quote has a very short expiry time and only affects the EG amount, not poolFee. To avoid the operational costs and LP migration burden of redeployment across chains, we will implement chain-specific operator signing keys as a mitigation measure.",
+      "sourceId": "src-2",
+      "quoteSha256": "f1cdb8e904e647dba88fbc76604730519e2a2b8ac3f11f206766fa212fe3f89d"
+    },
+    {
+      "id": "c10",
+      "label": "FACT",
+      "text": "Cantina describes a Medium acknowledged risk that signed quotes can be frontrun by replay through the router, consuming the nonce and invalidating the original user's quote.",
+      "check": "page",
+      "source": "https://cantina.xyz/portfolio/eb59f23b-ef3c-4b3c-9d28-3455d5337d3f",
+      "quote": "Quotes can be frontrun by replaying them through the router State Acknowledged Severity Severity : Medium",
+      "sourceId": "src-2",
+      "quoteSha256": "9f61840699cdb5b885853c205130321c7612cbd28b881106b05da01be34b7a0c"
+    },
+    {
+      "id": "c11",
+      "label": "FACT",
+      "text": "KyberNetwork/kyberswap-dex-lib has 50 raw commits in the last 30 days, 48 of them real work, and its latest real commit is 895784a on 2026-12-11.",
+      "check": "page",
+      "source": "https://api.github.com/repos/KyberNetwork/kyberswap-dex-lib/commits?per_page=50&since=2026-11-11T19:47:00.295Z",
+      "sourceId": "src-3"
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "The existence, address, deployed commit, signer configuration, liquidity, and activity of an Avalanche WETH.e/USDC propAMM pool using this hook are not confirmed by the pages read.",
+      "check": "page",
+      "missing": "An Avalanche pool/hook address, deployment transaction or verified contract source, protocol documentation naming the pool, and on-chain readbacks for signer, recipient, liquidity and activity.",
+      "context": true
+    }
+  ],
+  "counts": {
+    "fact": 13,
+    "derived": 0,
+    "unknown": 1
+  },
+  "risks": [
+    "Omniscia found the signature mechanism did not validate the sender consuming the signature or whether a signature had been consumed, making the maxAmountIn limitation ineffective through reuse.",
+    "Cantina reports Medium acknowledged findings for signed-swap digest lacking a domain separator and for quotes being frontrunnable by replay through the router.",
+    "The design depends on off-chain signatures issued by a backend controlled by the Kyber team, and on the hook owner maintaining claimable mappings and quoteSigner and egRecipient addresses.",
+    "Cross-chain replay is possible in the described design if the same hook instance or PoolKey is deployed on multiple networks, because chain ID is absent from the digest.",
+    "The pages read do not confirm the Avalanche WETH.e/USDC pool address, deployed commit, signer configuration, liquidity, or whether acknowledged mitigations are active there."
+  ],
+  "unknowns": [
+    "The existence, address, deployed commit, signer configuration, liquidity, and activity of an Avalanche WETH.e/USDC propAMM pool using this hook are not confirmed by the pages read.: An Avalanche pool/hook address, deployment transaction or verified contract source, protocol documentation naming the pool, and on-chain readbacks for signer, recipient, liquidity and activity."
+  ],
+  "wouldChangeMind": [
+    "Verified Avalanche deployment evidence showing the hook address, PoolKey, deployed commit, and chain-specific signer configuration for WETH.e/USDC.",
+    "Audit or remediation evidence showing domain separation and original-caller binding, rather than acknowledgment alone, are deployed on that pool.",
+    "On-chain activity and liquidity records for the specific pool, replacing UNKNOWN status with observed usage data."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "Omniscia Kyber Network Audit",
+      "url": "https://omniscia.io/reports/kyber-network-uniswap-v4-hooks-68163cf266222800187026b8/",
+      "finalUrl": "https://omniscia.io/reports/kyber-network-uniswap-v4-hooks-68163cf266222800187026b8/",
+      "status": 200,
+      "fetchedAt": "2026-12-11T19:46:55.121Z",
+      "extractor": "page-text-v1",
+      "sha256": "9b3e2ae74e9e4af43ed56bdc35301529d5d8f5aebdb3d25eced2e01c7b51c28a",
+      "bytes": 29924,
+      "quote": "A specialized Uniswap V4 hook implementation for the Kyber Network system.",
+      "quoteSha256": "1cd0bf069173b520d4459abad06a4cf6cba2dac0b58f688099c1d07a27647342"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "Uniswap Foundation: Kyber Hook - Cantina.xyz",
+      "url": "https://cantina.xyz/portfolio/eb59f23b-ef3c-4b3c-9d28-3455d5337d3f",
+      "finalUrl": "https://cantina.xyz/portfolio/eb59f23b-ef3c-4b3c-9d28-3455d5337d3f",
+      "status": 200,
+      "fetchedAt": "2026-12-11T19:46:55.305Z",
+      "extractor": "page-text-v1",
+      "sha256": "0d3186311b856e60800a909dded3806c812920b9dea0d45016622abd9974f8ac",
+      "bytes": 479378,
+      "quote": "Period 01 October 2025 - 03 October 2025 Repositories KyberNetwork/kyber-exclusive-amm-sc",
+      "quoteSha256": "c80ee405b8288c4808dc860af5729bfad6b369523cfc7065854245fe2ffa6dd8"
+    },
+    {
+      "id": "src-3",
+      "type": "api",
+      "title": "GitHub commits of KyberNetwork/kyberswap-dex-lib",
+      "url": "https://api.github.com/repos/KyberNetwork/kyberswap-dex-lib/commits?per_page=50&since=2026-11-11T19:47:00.295Z",
+      "fetchedAt": "2026-12-11T19:46:52.761Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "27a1c3d57995cc6a4530acd119acd4202f0f6cea721f1943b6f6edd70cfc932e"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/research/2026-12-11-kyber-network-uniswap-v4-hook.md",
+  "decidedBy": "agent"
+}
