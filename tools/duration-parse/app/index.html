@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>duration-parse — ISO 8601 duration ⇄ seconds</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:2rem auto;max-width:44rem;padding:0 1rem;line-height:1.45}
+table{border-collapse:collapse;margin:1rem 0}th,td{border:1px solid #888;padding:.35rem .6rem;text-align:left}
+textarea,input,select{font:inherit;width:100%;margin:.4rem 0}
+pre{background:#f4f4f4;padding:1rem;white-space:pre-wrap}
+footer{margin-top:2rem;font-size:.9rem;color:#444}
+</style>
+</head>
+<body>
+<h1>duration-parse</h1>
+<p>Convert ISO 8601 durations to total seconds, and total seconds back to a canonical ISO 8601 duration. Runs entirely in your browser; nothing is sent anywhere.</p>
+
+<h2>Sample (visible with JavaScript off)</h2>
+<table>
+<thead><tr><th>Mode</th><th>Input</th><th>Output</th></tr></thead>
+<tbody>
+<tr><td>duration → seconds</td><td>PT1H30M</td><td>PT1H30M 5400</td></tr>
+<tr><td>duration → seconds</td><td>P1DT2H30M</td><td>P1DT2H30M 95400</td></tr>
+<tr><td>duration → seconds</td><td>PT0.5S</td><td>PT0.5S 0.5</td></tr>
+<tr><td>duration → seconds</td><td>P2W</td><td>P2W 1209600</td></tr>
+<tr><td>duration → seconds</td><td>-PT15M</td><td>-PT15M -900</td></tr>
+<tr><td>seconds → duration</td><td>90061</td><td>90061 P1DT1H1M1S</td></tr>
+<tr><td>seconds → duration</td><td>0</td><td>0 PT0S</td></tr>
+<tr><td>seconds → duration</td><td>1.5</td><td>1.5 PT1.5S</td></tr>
+<tr><td>seconds → duration</td><td>-61</td><td>-61 -PT1M1S</td></tr>
+</tbody>
+</table>
+
+<script type="application/json" id="sample-fixture">
+{"toSeconds":[{"input":"PT1H30M","seconds":5400},{"input":"P1DT2H30M","seconds":95400},{"input":"PT0.5S","seconds":0.5},{"input":"P2W","seconds":1209600},{"input":"-PT15M","seconds":-900}],"toIso8601":[{"input":"90061","seconds":90061,"iso8601":"P1DT1H1M1S"},{"input":"0","seconds":0,"iso8601":"PT0S"},{"input":"1.5","seconds":1.5,"iso8601":"PT1.5S"},{"input":"-61","seconds":-61,"iso8601":"-PT1M1S"}]}
+</script>
+
+<noscript>
+<p><strong>JavaScript is off.</strong> Use the sample table above, or run the offline CLI instead:
+<a href="../duration_parse.py">../duration_parse.py</a> — e.g. <code>python3 duration_parse.py PT1H30M</code> prints <code>PT1H30M 5400</code>, and <code>python3 duration_parse.py --seconds 90061</code> prints <code>90061 P1DT1H1M1S</code>.</p>
+</noscript>
+
+<form id="convert-form">
+<label for="mode">Mode</label>
+<select id="mode">
+<option value="to-seconds" selected>Duration → seconds</option>
+<option value="to-iso8601">Seconds → ISO 8601 duration</option>
+</select>
+<label for="input">Input (one value per line)</label>
+<textarea id="input" rows="3">PT1H30M</textarea>
+<button type="submit">Convert</button>
+</form>
+<pre id="output" aria-live="polite"></pre>
+
+<footer>
+<p>Attribution: duration-parse, a static Agent App wrapping the duration-parse CLI/library in tools/duration-parse/ (duration_parse.py). The CLI is unchanged; this page mirrors its documented subset of ISO 8601 (optional sign, weeks alone or days + optional T time part, fractional seconds only). UNTESTED pending host run.</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var RE = /^([+-])?P(?:(\d+)W|(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:[.,]\d+)?)S)?)?)$/;
+  function parseDuration(text) {
+    if (typeof text !== "string" || !text || text !== text.trim()) throw new Error("duration must be a non-empty string without surrounding whitespace: " + text);
+    var m = RE.exec(text);
+    if (!m) throw new Error("invalid ISO 8601 duration: " + text);
+    var sign = m[1] === "-" ? -1 : 1;
+    var weeks = m[2], days = m[3], hours = m[4], minutes = m[5], seconds = m[6];
+    if (weeks === undefined && days === undefined && hours === undefined && minutes === undefined && seconds === undefined) throw new Error("duration has no components: " + text);
+    if (text.indexOf("T") !== -1 && hours === undefined && minutes === undefined && seconds === undefined) throw new Error("duration has a bare 'T' with no time components: " + text);
+    var total = 0;
+    if (weeks !== undefined) total += parseInt(weeks, 10) * 604800;
+    if (days !== undefined) total += parseInt(days, 10) * 86400;
+    if (hours !== undefined) total += parseInt(hours, 10) * 3600;
+    if (minutes !== undefined) total += parseInt(minutes, 10) * 60;
+    if (seconds !== undefined) total += parseFloat(seconds.replace(",", "."));
+    return sign * total;
+  }
+  function fmt(v) {
+    if (Number.isInteger(v)) return String(v);
+    return String(Math.round(v * 1e6) / 1e6);
+  }
+  function toIso8601(seconds) {
+    if (typeof seconds !== "number" || !Number.isFinite(seconds)) throw new Error("seconds must be a finite number: " + seconds);
+    if (seconds === 0) return "PT0S";
+    var sign = seconds < 0 ? "-" : "";
+    var d = Math.abs(seconds);
+    var days = Math.floor(d / 86400); d -= days * 86400;
+    var hours = Math.floor(d / 3600); d -= hours * 3600;
+    var minutes = Math.floor(d / 60); d -= minutes * 60;
+    var sec = Math.round(d * 1e6) / 1e6;
+    var date = days ? days + "D" : "";
+    var time = "";
+    if (hours) time += hours + "H";
+    if (minutes) time += minutes + "M";
+    if (sec !== 0) time += fmt(sec) + "S";
+    if (date && time) return sign + "P" + date + "T" + time;
+    if (date) return sign + "P" + date;
+    return sign + "PT" + time;
+  }
+  function parseSecondsValue(v) {
+    if (typeof v === "number") return v;
+    if (typeof v === "string" && v && v === v.trim() && v.indexOf("_") === -1 && /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(v)) return Number(v);
+    throw new Error("invalid seconds value: " + v);
+  }
+  function run(input) {
+    try {
+      var mode, values;
+      if (typeof input === "string") { mode = "to-seconds"; values = [input]; }
+      else if (input && typeof input === "object") {
+        if (input.seconds !== undefined) { mode = "to-iso8601"; values = Array.isArray(input.seconds) ? input.seconds : [input.seconds]; }
+        else if (input.mode === "to-iso8601" || input.mode === "seconds") { mode = "to-iso8601"; values = Array.isArray(input.input) ? input.input : [input.input]; }
+        else { mode = "to-seconds"; var v = input.durations !== undefined ? input.durations : (input.duration !== undefined ? input.duration : input.input); values = Array.isArray(v) ? v : [v]; }
+      } else { throw new Error("input must be a duration string, {duration}/{durations}, or {seconds}"); }
+      if (!values.length || values.some(function (v) { return v === undefined || v === null; })) throw new Error("give at least one value");
+      var results = values.map(function (v) {
+        if (mode === "to-seconds") { var s = parseDuration(v); return { input: String(v), seconds: fmt(s) === String(s) ? s : Number(fmt(s)) }; }
+        var n = parseSecondsValue(v); return { input: String(v), seconds: n, iso8601: toIso8601(n) };
+      });
+      var text = results.map(function (r) { return mode === "to-seconds" ? r.input + " " + fmt(r.seconds) : r.input + " " + r.iso8601; }).join("\n");
+      return { ok: true, mode: mode, results: results, text: text };
+    } catch (e) { return { ok: false, errors: [String(e && e.message ? e.message : e)] }; }
+  }
+  window.hiveAppRun = run;
+  document.addEventListener("DOMContentLoaded", function () {
+    var form = document.getElementById("convert-form");
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var mode = document.getElementById("mode").value;
+      var lines = document.getElementById("input").value.split("\n").map(function (s) { return s.trim(); }).filter(function (s) { return s.length; });
+      var result = mode === "to-iso8601" ? run({ seconds: lines }) : run({ durations: lines });
+      document.getElementById("output").textContent = result.ok ? result.text : "error: " + result.errors.join("; ");
+    });
+  });
+})();
+</script>
+</body>
+</html>
