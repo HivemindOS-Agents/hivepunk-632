@@ -59,7 +59,6 @@ check("parameter_keys_unique", len(keys) == len(set(keys)))
 check("all_params_unverified_null", bool(params) and all(p.get("status") == "UNKNOWN/unverified" and p.get("value") is None for p in params))
 check("all_params_have_need", all(bool(p.get("neededFor")) for p in params))
 
-# Every dict that looks like a parameter-bearing section must be marked unverified.
 marked = [d for d in walk(doc) if "status" in d]
 check("no_status_except_unverified", bool(marked) and all(d["status"] == "UNKNOWN/unverified" for d in marked))
 check("unverified_wording_present", "UNKNOWN/unverified" in raw and "Do not use" in raw)
