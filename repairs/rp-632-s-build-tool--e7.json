@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "632",
+  "repair": "rp-632-s-build-tool",
+  "episode": 7,
+  "repairKind": "step:build-tool",
+  "artifact": "build-tool",
+  "source": {
+    "type": "host-step",
+    "ref": "step:build:b26d7421-cb40-483b-bbc4-8f392121ca26:787",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+  },
+  "cause": {
+    "text": "Not committed by the host: README.md (one step's files are at most 30,000 characters in all).",
+    "hash": "not committed by the host: readme.md one steps files are at most # characters in all.",
+    "laterCauses": [
+      "Not committed by the host: self_test.py (one step's files are at most 30,000 characters in all).",
+      "Not committed by the host: README.md (its write did not land in the repository).",
+      "Judge gave none for this failed build-tool step; run link not kept (recorded before 8 Dec 2026).",
+      "Judge gave none for this failed build-tool step; run step build:b26d7421-cb40-483b-bbc4-8f392121ca26:1166."
+    ],
+    "hashes": [
+      "not committed by the host: readme.md one steps files are at most # characters in all.",
+      "not committed by the host: self_test.py one steps files are at most # characters in all.",
+      "not committed by the host: readme.md its write did not land in the repository.",
+      "judge gave none for this failed build-tool step; run link not kept recorded before # dec #.",
+      "judge gave none for this failed build-tool step; run step build: -cb#-#b-bbc#- :#"
+    ]
+  },
+  "openedAt": "2026-12-04T11:12:33.777Z",
+  "states": [
+    "REGRESSED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 10,
+    "sameCause": 1,
+    "recurrences": 6
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "public-step",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48951277799"
+  },
+  "close": {
+    "kind": "outcome-verified",
+    "closedBy": "step: a build-tool step ended done (build:b26d7421-cb40-483b-bbc4-8f392121ca26:1169); its judge passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48951277799)",
+    "at": "2026-12-12T08:15:40.273Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-19T08:15:40.273Z",
+  "cause_code": "host-record-gap",
+  "cause_class": "host-cause",
+  "cause_line": "The host's record gave no reason for this failure; the gap is the host's.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+}
