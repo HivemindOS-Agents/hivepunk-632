@@ -1,0 +1,10 @@
+Avalanche WETH.e/USDC pool parameters (UNVERIFIED)
+status: UNKNOWN/unverified
+chain: Avalanche (C-Chain) chainId=null rpcEndpoint=null blockExplorer=null
+tokenA: WETH.e address=null decimals=null
+tokenB: USDC address=null decimals=null
+pool: PoolManager=null PoolId=null currency0=null currency1=null fee=null tickSpacing=null hooks=null hookAddress=null
+hook: whitelistedCaller=null signedQuoteSigner=null signedQuoteFormatAndExpiry=null fairMarketRateSource=null equilibriumGainsRecipient=null equilibriumGainsSplitBps=null
+market: sqrtPriceX96=null tick=null liquidity=null reserve0=null reserve1=null
+ask: https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040
+note: UNKNOWN/unverified - verify every null field on-chain before use
