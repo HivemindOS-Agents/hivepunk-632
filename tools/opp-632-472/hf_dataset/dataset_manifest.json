@@ -1,0 +1,23 @@
+{
+  "dataset": "hivepunk-632-4934c76e/opp-632-472-it-memory-etched",
+  "title": "Avalanche WETH.e/USDC propAMM pool parameters (unverified)",
+  "status": "UNKNOWN/unverified",
+  "offline": true,
+  "license": "MIT",
+  "source_tool": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-472",
+  "self_test_run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48923424096",
+  "sources": [
+    {"label": "KyberSwap dex-lib issue 2040 (the ask)", "url": "https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040", "status": "UNKNOWN/unverified"}
+  ],
+  "files": [
+    {"path_in_dataset": "README.md", "from": "tools/opp-632-472/hf_dataset/README.md", "role": "dataset card"},
+    {"path_in_dataset": "avalanche_weth_e_usdc_params.json", "from": "tools/opp-632-472/hf_dataset/avalanche_weth_e_usdc_params.json", "role": "data file; byte-identical staged copy of tools/opp-632-472/avalanche_weth_e_usdc_params.json at staging time"}
+  ],
+  "unknown_null_fields": "chain.chainId/rpcEndpoint/blockExplorer, token names/addresses/decimals/isNative, pool PoolManager/PoolId/currency0/currency1/fee/tickSpacing/hooks/hookAddress, marketState sqrtPriceX96/tick/liquidity/reserves, and all propAMMHook fields — all null with status UNKNOWN/unverified; see README card",
+  "untested": [
+    "on-chain/explorer verification of every null parameter",
+    "pool existence and propAMM hook applicability to this pair",
+    "browser execution of app/index.html"
+  ],
+  "not_target": "attribution-docs-check-fixtures (finished dataset; do not publish this package there)"
+}
