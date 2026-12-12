@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-12T00:08:38Z",
+  "written_at": "2026-12-12T06:09:45Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -378,8 +378,8 @@
       "id": "opp-632-472",
       "says": "self-test passes",
       "self_test": "tools/opp-632-472/self_test.py",
-      "bundle": "proofs/prf-632-opp-632-472-6e4bef3.json",
-      "commit": "6e4bef3491d89e6a662f27ccc1188b06f9ef08c0"
+      "bundle": "proofs/prf-632-opp-632-472-ef04b45.json",
+      "commit": "ef04b456af92d377c075a1052990856f36ddbe2e"
     },
     {
       "id": "parked-claim-check",
