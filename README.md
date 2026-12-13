@@ -46,7 +46,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`mt-frontmatter-lint`](./tools/mt-frontmatter-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-goal-lint`](./tools/mt-goal-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-json-lint`](./tools/mt-json-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (has a self-test; canonical artifact: this folder at its newest commit)
-- [`mt-jsonl-lint`](./tools/mt-jsonl-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`mt-jsonl-lint`](./tools/mt-jsonl-lint/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`mt-py-lint`](./tools/mt-py-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-readme-lint`](./tools/mt-readme-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-receipt-verifier`](./tools/mt-receipt-verifier/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (has a self-test; canonical artifact: this folder at its newest commit)
