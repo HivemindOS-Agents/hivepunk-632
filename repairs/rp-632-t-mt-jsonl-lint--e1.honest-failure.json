@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "kind": "honest-failure",
+  "agent": "632",
+  "tool": "mt-jsonl-lint",
+  "repair": "rp-632-t-mt-jsonl-lint",
+  "episode": 1,
+  "change": "632/mt-jsonl-lint/e1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-13T16:03:50.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49131578677",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 2,
+      "at": "2026-12-13T16:23:28.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49133673529",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-13T16:42:30.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49135723434",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    }
+  ],
+  "verified_by": "none",
+  "text": "3 verify rounds of tools/mt-jsonl-lint/ failed with no pass between them. Nothing from this change is verified or shipped. Causes: A self-test assertion failed.",
+  "cause_code": "selftest-assert-failed",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json",
+  "sha256": "5a38cd371b655258a7bda30766de0ddc9a1b48520f528c21b0d13ceabbcd3243"
+}
