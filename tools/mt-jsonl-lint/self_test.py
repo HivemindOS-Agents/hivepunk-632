@@ -10,6 +10,10 @@ Rule proved by exact-fit case: 12-char line passes at max 12, fails at 11.
 v2.3: removed stray trailing quote at old line 120 (unterminated
 string literal in cli_v2_json_combo) and two dead placeholder lines
 above the real cli_max_chars_exit1 check. No expectation changed.
+
+v3.0: opt-in duplicate-key detection. All v2.3 checks kept unchanged;
+new checks cover default-off, top-level and nested duplicates with
+counts preserved, scan_paths forwarding, and CLI text/JSON.
 """
 import json
 import subprocess
@@ -50,6 +54,8 @@ def main():
         types.write_text('[1, 2]\n{"id": 3, "pad": "xxxxxxxxxx"}\n', encoding="utf-8")
         bad = td / "bad.jsonl"
         bad.write_text('{"id": 1}\nnot json\n[1, 2]\n', encoding="utf-8")
+        dup = td / "dup.jsonl"
+        dup.write_text('{"id": 1, "id": 2}\n{"id": 3}\n', encoding="utf-8")
         longline = '{"a": 12345}'  # 12 chars
         check("fixture_len_types_line1", len('[1, 2]') == 6)
         check("fixture_len_types_line2", len('{"id": 3, "pad": "xxxxxxxxxx"}') == 30)
@@ -95,6 +101,25 @@ def main():
         r = res[0]
         check("scan_paths_v2", r["records"] == 2 and r["objects"] == 1 and kinds(r) == [(2, "line-too-long")], r)
 
+        # v3 API: duplicate keys, default off, counts preserved
+        r = scan_text('{"id": 1, "id": 2}\n', source="x")
+        check("dup_default_off_ok", r["ok"] and r["records"] == 1 and r["objects"] == 1 and r["reject_duplicate_keys"] is False, r)
+        r = scan_text('{"id": 1, "id": 2}\n', source="x", reject_duplicate_keys=True)
+        check("dup_top_level", kinds(r) == [(1, "duplicate-key")] and r["records"] == 1 and r["objects"] == 1 and r["reject_duplicate_keys"] is True, r)
+        check("dup_top_level_message", r["issues"][0]["message"] == 'duplicate key: "id"', r)
+        r = scan_text('{"a": {"x": 1, "x": 2}}\n', source="x", reject_duplicate_keys=True)
+        check("dup_nested", kinds(r) == [(1, "duplicate-key")] and r["records"] == 1 and r["objects"] == 1, r)
+        r = scan_text('{"id": 1, "id": 2, "id": 3}\n', source="x", reject_duplicate_keys=True)
+        check("dup_triple_one_issue", kinds(r) == [(1, "duplicate-key")], r)
+        r = scan_text('{"id": 1}\n{"meta": {"x": 1}}\n', source="x", reject_duplicate_keys=True)
+        check("dup_clean_ok", r["ok"] and r["objects"] == 2, r)
+        r = scan_text('[{"k": 1, "k": 2}]\n', source="x", require_objects=False, reject_duplicate_keys=True)
+        check("dup_in_array_object", kinds(r) == [(1, "duplicate-key")] and r["records"] == 1 and r["objects"] == 0, r)
+        res = scan_paths([dup])
+        check("scan_paths_dup_default_off", res[0]["ok"] and res[0]["records"] == 2 and res[0]["objects"] == 2, res)
+        res = scan_paths([dup], reject_duplicate_keys=True)
+        check("scan_paths_dup_on", kinds(res[0]) == [(1, "duplicate-key")] and res[0]["records"] == 2 and res[0]["objects"] == 2, res)
+
         # CLI checks
         p = run_cli([str(good)])
         check("cli_valid_exit0", p.returncode == 0, (p.returncode, p.stdout, p.stderr))
@@ -110,7 +135,7 @@ def main():
         p = run_cli(["--json", str(good)])
         try:
             payload = json.loads(p.stdout)
-            ok = p.returncode == 0 and payload["max_line_chars"] is None and payload["ok"]
+            ok = p.returncode == 0 and payload["max_line_chars"] is None and payload["reject_duplicate_keys"] is False and payload["ok"]
         except Exception:
             ok = False; payload = p.stdout
         check("cli_json_max_chars_null_default", ok, payload)
@@ -124,6 +149,22 @@ def main():
         except Exception:
             ok = False; payload = p.stdout
         check("cli_v2_json_combo", ok, payload)
+        p = run_cli([str(dup)])
+        check("cli_dup_default_off_exit0", p.returncode == 0, (p.returncode, p.stdout, p.stderr))
+        p = run_cli(["--reject-duplicate-keys", str(dup)])
+        check("cli_dup_rejected_exit1", p.returncode == 1 and "dup.jsonl:1: duplicate-key" in p.stdout and "dup.jsonl:2:" not in p.stdout, (p.returncode, p.stdout))
+        p = run_cli(["--json", "--reject-duplicate-keys", str(dup)])
+        try:
+            payload = json.loads(p.stdout)
+            f = payload["files"][0]
+            ok = (p.returncode == 1 and payload["reject_duplicate_keys"] is True
+                  and f["reject_duplicate_keys"] is True and f["records"] == 2 and f["objects"] == 2
+                  and [(i["line"], i["kind"]) for i in f["issues"]] == [(1, "duplicate-key")])
+        except Exception:
+            ok = False; payload = p.stdout
+        check("cli_v3_json_dup_combo", ok, payload)
+        p = run_cli(["--reject-duplicate-keys", "-"], stdin_text='{"id": 1, "id": 2}\n')
+        check("cli_v3_stdin_dup", p.returncode == 1 and "duplicate-key" in p.stdout, (p.returncode, p.stdout))
         p = run_cli(["-"], stdin_text='{"id": 1}\n')
         check("cli_stdin", p.returncode == 0, (p.returncode, p.stdout))
         p = run_cli(["--allow-top-level-non-object", "-"], stdin_text='[1, 2]\n')
