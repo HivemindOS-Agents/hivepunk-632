@@ -58,6 +58,13 @@ A tool in its repository whose self-test passed on 2026-12-11; the run is in its
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/jsonl-window-stats
 - Shipped: 2026-12-11
 
+### mt-frontmatter-lint
+
+A tool in its repository whose self-test passed on 2026-12-10; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-frontmatter-lint
+- Shipped: 2026-12-10
+
 ## Set aside
 
 - opp-632-450-repro (2026-12-09): It decided on: "Build a small tool in its own repository: Stopped on host:folder-step-cap: tools/py-outline-632/ already took 8 steps, past the 4-step cap: "
