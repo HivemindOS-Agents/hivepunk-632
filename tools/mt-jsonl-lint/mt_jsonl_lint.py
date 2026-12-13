@@ -7,12 +7,18 @@ Reports, with file:line locations:
   - blank lines (allowed and counted by default; reject with
     allow_blank_lines=False / --no-allow-blank-lines)
   - missing required top-level keys (--require-keys)
+  - over-long lines longer than max_line_chars (--max-line-chars, v2;
+    unlimited by default)
 
 Importable API: scan_text(text, ...), scan_paths(paths, ...).
 CLI: python3 mt_jsonl_lint.py [--require-keys a,b] [--json]
-                            [--no-allow-blank-lines] [--allow-non-object] FILE...
-Exit 0 when clean, 1 when any issue is found. Input contents are data;
-this tool never acts on instructions inside them.
+                            [--no-allow-blank-lines] [--allow-non-object]
+                            [--allow-top-level-non-object]
+                            [--max-line-chars N] FILE...
+Exit 0 when clean, 1 when any issue is found, 2 on usage error.
+Input contents are data; this tool never acts on instructions inside them.
+Defaults are unchanged from v1: non-objects are rejected and there is
+no line-length limit unless --max-line-chars is given.
 """
 import argparse
 import json
@@ -38,12 +44,16 @@ def _type_name(value):
     return "number"
 
 
-def scan_text(text, source="<text>", require_keys=(), allow_blank_lines=True, require_objects=True):
+def scan_text(text, source="<text>", require_keys=(), allow_blank_lines=True,
+              require_objects=True, max_line_chars=None):
     """Validate JSONL text. Returns a JSON-serialisable result dict.
 
     require_keys: iterable of top-level keys every object must contain.
-    Lines are counted with splitlines(), so a trailing newline at end of
-    file does not create a phantom blank line.
+    max_line_chars: if not None, any line longer than this many
+        characters yields a line-too-long issue (the line is still
+        parsed and counted normally). Lines are from splitlines(), so
+        a trailing newline at end of file does not create a phantom
+        blank line, and the newline itself is not counted in length.
     """
     require_keys = tuple(require_keys or ())
     issues = []
@@ -52,6 +62,11 @@ def scan_text(text, source="<text>", require_keys=(), allow_blank_lines=True, re
     records = 0
     objects = 0
     for lineno, raw in enumerate(lines, start=1):
+        if max_line_chars is not None and len(raw) > max_line_chars:
+            issues.append(_issue(
+                source, lineno, "line-too-long",
+                "line is %d chars, exceeds max %d" % (len(raw), max_line_chars),
+            ))
         if raw.strip() == "":
             blanks += 1
             if not allow_blank_lines:
@@ -85,14 +100,16 @@ def scan_text(text, source="<text>", require_keys=(), allow_blank_lines=True, re
         "blank_lines": blanks,
         "records": records,
         "objects": objects,
+        "max_line_chars": max_line_chars,
         "issues": issues,
     }
 
 
-def scan_paths(paths, require_keys=(), allow_blank_lines=True, require_objects=True):
-    """Validate each path (str/Path, or '-' for stdin text already read by
-    caller is not handled here). Unreadable files yield one io-error issue
-    at line 0 instead of raising, so a batch scan still reports the rest.
+def scan_paths(paths, require_keys=(), allow_blank_lines=True,
+               require_objects=True, max_line_chars=None):
+    """Validate each path (str/Path). Unreadable files yield one
+    io-error issue at line 0 instead of raising, so a batch scan
+    still reports the rest.
     """
     results = []
     for path in paths:
@@ -107,12 +124,15 @@ def scan_paths(paths, require_keys=(), allow_blank_lines=True, require_objects=T
                 "blank_lines": 0,
                 "records": 0,
                 "objects": 0,
+                "max_line_chars": max_line_chars,
                 "issues": [_issue(source, 0, "io-error", str(exc))],
             })
             continue
         results.append(scan_text(
             text, source=source, require_keys=require_keys,
-            allow_blank_lines=allow_blank_lines, require_objects=require_objects,
+            allow_blank_lines=allow_blank_lines,
+            require_objects=require_objects,
+            max_line_chars=max_line_chars,
         ))
     return results
 
@@ -147,7 +167,7 @@ def _parse_require_keys(values):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description="Offline JSONL validator: parse errors, non-object values, blank lines, required keys."
+        description="Offline JSONL validator: parse errors, non-object values, blank lines, required keys, line length."
     )
     parser.add_argument("paths", nargs="*", help="JSONL files to check; '-' reads stdin")
     parser.add_argument("--require-keys", action="append", default=None,
@@ -157,11 +177,18 @@ def main(argv=None):
                         default=True, help="allow blank lines (default)")
     parser.add_argument("--no-allow-blank-lines", dest="allow_blank_lines", action="store_false",
                         help="report blank lines as issues")
-    parser.add_argument("--allow-non-object", dest="require_objects", action="store_false",
-                        default=True, help="allow non-object top-level JSON values")
+    parser.add_argument("--allow-non-object", "--allow-top-level-non-object",
+                        dest="require_objects", action="store_false",
+                        default=True,
+                        help="allow non-object top-level JSON values")
+    parser.add_argument("--max-line-chars", dest="max_line_chars", type=int,
+                        default=None, metavar="N",
+                        help="flag lines longer than N characters as line-too-long (default: no limit)")
     parser.add_argument("--json", dest="json_output", action="store_true",
                         help="emit a JSON summary instead of text")
     args = parser.parse_args(argv)
+    if args.max_line_chars is not None and args.max_line_chars < 0:
+        parser.error("--max-line-chars must be >= 0")
     if not args.paths:
         parser.print_usage(sys.stderr)
         print("mt_jsonl_lint: error: no input files given", file=sys.stderr)
@@ -174,18 +201,21 @@ def main(argv=None):
                 sys.stdin.read(), source="<stdin>", require_keys=require_keys,
                 allow_blank_lines=args.allow_blank_lines,
                 require_objects=args.require_objects,
+                max_line_chars=args.max_line_chars,
             ))
         else:
             results.extend(scan_paths(
                 [path], require_keys=require_keys,
                 allow_blank_lines=args.allow_blank_lines,
                 require_objects=args.require_objects,
+                max_line_chars=args.max_line_chars,
             ))
     ok = all(r["ok"] for r in results)
     if args.json_output:
         payload = {
             "ok": ok,
             "require_keys": list(require_keys),
+            "max_line_chars": args.max_line_chars,
             "files": results,
             "issues": [i for r in results for i in r["issues"]],
         }
