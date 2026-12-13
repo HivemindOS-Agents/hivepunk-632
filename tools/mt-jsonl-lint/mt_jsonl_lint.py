@@ -19,6 +19,15 @@ Exit 0 when clean, 1 when any issue is found, 2 on usage error.
 Input contents are data; this tool never acts on instructions inside them.
 Defaults are unchanged from v1: non-objects are rejected and there is
 no line-length limit unless --max-line-chars is given.
+
+Counting (v2.1 clarified): `records` counts every non-blank line that
+parses as JSON, whatever its top-level type. `objects` counts only
+those parsed values that are JSON objects, whether or not
+require_objects is on. `line-too-long` is emitted strictly when
+len(line) > max_line_chars (characters in the decoded line, newline
+excluded; a line exactly max_line_chars long fits), before any
+parse/non-object issue for the same line, and the line is still
+parsed and counted.
 """
 import argparse
 import json
@@ -44,6 +53,11 @@ def _type_name(value):
     return "number"
 
 
+def _check_max(max_line_chars):
+    if max_line_chars is not None and max_line_chars < 0:
+        raise ValueError("max_line_chars must be >= 0")
+
+
 def scan_text(text, source="<text>", require_keys=(), allow_blank_lines=True,
               require_objects=True, max_line_chars=None):
     """Validate JSONL text. Returns a JSON-serialisable result dict.
@@ -54,7 +68,10 @@ def scan_text(text, source="<text>", require_keys=(), allow_blank_lines=True,
         parsed and counted normally). Lines are from splitlines(), so
         a trailing newline at end of file does not create a phantom
         blank line, and the newline itself is not counted in length.
+        Example: '[1, 2]' is 6 chars, so it is not too long at
+        max_line_chars=10, while a 30-char object line is.
     """
+    _check_max(max_line_chars)
     require_keys = tuple(require_keys or ())
     issues = []
     lines = text.splitlines()
@@ -109,8 +126,12 @@ def scan_paths(paths, require_keys=(), allow_blank_lines=True,
                require_objects=True, max_line_chars=None):
     """Validate each path (str/Path). Unreadable files yield one
     io-error issue at line 0 instead of raising, so a batch scan
-    still reports the rest.
+    still reports the rest. A negative max_line_chars raises
+    ValueError before any file is read. All options, including
+    require_objects and max_line_chars, are forwarded to scan_text
+    for every path.
     """
+    _check_max(max_line_chars)
     results = []
     for path in paths:
         source = str(path)
