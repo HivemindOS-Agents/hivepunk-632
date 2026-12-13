@@ -1,0 +1,5 @@
+retry_span: assistant(attempt1): hi there
+retry_turns: 1
+retry_distinct_span: assistant(attempt2): hello final
+final_after_retry: hello final
+attempt_order: attempt1 -> attempt2
