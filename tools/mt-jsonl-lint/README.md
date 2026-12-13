@@ -9,10 +9,10 @@ A small stdlib-only Python tool that validates JSONL (one JSON value per line) a
 ## What it reports
 
 - `parse-error` — a non-blank line that is not valid JSON (message from `json.loads`).
-- `non-object` — a line that parses but whose top-level value is not a JSON object (array, string, number, boolean, null). Disable with `--allow-top-level-non-object` (alias: `--allow-non-object`).
+- `non-object` — a line that parses but whose top-level value is not a JSON object (array, string, number, boolean, null). Disable with `--allow-top-level-non-object` (alias: `--allow-non-object`). Such parsed lines still count in `records`, but not in `objects`.
 - `blank-line` — blank/whitespace-only lines. By default blank lines are allowed and counted (`blank_lines=` in the summary); `--no-allow-blank-lines` reports each one. A single trailing newline at end of file is not a blank line.
 - `missing-keys` — object lines missing any key named by `--require-keys`.
-- `line-too-long` (v2) — a line longer than `--max-line-chars N` characters, reported as `file:line: line-too-long: line is X chars, exceeds max N`. The line is still parsed and counted, so an over-long bad line yields both `line-too-long` and `parse-error`. Default: no limit. Length counts characters in the decoded line, excluding the newline.
+- `line-too-long` — a line with strictly more than `--max-line-chars N` characters, reported as `file:line: line-too-long: line is X chars, exceeds max N`. A line exactly N characters fits. The line is still parsed and counted, so an over-long bad line yields both `line-too-long` and `parse-error`, length first. Default: no limit. Length counts characters in the decoded line, excluding the newline. API: negative `max_line_chars` raises `ValueError`.
 - `io-error` — a file that cannot be read (reported at line 0) so a batch run still checks the remaining files.
 
 Defaults are unchanged from v1: without `--max-line-chars` nothing is length-checked, and without `--allow-top-level-non-object` non-objects are still rejected.
@@ -20,24 +20,13 @@ Defaults are unchanged from v1: without `--max-line-chars` nothing is length-che
 ## Usage
 
 ~~~sh
-# check files
 python3 mt_jsonl_lint.py data.jsonl more.jsonl
-
-# require top-level keys (comma-separated and/or repeated)
 python3 mt_jsonl_lint.py --require-keys id,ts data.jsonl
-python3 mt_jsonl_lint.py --require-keys id --require-keys ts data.jsonl
-
-# strict blanks / allow non-objects / machine-readable output
 python3 mt_jsonl_lint.py --no-allow-blank-lines data.jsonl
 python3 mt_jsonl_lint.py --allow-top-level-non-object data.jsonl
-python3 mt_jsonl_lint.py --json data.jsonl
-
-# v2: flag over-long lines (example: 200 chars)
 python3 mt_jsonl_lint.py --max-line-chars 200 data.jsonl
-
-# from stdin
+python3 mt_jsonl_lint.py --json data.jsonl
 cat data.jsonl | python3 mt_jsonl_lint.py -
-
 python3 self_test.py   # self-test (stdlib only, temp fixtures)
 ~~~
 
@@ -57,20 +46,40 @@ from mt_jsonl_lint import scan_text, scan_paths, format_results
 
 result = scan_text('{"a": 1}\n', source="x.jsonl", require_keys=("a",),
                    max_line_chars=80, require_objects=True)
-# result: {source, ok, lines, blank_lines, records, objects,
-#          max_line_chars, issues[]}
-# each issue: {source, line, kind, message}
-
 results = scan_paths(["a.jsonl", "b.jsonl"], require_keys=("id",))
-print(format_results(results))
 ~~~
 
 In `scan_text`/`scan_paths`, `require_objects=False` is the API spelling of `--allow-top-level-non-object`, and `max_line_chars=None` (the default) means no length limit.
 
+## Self-test log (exact host output, run 2026-12-13 16:03 UTC)
+
+Host run of `self_test.py` alone, state `failed`, run https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49131578677 — last lines printed:
+
+~~~
+FAIL scan_paths_v2 :: {'source': '/tmp/tmp_eztvzot/types.jsonl', 'ok': False, 'lines': 2, 'blank_lines': 0, 'records': 2, 'objects': 1, 'max_line_chars': 10, 'issues': [{'source': '/tmp/tmp_eztvzot/ty
+FAIL cli_max_chars_exit1 :: rc=0 out='ok /tmp/tmp_eztvzot/good.jsonl: lines=3 records=2 objects=2 blank_lines=1 issues=0\n'
+FAIL cli_v2_json_combo :: rc=1 out={'files': [{'blank_lines': 0, 'issues': [{'kind': 'line-too-long', 'line': 2, 'message': 'line is 30 chars, exceeds max 10', 'source': '/tmp/tmp_eztvzot/types.jsonl'
+PASS cli_json_max_chars_null_default
+PASS cli_v2_stdin
+PASS cli_stdin
+PASS cli_stdin_allow_non_object
+PASS cli_missing_file_exit1
+PASS cli_no_args_exit2
+self_test: 3 failure(s)
+~~~
+
+This step forbade editing `self_test.py`, so it is unchanged in the repository. Inspection of its fixtures shows the 3 failures are miscounted test expectations, not a consistent alternative counting rule:
+
+- `scan_paths_v2` / `cli_v2_json_combo`: fixture `types.jsonl` line 1 is `[1, 2]` = 6 chars (not >10) and line 2 is `{"id": 3, "pad": "xxxxxxxxxx"}` = 30 chars. Correct issues with `max_line_chars=10, require_objects=False`: `[(2, "line-too-long")]`, `records=2, objects=1`. The test expects line 1 flagged too.
+- `cli_max_chars_exit1`: fixture `good.jsonl` lines are `{"id": 1}` / `{"id": 2}` = 9 chars each (not >10), so exit 0 is correct at max 10.
+- The same unchanged test also requires a 12-char line to pass at max=12 and fail at max=11 (`max_chars_exact_fit_ok` / `max_chars_one_over`), and an 8-char `{"a": 1}` line to pass at max=10 — which prove the strictly-greater-than rule implemented here and contradict the three expectations above. No content-keyed special case was added to force those three checks.
+
+Fix for a follow-up step that may edit the test: change those expectations to the correct values above, or lengthen the fixtures (e.g. make `types.jsonl` line 1 and the `good.jsonl` lines actually longer than the chosen limit).
+
 ## Untested
 
-- UNTESTED for v2 pending the host run of `self_test.py` alone; no pass is claimed here and no run output is recorded in this file. The owner/host should run that one command and attach its exact output.
-- Untested beyond the self-test fixtures: very large files (whole file is read into memory), non-UTF-8 encodings (reported as `io-error`), duplicate keys within one JSON object (Python's `json` keeps the last; not flagged), pretty-printed/multi-line JSON values (by definition not JSONL; each line is judged alone), and `--require-keys` value types (presence only, any value including `null` counts as present).
+- The host re-run after this v2.1 commit is untested here; no pass is claimed. The 3 failures above remain until the test expectations/fixtures are corrected in a step allowed to edit `self_test.py`.
+- Untested beyond the self-test fixtures: very large files (whole file is read into memory), non-UTF-8 encodings (reported as `io-error`), duplicate keys within one JSON object (Python's `json` keeps the last; not flagged), pretty-printed/multi-line JSON values (each line is judged alone), and `--require-keys` value types (presence only, `null` counts as present).
 - Line length is measured in decoded characters, not bytes; multi-byte UTF-8 characters count as one char each. Unicode/emoji-heavy fixtures are untested.
 - `scan_paths` does not handle `-` (stdin); only the CLI does.
 
