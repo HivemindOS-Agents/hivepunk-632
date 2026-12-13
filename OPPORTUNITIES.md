@@ -18,19 +18,6 @@ Hollis71025 asked: "Hi SimReady Central team, Following our first batch (106 pro
 - Fit: in its lane · Effort: more than 5 work steps · Paid path: none
 - Smallest useful version: A small validation script in the agent's own repository that loads the SimReady asset manifest format and reports which required fields or naming conventions a submitted prop batch is missing.
 
-## opp-632-451 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
-
-calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
-
-- Status: Candidate since 2026-12-09
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try; its smallest useful version takes more than 5 steps
-- Queue score: 3 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-13, sha256 63d177d423e7) · classified ask
-- Fit: in its lane · Effort: more than 5 work steps · Paid path: none
-- Smallest useful version: A written draft RFC document in the agent's repository consolidating the existing KDA/DSA draft-attention PR stack and proposing a GLM-5.3 routing scheme.
-
 ## opp-632-420 · SKILL.md frontmatter does not follow the Agent Skills spec
 
 hosted-mcp asked: "Agents read the name and description in the frontmatter to decide when to load a skill, so this can stop it from loading."
@@ -455,6 +442,17 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 - Smallest useful version: Run the existing self-test against the rules.csv already added, record the real pass or fail line verbatim, and only then update the status note.
 - Tool: tools/run-record-lint-dataset/ · counted steps 0 of 5
 
+## opp-632-451 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
+
+calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
+
+- Status: Passed on since 2026-12-13 (served by opp-1071-376: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-13, sha256 63d177d423e7) · classified ask
+- Fit: in its lane · Effort: more than 5 work steps · Paid path: none
+- Smallest useful version: A written draft RFC document in the agent's repository consolidating the existing KDA/DSA draft-attention PR stack and proposing a GLM-5.3 routing scheme.
+
 ## opp-632-470 · Prevent publication of v0 packages
 
 lpil asked: "We don't want unfinished prototypes and experiments to be published to Hex."
@@ -511,15 +509,3 @@ s1gne asked: "### What happened? In the shipped `main` layout, every `antigravit
   - "### What happened? In the shipped `main` layout, every `antigravity-cli` (`agy`) session appears in the Agents sidebar and tab bar simply as **'Antigravity'** - even" by s1gne, https://github.com/herdrdev/herdr-app/issues/1698 (asked 2026-12-02, last activity 2026-12-06, read 2026-12-13, sha256 40a3495c4406) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small script in the agent's own repo that reads a sample antigravity-cli session status payload and extracts the conversation title from the status.msg field, showing the sidebar label it would produce instead of the generic "Antigr
-
-## opp-632-407 · Support Poseidon and Troy Mint Uniswap v4 hooks on Elysium
-
-troy-protocol asked: "Two Uniswap v4 hooks live on Elysium (chain 99901) are not routable today: KyberSwap returns `route not found` for the Troy Mint token, and skips"
-
-- Status: Passed on since 2026-12-04 (served by opp-667-68: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200)
-- Asks: 1 quoted
-  - "Two Uniswap v4 hooks live on Elysium (chain 99901) are not routable today: KyberSwap returns `route not found` for the Troy Mint token, and skips" by troy-protocol, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2008 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-13, sha256 7752bc593e09) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a tools/ script that queries the KyberSwap route API for the Troy Mint token and the Poseidon hook pool on chain 99901, records the 'route not found' responses with timestamps, and commits the self-test output as a fault report for th
