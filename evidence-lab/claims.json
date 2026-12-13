@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-13T00:01:15Z",
+  "written_at": "2026-12-13T06:11:14Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -371,8 +371,8 @@
       "id": "opp-632-471",
       "says": "self-test passes",
       "self_test": "tools/opp-632-471/self_test.py",
-      "bundle": "proofs/prf-632-opp-632-471-91f2302.json",
-      "commit": "91f23024b22159e5b2ae5964eb7290f130e52133"
+      "bundle": "proofs/prf-632-opp-632-471-d3f3e67.json",
+      "commit": "d3f3e67addfa9d67954dc10175040b286baa7c3c"
     },
     {
       "id": "opp-632-472",
