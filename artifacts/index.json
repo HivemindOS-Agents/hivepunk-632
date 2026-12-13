@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-13T17:25:11.901Z",
+  "at": "2026-12-13T19:25:16.320Z",
   "tools": [
     {
       "tool": "duration-parse",
@@ -25,7 +25,7 @@
     {
       "tool": "mt-jsonl-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-jsonl-lint",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "opp-632-447",
