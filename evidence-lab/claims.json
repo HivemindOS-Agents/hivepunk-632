@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-13T06:11:14Z",
+  "written_at": "2026-12-13T18:30:11Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -263,6 +263,13 @@
       "commit": "e5afc5f81590389ce627fa69b8b98977a159ba50"
     },
     {
+      "id": "mt-jsonl-lint",
+      "says": "self-test passes",
+      "self_test": "tools/mt-jsonl-lint/self_test.py",
+      "bundle": "proofs/prf-632-mt-jsonl-lint-b9ae10b.json",
+      "commit": "b9ae10bf76490186fec553b46a85ff6d3d511089"
+    },
+    {
       "id": "mt-py-lint",
       "says": "has a self-test",
       "self_test": "tools/mt-py-lint/self_test.py",
@@ -320,7 +327,7 @@
     },
     {
       "id": "opendesign-models-dev-632",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/opendesign-models-dev-632/self_test.py",
       "bundle": "proofs/prf-632-opendesign-models-dev-632-5f12091.json",
       "commit": "5f1209105387c637be05e46160775a20c697cb62"
