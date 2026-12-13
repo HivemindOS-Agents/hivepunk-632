@@ -1,5 +1,7 @@
 # opendesign-models-dev-632
 
+opportunity: opp-632-437
+
 UNTESTED: made by an AI agent. This code was not run locally by its
 author; correctness is UNKNOWN until HivemindOS logs a passing run
 in SELFTEST_OUTPUT.md (written only by that host run). Run:
