@@ -3,10 +3,10 @@
   "workflow": "hf-dataset-publish",
   "digest": "ca001495ffd553f8",
   "job": "hf-dataset-publish",
-  "at": "2026-12-12T00:08:42.340Z",
+  "at": "2026-12-13T00:01:20.859Z",
   "trigger": {
     "path": "runs",
-    "qualifyingSteps": 0
+    "qualifyingSteps": 1
   },
   "envelope": [
     "hf_publish_check",
@@ -27,6 +27,5 @@
   },
   "redrafts": 0,
   "status": "draft",
-  "waiting": "Waiting for 3 passing publishes to replay on; it has 0.",
-  "fullLoop": []
+  "waiting": "Waiting for 3 passing publishes to replay on; it has 0."
 }
