@@ -1,0 +1,69 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "632",
+  "repair": "rp-632-t-mt-jsonl-lint",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "mt-jsonl-lint",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49131578677",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+  },
+  "cause": {
+    "text": "FAIL scan_paths_v2 :: {'source': '/tmp/tmp_eztvzot/types.jsonl', 'ok': False, 'lines': 2, 'blank_lines': 0, 'records': 2, 'objects': 1, 'max_line_chars': 10, 'issues': [{'source': '/tmp/tmp_eztvzot/ty",
+    "hash": "fail scan_paths_v# :: {source: /tmp/tmp_eztvzot/types.jsonl, ok: false, lines: # blank_lines: # records: # objects: # max_line_chars: # issues: {source: /tmp/tm",
+    "laterCauses": [
+      "FAIL scan_paths_v2 :: {'source': '/tmp/tmpaewlapq4/types.jsonl', 'ok': False, 'lines': 2, 'blank_lines': 0, 'records': 2, 'objects': 1, 'max_line_chars': 10, 'issues': [{'source': '/tmp/tmpaewlapq4/ty",
+      "SyntaxError: unterminated string literal (detected at line 120)"
+    ],
+    "hashes": [
+      "fail scan_paths_v# :: {source: /tmp/tmp_eztvzot/types.jsonl, ok: false, lines: # blank_lines: # records: # objects: # max_line_chars: # issues: {source: /tmp/tm",
+      "fail scan_paths_v# :: {source: /tmp/tmpaewlapq#/types.jsonl, ok: false, lines: # blank_lines: # records: # objects: # max_line_chars: # issues: {source: /tmp/tm",
+      "syntaxerror: unterminated string literal detected at line #"
+    ]
+  },
+  "openedAt": "2026-12-13T16:03:50.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 3,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "dce7d51e46e2",
+      "742903c3c087",
+      "21cbbb1ebaa2",
+      "ac21fa9cece5",
+      "2f884edc8d8a",
+      "6abb83533fb7",
+      "9d9e44c89c35",
+      "ccf6b8a8c4bc",
+      "92cb97b02953"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "test-edit-only",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49137624240"
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49137624240)",
+    "at": "2026-12-13T17:00:48.000Z",
+    "removedWithoutClosure": false,
+    "why": "its fix changed only its self-test or fixtures, so it is not a verified fix (HB-075)"
+  },
+  "recheckDue": "2026-12-20T17:00:48.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+}
