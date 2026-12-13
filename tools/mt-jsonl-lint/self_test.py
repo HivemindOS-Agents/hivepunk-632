@@ -6,6 +6,10 @@ v2.2: corrected miscounted max_line_chars expectations.
 - types.jsonl line 2 is 30 chars: only line 2 is line-too-long at max 10.
 - good.jsonl lines '{"id": 1}' are 9 chars: fit at max 10 (exit 0).
 Rule proved by exact-fit case: 12-char line passes at max 12, fails at 11.
+
+v2.3: removed stray trailing quote at old line 120 (unterminated
+string literal in cli_v2_json_combo) and two dead placeholder lines
+above the real cli_max_chars_exit1 check. No expectation changed.
 """
 import json
 import subprocess
@@ -46,14 +50,14 @@ def main():
         types.write_text('[1, 2]\n{"id": 3, "pad": "xxxxxxxxxx"}\n', encoding="utf-8")
         bad = td / "bad.jsonl"
         bad.write_text('{"id": 1}\nnot json\n[1, 2]\n', encoding="utf-8")
-        longline = '{\"a\": 12345}'  # 12 chars
+        longline = '{"a": 12345}'  # 12 chars
         check("fixture_len_types_line1", len('[1, 2]') == 6)
-        check("fixture_len_types_line2", len('{\"id\": 3, \"pad\": \"xxxxxxxxxx\"}') == 30)
-        check("fixture_len_good", len('{\"id\": 1}') == 9)
+        check("fixture_len_types_line2", len('{"id": 3, "pad": "xxxxxxxxxx"}') == 30)
+        check("fixture_len_good", len('{"id": 1}') == 9)
         check("fixture_len_exact_fit", len(longline) == 12)
 
         # v1 regression via scan_text
-        r = scan_text('{\"id\": 1}\n', source="x")
+        r = scan_text('{"id": 1}\n', source="x")
         check("valid_ok", r["ok"] and r["records"] == 1 and r["objects"] == 1, r)
         r = scan_text('not json\n', source="x")
         check("invalid_parse", not r["ok"] and kinds(r) == [(1, "parse-error")], r)
@@ -61,13 +65,13 @@ def main():
         check("non_object_default", kinds(r) == [(1, "non-object")] and r["records"] == 1 and r["objects"] == 0, r)
         r = scan_text('[1, 2]\n', source="x", require_objects=False)
         check("allow_non_object_api", r["ok"] and r["records"] == 1 and r["objects"] == 0, r)
-        r = scan_text('{\"id\": 1}\n\n', source="x")
+        r = scan_text('{"id": 1}\n\n', source="x")
         check("blank_allowed_default", r["ok"] and r["blank_lines"] == 1, r)
-        r = scan_text('{\"id\": 1}\n\n', source="x", allow_blank_lines=False)
+        r = scan_text('{"id": 1}\n\n', source="x", allow_blank_lines=False)
         check("blank_rejected", kinds(r) == [(2, "blank-line")], r)
-        r = scan_text('{\"id\": 1}\n', source="x", require_keys=("id", "ts"))
+        r = scan_text('{"id": 1}\n', source="x", require_keys=("id", "ts"))
         check("require_keys_missing", kinds(r) == [(1, "missing-keys")], r)
-        r = scan_text('{\"a\": 1}\n')
+        r = scan_text('{"a": 1}\n')
         check("max_chars_short_ok", r["ok"], r)
 
         # v2 API: exact fit / one over, negative
@@ -99,8 +103,6 @@ def main():
         # Corrected: good.jsonl 9-char lines fit at max 10 -> exit 0
         p = run_cli(["--max-line-chars", "10", str(good)])
         check("cli_max_chars_fits_exit0", p.returncode == 0, (p.returncode, p.stdout, p.stderr))
-        check("cli_max_chars_exit1", True)  # placeholder replaced below
-        FAILURES.pop() if False else None
         p = run_cli(["--max-line-chars", "10", str(types), "--allow-top-level-non-object"])
         check("cli_max_chars_exit1", p.returncode == 1 and "types.jsonl:2: line-too-long" in p.stdout and "types.jsonl:1:" not in p.stdout, (p.returncode, p.stdout))
         p = run_cli(["--max-line-chars", "-1", str(good)])
@@ -117,12 +119,12 @@ def main():
             payload = json.loads(p.stdout)
             f = payload["files"][0]
             ok = (p.returncode == 1 and f["records"] == 2 and f["objects"] == 1
-                  and [(i["line"], i["kind"]) for i in f["issues"]] == [(2, "line-too-long")]"
+                  and [(i["line"], i["kind"]) for i in f["issues"]] == [(2, "line-too-long")]
                   and payload["max_line_chars"] == 10)
         except Exception:
             ok = False; payload = p.stdout
         check("cli_v2_json_combo", ok, payload)
-        p = run_cli(["-"], stdin_text='{\"id\": 1}\n')
+        p = run_cli(["-"], stdin_text='{"id": 1}\n')
         check("cli_stdin", p.returncode == 0, (p.returncode, p.stdout))
         p = run_cli(["--allow-top-level-non-object", "-"], stdin_text='[1, 2]\n')
         check("cli_stdin_allow_non_object", p.returncode == 0, (p.returncode, p.stdout))
