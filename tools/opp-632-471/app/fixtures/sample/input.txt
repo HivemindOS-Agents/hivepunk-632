@@ -1,0 +1,4 @@
+conv2: user: hello
+conv2: assistant(attempt1): hi there
+conv2: retry
+conv2: assistant(attempt2): hello final
