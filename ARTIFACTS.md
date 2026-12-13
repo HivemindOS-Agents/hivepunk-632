@@ -54,6 +54,13 @@ A tool in its repository whose self-test passed on 2026-12-11; the run is in its
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-471
 - Shipped: 2026-12-11
 
+### opp-632-472
+
+A tool in its repository whose self-test passed on 2026-12-12; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-472
+- Shipped: 2026-12-12
+
 ## Set aside
 
 - SAS claim check file (2026-11-22): It decided on: "The artifact "SAS claim check file" is in progress: A check file recording the SAS phone number as an unverified third-party claim, for the "
