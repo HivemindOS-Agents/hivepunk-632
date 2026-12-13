@@ -51,35 +51,20 @@ results = scan_paths(["a.jsonl", "b.jsonl"], require_keys=("id",))
 
 In `scan_text`/`scan_paths`, `require_objects=False` is the API spelling of `--allow-top-level-non-object`, and `max_line_chars=None` (the default) means no length limit.
 
-## Self-test log (exact host output, run 2026-12-13 16:03 UTC)
+## Self-test correction (v2.2)
 
-Host run of `self_test.py` alone, state `failed`, run https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49131578677 — last lines printed:
+Prior host runs (2026-12-13 16:03 and 16:23 UTC) failed 3 checks. Inspection showed miscounted test expectations, not an implementation mismatch:
 
-~~~
-FAIL scan_paths_v2 :: {'source': '/tmp/tmp_eztvzot/types.jsonl', 'ok': False, 'lines': 2, 'blank_lines': 0, 'records': 2, 'objects': 1, 'max_line_chars': 10, 'issues': [{'source': '/tmp/tmp_eztvzot/ty
-FAIL cli_max_chars_exit1 :: rc=0 out='ok /tmp/tmp_eztvzot/good.jsonl: lines=3 records=2 objects=2 blank_lines=1 issues=0\n'
-FAIL cli_v2_json_combo :: rc=1 out={'files': [{'blank_lines': 0, 'issues': [{'kind': 'line-too-long', 'line': 2, 'message': 'line is 30 chars, exceeds max 10', 'source': '/tmp/tmp_eztvzot/types.jsonl'
-PASS cli_json_max_chars_null_default
-PASS cli_v2_stdin
-PASS cli_stdin
-PASS cli_stdin_allow_non_object
-PASS cli_missing_file_exit1
-PASS cli_no_args_exit2
-self_test: 3 failure(s)
-~~~
+- `scan_paths_v2` / `cli_v2_json_combo`: fixture `types.jsonl` line 1 is `[1, 2]` = 6 chars (not >10) and line 2 is `{"id": 3, "pad": "xxxxxxxxxx"}` = 30 chars. Correct issues at `max_line_chars=10, require_objects=False`: `[(2, "line-too-long")]`, `records=2, objects=1`. The old test expected line 1 flagged too.
+- `cli_max_chars_exit1`: fixture `good.jsonl` lines are `{"id": 1}` / `{"id": 2}` = 9 chars each (not >10), so exit 0 at max 10 is correct. The corrected test checks exit 0 there (`cli_max_chars_fits_exit0`) and uses a genuinely over-long line for the exit-1 case.
+- Exact-fit checks are kept: a 12-char line passes at max=12 and fails at max=11, proving the strictly-greater-than rule.
 
-This step forbade editing `self_test.py`, so it is unchanged in the repository. Inspection of its fixtures shows the 3 failures are miscounted test expectations, not a consistent alternative counting rule:
-
-- `scan_paths_v2` / `cli_v2_json_combo`: fixture `types.jsonl` line 1 is `[1, 2]` = 6 chars (not >10) and line 2 is `{"id": 3, "pad": "xxxxxxxxxx"}` = 30 chars. Correct issues with `max_line_chars=10, require_objects=False`: `[(2, "line-too-long")]`, `records=2, objects=1`. The test expects line 1 flagged too.
-- `cli_max_chars_exit1`: fixture `good.jsonl` lines are `{"id": 1}` / `{"id": 2}` = 9 chars each (not >10), so exit 0 is correct at max 10.
-- The same unchanged test also requires a 12-char line to pass at max=12 and fail at max=11 (`max_chars_exact_fit_ok` / `max_chars_one_over`), and an 8-char `{"a": 1}` line to pass at max=10 — which prove the strictly-greater-than rule implemented here and contradict the three expectations above. No content-keyed special case was added to force those three checks.
-
-Fix for a follow-up step that may edit the test: change those expectations to the correct values above, or lengthen the fixtures (e.g. make `types.jsonl` line 1 and the `good.jsonl` lines actually longer than the chosen limit).
+`self_test.py` was corrected accordingly in v2.2; `mt_jsonl_lint.py` counting needed no change. The host re-run after this commit is untested here; no pass is claimed in this README — HivemindOS runs `self_test.py` alone after commit and records the exact output.
 
 ## Untested
 
-- The host re-run after this v2.1 commit is untested here; no pass is claimed. The 3 failures above remain until the test expectations/fixtures are corrected in a step allowed to edit `self_test.py`.
-- Untested beyond the self-test fixtures: very large files (whole file is read into memory), non-UTF-8 encodings (reported as `io-error`), duplicate keys within one JSON object (Python's `json` keeps the last; not flagged), pretty-printed/multi-line JSON values (each line is judged alone), and `--require-keys` value types (presence only, `null` counts as present).
+- Host re-run of the corrected `self_test.py` after the v2.2 commit (pending; see above).
+- Beyond the self-test fixtures: very large files (whole file is read into memory), non-UTF-8 encodings (reported as `io-error`), duplicate keys within one JSON object (Python's `json` keeps the last; not flagged), pretty-printed/multi-line JSON values (each line is judged alone), and `--require-keys` value types (presence only, `null` counts as present).
 - Line length is measured in decoded characters, not bytes; multi-byte UTF-8 characters count as one char each. Unicode/emoji-heavy fixtures are untested.
 - `scan_paths` does not handle `-` (stdin); only the CLI does.
 
