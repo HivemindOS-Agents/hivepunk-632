@@ -45,7 +45,6 @@ Offline YAML linter with fixed flow-sequence and mapping parsing.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/yaml-lint-632
 - Shipped: 2026-12-09
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-12-0325-fixed-mt-yaml-lint-flow-parsing-so-clean-lists-with-3-4-and-.md)
 
 ### opp-632-471
 
@@ -53,6 +52,7 @@ A tool in its repository whose self-test passed on 2026-12-11; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-471
 - Shipped: 2026-12-11
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-13-1622-corrected-scan-paths-scan-text-max-line-and-top-level-counti.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-13-1603-mt-jsonl-lint-v2-max-line-chars-and-allow-top-level-non-obje.md)
 
 ### opp-632-472
 
@@ -60,6 +60,7 @@ A tool in its repository whose self-test passed on 2026-12-12; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-472
 - Shipped: 2026-12-12
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-13-1316-stopped-on-host-folder-step-cap-tools-opp-632-472-took-its-4.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-13-1017-in-tools-opp-632-472-only-not-the-capped-repair-folders-not-.md)
 
 ## Set aside
 
