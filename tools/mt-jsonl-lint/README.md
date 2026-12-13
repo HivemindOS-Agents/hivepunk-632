@@ -51,19 +51,23 @@ results = scan_paths(["a.jsonl", "b.jsonl"], require_keys=("id",))
 
 In `scan_text`/`scan_paths`, `require_objects=False` is the API spelling of `--allow-top-level-non-object`, and `max_line_chars=None` (the default) means no length limit.
 
-## Self-test correction (v2.2)
+## SyntaxError fix (v2.3)
 
-Prior host runs (2026-12-13 16:03 and 16:23 UTC) failed 3 checks. Inspection showed miscounted test expectations, not an implementation mismatch:
+The host self-test run after v2.2 reported a `SyntaxError: unterminated string literal` detected at `self_test.py` line 120, before any check ran. Inspection of that line and its surroundings (`cli_v2_json_combo`): the issues comparison `[(2, "line-too-long")]` in the `ok = (...)` expression was followed by a stray trailing double-quote character, opening a string that never terminates on that line. The parentheses and the following `and payload["max_line_chars"] == 10` line were otherwise intact.
 
-- `scan_paths_v2` / `cli_v2_json_combo`: fixture `types.jsonl` line 1 is `[1, 2]` = 6 chars (not >10) and line 2 is `{"id": 3, "pad": "xxxxxxxxxx"}` = 30 chars. Correct issues at `max_line_chars=10, require_objects=False`: `[(2, "line-too-long")]`, `records=2, objects=1`. The old test expected line 1 flagged too.
-- `cli_max_chars_exit1`: fixture `good.jsonl` lines are `{"id": 1}` / `{"id": 2}` = 9 chars each (not >10), so exit 0 at max 10 is correct. The corrected test checks exit 0 there (`cli_max_chars_fits_exit0`) and uses a genuinely over-long line for the exit-1 case.
+Fix applied: removed that single stray quote in `self_test.py`. Also removed two dead placeholder lines just above the real `cli_max_chars_exit1` check (an unconditional-true check of the same name and a no-op conditional expression); the real check below them — exit 1, `types.jsonl:2: line-too-long` present, no `types.jsonl:1:` issue — is unchanged. No check was weakened, skipped, or had its expectation loosened, and `mt_jsonl_lint.py` was not modified.
+
+Exact post-fix output is not written here: HivemindOS runs `self_test.py` alone after commit and records the exact output in `SELFTEST_OUTPUT.md` in this folder. No pass is claimed in this README.
+
+## Prior correction (v2.2)
+
+- `scan_paths_v2` / `cli_v2_json_combo`: fixture `types.jsonl` line 1 is `[1, 2]` = 6 chars (not >10) and line 2 is `{"id": 3, "pad": "xxxxxxxxxx"}` = 30 chars. Correct issues at `max_line_chars=10, require_objects=False`: `[(2, "line-too-long")]`, `records=2, objects=1`.
+- `cli_max_chars_exit1`: fixture `good.jsonl` lines are `{"id": 1}` / `{"id": 2}` = 9 chars each (not >10), so exit 0 at max 10 is correct; the test uses a genuinely over-long line for the exit-1 case.
 - Exact-fit checks are kept: a 12-char line passes at max=12 and fails at max=11, proving the strictly-greater-than rule.
-
-`self_test.py` was corrected accordingly in v2.2; `mt_jsonl_lint.py` counting needed no change. The host re-run after this commit is untested here; no pass is claimed in this README — HivemindOS runs `self_test.py` alone after commit and records the exact output.
 
 ## Untested
 
-- Host re-run of the corrected `self_test.py` after the v2.2 commit (pending; see above).
+- Host re-run of the corrected `self_test.py` after the v2.3 commit (pending; HivemindOS records it in `SELFTEST_OUTPUT.md`). Whether any further failure appears beyond the line-120 syntax error is unconfirmed from here.
 - Beyond the self-test fixtures: very large files (whole file is read into memory), non-UTF-8 encodings (reported as `io-error`), duplicate keys within one JSON object (Python's `json` keeps the last; not flagged), pretty-printed/multi-line JSON values (each line is judged alone), and `--require-keys` value types (presence only, `null` counts as present).
 - Line length is measured in decoded characters, not bytes; multi-byte UTF-8 characters count as one char each. Unicode/emoji-heavy fixtures are untested.
 - `scan_paths` does not handle `-` (stdin); only the CLI does.
