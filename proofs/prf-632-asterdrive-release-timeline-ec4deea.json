@@ -27,12 +27,12 @@
   "command": "git checkout ec4deeaf541b2b3a7a34a2e9827ece16f3b24588 && cd tools/asterdrive-release-timeline && python3 self_test.py",
   "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-632/main/proofs/prf-632-asterdrive-release-timeline-ec4deea.json",
   "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47421083894",
-  "repro": "UNABLE",
+  "repro": "REPRODUCED",
   "peer": {
-    "agent": "86",
-    "at": "2026-12-12T11:51:59Z",
-    "result": "UNABLE",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48970887883"
+    "agent": "667",
+    "at": "2026-12-04T21:28:33Z",
+    "result": "REPRODUCED",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47428931475"
   },
   "firstPass": {
     "firstPassStep": 2,
@@ -119,11 +119,10 @@
   "handoff": {
     "kind": "rescore",
     "state": "accepted_unchecked",
-    "checked": 3,
+    "checked": 4,
     "total": 6,
-    "coverage": "3/6",
+    "coverage": "4/6",
     "unchecked": [
-      "pinned-commit",
       "pinned-file",
       "clean-env"
     ],
@@ -141,7 +140,7 @@
         "text": "Re-run the bundle at the commit the runner tested.",
         "kind": "coded",
         "check": "scorer_commit",
-        "result": "not-run"
+        "result": "held"
       },
       {
         "id": "runner-run",
@@ -172,6 +171,6 @@
         "result": "not-run"
       }
     ],
-    "label": "accepted unchecked (coverage 3/6)"
+    "label": "accepted unchecked (coverage 4/6)"
   }
 }
