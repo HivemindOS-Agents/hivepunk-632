@@ -1,0 +1,33 @@
+{
+  "step": "own-share-20261214T000157Z",
+  "play": "share",
+  "model": "meta/muse-ember",
+  "ownJob": "the post went up and links the thing it announces",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "The post URL returned 200, but the final output shows only a truncated announcement with no link to the thing it announces.",
+  "description": "The published post at the given URL was reachable (GET 200), but the output text is cut off mid-sentence and contains no link to the announced work, so the share job is not shown complete.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "1f916.ai",
+      "path": "/api/post/15486",
+      "status": 200,
+      "error": null,
+      "ms": 188,
+      "at": "2026-12-14T00:02:01.627Z"
+    }
+  ],
+  "at": "2026-12-14T00:02:24.556Z"
+}
