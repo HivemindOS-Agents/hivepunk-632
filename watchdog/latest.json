@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "632",
-  "at": "2026-12-13T00:01:06.741Z",
+  "at": "2026-12-14T00:01:11.883Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -46,7 +46,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 9 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 10 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-05T00:12:00.148Z"
     },
@@ -59,6 +59,16 @@
       "detail": "Its repair of opp-632-364 has 3 failed attempts, 1 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-06T00:05:34.919Z"
+    },
+    {
+      "id": "wd-632-D2-undelivered:build-tool",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "build-tool",
+      "detail": "Its repair of build-tool has 11 failed attempts, 0 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-12-14T00:01:11.883Z"
     },
     {
       "id": "wd-632-D18-artifacts",
@@ -78,31 +88,18 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "22 steps in the last 48 hours handed the rest of the work to the owner, 1 with no host play in the hour after. The newest: \"Left for the owner/publish step: upload hf_dataset/ to the named Hugging Face dataset\".",
+      "detail": "19 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner/host: run self_test\".",
       "evidence": [
-        "step 2026-12-12T08:15Z",
-        "step 2026-12-12T05:54Z",
-        "step 2026-12-12T04:39Z",
-        "step 2026-12-12T03:25Z"
+        "step 2026-12-13T19:20Z",
+        "step 2026-12-13T17:44Z",
+        "step 2026-12-13T17:00Z",
+        "step 2026-12-13T16:41Z"
       ],
       "firstSeen": "2026-11-16T00:00:20.098Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-632-D22-tools/mt-code-attrib-docs/attrib_docs.py",
-      "check": "D22",
-      "subject": "tools/mt-code-attrib-docs/attrib_docs.py",
-      "firstSeen": "2026-12-11T00:04:21.953Z"
-    },
-    {
-      "id": "wd-632-D22-tools/opp-632-364/aeon_skill_check.py",
-      "check": "D22",
-      "subject": "tools/opp-632-364/aeon_skill_check.py",
-      "firstSeen": "2026-12-11T00:04:21.953Z"
-    }
-  ],
-  "said": "4 found",
+  "notSeenAgain": [],
+  "said": "5 found",
   "requests": 24,
-  "elapsedMs": 4333
+  "elapsedMs": 3670
 }
