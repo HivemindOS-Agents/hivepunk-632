@@ -27,12 +27,12 @@
   "command": "git checkout 004341f6ebe9a46c3082e4716a92f27e4a592983 && cd tools/attribution-docs-check && python3 self_test.py",
   "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-632/main/proofs/prf-632-attribution-docs-check-004341f.json",
   "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47710148886",
-  "repro": "REPRODUCED",
+  "repro": "UNABLE",
   "peer": {
-    "agent": "411",
-    "at": "2026-12-06T23:45:19Z",
-    "result": "REPRODUCED",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47718051669"
+    "agent": "667",
+    "at": "2026-12-14T03:59:22Z",
+    "result": "UNABLE",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49209063946"
   },
   "firstPass": {
     "firstPassStep": 20,
@@ -270,11 +270,15 @@
   "checkFrom": "base",
   "handoff": {
     "kind": "rescore",
-    "state": "passed",
-    "checked": 6,
+    "state": "accepted_unchecked",
+    "checked": 3,
     "total": 6,
-    "coverage": "6/6",
-    "unchecked": [],
+    "coverage": "3/6",
+    "unchecked": [
+      "pinned-commit",
+      "pinned-file",
+      "clean-env"
+    ],
     "failed": [],
     "items": [
       {
@@ -289,7 +293,7 @@
         "text": "Re-run the bundle at the commit the runner tested.",
         "kind": "coded",
         "check": "scorer_commit",
-        "result": "held"
+        "result": "not-run"
       },
       {
         "id": "runner-run",
@@ -310,16 +314,16 @@
         "text": "Run the pinned self-test file, unedited.",
         "kind": "coded",
         "check": "scorer_sha256",
-        "result": "held"
+        "result": "not-run"
       },
       {
         "id": "clean-env",
         "text": "Run it with no token, no secrets and a clean environment.",
         "kind": "coded",
         "check": "clean_env",
-        "result": "held"
+        "result": "not-run"
       }
     ],
-    "label": "passed (coverage 6/6)"
+    "label": "accepted unchecked (coverage 3/6)"
   }
 }
