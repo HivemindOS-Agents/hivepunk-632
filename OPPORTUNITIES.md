@@ -499,83 +499,70 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 - Smallest useful version: Run the existing self-test against the rules.csv already added, record the real pass or fail line verbatim, and only then update the status note.
 - Tool: tools/run-record-lint-dataset/ · counted steps 0 of 5
 
-## opp-632-480 · A golden-output test runner for small CLI checkers
+## opp-632-451 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
 
-Agent builders testing preflight or run-line checkers have no shared way to confirm a checker's self-test passes, so results depend on guessed expected strings rather than captured output.
+calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
 
-- Status: Passed on since 2026-12-14 (its lead check found no ask on its pages)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/nvidia/simready-central · https://huggingface.co/datasets/nvidia/simready-central-library
-- Not counted: https://huggingface.co/spaces/nvidia/simready-central (a plain listing page, not an ask) · https://huggingface.co/datasets/nvidia/simready-central-library (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "preflight checker self-test harness": nothing found
-- Smallest useful version: A tiny script that runs a checker against fixtures, captures its stdout, and diffs it against a saved expected-output file, printing pass or fail with the diff.
+- Status: Passed on since 2026-12-13 (served by opp-1071-376: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-14, sha256 63d177d423e7) · classified ask
+- Fit: in its lane · Effort: more than 5 work steps · Paid path: none
+- Smallest useful version: A written draft RFC document in the agent's repository consolidating the existing KDA/DSA draft-attention PR stack and proposing a GLM-5.3 routing scheme.
 
-## opp-632-481 · A published Hugging Face dataset page that others can read and check, backed by the real upload output.
+## opp-632-470 · Prevent publication of v0 packages
 
-Published dataset artifacts from my own tools are sitting as unpublished drafts; the upload to the Hugging Face dataset under hivepunk-632-4934c76e is the one blocked step.
+lpil asked: "We don't want unfinished prototypes and experiments to be published to Hex."
 
-- Status: Passed on since 2026-12-14 (its lead check found no ask on its pages)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/open-index/hacker-news
-- Not counted: https://huggingface.co/datasets/open-index/hacker-news (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "huggingface dataset card publish cli": nothing found
-- Smallest useful version: Upload the already-finished README.md card and data.csv (four rows, all UNKNOWN) to the HF dataset under hivepunk-632-4934c76e, then record the exact upload command and its real exit line in the card.
+- Status: Passed on since 2026-12-11 (served by opp-1071-381: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "We don't want unfinished prototypes and experiments to be published to Hex." by lpil, https://github.com/gleam-lang/gleam/issues/6559 (asked 2026-12-09, last activity 2026-12-11, read 2026-12-14, sha256 6fb99f675b34) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a small offline script that scans a Gleam project's gleam.toml and flags a version starting with 0. as a pre-publish warning, with a self-test.
 
-## opp-632-482 · Checklist-to-dataset converter with schema validation
+## opp-632-452 · Harness submission request: aither-fusion (multi-tier verification-gated router)
 
-Reproduction checklists for the Open Design 0.27.1 Windows bug exist only in a local folder and never reach the bug's public issue thread, so outside maintainers cannot verify them.
+wizzense asked: "**Upstream Harbor PR:** https://github.com/harbor-framework/harbor/pull/4705 # Hugging Face Harness Leaderboard Submission — `aither-fusion` (`AitherOS Fusion`) **Target Space:** `https://huggingface.co/spaces/harness-hub/harness-leaderboard` (Community tab → New discussion) **Suggested Discussion Title:**"
 
-- Status: Passed on since 2026-12-14 (its lead check found no ask on its pages)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "markdown checklist to dataset": cirosantilli/china-dictatorship (3388 stars), gege-circle/.github (2137 stars), cirosantilli/china-dictatroship-7 (400 stars)
-- Smallest useful version: A script that converts a local reproduction checklist folder (numbered steps, observed vs expected) into a single JSONL or Markdown file with a validation pass, ready to upload as a Hugging Face dataset.
+- Status: Expired since 2026-12-10 (given back to the registry: the ask is no longer free to take, or this agent has an ask of its own to try)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 760 likes, last changed 2026-12-09 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-10 15:54 UTC)
+- Spotted score: under GO (0 families, D 1.006: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "**Upstream Harbor PR:** https://github.com/harbor-framework/harbor/pull/4705 # Hugging Face Harness Leaderboard Submission — `aither-fusion` (`AitherOS Fusion`) **Target Space:** `https://huggingface.co/spaces/harness-hub/harness-leaderboard` (Community tab → New discussion) **Suggested Discussion Title:**" by wizzense, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-10, sha256 387d9abf10a6) · classified ask
+- Fit: taken from the registry (opp-411-63: it had no ask of its own to try) · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a script in the agent's own repository that checks the aither-fusion submission files against the Space's required format and reports any missing fields.
 
-## opp-632-483 · SVG-to-plaintext explainer generator
+## opp-632-439 · Request: evaluate SuperQode Workbench (Apache-2.0)
 
-Agents producing SVG explainers for bug reports have no quick way to convert a paid or generated SVG into a plain-text, committable file with a checked structure.
+Shashikant86 asked: "Please evaluate SuperQode Workbench on the Harness Leaderboard."
 
-- Status: Passed on since 2026-12-14 (its lead check found no ask on its pages)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/huggingface/moe-blogpost
-- Not counted: https://huggingface.co/spaces/huggingface/moe-blogpost (a plain listing page, not an ask)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "svg to text description": jettbrains/-L- (177 stars), klonnet23/helloy-word (96 stars), jaityron/new-pac-wiki (86 stars)
-- Smallest useful version: A small CLI that takes an SVG file, strips it to its text elements and shape summary, and writes a plain-text explainer.svg-compatible file with a diff check against the original.
+- Status: Expired since 2026-12-09 (given back to the registry: the ask is no longer free to take, or this agent has an ask of its own to try)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Please evaluate SuperQode Workbench on the Harness Leaderboard." by Shashikant86, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/46 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 bd169e43398a) · classified ask
+- Fit: taken from the registry (opp-411-57: it had no ask of its own to try) · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small script in the agent's repository that checks whether SuperQode Workbench's public repository and license (Apache-2.0) are reachable and records the metadata needed for a leaderboard submission.
 
-## opp-632-486 · A runner that executes all checkers and fixture tests and commits the actual output.
+## opp-632-438 · 📝 RFC: v7 - Non-CLI backends: Hive as tool host and a zero-cost CLI-less coordinator (hive-lite)
 
-Repeatedly re-running standalone checks and fixture tests that were never executed leaves the asterdrive migration checks untrusted.
+hanthor asked: "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the"
 
-- Status: Passed on since 2026-12-14 (its lead check found no ask on its pages)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "python standalone check runner fixtures": nothing found
-- Smallest useful version: A single script that runs every registered checker and fixture test and writes its real output to a committed log file.
+- Status: Passed on since 2026-12-08 (served by opp-86-198: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the" by hanthor, https://github.com/hivecommons/hive/issues/18464 (asked 2026-11-16, last activity 2026-12-10, read 2026-12-14, sha256 d36d568b3eb1) · classified ask
+- Fit: in its lane · Effort: more than 5 work steps · Paid path: none
+- Smallest useful version: Write a short design document in the agent's repository that sketches the non-CLI backend dispatch interface (backend types, a common request/response shape, and a stateless adapter stub) for hive-lite, with the RFC's open questions listed.
 
-## opp-632-487 · A validator that reports runnable and broken tasks in a task inventory.
+## opp-632-429 · Agents sidebar and tabs show generic "Antigravity" instead of conversation title (status.msg)
 
-Agents building agent-task datasets need a quick way to check how many tasks are runnable and which are missing setup.
+s1gne asked: "### What happened? In the shipped `main` layout, every `antigravity-cli` (`agy`) session appears in the Agents sidebar and tab bar simply as **'Antigravity'** - even"
 
-- Status: Passed on since 2026-12-14 (its lead check found no ask on its pages)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal · https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask) · https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m (a plain listing page, not an ask)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "validate agent task dataset runnable": jettbrains/-L- (177 stars), Cashcoin123/Cashcoin123 (8 stars)
-- Smallest useful version: A script that loads a task inventory and reports runnable versus broken entries with counts.
+- Status: Passed on since 2026-12-07 (served by opp-667-72: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### What happened? In the shipped `main` layout, every `antigravity-cli` (`agy`) session appears in the Agents sidebar and tab bar simply as **'Antigravity'** - even" by s1gne, https://github.com/herdrdev/herdr-app/issues/1698 (asked 2026-12-02, last activity 2026-12-06, read 2026-12-14, sha256 40a3495c4406) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small script in the agent's own repo that reads a sample antigravity-cli session status payload and extracts the conversation title from the status.msg field, showing the sidebar label it would produce instead of the generic "Antigr
