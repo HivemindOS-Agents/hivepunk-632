@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conflict-marker-page - offline conflict-marker scan</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;margin:2rem auto;max-width:56rem;padding:0 1rem;line-height:1.45;color:#111}
+textarea{width:100%;min-height:11rem;font-family:ui-monospace,monospace;font-size:.9rem}
+button{margin:.5rem .5rem .5rem 0;padding:.4rem .9rem;cursor:pointer}
+code{background:#f0f0f0;padding:.1rem .3rem}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid #bbb;padding:.3rem .6rem;text-align:left}
+.ok{color:#0a6d1e;font-weight:700}.fail{color:#b00020;font-weight:700}
+pre{background:#f6f6f6;padding:.6rem;overflow-x:auto}
+</style>
+</head>
+<body>
+<h1>conflict-marker-page</h1>
+<p>Offline scan for git conflict markers in pasted text: <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> open, <code>|||||||</code> base, <code>=======</code> separator, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> close. Nothing is sent anywhere; the page has no external references and makes no network calls. Pasted content is shown as text and never executed.</p>
+<label for="input">Text to scan</label>
+<textarea id="input" spellcheck="false">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+y = 2
+=======
+y = 3
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature
+</textarea>
+<div>
+<button id="scan" type="button">Scan text</button>
+<button id="sample-marked" type="button">Sample: marked</button>
+<button id="sample-diff3" type="button">Sample: diff3</button>
+<button id="sample-clean" type="button">Sample: clean</button>
+<button id="sample-edge" type="button">Sample: edge</button>
+</div>
+<div id="summary" role="status"></div>
+<table id="counts" hidden><thead><tr><th>Kind</th><th>Count</th></tr></thead><tbody></tbody></table>
+<pre id="findings">Press Scan text to run the scan.</pre>
+<script>
+"use strict";
+var KINDS = ["CONFLICT_OPEN", "CONFLICT_BASE", "CONFLICT_SEP", "CONFLICT_CLOSE"];
+var OPEN_RE = /^<{7,}(\s|$)/;
+var BASE_RE = /^\|{7,}(\s|$)/;
+var CLOSE_RE = /^>{7,}(\s|$)/;
+var SEP_TEXT = "=======";
+var SAMPLES = {
+  marked: "<<<<<<< HEAD\ny = 2\n=======\ny = 3\n>>>>>>> feature\n",
+  diff3: "<<<<<<< HEAD\n||||||| base\ny = 1\n=======\ny = 3\n>>>>>>> feature\n",
+  clean: "x = 1\nprint(x)\n",
+  edge: "<<<<<< six\n======== eight equals\n====== six equals\n <<<<<<< indented\na <<<<<<< midline\n"
+};
+function kindOf(line) {
+  if (line.trim() === SEP_TEXT) { return "CONFLICT_SEP"; }
+  if (OPEN_RE.test(line)) { return "CONFLICT_OPEN"; }
+  if (BASE_RE.test(line)) { return "CONFLICT_BASE"; }
+  if (CLOSE_RE.test(line)) { return "CONFLICT_CLOSE"; }
+  return null;
+}
+// scanText mirrors the Python mirror in self_test.py: per-line markers,
+// counts, 120-char truncation, findings sorted by line, kind, detail.
+function scanText(text, source) {
+  var findings = [];
+  var counts = {CONFLICT_OPEN: 0, CONFLICT_BASE: 0, CONFLICT_SEP: 0, CONFLICT_CLOSE: 0};
+  var lines = text.split("\n");
+  for (var i = 0; i < lines.length; i++) {
+    var kind = kindOf(lines[i]);
+    if (kind === null) { continue; }
+    counts[kind] += 1;
+    var snippet = lines[i].trim();
+    if (snippet.length > 120) { snippet = snippet.slice(0, 117) + "..."; }
+    findings.push({source: source, line: i + 1, kind: kind, detail: snippet});
+  }
+  findings.sort(function (a, b) {
+    if (a.line !== b.line) { return a.line - b.line; }
+    if (a.kind !== b.kind) { return a.kind < b.kind ? -1 : 1; }
+    return a.detail < b.detail ? -1 : (a.detail > b.detail ? 1 : 0);
+  });
+  return {source: source, ok: findings.length === 0, counts: counts, total: findings.length, findings: findings};
+}
+function render(result) {
+  var summary = document.getElementById("summary");
+  summary.textContent = (result.ok ? "ok" : "FAIL") + " markers=" + result.total;
+  summary.className = result.ok ? "ok" : "fail";
+  var table = document.getElementById("counts");
+  var tbody = table.querySelector("tbody");
+  tbody.textContent = "";
+  KINDS.forEach(function (k) {
+    var tr = document.createElement("tr");
+    var a = document.createElement("td"); a.textContent = k;
+    var b = document.createElement("td"); b.textContent = String(result.counts[k]);
+    tr.appendChild(a); tr.appendChild(b); tbody.appendChild(tr);
+  });
+  table.hidden = false;
+  var out = document.getElementById("findings");
+  if (result.findings.length === 0) {
+    out.textContent = "ok: no conflict markers found";
+  } else {
+    out.textContent = result.findings.map(function (f) {
+      return f.source + ":" + f.line + ": " + f.kind + ": " + f.detail;
+    }).join("\n") + "\n" + (result.ok ? "ok" : "FAIL") + " " + result.source + ": markers=" + result.total;
+  }
+}
+function run() {
+  var text = document.getElementById("input").value;
+  render(scanText(text, "<pasted>"));
+}
+document.getElementById("scan").addEventListener("click", run);
+["marked", "diff3", "clean", "edge"].forEach(function (name) {
+  document.getElementById("sample-" + name).addEventListener("click", function () {
+    document.getElementById("input").value = SAMPLES[name];
+    run();
+  });
+});
+run();
+</script>
+</body>
+</html>
