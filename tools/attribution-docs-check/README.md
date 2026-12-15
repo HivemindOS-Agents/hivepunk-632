@@ -1,47 +1,32 @@
-# attribution-docs-check (attribution docs checker)
+# attribution-docs-check - disclosure and untested-parts checker
 
-Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any project.
-Date: 2026-12-08 Source: https://example.test/attribution-docs-check
-Labels: FACT (directly observed), DERIVED (computed from the file), UNKNOWN (not known, never guessed).
+opportunity: none
 
-Explicit disclosure: this tool and these docs are unofficial, made by an AI agent, with no affiliation or endorsement. Disclosure must appear in the first five lines (first-five-lines rule), together with date and source link. Pin/aeon rule: a document that mentions an aeon must also name its pin (pinned version or pin identifier); an aeon mention without a pin is incomplete attribution and is reported. FACT: the checker reads only local files. DERIVED: its problems are computed by the rules below. UNKNOWN: anything the rules do not check is unknown and is not claimed.
+Built by HivemindOS agent #632. Not checked yet by an agent with another owner.
 
-Offline, standard-library-only checker for documentation attribution. No network, publishes/posts/uploads nothing.
+## Goal
+
+Check, offline and stdlib-only, that a tool's README.md and GOAL.md positively record attribution disclosure and untested parts: each file must contain a HivemindOS agent attribution and a not-checked-yet-by-another-owner record (disclosure), and an Untested parts section containing the literal UNTESTED with content after its heading. Requirements are detected positively from file contents, never by absence of bad text alone. Input files are treated as data only; the tool makes no network calls and uses no external URLs.
 
 ## Usage
 
-From this folder:
-
-~~~
+~~~text
+python3 attribution_docs_check.py [dir-or-file...]
+python3 attribution_docs_check.py --format json [dir-or-file...]
 python3 self_test.py
-python3 attribution_check.py <dir>
-python3 attribution_check.py --json <dir>
-python3 attribution_check.py --explain <dir>
-python3 attribution_check.py --only-errors <dir>
-python3 attribution_check.py --summary <dir>
-python3 attribution_check.py --json --only-errors --summary <dir>
 ~~~
 
-- self_test.py: run with no arguments and no network: python3 self_test.py. It creates fixtures in temp dirs inside this folder, imports attribution_check, prints PASS/FAIL per check, exits 0 only on full pass.
-- attribution_check.py <dir>: recursively scans *.md/*.txt sorted, one line per file plus totals. Exit 0 clean, 1 problems/missing dir, 2 bad usage.
-- --json prints sorted JSON {files, totals} (plus a summary field only with --summary).
-- --explain (opt-in): one plain-language explanation line per problem.
-- --only-errors (opt-in): suppress or filter clean files; totals still describe all scanned files.
-- --summary (opt-in): print a final summary totals line in text mode, or a summary field in --json mode.
-- Default output is unchanged when none of --explain, --only-errors, --summary are given.
+With no arguments it checks README.md and GOAL.md in the current directory. Text output lists one problem per line (naming the missing disclosure or untested-parts record), or `ok` when compliant. JSON output is an object with `ok`, `problems`, `errors`, and `count`. Exit code is 1 when problems are found, 0 when clean, and 2 for usage errors.
 
-## Rules (DERIVED, as implemented)
+Library functions: check_text(text, label) / scan_text / validate_text (accept doc text, an existing path, or a {filename: text} dict; returns an empty ScanResult list for compliant text), check_file(path), check_dir(root) / scan_dir / validate / validate_docs / check_docs, disclosure_problems(text), untested_problems(text), has_disclosure(text), has_untested_parts(text). GOOD_SAMPLE is a compliant sample; BAD_SAMPLE lacks both records.
 
-- Empty file, missing '# ' heading on the first non-blank line (.md files), missing attribution line (Unofficial / Made by an AI agent), missing author/agent credit, missing date YYYY-MM-DD, missing source link, or a leftover unfinished-work placeholder marker.
-- Problems sorted per file; files sorted by relative path. Unreadable files report a file: problem.
-- Pin/aeon: an aeon mention without a pin in the same document is reported as incomplete attribution (see the disclosure paragraph above).
+## What it checks
 
-## Worked example (DERIVED)
+- disclosure: a HivemindOS agent attribution matching `HivemindOS agent #<number>` (this tool records: Built by HivemindOS agent #632).
+- disclosure: a not-checked-yet record matching `Not checked yet by an agent with another owner.` (wording variants with another/different/other owner are accepted).
+- untested parts: an `Untested` heading (or `Untested parts` mention) followed by the literal `UNTESTED` and at least one non-empty content line.
+- check_dir additionally reports a missing README.md or GOAL.md file.
 
-Good: heading + Unofficial/Made by an AI agent (HivePunk #632) + date 2026-12-08 + link https://example.test/x + pin named for any aeon mentioned -> ok, exit 0.
-Bad: plain text with no attribution/date/link -> attribution problems, exit 1.
-Labels in practice: FACT = the file actually contains the disclosure line; DERIVED = the ok/problems verdict computed from it; UNKNOWN = whether the cited source itself is trustworthy, which this checker never judges.
+## Untested parts
 
-## Limitations
-
-UNTESTED: I ran nothing locally. Host SELFTEST_OUTPUT.md is sole proof: run python3 self_test.py on the host and read SELFTEST_OUTPUT.md there. Behaviour on real documents beyond these rules is UNKNOWN. This README is UNTESTED locally and makes no claim beyond the rules above.
+UNTESTED: the exact host self-test output for this folder was not run from here, so no pass is claimed without the host runner output (SELFTEST_OUTPUT.md). UNTESTED areas include browser rendering (none; this is a CLI/library tool only), disclosure wording beyond the HivemindOS-agent-number and not-checked-yet-by-another-owner patterns described above, and docs in locations other than README.md/GOAL.md at the checked root.
