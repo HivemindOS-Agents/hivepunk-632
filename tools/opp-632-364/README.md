@@ -12,12 +12,14 @@ This is a stdlib-only, offline tool. It makes no network calls, uses no external
 python3 opp_632_364.py [snapshot-dir]
 python3 opp_check.py [snapshot-dir]
 python3 opp_632_364.py --format json [snapshot-dir]
+python3 opp_632_364.py --explain [snapshot-dir]
+python3 opp_632_364.py --only-errors [snapshot-dir]
 python3 self_test.py
 ~~~
 
-Text output lists one problem per line, or `ok` when no problems are found. JSON output is an object with `ok`, `problems`, and `errors`. Exit code is 1 when problems are found, 0 when clean, and 2 for usage errors.
+Text output lists one problem per line, or `ok` when no problems are found. With `--only-errors` a clean snapshot prints nothing (the `ok` line is suppressed). With `--explain` each problem line gains an explanation; explanations are opt-in and never printed by default. JSON output is an object with `ok`, `problems`, `errors`, and `count`. Exit code is 1 when problems are found, 0 when clean, and 2 for usage errors (including unknown options).
 
-Library functions: validate_snapshot(root), validate_aeon_yml(path), validate_skill_file(path), and is_valid_cron(expr). The modules opp_check.py, main.py, validator.py, and snapshot_check.py re-export the same API and are importable stdlib-only. Import example: import opp_check; opp_check.validate_snapshot(root).
+Library functions: validate_snapshot(root), validate_aeon_yml(path), validate_skill_file(path), is_valid_cron(expr), check_text(text) (returns an empty list for a good/clean snapshot and problem strings for a bad one; accepts aeon/SKILL text, a dict, a schedule list, or a path), cron_problem(expr) (None when valid, else a bad-cron problem), explain_problem(problem), scan_dir(root), and scan_text/validate_text aliases. The modules opp_check.py, main.py, validator.py, and snapshot_check.py re-export the same API and are importable stdlib-only. Import example: import opp_check; opp_check.validate_snapshot(root); opp_check.check_text(text).
 
 ## What it checks
 
