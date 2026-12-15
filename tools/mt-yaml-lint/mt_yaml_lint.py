@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Offline stdlib YAML-subset parser/linter.
-Fix: top-level block sequences mixing plain scalars, flow sequences and
-flow mappings parse as valid; flow items are closed per-item (multiline
-accumulation only while brackets are unbalanced), not left unterminated."""
+Fix (prior): top-level block sequences mixing plain scalars, flow sequences
+and flow mappings parse as valid; flow items are closed per-item
+(multiline accumulation only while brackets are unbalanced).
+This step: --format json emits [{file, ok, errors}, ...] per input,
+exit codes unchanged (0 valid / 1 invalid / 2 usage or IO)."""
 import json, re, sys
 
 class YamlError(ValueError):
@@ -85,6 +87,7 @@ class Parser:
                 continue
             content = _strip_comment(raw)
             if not content.strip(): continue
+            if content.strip() in ('---', '...'): continue
             indent = len(content) - len(content.lstrip(' '))
             self.lines.append({'indent': indent, 'text': content.strip(), 'line': n})
         self.i = 0
@@ -100,7 +103,6 @@ class Parser:
         while _balance(s) > 0:
             nxt = self.peek()
             if nxt is None: raise YamlError('unterminated flow collection', line, len(s)+1)
-            # consume following physical/logical line regardless of indent
             self.i += 1; s += ' ' + nxt['text']
         if _balance(s) < 0: raise YamlError('unmatched closing bracket', line, len(s))
         return s
@@ -111,7 +113,6 @@ class Parser:
         t = cur['text']
         if t == '-' or t.startswith('- '): return self.parse_seq(indent)
         if _find_colon(t) >= 0 and not t.startswith(('[', '{', '"', "'")): return self.parse_map(indent)
-        # scalar / flow node (possibly multiline flow)
         self.i += 1
         if t[0] in '[{': t = self.collect_flow(t, cur['line'])
         return self.flow_or_scalar(t, cur['line'])
@@ -125,10 +126,8 @@ class Parser:
             if rest == '':
                 nxt = self.peek()
                 out.append(self.parse_block(nxt['indent']) if nxt and nxt['indent'] > indent else None); continue
-            # inline mapping starting on the dash line: "- key: val" + aligned keys
             if _find_colon(rest) >= 0 and not rest.startswith(('[', '{', '"', "'")):
                 vindent = indent + (len(cur['text']) - len(rest))
-                # synthesise virtual first line then aligned continuation lines
                 self.lines.insert(self.i, {'indent': vindent, 'text': rest, 'line': line})
                 out.append(self.parse_map(vindent)); continue
             if rest == '-' or rest.startswith('- '):
@@ -161,7 +160,6 @@ class Parser:
             out[str(key)] = val
         return out
     def block_scalar(self, style, indent, line):
-        # collect raw lines more-indented than parent (already filtered blank lines)
         collected = []
         while self.i < len(self.lines) and self.lines[self.i]['indent'] > indent:
             collected.append(self.lines[self.i]['text']); self.i += 1
@@ -212,15 +210,50 @@ def lint_text(text):
     try: parse_yaml(text); return []
     except YamlError as e: return [str(e)]
 
+USAGE = 'usage: mt_yaml_lint.py [--format text|json] FILE... (FILE is - for stdin)'
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    if len(argv) != 1:
-        print('usage: mt_yaml_lint.py FILE|-', file=sys.stderr); return 2
-    try: text = sys.stdin.read() if argv[0] == '-' else open(argv[0], encoding='utf-8').read()
-    except OSError as e: print(f"error: {e}", file=sys.stderr); return 2
-    errs = lint_text(text)
-    if errs:
-        for e in errs: print(e)
-        return 1
-    print('ok'); return 0
+    fmt = 'text'; inputs = []; i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a == '--format':
+            i += 1
+            if i >= len(argv) or argv[i] not in ('text', 'json'):
+                print(USAGE, file=sys.stderr); return 2
+            fmt = argv[i]
+        elif a.startswith('--format='):
+            fmt = a.split('=', 1)[1]
+            if fmt not in ('text', 'json'):
+                print(USAGE, file=sys.stderr); return 2
+        elif a in ('-h', '--help'):
+            print(USAGE); return 0
+        elif a.startswith('--'):
+            print(USAGE, file=sys.stderr); return 2
+        else:
+            inputs.append(a)
+        i += 1
+    if not inputs:
+        print(USAGE, file=sys.stderr); return 2
+    results = []; io_error = False
+    for path in inputs:
+        try: text = sys.stdin.read() if path == '-' else open(path, encoding='utf-8').read()
+        except OSError as e:
+            io_error = True
+            results.append({'file': path, 'ok': False, 'errors': [f'error: {e}']}); continue
+        errs = lint_text(text)
+        results.append({'file': path, 'ok': not errs, 'errors': errs})
+    if fmt == 'json':
+        print(json.dumps(results, indent=2))
+    elif len(results) == 1 and not io_error:
+        r = results[0]
+        if r['ok']: print('ok')
+        else:
+            for e in r['errors']: print(e)
+    else:
+        for r in results:
+            if r['ok']: print(f"{r['file']}: ok")
+            else:
+                for e in r['errors']: print(f"{r['file']}: {e}")
+    if io_error: return 2
+    return 0 if all(r['ok'] for r in results) else 1
 if __name__ == '__main__': sys.exit(main())
