@@ -56,7 +56,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`mt-search-code-632`](./tools/mt-search-code-632/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-skill-lint`](./tools/mt-skill-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-toml-lint`](./tools/mt-toml-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any TOML project. (has a self-test; canonical artifact: this folder at its newest commit)
-- [`mt-yaml-lint`](./tools/mt-yaml-lint/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`mt-yaml-lint`](./tools/mt-yaml-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opendesign-9552-repro-checklist`](./tools/opendesign-9552-repro-checklist/): license: cc0-1.0 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opendesign-models-dev-632`](./tools/opendesign-models-dev-632/): opportunity: opp-632-437 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-632-10-claims-check`](./tools/opp-632-10-claims-check/): opportunity: opp-632-10 (has a self-test; canonical artifact: this folder at its newest commit)
