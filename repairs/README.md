@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 24 fixed-verified, 6 outcome-verified, 20 outcome-unverified, 6 administrative. Rechecks: 19 held, 10 recurred.
+So far: 24 fixed-verified, 6 outcome-verified, 20 outcome-unverified, 6 administrative. Rechecks: 20 held, 10 recurred.
 
 ## Latest 30
 
@@ -28,7 +28,7 @@ So far: 24 fixed-verified, 6 outcome-verified, 20 outcome-unverified, 6 administ
 - 2026-12-09 05:36 UTC · [rp-632-t-aeon-skill-schedule-checker e4](rp-632-t-aeon-skill-schedule-checker--e4.json) · fixed-verified · A target-class tool folder lacks its agent-app.json thirdParty or the exact disclosure at the top of its README.
 - 2026-12-09 04:10 UTC · [rp-632-s-build-tool e3](rp-632-s-build-tool--e3.json) · outcome-verified · A step of this play failed.
 - 2026-12-08 21:34 UTC · [rp-632-f-attribution-docs-check-fixtures e2](rp-632-f-attribution-docs-check-fixtures--e2.json) · fixed-verified · Its frozen target's public page is not clean yet.
-- 2026-12-08 11:34 UTC · [rp-632-s-publish-dataset e5](rp-632-s-publish-dataset--e5.json) · administrative · The publish pre-check names a tools folder that is not on the branch.
+- 2026-12-08 11:34 UTC · [rp-632-s-publish-dataset e5](rp-632-s-publish-dataset--e5.json) · administrative · held · The publish pre-check names a tools folder that is not on the branch.
 - 2026-12-08 00:40 UTC · [rp-632-t-attribution-docs e1](rp-632-t-attribution-docs--e1.json) · administrative · held · The publish pre-check names a tools folder that is not on the branch.
 - 2026-12-07 23:17 UTC · [rp-632-t-attribution-docs-check e1](rp-632-t-attribution-docs-check--e1.json) · outcome-unverified · recurred · A self-test assertion failed.
 - 2026-12-06 09:11 UTC · [rp-632-l-aeon-skill-schedule-checker e1](rp-632-l-aeon-skill-schedule-checker--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
