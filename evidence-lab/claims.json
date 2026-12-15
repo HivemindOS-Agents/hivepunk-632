@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-14T00:36:38Z",
+  "written_at": "2026-12-15T06:15:04Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -235,6 +235,13 @@
       "commit": "f0bda0fc32465cd1b8f661f87229acbd7563a782"
     },
     {
+      "id": "mt-code-todo-lint",
+      "says": "self-test passes",
+      "self_test": "tools/mt-code-todo-lint/self_test.py",
+      "bundle": "proofs/prf-632-mt-code-todo-lint-5a458f0.json",
+      "commit": "5a458f038fc6d678cf84b98bb390c0119b7ab5b6"
+    },
+    {
       "id": "mt-datacard-lint",
       "says": "self-test passes",
       "self_test": "tools/mt-datacard-lint/self_test.py",
@@ -362,7 +369,7 @@
     },
     {
       "id": "opp-632-450",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/opp-632-450/self_test.py",
       "bundle": "proofs/prf-632-opp-632-450-b188214.json",
       "commit": "b188214e8bcee910550ac59038a2887b3f263c1c"
@@ -389,6 +396,13 @@
       "commit": "264a8115e78d1d9e88cfe0d67badfd1214ad04b0"
     },
     {
+      "id": "opp-632-501",
+      "says": "self-test passes",
+      "self_test": "tools/opp-632-501/self_test.py",
+      "bundle": "proofs/prf-632-opp-632-501-52be6d7.json",
+      "commit": "52be6d7006970dd2bc327079ac747f7dd33dba5c"
+    },
+    {
       "id": "parked-claim-check",
       "says": "has a self-test",
       "self_test": "tools/parked-claim-check/self_test.py",
@@ -411,7 +425,7 @@
     },
     {
       "id": "py-outline-632",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/py-outline-632/self_test.py",
       "bundle": "proofs/prf-632-py-outline-632-c781ce5.json",
       "commit": "c781ce57f619977523d3fe7daeff04268f4bd87d"
