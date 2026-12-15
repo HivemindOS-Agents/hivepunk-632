@@ -32,6 +32,7 @@ y = 3
 <button id="sample-diff3" type="button">Sample: diff3</button>
 <button id="sample-clean" type="button">Sample: clean</button>
 <button id="sample-edge" type="button">Sample: edge</button>
+<button id="download-report" type="button">Download report (.txt)</button>
 </div>
 <fieldset>
 <legend>Scan local files (read in this browser only)</legend>
@@ -41,10 +42,14 @@ y = 3
 </fieldset>
 <div id="summary" role="status"></div>
 <table id="counts" hidden><thead><tr><th>Kind</th><th>Count</th></tr></thead><tbody></tbody></table>
+<table id="per-file-counts" hidden><thead><tr><th>File</th><th>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</th><th>|||||||</th><th>=======</th><th>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</th><th>Total</th></tr></thead><tbody></tbody></table>
 <pre id="findings">Press Scan text to run the scan, or pick files above.</pre>
 <script>
 "use strict";
 var KINDS = ["CONFLICT_OPEN", "CONFLICT_BASE", "CONFLICT_SEP", "CONFLICT_CLOSE"];
+var MARKERS = {CONFLICT_OPEN: "<<<<<<<", CONFLICT_BASE: "|||||||"};
+MARKERS.CONFLICT_SEP = "=======";
+MARKERS.CONFLICT_CLOSE = ">>>>>>>";
 var OPEN_RE = /^<{7,}(\s|$)/;
 var BASE_RE = /^\|{7,}(\s|$)/;
 var CLOSE_RE = /^>{7,}(\s|$)/;
@@ -55,6 +60,7 @@ var SAMPLES = {
   clean: "x = 1\nprint(x)\n",
   edge: "<<<<<< six\n======== eight equals\n====== six equals\n <<<<<<< indented\na <<<<<<< midline\n"
 };
+var lastResults = [];
 function kindOf(line) {
   if (line.trim() === SEP_TEXT) { return "CONFLICT_SEP"; }
   if (OPEN_RE.test(line)) { return "CONFLICT_OPEN"; }
@@ -92,10 +98,34 @@ function aggregateResults(results) {
   });
   return {source: "<files>", ok: findings.length === 0, counts: counts, total: findings.length, findings: findings};
 }
-function render(result) {
-  var summary = document.getElementById("summary");
-  summary.textContent = (result.ok ? "ok" : "FAIL") + " markers=" + result.total;
-  summary.className = result.ok ? "ok" : "fail";
+// perFileCounts: one row per scanned source with counts for each marker
+// type <<<<<<< ||||||| ======= >>>>>>> plus total. Mirrored in self_test.py.
+function perFileCounts(results) {
+  return results.map(function (r) {
+    return {source: r.source, counts: r.counts, total: r.total,
+      perMarker: KINDS.map(function (k) { return {kind: k, marker: MARKERS[k], count: r.counts[k]}; })};
+  });
+}
+// buildReport: plain-text report mirrored exactly by build_report in
+// self_test.py. Header, per-file per-marker count lines, findings,
+// final summary line.
+function buildReport(results) {
+  var agg = aggregateResults(results);
+  var lines = ["conflict-marker-page report"];
+  results.forEach(function (r) {
+    lines.push(r.source + ": total=" + r.total +
+      " <<<<<<<=" + r.counts.CONFLICT_OPEN +
+      " |||||||=" + r.counts.CONFLICT_BASE +
+      " " + SEP_TEXT + "=" + r.counts.CONFLICT_SEP +
+      " >>>>>>>=" + r.counts.CONFLICT_CLOSE);
+  });
+  agg.findings.forEach(function (f) {
+    lines.push(f.source + ":" + f.line + ": " + f.kind + ": " + f.detail);
+  });
+  lines.push((agg.ok ? "ok" : "FAIL") + " markers=" + agg.total);
+  return lines.join("\n") + "\n";
+}
+function renderCountsTable(result) {
   var table = document.getElementById("counts");
   var tbody = table.querySelector("tbody");
   tbody.textContent = "";
@@ -106,6 +136,32 @@ function render(result) {
     tr.appendChild(a); tr.appendChild(b); tbody.appendChild(tr);
   });
   table.hidden = false;
+}
+function renderPerFileCounts(results) {
+  var table = document.getElementById("per-file-counts");
+  var tbody = table.querySelector("tbody");
+  tbody.textContent = "";
+  perFileCounts(results).forEach(function (row) {
+    var tr = document.createElement("tr");
+    var cells = [row.source];
+    row.perMarker.forEach(function (m) { cells.push(String(m.count)); });
+    cells.push(String(row.total));
+    cells.forEach(function (text) {
+      var td = document.createElement("td"); td.textContent = text; tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  table.hidden = false;
+}
+function renderResults(results) {
+  lastResults = results;
+  var result = aggregateResults(results);
+  if (results.length === 1) { result.source = results[0].source; }
+  var summary = document.getElementById("summary");
+  summary.textContent = (result.ok ? "ok" : "FAIL") + " markers=" + result.total;
+  summary.className = result.ok ? "ok" : "fail";
+  renderCountsTable(result);
+  renderPerFileCounts(results);
   var out = document.getElementById("findings");
   if (result.findings.length === 0) {
     out.textContent = "ok: no conflict markers found";
@@ -115,7 +171,22 @@ function render(result) {
     }).join("\n") + "\n" + (result.ok ? "ok" : "FAIL") + " " + result.source + ": markers=" + result.total;
   }
 }
-function renderMany(results) { render(aggregateResults(results)); }
+function render(result) { renderResults([result]); }
+function renderMany(results) { renderResults(results); }
+// downloadReport: Blob download only, no network. Builds the plain-text
+// report from the last scan and triggers a save as conflict-marker-report.txt.
+function downloadReport() {
+  var text = buildReport(lastResults);
+  var blob = new Blob([text], {type: "text/plain"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "conflict-marker-report.txt";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
 function run() {
   var text = document.getElementById("input").value;
   render(scanText(text, "<pasted>"));
@@ -142,6 +213,7 @@ function handleFiles(fileList) {
   });
 }
 document.getElementById("scan").addEventListener("click", run);
+document.getElementById("download-report").addEventListener("click", downloadReport);
 var fileInput = document.getElementById("files");
 fileInput.addEventListener("change", function () { handleFiles(fileInput.files); });
 ["marked", "diff3", "clean", "edge"].forEach(function (name) {
