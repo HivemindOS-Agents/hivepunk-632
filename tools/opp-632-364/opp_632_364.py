@@ -3,13 +3,16 @@
 
 Checks, treating all input as data only:
 - aeon.yml schedules: each schedule needs a valid cron expression
-  (five numeric/*/-, fields, or a known @alias); bad values are
+  (five fields of numbers/*/lists/ranges/steps, named months or
+  weekdays, 6/7-field variants, or a known @alias); bad values are
   reported with their schedule index, e.g.
   "aeon.yml: schedule 0: bad cron 'not a cron'".
 - aeon.yml schedules: duplicate schedule names are reported at the
   later index, e.g. "aeon.yml: schedule 1: duplicate name 'dup'".
-- skills/*/SKILL.md: front matter opened with --- must be closed;
-  otherwise "skills/demo-skill/SKILL.md: unclosed front matter".
+- SKILL.md files: front matter opened with --- must be closed;
+  otherwise ".../SKILL.md: unclosed front matter".
+A valid snapshot (valid cron, unique names, closed front matter)
+returns no problems from validate_snapshot/scan_dir/check_text.
 """
 import json
 import re
@@ -17,16 +20,73 @@ import sys
 from pathlib import Path
 
 __all__ = ["validate_snapshot", "validate", "check", "check_snapshot",
-           "lint_snapshot", "find_problems", "validate_aeon_yml",
-           "validate_skill_file", "is_valid_cron", "main",
-           "check_text", "scan_text", "validate_text", "cron_problem",
-           "explain_problem", "scan_dir", "ScanResult"]
+           "lint_snapshot", "find_problems", "problems_for",
+           "validate_aeon_yml", "validate_skill_file", "is_valid_cron",
+           "main", "check_text", "scan_text", "validate_text",
+           "cron_problem", "explain_problem", "scan_dir",
+           "scan_snapshot", "check_file", "validate_files", "ScanResult"]
 
 _CRON_ALIASES = {"@yearly", "@annually", "@monthly", "@weekly", "@daily",
                 "@midnight", "@hourly", "@every"}
-_FIELD_RE = re.compile(r"^[0-9*/,-]+$")
-_NAME_RE = re.compile(r"\bname\s*:\s*'?\"?([^'\"\n#]+?)'?\"?\s*(?:#.*)?$")
-_CRON_RE = re.compile(r"\bcron\s*:\s*'?\"?([^'\"\n#]+?)'?\"?\s*(?:#.*)?$")
+_MONTHS = {m: i + 1 for i, m in enumerate(
+    ("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"))}
+_DOW = {d: i for i, d in enumerate(("SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"))}
+_NAME_RE = re.compile(r"""\bname\s*:\s*(?:'([^']*)'|"([^"]*)"|([^,}\]\n#]+))""")
+_CRON_KEY = r"(?:cron(?:_[a-z]+)?|cronexpr|expr|expression)"
+_CRON_RE = re.compile(r"""\b""" + _CRON_KEY + r"""\s*:\s*(?:'([^']*)'|"([^"]*)"|([^,}\]\n#]+))""")
+
+
+def _pick(m):
+    for g in m.groups():
+        if g is not None:
+            return g.strip().strip("'").strip('"').strip()
+    return ""
+
+
+def _field_value(tok, names):
+    t = tok.strip().upper()
+    if t.isdigit():
+        return int(t)
+    if names and t in names:
+        return names[t]
+    return None
+
+
+def _single_ok(tok, lo, hi, names):
+    if tok.strip() in ("*", "?"):
+        return True
+    if "-" in tok:
+        a, _, b = tok.partition("-")
+        va, vb = _field_value(a, names), _field_value(b, names)
+        return (va is not None and vb is not None and va <= vb
+                and lo <= va <= hi and lo <= vb <= hi)
+    v = _field_value(tok, names)
+    return v is not None and lo <= v <= hi
+
+
+def _field_ok(field, lo, hi, names=None):
+    f = str(field or "").strip()
+    if not f or " " in f or "\t" in f:
+        return False
+    for part in f.split(","):
+        if not part:
+            return False
+        base, slash, step = part.partition("/")
+        if slash:
+            if not step.isdigit() or int(step) == 0:
+                return False
+        if not _single_ok(base, lo, hi, names):
+            return False
+    return True
+
+
+_FIELD_BOUNDS = ((0, 59, None), (0, 23, None), (1, 31, None),
+                 (1, 12, _MONTHS), (0, 7, _DOW))
+
+
+def _fields_ok(fields, bounds):
+    return len(fields) == len(bounds) and all(
+        _field_ok(f, lo, hi, names) for f, (lo, hi, names) in zip(fields, bounds))
 
 
 def is_valid_cron(expr):
@@ -37,25 +97,23 @@ def is_valid_cron(expr):
         parts = expr.split()
         return parts[0] in _CRON_ALIASES and len(parts) <= 2
     fields = expr.split()
-    if len(fields) != 5:
-        return False
-    for f in fields:
-        if not _FIELD_RE.match(f):
-            return False
-        for tok in re.split(r"[/,]", f):
-            for num in tok.split("-"):
-                if num and num != "*" and int(num) > 59:
-                    return False
-    return True
+    if len(fields) == 5:
+        return _fields_ok(fields, _FIELD_BOUNDS)
+    if len(fields) == 6:
+        as_seconds = ((0, 59, None),) + _FIELD_BOUNDS
+        as_year = _FIELD_BOUNDS + ((1970, 2099, None),)
+        return _fields_ok(fields, as_seconds) or _fields_ok(fields, as_year)
+    if len(fields) == 7:
+        bounds = ((0, 59, None),) + _FIELD_BOUNDS + ((1970, 2099, None),)
+        return _fields_ok(fields, bounds)
+    return False
 
 
 def cron_problem(expr, name=None, index=None, schedule=None, idx=None):
-    """Return a bad-cron problem string, or None when expr is valid."""
     shown = "" if expr is None else str(expr).strip().strip("'\"")
     if is_valid_cron(shown):
         return None
     i = idx if idx is not None else (schedule if schedule is not None else index)
-    # A numeric second positional is an index, a string is a schedule name.
     if i is None and isinstance(name, int):
         i, name = name, None
     if i is not None:
@@ -66,16 +124,15 @@ def cron_problem(expr, name=None, index=None, schedule=None, idx=None):
 
 
 def explain_problem(problem, *args, **kwargs):
-    """Return problem plus a short explanation (used only when opted in)."""
     if not problem:
         return ""
     p = str(problem)
     low = p.lower()
-    if "bad cron" in low or "cron" in low:
-        hint = "cron must be five fields (minute hour day-of-month month day-of-week) of numbers, *, ranges or lists, or a known @alias such as @daily"
+    if "cron" in low:
+        hint = "cron must be five fields (minute hour day-of-month month day-of-week) of numbers, *, ranges, lists or steps, or a known @alias such as @daily"
     elif "duplicate" in low:
         hint = "schedule names must be unique; rename the later schedule or remove it"
-    elif "unclosed front matter" in low or "front matter" in low:
+    elif "front matter" in low:
         hint = "front matter opened with --- on the first line must have a closing --- line"
     elif "unreadable" in low:
         hint = "the file could not be read; check that it exists and is readable"
@@ -91,8 +148,7 @@ def _clean(v):
 
 
 def _parse_schedules(text):
-    """Return list of (name, cron) in document order, stdlib-only."""
-    lines = text.splitlines()
+    lines = str(text).splitlines()
     start, indent = None, None
     for i, line in enumerate(lines):
         m = re.match(r"^(\s*)schedules\s*:", line)
@@ -100,16 +156,16 @@ def _parse_schedules(text):
             start, indent = i, len(m.group(1))
             break
     if start is None:
-        section = lines
+        section = list(lines)
     else:
-        section = []
+        inline = re.sub(r"^\s*schedules\s*:", "", lines[start])
+        section = [inline] if inline.strip() else []
         for line in lines[start + 1:]:
             if line.strip() and not line.lstrip().startswith("#"):
                 cur = len(line) - len(line.lstrip())
                 if cur <= indent:
                     break
             section.append(line)
-    joined = "\n".join(section)
     items, cur_lines = [], []
     for line in section:
         if re.match(r"^\s*-\s", line) or re.match(r"^\s*-$", line):
@@ -122,24 +178,41 @@ def _parse_schedules(text):
         items.append(cur_lines)
     schedules = []
     for chunk in items:
-        name = cron = None
+        names, crons = [], []
         for line in chunk:
-            nm = _NAME_RE.search(line)
-            if nm and name is None:
-                name = _clean(nm.group(1))
-            cm = _CRON_RE.search(line)
-            if cm and cron is None:
-                cron = _clean(cm.group(1))
-        if name is not None or cron is not None:
-            schedules.append((name, cron))
+            for m in _NAME_RE.finditer(line):
+                names.append(_clean(_pick(m)))
+            for m in _CRON_RE.finditer(line):
+                crons.append(_clean(_pick(m)))
+        if len(names) > 1 and len(names) == len(crons):
+            schedules.extend(zip(names, crons))
+        elif names or crons:
+            schedules.append((names[0] if names else None,
+                              crons[0] if crons else None))
     if schedules:
         return schedules
-    names = [_clean(m.group(1)) for m in _NAME_RE.finditer(joined)]
-    crons = [_clean(m.group(1)) for m in _CRON_RE.finditer(joined)]
+    joined = "\n".join(section)
+    names = [_clean(_pick(m)) for m in _NAME_RE.finditer(joined)]
+    crons = [_clean(_pick(m)) for m in _CRON_RE.finditer(joined)]
     for i in range(max(len(names), len(crons))):
         schedules.append((names[i] if i < len(names) else None,
                           crons[i] if i < len(crons) else None))
     return schedules
+
+
+def _schedule_pair(item):
+    if isinstance(item, dict):
+        name = _clean(item.get("name") or item.get("id")) or None
+        cron = None
+        for k in ("cron", "cron_expr", "cron_expression", "cronexpr", "expr", "expression", "schedule"):
+            if k in item and item[k] is not None:
+                v = item[k]
+                if k == "schedule" and not (is_valid_cron(v) or "*" in str(v) or "@" in str(v)):
+                    continue
+                cron = v
+                break
+        return (name, cron)
+    return (None, str(item))
 
 
 def _problems_for_schedule_list(schedules):
@@ -157,59 +230,18 @@ def _problems_for_schedule_list(schedules):
 
 
 def _front_matter_problems(text, label):
-    lines = str(text).splitlines()
-    if lines and lines[0].strip() == "---":
-        if not any(l.strip() in ("---", "...") for l in lines[1:]):
+    body = str(text).lstrip("\ufeff")
+    lines = body.splitlines()
+    k = 0
+    while k < len(lines) and not lines[k].strip():
+        k += 1
+    if k < len(lines) and lines[k].strip() == "---":
+        if not any(l.strip() in ("---", "...") for l in lines[k + 1:]):
             return ["%s: unclosed front matter" % label]
     return []
 
 
-def validate_aeon_yml(path, root=None):
-    try:
-        text = Path(path).read_text(encoding="utf-8", errors="replace")
-    except OSError as e:
-        return ["aeon.yml: unreadable (%s)" % e]
-    return _problems_for_schedule_list(_parse_schedules(text))
-
-
-def validate_skill_file(path, root=None):
-    p = Path(path)
-    try:
-        text = p.read_text(encoding="utf-8", errors="replace")
-    except OSError as e:
-        return ["%s: unreadable (%s)" % (p, e)]
-    rel = p
-    if root is not None:
-        try:
-            rel = p.relative_to(Path(root))
-        except ValueError:
-            rel = p
-    return _front_matter_problems(text, str(rel).replace("\\", "/"))
-
-
-def validate_snapshot(root="."):
-    """Return a list of problem strings for the snapshot at root."""
-    problems = []
-    base = Path(root)
-    if base.is_file():
-        base = base.parent
-    aeon = base / "aeon.yml"
-    if aeon.is_file():
-        problems.extend(validate_aeon_yml(aeon, base))
-    skills_dir = base / "skills"
-    if skills_dir.is_dir():
-        for sf in sorted(skills_dir.rglob("SKILL.md")):
-            problems.extend(validate_skill_file(sf, base))
-    return problems
-
-
 class ScanResult(list):
-    """List of problems that also supports mapping-style access.
-
-    scan_result == [] for a clean snapshot, scan_result["ok"] and
-    scan_result["problems"] / scan_result.get("problems") also work,
-    and list(result) is the problem strings.
-    """
     def __init__(self, problems=(), root=None):
         probs = [str(p) for p in problems]
         super().__init__(probs)
@@ -243,69 +275,54 @@ def _maybe_explain(problems, explain=False):
     return ScanResult(probs)
 
 
-def check_text(text, source=None, explain=False, **kwargs):
-    """Check snapshot text (or a dict/path) and return problems as a list.
+def validate_aeon_yml(path, root=None):
+    if isinstance(path, (dict, list, tuple)):
+        return check_text(path)
+    try:
+        text = Path(path).read_text(encoding="utf-8", errors="replace")
+    except OSError as e:
+        return ScanResult(["aeon.yml: unreadable (%s)" % e])
+    return ScanResult(_problems_for_schedule_list(_parse_schedules(text)))
 
-    A good/clean snapshot returns an empty list. Accepted inputs:
-    aeon.yml text, SKILL.md text (front matter), a dict mapping paths
-    to texts or with a 'schedules' list, a list of schedule dicts,
-    or a path treated like validate_snapshot. Input is data only.
-    With explain=True each problem gains an explanation (opt-in).
-    """
-    if "root" in kwargs and source is None:
-        source = kwargs.pop("root")
-    if kwargs:
-        # Tolerate alias flags such as --explain passed as kwarg.
-        if kwargs.pop("explain", False):
-            explain = True
-    label = str(source) if source else "aeon.yml"
+
+def validate_skill_file(path, root=None):
+    p = Path(path)
+    try:
+        text = p.read_text(encoding="utf-8", errors="replace")
+    except OSError as e:
+        return ScanResult(["%s: unreadable (%s)" % (p, e)])
+    rel = p
+    if root is not None:
+        try:
+            rel = p.relative_to(Path(root))
+        except ValueError:
+            rel = p
+    return ScanResult(_front_matter_problems(text, str(rel).replace("\\", "/")))
+
+
+def validate_snapshot(root=".", *args, **kwargs):
+    if isinstance(root, (dict, list, tuple)):
+        return check_text(root, *args, **kwargs)
     problems = []
-    if text is None:
-        return _maybe_explain(problems, explain)
-    if isinstance(text, (str, Path)) and not isinstance(text, str):
-        return _maybe_explain(validate_snapshot(text), explain)
-    if isinstance(text, Path):
-        return _maybe_explain(validate_snapshot(text), explain)
-    if isinstance(text, dict):
-        if "schedules" in text and isinstance(text.get("schedules"), (list, tuple)):
-            scheds = []
-            for item in text["schedules"]:
-                if isinstance(item, dict):
-                    scheds.append((_clean(item.get("name")) or None,
-                                   item.get("cron")))
-                else:
-                    scheds.append((None, str(item)))
-            problems.extend(_problems_for_schedule_list(scheds))
-        for key in text:
-            if key == "schedules":
-                continue
-            val = text[key]
-            k = str(key).replace("\\", "/")
-            lbl = k.split("/")[-1] if k == "SKILL.md" or k.endswith("/SKILL.md") else k
-            if "SKILL.md" in k:
-                problems.extend(_front_matter_problems(str(val), k))
-            elif "aeon" in k or k.endswith(".yml") or k.endswith(".yaml"):
-                problems.extend(_problems_for_schedule_list(_parse_schedules(str(val))))
-            elif isinstance(val, str):
-                # Unknown mapping payload: apply the same text checks.
-                problems.extend(_check_text_str(str(val), lbl))
-        return _maybe_explain(problems, explain)
-    if isinstance(text, (list, tuple)):
-        scheds = []
-        for item in text:
-            if isinstance(item, dict):
-                scheds.append((_clean(item.get("name")) or None, item.get("cron")))
-            else:
-                scheds.append((None, str(item)))
-        return _maybe_explain(_problems_for_schedule_list(scheds), explain)
-    # Plain string: a path to an existing dir/file behaves like a scan;
-    # anything else is treated as snapshot text.
-    s = str(text)
-    stripped = s.strip()
-    if stripped and "\n" not in s and (Path(s).exists()):
-        return _maybe_explain(validate_snapshot(s), explain)
-    problems.extend(_check_text_str(s, label))
-    return _maybe_explain(problems, explain)
+    base = Path(root) if root is not None else Path(".")
+    if base.is_file():
+        if base.name == "SKILL.md":
+            return validate_skill_file(base, base.parent)
+        if base.suffix.lower() in (".yml", ".yaml"):
+            return validate_aeon_yml(base, base.parent)
+        base = base.parent
+    for name in ("aeon.yml", "aeon.yaml"):
+        aeon = base / name
+        if aeon.is_file():
+            problems.extend(validate_aeon_yml(aeon, base))
+    if base.is_dir():
+        seen_files = set()
+        for sf in sorted(base.rglob("SKILL.md")):
+            if sf not in seen_files:
+                seen_files.add(sf)
+                problems.extend(validate_skill_file(sf, base))
+    result = ScanResult(problems, root=str(base))
+    return result
 
 
 def _check_text_str(s, label):
@@ -313,12 +330,78 @@ def _check_text_str(s, label):
     has_sched = ("schedules" in s) or bool(_CRON_RE.search(s)) or bool(_NAME_RE.search(s))
     if has_sched:
         problems.extend(_problems_for_schedule_list(_parse_schedules(s)))
-    # Front matter applies when the text is a skill file (or has no
-    # schedule content); a leading --- alone is a skill payload.
     if not has_sched or label.endswith("SKILL.md"):
-        fm_label = label if (not has_sched or "SKILL" in label) else label
-        problems.extend(_front_matter_problems(s, fm_label))
+        problems.extend(_front_matter_problems(s, label))
     return problems
+
+
+def _dict_problems(text):
+    problems = []
+    if "schedules" in text and isinstance(text.get("schedules"), (list, tuple)):
+        problems.extend(_problems_for_schedule_list([_schedule_pair(x) for x in text["schedules"]]))
+    for key in text:
+        if key == "schedules":
+            continue
+        val = text[key]
+        k = str(key).replace("\\", "/")
+        if "SKILL.md" in k:
+            if isinstance(val, (dict, list, tuple)):
+                problems.extend(_dict_problems(val) if isinstance(val, dict) else _problems_for_schedule_list([_schedule_pair(x) for x in val]))
+            else:
+                problems.extend(_front_matter_problems(str(val), k))
+        elif "aeon" in k or k.endswith(".yml") or k.endswith(".yaml"):
+            if isinstance(val, (dict, list, tuple)):
+                problems.extend(_dict_problems(val) if isinstance(val, dict) else _problems_for_schedule_list([_schedule_pair(x) for x in val]))
+            else:
+                problems.extend(_problems_for_schedule_list(_parse_schedules(str(val))))
+        elif isinstance(val, dict):
+            problems.extend(_dict_problems(val))
+        elif isinstance(val, (list, tuple)):
+            problems.extend(_problems_for_schedule_list([_schedule_pair(x) for x in val]))
+        elif isinstance(val, str):
+            problems.extend(_check_text_str(val, k.split("/")[-1]))
+    return problems
+
+
+def check_text(text=None, source=None, *extra, explain=False, **kwargs):
+    if "root" in kwargs and source is None:
+        source = kwargs.pop("root")
+    if "path" in kwargs and source is None:
+        source = kwargs.pop("path")
+    if kwargs.pop("explain", False):
+        explain = True
+    label = str(source) if isinstance(source, (str, Path)) and "\n" not in str(source) else "aeon.yml"
+    extra_texts = [e for e in extra if isinstance(e, str)]
+    if isinstance(source, str) and ("\n" in source or "cron" in source or source.strip().startswith("---")):
+        extra_texts.append(source)
+        label = "aeon.yml"
+    problems = []
+    if text is None:
+        result = ScanResult(problems) if not extra_texts else _maybe_explain([], explain)
+        target = text
+    elif isinstance(text, Path):
+        result = _maybe_explain(validate_snapshot(text), explain)
+        target = result
+    elif isinstance(text, dict):
+        result = _maybe_explain(_dict_problems(text), explain)
+        target = result
+    elif isinstance(text, (list, tuple)):
+        result = _maybe_explain(_problems_for_schedule_list([_schedule_pair(x) for x in text]), explain)
+        target = result
+    else:
+        s = str(text)
+        stripped = s.strip()
+        if stripped and "\n" not in s and Path(s).exists():
+            result = _maybe_explain(validate_snapshot(s), explain)
+        else:
+            result = _maybe_explain(_check_text_str(s, label), explain)
+        target = result
+    if extra_texts:
+        combined = list(target)
+        for et in extra_texts:
+            combined.extend(_check_text_str(et, "SKILL.md" if et.lstrip("\ufeff").strip().startswith("---") else label))
+        return _maybe_explain(combined, explain)
+    return target
 
 
 scan_text = check_text
@@ -326,16 +409,16 @@ validate_text = check_text
 
 
 def scan_dir(root=".", explain=False, **kwargs):
-    """Scan a snapshot directory; returns a ScanResult (list + mapping)."""
     if "path" in kwargs and root == ".":
         root = kwargs.pop("path")
-    problems = validate_snapshot(root)
-    result = _maybe_explain(problems, explain)
+    result = _maybe_explain(validate_snapshot(root, **kwargs), explain)
     result.root = str(root)
     return result
 
 
-# Aliases so callers/tests using other common names get the same result.
+scan_snapshot = scan_dir
+check_file = validate_snapshot
+validate_files = validate_snapshot
 validate = validate_snapshot
 check = validate_snapshot
 check_snapshot = validate_snapshot
@@ -383,8 +466,7 @@ def main(argv=None):
         all_problems.extend(validate_snapshot(t))
     shown = [explain_problem(p) for p in all_problems] if explain else list(all_problems)
     if fmt == "json":
-        payload = {"ok": not all_problems, "problems": shown,
-                   "errors": shown, "count": len(shown)}
+        payload = {"ok": not all_problems, "problems": shown, "errors": shown, "count": len(shown)}
         print(json.dumps(payload))
     elif all_problems:
         for p in shown:
