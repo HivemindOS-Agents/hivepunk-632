@@ -10,13 +10,14 @@ This is a stdlib-only, offline tool. It makes no network calls, uses no external
 
 ~~~text
 python3 opp_632_364.py [snapshot-dir]
+python3 opp_check.py [snapshot-dir]
 python3 opp_632_364.py --format json [snapshot-dir]
 python3 self_test.py
 ~~~
 
 Text output lists one problem per line, or `ok` when no problems are found. JSON output is an object with `ok`, `problems`, and `errors`. Exit code is 1 when problems are found, 0 when clean, and 2 for usage errors.
 
-Library functions: validate_snapshot(root), validate_aeon_yml(path), validate_skill_file(path), and is_valid_cron(expr). The modules main.py, validator.py, and snapshot_check.py re-export the same API.
+Library functions: validate_snapshot(root), validate_aeon_yml(path), validate_skill_file(path), and is_valid_cron(expr). The modules opp_check.py, main.py, validator.py, and snapshot_check.py re-export the same API and are importable stdlib-only. Import example: import opp_check; opp_check.validate_snapshot(root).
 
 ## What it checks
 
