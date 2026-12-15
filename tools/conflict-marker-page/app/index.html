@@ -13,11 +13,12 @@ table{border-collapse:collapse;margin:1rem 0}
 th,td{border:1px solid #bbb;padding:.3rem .6rem;text-align:left}
 .ok{color:#0a6d1e;font-weight:700}.fail{color:#b00020;font-weight:700}
 pre{background:#f6f6f6;padding:.6rem;overflow-x:auto}
+fieldset{margin:1rem 0}
 </style>
 </head>
 <body>
 <h1>conflict-marker-page</h1>
-<p>Offline scan for git conflict markers in pasted text: <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> open, <code>|||||||</code> base, <code>=======</code> separator, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> close. Nothing is sent anywhere; the page has no external references and makes no network calls. Pasted content is shown as text and never executed.</p>
+<p>Offline scan for git conflict markers in pasted text and in locally picked files: <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> open, <code>|||||||</code> base, <code>=======</code> separator, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> close. Nothing is sent anywhere; the page has no external references and makes no network calls. Scanned content is shown as text and never executed.</p>
 <label for="input">Text to scan</label>
 <textarea id="input" spellcheck="false">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
 y = 2
@@ -32,9 +33,15 @@ y = 3
 <button id="sample-clean" type="button">Sample: clean</button>
 <button id="sample-edge" type="button">Sample: edge</button>
 </div>
+<fieldset>
+<legend>Scan local files (read in this browser only)</legend>
+<label for="files">Choose one or more files</label>
+<input type="file" id="files" multiple>
+<p>Files are read locally with FileReader and scanned one by one under their own names; nothing is uploaded.</p>
+</fieldset>
 <div id="summary" role="status"></div>
 <table id="counts" hidden><thead><tr><th>Kind</th><th>Count</th></tr></thead><tbody></tbody></table>
-<pre id="findings">Press Scan text to run the scan.</pre>
+<pre id="findings">Press Scan text to run the scan, or pick files above.</pre>
 <script>
 "use strict";
 var KINDS = ["CONFLICT_OPEN", "CONFLICT_BASE", "CONFLICT_SEP", "CONFLICT_CLOSE"];
@@ -76,6 +83,15 @@ function scanText(text, source) {
   });
   return {source: source, ok: findings.length === 0, counts: counts, total: findings.length, findings: findings};
 }
+function aggregateResults(results) {
+  var counts = {CONFLICT_OPEN: 0, CONFLICT_BASE: 0, CONFLICT_SEP: 0, CONFLICT_CLOSE: 0};
+  var findings = [];
+  results.forEach(function (r) {
+    KINDS.forEach(function (k) { counts[k] += r.counts[k]; });
+    findings = findings.concat(r.findings);
+  });
+  return {source: "<files>", ok: findings.length === 0, counts: counts, total: findings.length, findings: findings};
+}
 function render(result) {
   var summary = document.getElementById("summary");
   summary.textContent = (result.ok ? "ok" : "FAIL") + " markers=" + result.total;
@@ -99,11 +115,35 @@ function render(result) {
     }).join("\n") + "\n" + (result.ok ? "ok" : "FAIL") + " " + result.source + ": markers=" + result.total;
   }
 }
+function renderMany(results) { render(aggregateResults(results)); }
 function run() {
   var text = document.getElementById("input").value;
   render(scanText(text, "<pasted>"));
 }
+// Local multi-file input: browser FileReader only, no network. Each picked
+// file is read as text and scanned under its own file name.
+function handleFiles(fileList) {
+  if (!fileList || fileList.length === 0) { return; }
+  var files = Array.prototype.slice.call(fileList);
+  var results = new Array(files.length);
+  var pending = files.length;
+  function doneOne() { pending -= 1; if (pending === 0) { renderMany(results); } }
+  files.forEach(function (file, idx) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      results[idx] = scanText(String(reader.result || ""), file.name);
+      doneOne();
+    };
+    reader.onerror = function () {
+      results[idx] = scanText("", file.name);
+      doneOne();
+    };
+    reader.readAsText(file);
+  });
+}
 document.getElementById("scan").addEventListener("click", run);
+var fileInput = document.getElementById("files");
+fileInput.addEventListener("change", function () { handleFiles(fileInput.files); });
 ["marked", "diff3", "clean", "edge"].forEach(function (name) {
   document.getElementById("sample-" + name).addEventListener("click", function () {
     document.getElementById("input").value = SAMPLES[name];
