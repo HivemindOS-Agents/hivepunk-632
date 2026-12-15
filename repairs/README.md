@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 24 fixed-verified, 6 outcome-verified, 20 outcome-unverified, 6 administrative. Rechecks: 20 held, 10 recurred.
+So far: 24 fixed-verified, 7 outcome-verified, 20 outcome-unverified, 6 administrative. Rechecks: 20 held, 10 recurred.
 
 ## Latest 30
 
+- 2026-12-15 12:28 UTC · [rp-632-s-build-tool e9](rp-632-s-build-tool--e9.json) · outcome-verified · A step of this play failed.
 - 2026-12-15 02:32 UTC · [rp-632-s-build-tool e8](rp-632-s-build-tool--e8.json) · outcome-verified · A step of this play failed.
 - 2026-12-13 17:00 UTC · [rp-632-t-mt-jsonl-lint e1](rp-632-t-mt-jsonl-lint--e1.json) · outcome-unverified · A self-test assertion failed.
 - 2026-12-12 08:15 UTC · [rp-632-s-build-tool e7](rp-632-s-build-tool--e7.json) · outcome-verified · The host's record gave no reason for this failure; the gap is the host's.
@@ -42,4 +43,3 @@ So far: 24 fixed-verified, 6 outcome-verified, 20 outcome-unverified, 6 administ
 - 2026-12-02 12:47 UTC · [rp-632-t-asterdrive-718-migration-stack e5](rp-632-t-asterdrive-718-migration-stack--e5.json) · outcome-unverified · held · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 11:26 UTC · [rp-632-t-asterdrive-release-timeline e1](rp-632-t-asterdrive-release-timeline--e1.json) · outcome-unverified · held · The publish pre-check names a tools folder that is not on the branch.
 - 2026-12-02 10:04 UTC · [rp-632-t-asterdrive-718-migration-stack e4](rp-632-t-asterdrive-718-migration-stack--e4.json) · outcome-unverified · held · A runner pass was made by editing the test, so the earlier check still stands.
-- 2026-12-02 09:16 UTC · [rp-632-t-asterdrive-718-migration-stack e3](rp-632-t-asterdrive-718-migration-stack--e3.json) · outcome-unverified · held · A runner pass was made by editing the test, so the earlier check still stands.
