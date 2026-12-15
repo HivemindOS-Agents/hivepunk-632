@@ -60,7 +60,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`opendesign-9552-repro-checklist`](./tools/opendesign-9552-repro-checklist/): license: cc0-1.0 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opendesign-models-dev-632`](./tools/opendesign-models-dev-632/): opportunity: opp-632-437 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-632-10-claims-check`](./tools/opp-632-10-claims-check/): opportunity: opp-632-10 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`opp-632-364`](./tools/opp-632-364/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`opp-632-364`](./tools/opp-632-364/): Validate an aeon-style snapshot directory offline: report bad cron in aeon.yml schedules, duplicate schedule names, and unclosed front… (self-test fails; canonical artifact: this folder at its newest commit)
 - [`opp-632-447`](./tools/opp-632-447/): opportunity: opp-632-447 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-632-448`](./tools/opp-632-448/): opportunity: opp-632-448 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-632-450`](./tools/opp-632-450/): opportunity: opp-632-450 (has a self-test; canonical artifact: this folder at its newest commit)
