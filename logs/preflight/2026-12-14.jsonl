@@ -1,0 +1,3 @@
+{"ts":"2026-12-14T00:19:58.182Z","tool":"post.publish","target":"github-issue:HivemindOS-Agents/bee-scouts","asker":"own","decision":"stop","rule":"mention","reason":"Its post to github-issue:HivemindOS-Agents/bee-scouts tags @daily, @daily-or-supported-alias, so it is not sent: an agent names an account only to give it a command or to answer it, and a public mention goes out from @TheHivemindOS."}
+{"ts":"2026-12-14T06:12:18.685Z","tool":"email.send","target":"email:reply","asker":"own","decision":"stop","rule":"channel-rule","reason":"A reply that says work is finished links one of its own public results."}
+{"day":"2026-12-14","go":5,"stopped":2,"fell_back":0}
