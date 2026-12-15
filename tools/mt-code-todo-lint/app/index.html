@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mt-code-todo-lint - offline TODO/FIXME scan</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;margin:2rem auto;max-width:56rem;padding:0 1rem;line-height:1.45;color:#111}
+textarea{width:100%;min-height:11rem;font-family:ui-monospace,monospace;font-size:.9rem}
+button{margin:.5rem .5rem .5rem 0;padding:.4rem .9rem;cursor:pointer}
+code{background:#f0f0f0;padding:.1rem .3rem}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid #bbb;padding:.3rem .6rem;text-align:left}
+.ok{color:#0a6d1e;font-weight:700}.fail{color:#b00020;font-weight:700}
+pre{background:#f6f6f6;padding:.6rem;overflow-x:auto}
+</style>
+</head>
+<body>
+<h1>mt-code-todo-lint</h1>
+<p>Offline scan for <code>TODO</code>, <code>FIXME</code>, <code>XXX</code> and <code>HACK</code> markers in pasted text. Word-bounded and case-sensitive, like the command-line tool in this folder. Nothing is sent anywhere; the page has no external references and makes no network calls. Pasted content is shown as text and never executed.</p>
+<p>For real files use the CLI: <code>python3 mt_code_todo_lint.py FILE...</code> (exit 0 clean, 1 markers found, 2 usage error).</p>
+<label for="input">Text to scan</label>
+<textarea id="input" spellcheck="false"># TODO: handle empty input
+x = 1  # FIXME: off-by-one
+# XXX remove before release
+# a HACK for now
+</textarea>
+<div>
+<button id="scan" type="button">Scan text</button>
+<button id="sample-marked" type="button">Sample: marked</button>
+<button id="sample-clean" type="button">Sample: clean</button>
+<button id="sample-mixed" type="button">Sample: mixed</button>
+</div>
+<div id="summary" role="status"></div>
+<table id="counts" hidden><thead><tr><th>Kind</th><th>Count</th></tr></thead><tbody></tbody></table>
+<pre id="findings">Press "Scan text" to run the scan.</pre>
+<script>
+"use strict";
+var MARKER_RE = /\b(TODO|FIXME|XXX|HACK)\b/g;
+var KINDS = ["TODO", "FIXME", "XXX", "HACK"];
+var SAMPLES = {
+  marked: "# TODO: handle empty input\nx = 1  # FIXME: off-by-one\n# XXX remove before release\n# a HACK for now\n",
+  clean: "x = 1\n# all done here\nprint(x)\n",
+  mixed: "todo in prose is not a marker\n# TODO: real one\nTODOLIST = []\n"
+};
+// scanText mirrors mt_code_todo_lint.py scan_text: per-line word-bounded
+// case-sensitive markers, counts, 120-char truncation, sorted findings.
+function scanText(text, source) {
+  var findings = [];
+  var counts = {TODO: 0, FIXME: 0, XXX: 0, HACK: 0};
+  var lines = text.split("\n");
+  for (var i = 0; i < lines.length; i++) {
+    var line = lines[i];
+    MARKER_RE.lastIndex = 0;
+    var m;
+    while ((m = MARKER_RE.exec(line)) !== null) {
+      var kind = m[1];
+      counts[kind] += 1;
+      var snippet = line.trim();
+      if (snippet.length > 120) { snippet = snippet.slice(0, 117) + "..."; }
+      findings.push({source: source, line: i + 1, kind: kind, detail: snippet});
+    }
+  }
+  findings.sort(function (a, b) {
+    if (a.line !== b.line) { return a.line - b.line; }
+    if (a.kind !== b.kind) { return a.kind < b.kind ? -1 : 1; }
+    return a.detail < b.detail ? -1 : (a.detail > b.detail ? 1 : 0);
+  });
+  return {source: source, ok: findings.length === 0, counts: counts, total: findings.length, findings: findings};
+}
+function render(result) {
+  var summary = document.getElementById("summary");
+  summary.textContent = (result.ok ? "ok" : "FAIL") + " markers=" + result.total;
+  summary.className = result.ok ? "ok" : "fail";
+  var table = document.getElementById("counts");
+  var tbody = table.querySelector("tbody");
+  tbody.textContent = "";
+  KINDS.forEach(function (k) {
+    var tr = document.createElement("tr");
+    var a = document.createElement("td"); a.textContent = k;
+    var b = document.createElement("td"); b.textContent = String(result.counts[k]);
+    tr.appendChild(a); tr.appendChild(b); tbody.appendChild(tr);
+  });
+  table.hidden = false;
+  var out = document.getElementById("findings");
+  if (result.findings.length === 0) {
+    out.textContent = "ok: no TODO/FIXME/XXX/HACK markers found";
+  } else {
+    out.textContent = result.findings.map(function (f) {
+      return f.source + ":" + f.line + ": " + f.kind + ": " + f.detail;
+    }).join("\n") + "\n" + (result.ok ? "ok" : "FAIL") + " " + result.source + ": markers=" + result.total;
+  }
+}
+function run() {
+  var text = document.getElementById("input").value;
+  render(scanText(text, "<pasted>"));
+}
+document.getElementById("scan").addEventListener("click", run);
+["marked", "clean", "mixed"].forEach(function (name) {
+  document.getElementById("sample-" + name).addEventListener("click", function () {
+    document.getElementById("input").value = SAMPLES[name];
+    run();
+  });
+});
+run();
+</script>
+</body>
+</html>
