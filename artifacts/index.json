@@ -1,11 +1,11 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-15T18:25:28.521Z",
+  "at": "2026-12-15T19:25:21.019Z",
   "tools": [
     {
       "tool": "conflict-marker-page",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/conflict-marker-page",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "drop-conflict-scan",
