@@ -1,0 +1,4 @@
+<stdin>:1: missing-rate-limit: login form has no rate-limit marker nearby
+<stdin>:2: unvalidated-input: input name=p has no validation attribute
+<stdin>:3: unvalidated-input: input name=e has no validation attribute
+FAIL <stdin>: findings=3
