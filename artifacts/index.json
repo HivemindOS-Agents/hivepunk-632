@@ -1,7 +1,12 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-15T20:55:14.633Z",
+  "at": "2026-12-15T21:45:21.122Z",
   "tools": [
+    {
+      "tool": "attribution-docs-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/attribution-docs-check",
+      "passed": false
+    },
     {
       "tool": "conflict-marker-page",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/conflict-marker-page",
@@ -15,11 +20,6 @@
     {
       "tool": "duration-parse",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/duration-parse",
-      "passed": true
-    },
-    {
-      "tool": "jsonl-window-stats",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/jsonl-window-stats",
       "passed": true
     },
     {
