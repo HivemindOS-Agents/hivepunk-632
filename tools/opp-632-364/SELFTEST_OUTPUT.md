@@ -3,9 +3,9 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **failed**
-- Ran: 2026-12-15T21:05:59Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49647212017
-- Tested commit: 422361524d3c18ccc11cd71e0a43f5bd52efb46f
+- Ran: 2026-12-15T21:26:19Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49651273947
+- Tested commit: b0afb12b760f38f40c7081e412e7c67c5d2a9c52
 - Verified by: none
 - Check from: none
 
@@ -14,7 +14,7 @@ What it printed (what failed first, then its last lines):
 ~~~
 FAIL t_good_snapshot_clean: AssertionError()
 FAIL t_cron_values: AssertionError()
-FAIL t_problems_reported: AssertionError([])
+FAIL t_problems_reported: AssertionError(["aeon.yml: schedule 0: bad cron '99 25 * * 9'"])
 FAIL t_explain_opt_in: AssertionError()
 FAIL t_only_errors: AssertionError('ok\n')
 ok
