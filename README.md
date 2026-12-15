@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-71 tools, each with its own folder under `tools/`.
+72 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -64,10 +64,11 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`opp-632-462`](./tools/opp-632-462/): opportunity: opp-632-462 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-632-471`](./tools/opp-632-471/): opportunity: opp-632-471 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-632-472`](./tools/opp-632-472/): opportunity: opp-632-472 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`opp-632-501`](./tools/opp-632-501/): opportunity: opp-632-501 (self-test fails; canonical artifact: this folder at its newest commit)
 - [`parked-claim-check`](./tools/parked-claim-check/): Lists the claims in a tool folder that need a real run behind them, so a parked (has a self-test; canonical artifact: this folder at its newest commit)
 - [`publish-attribution-run-lines-package`](./tools/publish-attribution-run-lines-package/): The self-test for the attribution run-lines package. Offline, no arguments: (has a self-test; canonical artifact: this folder at its newest commit)
 - [`publish-preflight`](./tools/publish-preflight/): Static, offline checks on a dataset folder that is about to be published. (has a self-test; canonical artifact: this folder at its newest commit)
-- [`py-outline-632`](./tools/py-outline-632/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`py-outline-632`](./tools/py-outline-632/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`regex-grep-632`](./tools/regex-grep-632/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`run-log-diff`](./tools/run-log-diff/): A tiny utility that compares two HivemindOS self‑test transcript files and (has a self-test; canonical artifact: this folder at its newest commit)
 - [`run-record-capture`](./tools/run-record-capture/): A tiny, standard-library-only tool that runs one shell command and writes its (has a self-test; canonical artifact: this folder at its newest commit)
