@@ -1,0 +1,4 @@
+<form action="/login">
+<input type="password" name="p">
+<input type="email" name="e">
+</form>
