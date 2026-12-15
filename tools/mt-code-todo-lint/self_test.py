@@ -29,6 +29,34 @@ def run_cli(args, stdin_text=None):
                           capture_output=True, text=True, input=stdin_text)
 
 
+def check_app_page():
+    app = ROOT / "app" / "index.html"
+    check("app_index_exists", app.is_file(), str(app))
+    if not app.is_file():
+        return
+    html = app.read_text(encoding="utf-8")
+    check("app_has_doctype_and_title", html.lstrip().lower().startswith("<!doctype html") and "mt-code-todo-lint" in html)
+    external = ["http://", "https://", "<link", "@import", "fetch(", "XMLHttpRequest", "sendBeacon", "WebSocket", "localStorage", "sessionStorage", "document.cookie"]
+    bad = [n for n in external if n in html]
+    check("app_no_external_refs_or_network", bad == [], bad)
+    check("app_no_external_script_or_img", "<script src" not in html and "<img" not in html, "external tag found")
+    logic = ["scanText", "\\b(TODO|FIXME|XXX|HACK)\\b", "TODO", "FIXME", "XXX", "HACK", "counts", "findings", "markers=", "addEventListener"]
+    missing = [n for n in logic if n not in html]
+    check("app_js_logic_strings", missing == [], missing)
+    samples = ["# TODO: handle empty input", "# FIXME: off-by-one", "sample-marked", "sample-clean", "sample-mixed"]
+    missing = [n for n in samples if n not in html]
+    check("app_sample_text_present", missing == [], missing)
+    goal = (ROOT / "GOAL.md").read_text(encoding="utf-8")
+    check("goal_mentions_app_page", "app/index.html" in goal, "GOAL.md missing app/index.html")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    check("readme_app_usage_and_untested", "app/index.html" in readme and "## Browser page (app/)" in readme and "## Untested parts" in readme and "self_test.py" in readme)
+    # Static parity spot-check: the samples embedded in the page must match
+    # the Python scanner's known results for the same texts.
+    marked = "# TODO: handle empty input\nx = 1  # FIXME: off-by-one\n# XXX remove before release\n# a HACK for now\n"
+    r = scan_text(marked, source="marked")
+    check("app_marked_sample_parity", all(s in html for s in ("# TODO: handle empty input", "# XXX remove before release")) and kinds(r) == [(1, "TODO"), (2, "FIXME"), (3, "XXX"), (4, "HACK")], kinds(r))
+
+
 def main():
     clean = "x = 1\n# all done here\nprint(x)\n"
     marked = "# TODO: handle empty input\nx = 1  # FIXME: off-by-one\n# XXX remove before release\n# a HACK for now\n"
@@ -73,6 +101,7 @@ def main():
     check("dataset_fixture_ids", ids == ["clean", "empty", "marked", "mixed"], ids)
     p = subprocess.run([sys.executable, str(ROOT / "dataset_card_check.py")], capture_output=True, text=True)
     check("dataset_card_check_cli", p.returncode == 0 and "dataset_card_check: ok" in p.stdout, (p.returncode, p.stdout, p.stderr))
+    check_app_page()
     print(f"self_test: {len(FAILURES)} failure(s)")
     return 1 if FAILURES else 0
 
