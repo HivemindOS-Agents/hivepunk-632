@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
+from dataset_card_check import check_card, check_fixtures  # noqa: E402
 from mt_code_todo_lint import scan_paths, scan_text  # noqa: E402
 
 FAILURES = []
@@ -64,6 +65,14 @@ def main():
         check("cli_missing_exit1", p.returncode == 1 and "io-error" in p.stdout, (p.returncode, p.stdout))
         p = run_cli([])
         check("cli_no_args_exit2", p.returncode == 2, (p.returncode, p.stdout, p.stderr))
+    card_problems = check_card()
+    check("dataset_card_fields", card_problems == [], card_problems)
+    fixture_problems, rows = check_fixtures()
+    check("dataset_fixtures_match_scanner", fixture_problems == [], fixture_problems)
+    ids = sorted(r.get("id", "") for r in rows)
+    check("dataset_fixture_ids", ids == ["clean", "empty", "marked", "mixed"], ids)
+    p = subprocess.run([sys.executable, str(ROOT / "dataset_card_check.py")], capture_output=True, text=True)
+    check("dataset_card_check_cli", p.returncode == 0 and "dataset_card_check: ok" in p.stdout, (p.returncode, p.stdout, p.stderr))
     print(f"self_test: {len(FAILURES)} failure(s)")
     return 1 if FAILURES else 0
 
