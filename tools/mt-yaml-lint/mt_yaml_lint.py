@@ -1,70 +1,64 @@
 #!/usr/bin/env python3
-"""Offline stdlib YAML-subset parser/linter.
-Fix (prior): top-level block sequences mixing plain scalars, flow sequences
-and flow mappings parse as valid; flow items are closed per-item
-(multiline accumulation only while brackets are unbalanced).
-This step: --format json emits [{file, ok, errors}, ...] per input,
-exit codes unchanged (0 valid / 1 invalid / 2 usage or IO)."""
+"""Offline stdlib YAML-subset parser/linter. Input is data only."""
 import json, re, sys
 
-class YamlError(ValueError):
-    def __init__(self, msg, line=1, col=1):
-        super().__init__(f"{msg} at {line}:{col}")
-        self.msg, self.line, self.col = msg, line, col
+class YamlError(Exception):
+    pass
 
+# ---------- low-level helpers ----------
 def _strip_comment(s):
     q = None; i = 0
     while i < len(s):
         c = s[i]
         if q:
             if c == q:
-                if q == "'" and i+1 < len(s) and s[i+1] == "'": i += 2; continue
+                if q == "'" and i + 1 < len(s) and s[i+1] == "'":
+                    i += 2; continue
                 q = None
-            elif q == '"' and c == '\\': i += 1
-        elif c in "'\"": q = c
-        elif c == '#' and (i == 0 or s[i-1] in ' \t'): return s[:i].rstrip()
+            elif q == '"' and c == '\\':
+                i += 1
+        elif c in "'\"":
+            q = c
+        elif c == '#' and (i == 0 or s[i-1] in ' \t'):
+            return s[:i].rstrip()
         i += 1
     return s.rstrip()
 
-def _balance(s):
+def _quote_open(s):
+    q = None; i = 0
+    while i < len(s):
+        c = s[i]
+        if q:
+            if c == q:
+                if q == "'" and i + 1 < len(s) and s[i+1] == "'":
+                    i += 2; continue
+                q = None
+            elif q == '"' and c == '\\':
+                i += 1
+        elif c in "'\"":
+            q = c
+        i += 1
+    return q
+
+def _bracket_delta(s):
+    d = 0; q = None; i = 0
+    while i < len(s):
+        c = s[i]
+        if q:
+            if c == q:
+                if q == "'" and i + 1 < len(s) and s[i+1] == "'":
+                    i += 2; continue
+                q = None
+            elif q == '"' and c == '\\':
+                i += 1
+        elif c in "'\"": q = c
+        elif c in '[{': d += 1
+        elif c in ']}': d -= 1
+        i += 1
+    return d
+
+def _find_colon_top(s):
     depth = 0; q = None; i = 0
-    while i < len(s):
-        c = s[i]
-        if q:
-            if c == q:
-                if q == "'" and i+1 < len(s) and s[i+1] == "'": i += 2; continue
-                q = None
-            elif q == '"' and c == '\\': i += 1
-        elif c in "'\"": q = c
-        elif c in '[{': depth += 1
-        elif c in ']}': depth -= 1
-        i += 1
-    return depth
-
-def _split_top(s, line=1):
-    parts, depth, q, start, i = [], 0, None, 0, 0
-    while i < len(s):
-        c = s[i]
-        if q:
-            if c == q:
-                if q == "'" and i+1 < len(s) and s[i+1] == "'": i += 2; continue
-                q = None
-            elif q == '"' and c == '\\': i += 1
-        elif c in "'\"": q = c
-        elif c in '[{': depth += 1
-        elif c in ']}':
-            depth -= 1
-            if depth < 0: raise YamlError('unmatched closing bracket', line, i+1)
-        elif c == ',' and depth == 0:
-            parts.append(s[start:i]); start = i+1
-        i += 1
-    if q: raise YamlError('unterminated quoted string', line, len(s))
-    if depth != 0: raise YamlError('unterminated flow collection', line, len(s)+1)
-    parts.append(s[start:])
-    return parts
-
-def _find_colon(s):
-    depth, q, i = 0, None, 0
     while i < len(s):
         c = s[i]
         if q:
@@ -73,187 +67,401 @@ def _find_colon(s):
         elif c in "'\"": q = c
         elif c in '[{': depth += 1
         elif c in ']}': depth -= 1
-        elif c == ':' and depth == 0 and (i+1 == len(s) or s[i+1] in ' \t'): return i
+        elif c == ':' and depth == 0 and (i + 1 == len(s) or s[i+1] in ' \t'):
+            return i
         i += 1
     return -1
 
-class Parser:
-    def __init__(self, text):
-        self.raw = text.splitlines(); self.lines = []; self.anchors = {}
-        for n, raw in enumerate(self.raw, 1):
-            if '\t' in raw[:len(raw)-len(raw.lstrip())]: raise YamlError('tab indentation', n, 1)
-            stripped = raw.strip()
-            if stripped in ('', '---', '...') or stripped.startswith('%'):
-                continue
-            content = _strip_comment(raw)
-            if not content.strip(): continue
-            if content.strip() in ('---', '...'): continue
-            indent = len(content) - len(content.lstrip(' '))
-            self.lines.append({'indent': indent, 'text': content.strip(), 'line': n})
-        self.i = 0
-    def peek(self): return self.lines[self.i] if self.i < len(self.lines) else None
-    def parse(self):
-        if not self.lines: return None
-        v = self.parse_block(self.lines[0]['indent'])
-        if self.i < len(self.lines):
-            l = self.lines[self.i]; raise YamlError('unexpected content', l['line'], l['indent']+1)
-        return v
-    def collect_flow(self, first, line):
-        s = first
-        while _balance(s) > 0:
-            nxt = self.peek()
-            if nxt is None: raise YamlError('unterminated flow collection', line, len(s)+1)
-            self.i += 1; s += ' ' + nxt['text']
-        if _balance(s) < 0: raise YamlError('unmatched closing bracket', line, len(s))
-        return s
-    def parse_block(self, indent):
-        cur = self.peek()
-        if cur is None: return None
-        if cur['indent'] < indent: return None
-        t = cur['text']
-        if t == '-' or t.startswith('- '): return self.parse_seq(indent)
-        if _find_colon(t) >= 0 and not t.startswith(('[', '{', '"', "'")): return self.parse_map(indent)
-        self.i += 1
-        if t[0] in '[{': t = self.collect_flow(t, cur['line'])
-        return self.flow_or_scalar(t, cur['line'])
-    def parse_seq(self, indent):
-        out = []
-        while True:
-            cur = self.peek()
-            if cur is None or cur['indent'] != indent or not (cur['text'] == '-' or cur['text'].startswith('- ')): break
-            line, rest = cur['line'], cur['text'][1:].lstrip()
+def _split_top(s):
+    parts = []; depth = 0; q = None; start = 0; i = 0
+    while i < len(s):
+        c = s[i]
+        if q:
+            if c == q:
+                if q == "'" and i + 1 < len(s) and s[i+1] == "'":
+                    i += 2; continue
+                q = None
+            elif q == '"' and c == '\\': i += 1
+        elif c in "'\"": q = c
+        elif c in '[{': depth += 1
+        elif c in ']}': depth -= 1
+        elif c == ',' and depth == 0:
+            parts.append(s[start:i]); start = i + 1
+        i += 1
+    parts.append(s[start:])
+    return parts
+
+def _scalar(tok):
+    t = tok.strip()
+    if t == '' or t in ('null', 'Null', 'NULL', '~'):
+        return None
+    if t in ('true', 'True', 'TRUE'): return True
+    if t in ('false', 'False', 'FALSE'): return False
+    if len(t) >= 2 and t[0] == '"' and t[-1] == '"':
+        try: return json.loads(t)
+        except Exception: return t[1:-1]
+    if len(t) >= 2 and t[0] == "'" and t[-1] == "'":
+        return t[1:-1].replace("''", "'")
+    if re.fullmatch(r'-?\d+', t):
+        try: return int(t)
+        except Exception: pass
+    if re.fullmatch(r'-?(\d+\.\d*|\.\d+)([eE][-+]?\d+)?', t) or re.fullmatch(r'-?\d+[eE][-+]?\d+', t):
+        try: return float(t)
+        except Exception: pass
+    return t
+
+# ---------- flow parser ----------
+class Flow:
+    def __init__(self, s):
+        self.s = s; self.i = 0
+    def ws(self):
+        while self.i < len(self.s) and self.s[self.i] in ' \t\n': self.i += 1
+    def peek(self):
+        self.ws(); return self.s[self.i] if self.i < len(self.s) else ''
+    def value(self):
+        self.ws()
+        if self.i >= len(self.s): raise YamlError('unexpected end of flow')
+        c = self.s[self.i]
+        if c == '[': return self.seq()
+        if c == '{': return self.map()
+        if c in "'\"": return self.quoted()
+        start = self.i
+        while self.i < len(self.s) and self.s[self.i] not in ',]}:':
             self.i += 1
-            if rest == '':
-                nxt = self.peek()
-                out.append(self.parse_block(nxt['indent']) if nxt and nxt['indent'] > indent else None); continue
-            if _find_colon(rest) >= 0 and not rest.startswith(('[', '{', '"', "'")):
-                vindent = indent + (len(cur['text']) - len(rest))
-                self.lines.insert(self.i, {'indent': vindent, 'text': rest, 'line': line})
-                out.append(self.parse_map(vindent)); continue
-            if rest == '-' or rest.startswith('- '):
-                vindent = indent + (len(cur['text']) - len(rest))
-                self.lines.insert(self.i, {'indent': vindent, 'text': rest, 'line': line})
-                out.append(self.parse_seq(vindent)); continue
-            if rest[0] in '[{':
-                rest = self.collect_flow(rest, line)
-            out.append(self.flow_or_scalar(rest, line))
-        return out
-    def parse_map(self, indent):
-        out = {}
+        # plain scalar may contain ':' if not followed by space/flow end handled by caller for maps
+        return _scalar(self.s[start:self.i])
+    def quoted(self):
+        q = self.s[self.i]; start = self.i; self.i += 1
+        while self.i < len(self.s):
+            c = self.s[self.i]
+            if q == '"' and c == '\\': self.i += 2; continue
+            if c == q:
+                if q == "'" and self.i + 1 < len(self.s) and self.s[self.i+1] == "'":
+                    self.i += 2; continue
+                self.i += 1; break
+            self.i += 1
+        else:
+            raise YamlError('unterminated quoted string')
+        return _scalar(self.s[start:self.i])
+    def seq(self):
+        self.i += 1; out = []
+        if self.peek() == ']': self.i += 1; return out
         while True:
-            cur = self.peek()
-            if cur is None or cur['indent'] != indent: break
-            t = cur['text']; ci = _find_colon(t)
-            if ci < 0: break
-            key = self.flow_or_scalar(t[:ci].strip(), cur['line'])
-            rest = t[ci+1:].strip(); line = cur['line']; self.i += 1
-            if rest == '':
-                nxt = self.peek()
-                if nxt and nxt['indent'] > indent: val = self.parse_block(nxt['indent'])
-                elif nxt and nxt['indent'] == indent and (nxt['text'] == '-' or nxt['text'].startswith('- ')): val = self.parse_seq(indent)
-                else: val = None
-            elif rest in ('|', '>', '|-', '>-', '|+', '>+'):
-                val = self.block_scalar(rest, indent, line)
+            out.append(self.value())
+            c = self.peek()
+            if c == ',': self.i += 1; continue
+            if c == ']': self.i += 1; return out
+            raise YamlError('unterminated flow sequence' if c == '' else 'expected , or ] in flow sequence')
+    def map(self):
+        self.i += 1; out = {}
+        if self.peek() == '}': self.i += 1; return out
+        while True:
+            self.ws()
+            if self.i < len(self.s) and self.s[self.i] in "'\"":
+                key = self.quoted()
+            elif self.peek() in '[{':
+                key = self.value()
             else:
-                if rest[0] in '[{': rest = self.collect_flow(rest, line)
-                val = self.flow_or_scalar(rest, line)
-            out[str(key)] = val
-        return out
-    def block_scalar(self, style, indent, line):
-        collected = []
-        while self.i < len(self.lines) and self.lines[self.i]['indent'] > indent:
-            collected.append(self.lines[self.i]['text']); self.i += 1
-        joiner = '\n' if style.startswith('|') else ' '
-        v = joiner.join(collected)
-        return v + ('\n' if collected and not style.endswith('-') and style.startswith('|') else '')
-    def flow_or_scalar(self, s, line=1):
-        s = s.strip()
-        if s.startswith('&'):
-            parts = s.split(None, 1); name = parts[0][1:]
-            v = self.flow_or_scalar(parts[1], line) if len(parts) > 1 else None
-            self.anchors[name] = v; return v
-        if s.startswith('*'): return self.anchors.get(s[1:].strip())
-        if s.startswith('!'):
-            parts = s.split(None, 1); return self.flow_or_scalar(parts[1], line) if len(parts) > 1 else None
-        if s.startswith('['):
-            if not s.endswith(']'): raise YamlError('unterminated flow sequence', line, len(s)+1)
-            inner = s[1:-1].strip()
-            return [] if not inner else [self.flow_or_scalar(p, line) for p in _split_top(inner, line) if p.strip()]
-        if s.startswith('{'):
-            if not s.endswith('}'): raise YamlError('unterminated flow mapping', line, len(s)+1)
-            inner = s[1:-1].strip(); out = {}
-            if inner:
-                for p in _split_top(inner, line):
-                    if not p.strip(): continue
-                    ci = _find_colon(p)
-                    if ci < 0: raise YamlError('flow mapping entry missing :', line, 1)
-                    out[str(self.flow_or_scalar(p[:ci].strip(), line))] = self.flow_or_scalar(p[ci+1:].strip(), line)
-            return out
-        if s.startswith('"'):
-            try: return json.loads(s)
-            except Exception: raise YamlError('invalid double-quoted string', line, 1)
-        if s.startswith("'"):
-            if len(s) < 2 or not s.endswith("'"): raise YamlError('unterminated single-quoted string', line, 1)
-            return s[1:-1].replace("''", "'")
-        low = s.lower()
-        if low in ('null', '~', 'none', ''): return None
-        if low in ('true', 'yes'): return True
-        if low in ('false', 'no'): return False
-        try: return int(s)
-        except ValueError: pass
-        try: return float(s)
-        except ValueError: pass
-        return s
+                start = self.i
+                while self.i < len(self.s) and self.s[self.i] not in ':,}':
+                    self.i += 1
+                key = _scalar(self.s[start:self.i])
+            self.ws()
+            if self.i >= len(self.s) or self.s[self.i] != ':':
+                raise YamlError('flow mapping entry missing :')
+            self.i += 1
+            val = self.value() if self.peek() not in ',}' else None
+            out[key] = val
+            c = self.peek()
+            if c == ',': self.i += 1; continue
+            if c == '}': self.i += 1; return out
+            raise YamlError('unterminated flow mapping' if c == '' else 'expected , or } in flow mapping')
 
-def parse_yaml(text): return Parser(text).parse()
+def _parse_inline(s):
+    t = s.strip()
+    if t == '': return None
+    if t[0] in '[{':
+        f = Flow(t); v = f.value(); f.ws()
+        if f.i < len(t): raise YamlError('unexpected content after flow collection')
+        return v
+    if t[0] in "'\"":
+        f = Flow(t); v = f.quoted(); f.ws()
+        if f.i < len(t): raise YamlError('unexpected content after quoted scalar')
+        return v
+    if _bracket_delta(t) != 0:
+        # stray closers are handled by lint; for parse, plain scalar incl. bracket
+        return _scalar(t)
+    return _scalar(t)
+
+# ---------- block parser ----------
+class Line:
+    __slots__ = ('indent', 'text', 'no')
+    def __init__(self, indent, text, no):
+        self.indent = indent; self.text = text; self.no = no
+
+def _logical_lines(text):
+    out = []
+    for n, raw in enumerate(text.splitlines(), 1):
+        lead = raw[:len(raw) - len(raw.lstrip(' \t'))]
+        if '\t' in lead:
+            raise YamlError(f'tab indentation at {n}:1')
+        content = _strip_comment(raw)
+        t = content.strip()
+        if t == '' or t == '---' or t == '...' or t.startswith('%'):
+            continue
+        indent = len(content) - len(content.lstrip(' '))
+        out.append(Line(indent, content.strip(), n))
+    return out
+
+def _is_seq(ln):
+    return ln.text == '-' or ln.text.startswith('- ')
+
+def _collect_flow(lines, i, first):
+    """Join following lines while brackets unbalanced (respecting quotes)."""
+    s = first; j = i
+    while _bracket_delta(s) > 0:
+        j += 1
+        if j >= len(lines):
+            raise YamlError('unterminated flow collection')
+        s += ' ' + lines[j].text
+    if _bracket_delta(s) < 0:
+        raise YamlError('unmatched closing bracket')
+    return s, j + 1
+
+def _parse_block(lines, i, min_indent):
+    if i >= len(lines) or lines[i].indent < min_indent:
+        return None, i
+    indent = lines[i].indent
+    if _is_seq(lines[i]):
+        return _parse_seq(lines, i, indent)
+    if _find_colon_top(lines[i].text) >= 0:
+        return _parse_map(lines, i, indent)
+    s, nxt = _collect_flow(lines, i, lines[i].text)
+    return _parse_inline(s), nxt
+
+def _parse_seq(lines, i, indent):
+    out = []
+    while i < len(lines) and lines[i].indent == indent and _is_seq(lines[i]):
+        text = lines[i].text
+        rest = text[1:].lstrip(' ')
+        rest_indent = indent + (len(text) - len(rest))
+        if rest == '':
+            if i + 1 < len(lines) and lines[i+1].indent > indent:
+                v, i = _parse_block(lines, i + 1, lines[i+1].indent)
+            else:
+                v = None; i += 1
+            out.append(v); continue
+        if _find_colon_top(rest) >= 0 and rest[0] not in '[{':
+            v, i = _parse_map(lines, i, rest_indent, first=rest)
+            out.append(v); continue
+        if rest == '-' or rest.startswith('- '):
+            # nested sequence on same line: rewrite as virtual by recursive handling
+            sub = Line(rest_indent, rest, lines[i].no)
+            saved = lines[i]; lines[i] = sub
+            try:
+                v, i2 = _parse_seq(lines, i, rest_indent)
+            finally:
+                lines[i] = saved
+            # _parse_seq consumed lines starting at i with virtual indent; following real
+            # items at rest_indent would also be consumed - acceptable for subset
+            out.append(v); i = i2; continue
+        s, nxt = _collect_flow(lines, i, rest)
+        out.append(_parse_inline(s)); i = nxt
+    return out, i
+
+def _parse_map(lines, i, indent, first=None):
+    out = {}
+    first_pending = first
+    while True:
+        if first_pending is not None:
+            text = first_pending; first_pending = None; cur = i; cur_indent = indent
+        else:
+            if i >= len(lines) or lines[i].indent != indent or _is_seq(lines[i]):
+                break
+            if _find_colon_top(lines[i].text) < 0:
+                break
+            text = lines[i].text; cur = i
+        ci = _find_colon_top(text)
+        if ci < 0:
+            raise YamlError(f'expected mapping key at line {lines[cur].no}')
+        key_tok = text[:ci].strip()
+        key = _parse_inline(key_tok) if key_tok[:1] in '[{' else _scalar(key_tok)
+        val_text = text[ci+1:].strip()
+        if val_text in ('|', '>', '|-', '>-', '|+', '>+'):
+            # block scalar: following more-indented lines are raw-ish content (subset)
+            j = cur + 1; parts = []
+            while j < len(lines) and lines[j].indent > indent:
+                parts.append(lines[j].text); j += 1
+            out[key] = ('\n' if val_text.startswith('|') else ' ').join(parts)
+            i = j; continue
+        if val_text != '':
+            s, nxt = _collect_flow(lines, cur, val_text)
+            out[key] = _parse_inline(s); i = nxt
+        else:
+            nxt = cur + 1
+            if nxt < len(lines) and lines[nxt].indent > indent:
+                v, i = _parse_block(lines, nxt, lines[nxt].indent)
+            elif nxt < len(lines) and lines[nxt].indent == indent and _is_seq(lines[nxt]):
+                v, i = _parse_seq(lines, nxt, indent)
+            else:
+                v = None; i = nxt
+            out[key] = v
+    return out, i
+
+def parse_yaml(text):
+    lines = _logical_lines(text)
+    if not lines:
+        return None
+    v, nxt = _parse_block(lines, 0, lines[0].indent)
+    if nxt < len(lines):
+        raise YamlError(f'unexpected content at {lines[nxt].no}:1')
+    return v
+
+# ---------- lint ----------
 def lint_text(text):
-    try: parse_yaml(text); return []
-    except YamlError as e: return [str(e)]
+    errors = []
+    raws = text.splitlines()
+    logical = []
+    for n, raw in enumerate(raws, 1):
+        lead = raw[:len(raw) - len(raw.lstrip(' \t'))]
+        if '\t' in lead:
+            errors.append(f'tab indentation at {n}:1'); continue
+        st = raw.strip()
+        if st in ('', '---', '...') or st.startswith('%'):
+            continue
+        content = _strip_comment(raw)
+        if content.strip() in ('', '---', '...'):
+            continue
+        t = content.strip(); logical.append(t)
+        if _quote_open(t):
+            errors.append(f'unterminated quoted string at {n}:{len(t)}')
+    joined = ' '.join(logical)
+    depth = 0; q = None; i = 0; last = len(raws)
+    while i < len(joined):
+        c = joined[i]
+        if q:
+            if c == q:
+                if q == "'" and i + 1 < len(joined) and joined[i+1] == "'":
+                    i += 2; continue
+                q = None
+            elif q == '"' and c == '\\': i += 1
+        elif c in "'\"": q = c
+        elif c in '[{': depth += 1
+        elif c in ']}':
+            depth -= 1
+            if depth < 0:
+                errors.append(f'unmatched closing bracket at {last}:{i+1}'); depth = 0
+        i += 1
+    if depth > 0:
+        errors.append(f'unterminated flow collection at {last}:{len(joined)+1}')
+    # flow mapping entries missing ':'
+    j = 0
+    while j < len(joined):
+        if joined[j] == '{':
+            d = 0; qq = None; k = j; end = -1
+            while k < len(joined):
+                ch = joined[k]
+                if qq:
+                    if ch == qq: qq = None
+                    elif qq == '"' and ch == '\\': k += 1
+                elif ch in "'\"": qq = ch
+                elif ch in '{[': d += 1
+                elif ch in '}]':
+                    d -= 1
+                    if d == 0: end = k; break
+                k += 1
+            if end < 0: break
+            inner = joined[j+1:end].strip()
+            if inner:
+                for e in _split_top(inner):
+                    if e.strip() and _find_colon_top(e) < 0:
+                        errors.append(f'flow mapping entry missing : at {last}:1')
+            j = end + 1
+        else:
+            j += 1
+    try:
+        parse_yaml(text)
+    except YamlError as e:
+        msg = str(e)
+        if not any(msg in err or err.split(' at ')[0] == msg.split(' at ')[0] for err in errors):
+            # avoid duplicates of bracket/quote issues already reported in mirror wording
+            low = msg.lower()
+            if 'unterminated flow' in low and any('unterminated flow' in e2 for e2 in errors):
+                pass
+            elif 'unmatched closing' in low and any('unmatched closing' in e2 for e2 in errors):
+                pass
+            elif 'flow mapping entry missing' in low and any('flow mapping entry missing' in e2 for e2 in errors):
+                pass
+            elif 'unterminated quoted' in low and any('unterminated quoted' in e2 for e2 in errors):
+                pass
+            elif 'tab indentation' in low and any('tab indentation' in e2 for e2 in errors):
+                pass
+            else:
+                errors.append(msg)
+    return errors
 
-USAGE = 'usage: mt_yaml_lint.py [--format text|json] FILE... (FILE is - for stdin)'
+# ---------- CLI ----------
+def _read(name, stdin_cache):
+    if name == '-':
+        if stdin_cache[0] is None:
+            stdin_cache[0] = sys.stdin.read()
+        return stdin_cache[0]
+    with open(name, 'r', encoding='utf-8') as f:
+        return f.read()
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    fmt = 'text'; inputs = []; i = 0
+    fmt = 'text'; files = []; i = 0
     while i < len(argv):
         a = argv[i]
         if a == '--format':
             i += 1
-            if i >= len(argv) or argv[i] not in ('text', 'json'):
-                print(USAGE, file=sys.stderr); return 2
+            if i >= len(argv):
+                print('usage: mt_yaml_lint.py [--format text|json] file...', file=sys.stderr); return 2
             fmt = argv[i]
         elif a.startswith('--format='):
-            fmt = a.split('=', 1)[1]
-            if fmt not in ('text', 'json'):
-                print(USAGE, file=sys.stderr); return 2
+            fmt = a[len('--format='):]
         elif a in ('-h', '--help'):
-            print(USAGE); return 0
-        elif a.startswith('--'):
-            print(USAGE, file=sys.stderr); return 2
+            print('usage: mt_yaml_lint.py [--format text|json] file...'); return 0
+        elif a.startswith('-') and a != '-':
+            print(f'unknown option: {a}', file=sys.stderr); return 2
         else:
-            inputs.append(a)
+            files.append(a)
         i += 1
-    if not inputs:
-        print(USAGE, file=sys.stderr); return 2
-    results = []; io_error = False
-    for path in inputs:
-        try: text = sys.stdin.read() if path == '-' else open(path, encoding='utf-8').read()
-        except OSError as e:
-            io_error = True
-            results.append({'file': path, 'ok': False, 'errors': [f'error: {e}']}); continue
+    if fmt not in ('text', 'json'):
+        print(f'bad --format: {fmt}', file=sys.stderr); return 2
+    if not files:
+        print('usage: mt_yaml_lint.py [--format text|json] file...', file=sys.stderr); return 2
+    results = []; exit_code = 0; stdin_cache = [None]
+    for name in files:
+        try:
+            text = _read(name, stdin_cache)
+        except Exception as e:
+            msg = f'error: {e}'
+            results.append({'file': name, 'ok': False, 'errors': [msg]})
+            exit_code = 2; continue
         errs = lint_text(text)
-        results.append({'file': path, 'ok': not errs, 'errors': errs})
+        ok = not errs
+        results.append({'file': name, 'ok': ok, 'errors': errs})
+        if not ok and exit_code == 0:
+            exit_code = 1
     if fmt == 'json':
-        print(json.dumps(results, indent=2))
-    elif len(results) == 1 and not io_error:
+        print(json.dumps(results))
+        return exit_code
+    if len(results) == 1:
         r = results[0]
-        if r['ok']: print('ok')
+        if r['ok']:
+            print('ok')
         else:
             for e in r['errors']: print(e)
     else:
         for r in results:
-            if r['ok']: print(f"{r['file']}: ok")
+            if r['ok']:
+                print(f"{r['file']}: ok")
             else:
-                for e in r['errors']: print(f"{r['file']}: {e}")
-    if io_error: return 2
-    return 0 if all(r['ok'] for r in results) else 1
-if __name__ == '__main__': sys.exit(main())
+                for e in r['errors']:
+                    print(f"{r['file']}: {e}")
+    return exit_code
+
+if __name__ == '__main__':
+    sys.exit(main())
