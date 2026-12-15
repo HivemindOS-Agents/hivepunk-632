@@ -4,6 +4,7 @@ Kinds: CONFLICT_OPEN (^<{7,}(space|end)), CONFLICT_BASE (^\\|{7,}),
 CONFLICT_SEP (stripped line exactly =======), CONFLICT_CLOSE (^>{7,}).
 """
 import json, re, sys
+from pathlib import Path
 SEP = "======="
 KINDS = ("CONFLICT_OPEN", "CONFLICT_BASE", "CONFLICT_SEP", "CONFLICT_CLOSE")
 _OPEN = re.compile(r"^<{7,}(\s|$)")
@@ -12,6 +13,7 @@ _CLOSE = re.compile(r"^>{7,}(\s|$)")
 MARKED_SAMPLE = "<<<<<<< HEAD\ny = 2\n=======\ny = 3\n>>>>>>> feature\n"
 CLEAN_SAMPLE = "x = 1\nprint(x)\n"
 REPORT_SEP = "---"
+__all__ = ["SEP","KINDS","MARKED_SAMPLE","CLEAN_SAMPLE","REPORT_SEP","kind_of","scan_text","scan_file","count_markers","handle_files","build_report","main"]
 
 def kind_of(line):
     if line.strip() == SEP: return "CONFLICT_SEP"
@@ -32,7 +34,16 @@ def scan_text(text, source="<text>"):
     has=bool(findings)
     return {"source":source,"file":source,"ok":not has,"counts":counts,"total":len(findings),"markerCount":len(findings),"findings":findings,"markers":findings,"status":"Conflicted" if has else "Clean","hasConflict":has,"conflicted":has}
 
-def scan_file(name,text): return scan_text(text,name)
+def scan_file(name, text=None):
+    """scan_file(name, text) mirrors scan_text; scan_file(path) reads path."""
+    if text is None:
+        p=Path(str(name))
+        return scan_text(p.read_text(encoding="utf-8"), str(name))
+    return scan_text(text, name)
+
+def count_markers(text):
+    """Return total marker count in text (int)."""
+    return scan_text(text)["total"]
 
 def handle_files(items):
     results=[scan_text(t,n) for n,t in items]
@@ -51,6 +62,13 @@ def build_report(results):
     lines.append(("ok" if total==0 else "FAIL")+f" markers={total}")
     return "\n".join(lines)+"\n"
 
+def _demo():
+    results=[scan_text(MARKED_SAMPLE,"marked-sample"), scan_text(CLEAN_SAMPLE,"clean-sample")]
+    for r in results:
+        print("%s: %s (%d marker(s))" % (r["file"], r["status"], r["markerCount"]))
+    print(build_report(results), end="")
+    return 0
+
 def _read(name,cache):
     if name=="-":
         if cache[0] is None: cache[0]=sys.stdin.read()
@@ -58,7 +76,9 @@ def _read(name,cache):
     with open(name,encoding="utf-8") as f: return f.read()
 
 def main(argv=None):
-    argv=list(sys.argv[1:] if argv is None else argv); fmt="text"; report=False; files=[]; i=0
+    argv=list(sys.argv[1:] if argv is None else argv)
+    if not argv: return _demo()
+    fmt="text"; report=False; files=[]; i=0
     while i<len(argv):
         a=argv[i]
         if a=="--format":
