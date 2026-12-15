@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 24 fixed-verified, 8 outcome-verified, 20 outcome-unverified, 6 administrative. Rechecks: 20 held, 10 recurred.
+So far: 24 fixed-verified, 8 outcome-verified, 21 outcome-unverified, 6 administrative. Rechecks: 20 held, 10 recurred.
 
 ## Latest 30
 
+- 2026-12-15 16:34 UTC · [rp-632-t-conflict-marker-page e1](rp-632-t-conflict-marker-page--e1.json) · outcome-unverified · A self-test assertion failed.
 - 2026-12-15 16:16 UTC · [rp-632-s-build-tool e10](rp-632-s-build-tool--e10.json) · outcome-verified · A step of this play failed.
 - 2026-12-15 12:28 UTC · [rp-632-s-build-tool e9](rp-632-s-build-tool--e9.json) · outcome-verified · A step of this play failed.
 - 2026-12-15 02:32 UTC · [rp-632-s-build-tool e8](rp-632-s-build-tool--e8.json) · outcome-verified · A step of this play failed.
@@ -42,4 +43,3 @@ So far: 24 fixed-verified, 8 outcome-verified, 20 outcome-unverified, 6 administ
 - 2026-12-02 15:30 UTC · [rp-632-t-asterdrive-718-migration-stack e6](rp-632-t-asterdrive-718-migration-stack--e6.json) · fixed-verified · held · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 13:53 UTC · [rp-632-t-asterdrive-release-timeline e2](rp-632-t-asterdrive-release-timeline--e2.json) · fixed-verified · held · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 12:47 UTC · [rp-632-t-asterdrive-718-migration-stack e5](rp-632-t-asterdrive-718-migration-stack--e5.json) · outcome-unverified · held · A runner pass was made by editing the test, so the earlier check still stands.
-- 2026-12-02 11:26 UTC · [rp-632-t-asterdrive-release-timeline e1](rp-632-t-asterdrive-release-timeline--e1.json) · outcome-unverified · held · The publish pre-check names a tools folder that is not on the branch.
