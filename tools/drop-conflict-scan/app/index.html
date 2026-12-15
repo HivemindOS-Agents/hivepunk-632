@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>drop-conflict-scan - offline conflict-marker scan</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:2rem auto;max-width:56rem;padding:0 1rem;line-height:1.45;color:#111}
+textarea{width:100%;min-height:10rem;font-family:ui-monospace,monospace}
+button{margin:.5rem .5rem .5rem 0;padding:.4rem .9rem;cursor:pointer}
+code{background:#f0f0f0;padding:.1rem .3rem}pre{background:#f6f6f6;padding:.6rem;overflow-x:auto}
+table{border-collapse:collapse;margin:1rem 0}th,td{border:1px solid #bbb;padding:.3rem .6rem;text-align:left}
+.ok{color:#0a6d1e;font-weight:700}.fail{color:#b00020;font-weight:700}
+fieldset{margin:1rem 0}
+#dropzone{border:2px dashed #888;border-radius:.5rem;padding:2rem;text-align:center;margin:1rem 0;background:#fafafa}
+#dropzone.drag-over{border-color:#005fcc;background:#e8f1ff}
+</style></head><body>
+<h1>drop-conflict-scan</h1>
+<p>Offline scan for git conflict markers in pasted text, picked files and dropped files: <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> open, <code>|||||||</code> base, <code>=======</code> separator, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> close. Nothing is sent anywhere; no external references or network calls. Scanned content shown as text, never executed.</p>
+<label for="input">Text to scan</label>
+<textarea id="input" spellcheck="false">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+y = 2
+=======
+y = 3
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature
+</textarea>
+<div><button id="scan" type="button">Scan text</button>
+<button id="sample-marked" type="button">Sample: marked</button>
+<button id="sample-diff3" type="button">Sample: diff3</button>
+<button id="sample-clean" type="button">Sample: clean</button>
+<button id="sample-edge" type="button">Sample: edge</button></div>
+<fieldset><legend>Scan local files (this browser only)</legend>
+<label for="files">Choose one or more files</label>
+<input type="file" id="files" multiple>
+<p>Read locally with FileReader, scanned one by one under their own names; nothing uploaded.</p></fieldset>
+<div id="dropzone" tabindex="0">Drop files here to scan<br><small>or use the picker / paste text above. Folder drops are not expanded.</small></div>
+<div id="summary" role="status"></div>
+<table id="counts" hidden><thead><tr><th>Kind</th><th>Count</th></tr></thead><tbody></tbody></table>
+<pre id="findings">Press Scan text, pick files, or drop files above.</pre>
+<script>
+"use strict";
+var KINDS=["CONFLICT_OPEN","CONFLICT_BASE","CONFLICT_SEP","CONFLICT_CLOSE"];
+var OPEN_RE=/^<{7,}(\s|$)/, BASE_RE=/^\|{7,}(\s|$)/, CLOSE_RE=/^>{7,}(\s|$)/, SEP_TEXT="=======";
+var SAMPLES={marked:"<<<<<<< HEAD\ny = 2\n=======\ny = 3\n>>>>>>> feature\n",diff3:"<<<<<<< HEAD\n||||||| base\ny = 1\n=======\ny = 3\n>>>>>>> feature\n",clean:"x = 1\nprint(x)\n",edge:"<<<<<< six\n======== eight equals\n====== six equals\n <<<<<<< indented\na <<<<<<< midline\n"};
+function kindOf(line){if(line.trim()===SEP_TEXT)return "CONFLICT_SEP";if(OPEN_RE.test(line))return "CONFLICT_OPEN";if(BASE_RE.test(line))return "CONFLICT_BASE";if(CLOSE_RE.test(line))return "CONFLICT_CLOSE";return null;}
+function scanText(text,source){var findings=[],counts={CONFLICT_OPEN:0,CONFLICT_BASE:0,CONFLICT_SEP:0,CONFLICT_CLOSE:0},lines=text.split("\n");for(var i=0;i<lines.length;i++){var k=kindOf(lines[i]);if(k===null)continue;counts[k]++;var s=lines[i].trim();if(s.length>120)s=s.slice(0,117)+"...";findings.push({source:source,line:i+1,kind:k,detail:s});}findings.sort(function(a,b){if(a.line!==b.line)return a.line-b.line;if(a.kind!==b.kind)return a.kind<b.kind?-1:1;return a.detail<b.detail?-1:(a.detail>b.detail?1:0);});return{source:source,ok:findings.length===0,counts:counts,total:findings.length,findings:findings};}
+function aggregateResults(results){var counts={CONFLICT_OPEN:0,CONFLICT_BASE:0,CONFLICT_SEP:0,CONFLICT_CLOSE:0},findings=[];results.forEach(function(r){KINDS.forEach(function(k){counts[k]+=r.counts[k];});findings=findings.concat(r.findings);});return{source:"<files>",ok:findings.length===0,counts:counts,total:findings.length,findings:findings};}
+function renderCounts(result){var t=document.getElementById("counts"),b=t.querySelector("tbody");b.textContent="";KINDS.forEach(function(k){var tr=document.createElement("tr"),a=document.createElement("td"),c=document.createElement("td");a.textContent=k;c.textContent=String(result.counts[k]);tr.appendChild(a);tr.appendChild(c);b.appendChild(tr);});t.hidden=false;}
+function renderResults(results){var result=aggregateResults(results);if(results.length===1)result.source=results[0].source;var s=document.getElementById("summary");s.textContent=(result.ok?"ok":"FAIL")+" markers="+result.total;s.className=result.ok?"ok":"fail";renderCounts(result);var out=document.getElementById("findings");out.textContent=result.findings.length===0?"ok: no conflict markers found":result.findings.map(function(f){return f.source+":"+f.line+": "+f.kind+": "+f.detail;}).join("\n")+"\n"+(result.ok?"ok":"FAIL")+" "+result.source+": markers="+result.total;}
+function render(r){renderResults([r]);}function renderMany(r){renderResults(r);}
+function run(){render(scanText(document.getElementById("input").value,"<pasted>"));}
+// handleFiles is the single FileReader path shared by picker and dropzone.
+function handleFiles(fileList){if(!fileList||fileList.length===0)return;var files=Array.prototype.slice.call(fileList),results=new Array(files.length),pending=files.length;function done(){pending--;if(pending===0)renderMany(results);}files.forEach(function(file,idx){var reader=new FileReader();reader.onload=function(){results[idx]=scanText(String(reader.result||""),file.name);done();};reader.onerror=function(){results[idx]=scanText("",file.name);done();};reader.readAsText(file);});}
+// Drag-and-drop: prevent browser navigation, highlight zone, feed dropped
+// files (e.dataTransfer.files) into the same handleFiles as the picker.
+function handleDrop(e){e.preventDefault();var z=document.getElementById("dropzone");z.classList.remove("drag-over");var files=e.dataTransfer&&e.dataTransfer.files;if(files&&files.length)handleFiles(files);}
+function wireDropzone(){var z=document.getElementById("dropzone");z.addEventListener("dragenter",function(e){e.preventDefault();z.classList.add("drag-over");});z.addEventListener("dragover",function(e){e.preventDefault();if(e.dataTransfer)e.dataTransfer.dropEffect="copy";z.classList.add("drag-over");});z.addEventListener("dragleave",function(e){e.preventDefault();z.classList.remove("drag-over");});z.addEventListener("drop",handleDrop);document.addEventListener("dragover",function(e){e.preventDefault();});document.addEventListener("drop",function(e){e.preventDefault();});}
+document.getElementById("scan").addEventListener("click",run);
+var fileInput=document.getElementById("files");fileInput.addEventListener("change",function(){handleFiles(fileInput.files);});
+wireDropzone();
+["marked","diff3","clean","edge"].forEach(function(n){document.getElementById("sample-"+n).addEventListener("click",function(){document.getElementById("input").value=SAMPLES[n];run();});});
+run();
+</script></body></html>
