@@ -2,22 +2,23 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **passed**
-- Ran: 2026-12-08T16:19:49Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48104464534
-- Tested commit: 55bc85e4b3f8890610e85c3f8e32aba0430a2679
-- Verified by: runner
-- Check from: base
+- Result: **failed**
+- Ran: 2026-12-15T17:10:29Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49598758639
+- Tested commit: 18d43c79c610fb463cc9d3d5924ebd42b1d33e37
+- Verified by: none
+- Check from: none
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-    "files_with_problems": 1,
-    "problems": 3
-  }
-}
-PASS cli_errors_and_exit_codes
-PASS json_shape_stable
-PASS readme_goal_and_no_network
-self_test: 8 check(s), 0 failed
+Traceback (most recent call last):
+^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[redacted]", line 210, in parse_yaml
+    def parse_yaml(text): return Parser(text).parse()
+                                 ~~^^
+  File "[redacted]", line 96, in parse
+    l = self.lines[self.i]; raise YamlError('unexpected content', l['line'], l['indent']+1)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mt_yaml_lint.YamlError: unexpected content at 2:1
 ~~~
