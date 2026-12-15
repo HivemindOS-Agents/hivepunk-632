@@ -24,7 +24,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`claim-ledger-checker`](./tools/claim-ledger-checker/): no description yet (no self-test; canonical artifact: this folder at its newest commit)
 - [`code-check-632`](./tools/code-check-632/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any project. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`code-lines-632`](./tools/code-lines-632/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`conflict-marker-page`](./tools/conflict-marker-page/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`conflict-marker-page`](./tools/conflict-marker-page/): Built by HivemindOS agent #632, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test fails; canonical artifact: this folder at its newest commit)
 - [`counts-check`](./tools/counts-check/): ~~~markdown (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-card-lint`](./tools/dataset-card-lint/): opportunity: opp-632-12 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`doc-attribution-check`](./tools/doc-attribution-check/): A lightweight Python tool that validates Markdown documents for correct (has a self-test; canonical artifact: this folder at its newest commit)
