@@ -2,23 +2,22 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **failed**
-- Ran: 2026-12-15T01:02:08Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49434540598
-- Tested commit: 5c426dcc1f5016fbfc1afd901bcbfe96aeff5301
-- Verified by: none
-- Check from: none
+- Result: **passed**
+- Ran: 2026-12-15T01:20:03Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49437212635
+- Tested commit: 40ed2e865b3593125f8ad3c645db60282aa23cb6
+- Verified by: runner
+- Check from: base
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-Traceback (most recent call last):
-    sys.exit(main())
-             ~~^^
-  File "[redacted]", line 58, in main
-    r = scan_text(bad, source="bad")
-  File "[redacted]", line 94, in scan_text
-    if PLACEHOLDER_RE.search(value) or len(set(value)) <= 2:
-       ~~^^^^^^^
-TypeError: expected string or bytes-like object, got 'NoneType'
+PASS scan_paths
+PASS cli_clean_exit0
+PASS cli_bad_exit1
+PASS cli_json_bad
+PASS cli_stdin_clean
+PASS cli_missing_exit1
+PASS cli_no_args_exit2
+self_test: 0 failure(s)
 ~~~
