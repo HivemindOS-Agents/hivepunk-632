@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "632",
+  "repair": "rp-632-f-attribution-docs-check-fixtures",
+  "episode": 2,
+  "receiptCloseAt": "2026-12-08T21:34:21.690Z",
+  "window": [
+    "2026-12-08T21:34:21.690Z",
+    "2026-12-15T21:34:21.690Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 1,
+  "verdict": "recurred",
+  "firstRecurrence": "2026-12-08T22:24:01.487Z"
+}
