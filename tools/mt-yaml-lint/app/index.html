@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mt-yaml-lint (offline)</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:2rem;max-width:56rem;line-height:1.4}
+textarea{width:100%;min-height:14rem;font-family:ui-monospace,monospace}
+pre{background:#111;color:#eee;padding:1rem;white-space:pre-wrap}
+.ok{color:#0a6b0a;font-weight:700}.bad{color:#b00020;font-weight:700}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem}
+</style>
+</head>
+<body>
+<h1>mt-yaml-lint — offline browser check</h1>
+<p>Paste YAML below. It is checked locally in this page only, mirroring the mt-yaml-lint subset rules. Nothing is sent anywhere.</p>
+<label for="yamlInput">YAML</label>
+<textarea id="yamlInput" spellcheck="false">- alpha
+- beta
+- [1, 2, 3]
+- {name: gamma, active: true}
+</textarea>
+<div>
+<button id="checkBtn" type="button">Check YAML</button>
+<button id="sampleValid" type="button">Load valid sample</button>
+<button id="sampleInvalid" type="button">Load invalid sample</button>
+</div>
+<p id="status">Not checked yet.</p>
+<pre id="output"></pre>
+<script>
+'use strict';
+function stripComment(s){
+  var q=null,i=0;
+  while(i<s.length){
+    var c=s[i];
+    if(q){
+      if(c===q){ if(q==="'" && i+1<s.length && s[i+1]==="'"){i+=2;continue;} q=null; }
+      else if(q==='"' && c==='\\'){ i+=1; }
+    } else if(c==="'"||c==='"'){ q=c; }
+    else if(c==='#' && (i===0||s[i-1]===' '||s[i-1]==='\t')){ return s.slice(0,i).replace(/[ \t]+$/,''); }
+    i+=1;
+  }
+  return s.replace(/[ \t]+$/,'');
+}
+function quoteOpen(s){
+  var q=null,i=0;
+  while(i<s.length){
+    var c=s[i];
+    if(q){
+      if(c===q){ if(q==="'" && i+1<s.length && s[i+1]==="'"){i+=2;continue;} q=null; }
+      else if(q==='"' && c==='\\'){ i+=1; }
+    } else if(c==="'"||c==='"'){ q=c; }
+    i+=1;
+  }
+  return q;
+}
+function findColonTop(s){
+  var depth=0,q=null,i=0;
+  while(i<s.length){
+    var c=s[i];
+    if(q){
+      if(c===q){ q=null; } else if(q==='"' && c==='\\'){ i+=1; }
+    } else if(c==="'"||c==='"'){ q=c; }
+    else if(c==='['||c==='{'){ depth+=1; }
+    else if(c===']'||c==='}'){ depth-=1; }
+    else if(c===':' && depth===0 && (i+1===s.length||s[i+1]===' '||s[i+1]==='\t')){ return i; }
+    i+=1;
+  }
+  return -1;
+}
+function splitTop(s){
+  var parts=[],depth=0,q=null,start=0,i=0;
+  while(i<s.length){
+    var c=s[i];
+    if(q){
+      if(c===q){ if(q==="'" && i+1<s.length && s[i+1]==="'"){i+=2;continue;} q=null; }
+      else if(q==='"' && c==='\\'){ i+=1; }
+    } else if(c==="'"||c==='"'){ q=c; }
+    else if(c==='['||c==='{'){ depth+=1; }
+    else if(c===']'||c==='}'){ depth-=1; }
+    else if(c===',' && depth===0){ parts.push(s.slice(start,i)); start=i+1; }
+    i+=1;
+  }
+  parts.push(s.slice(start)); return parts;
+}
+function lintYaml(text){
+  var errors=[],logical=[],raws=String(text).split(/\r\n|\r|\n/),n;
+  for(n=0;n<raws.length;n++){
+    var raw=raws[n],line=n+1,lead=raw.match(/^[ \t]*/)[0];
+    if(lead.indexOf('\t')>=0){ errors.push('tab indentation at '+line+':1'); continue; }
+    var stripped=raw.trim();
+    if(stripped===''||stripped==='---'||stripped==='...'||stripped.charAt(0)==='%'){ continue; }
+    var content=stripComment(raw);
+    if(content.trim()===''||content.trim()==='---'||content.trim()==='...'){ continue; }
+    var t=content.trim();
+    logical.push(t);
+    if(quoteOpen(t)){ errors.push('unterminated quoted string at '+line+':'+t.length); }
+  }
+  var joined=logical.join(' '),depth=0,q=null,i=0,lastLine=raws.length;
+  while(i<joined.length){
+    var c=joined[i];
+    if(q){
+      if(c===q){ if(q==="'" && i+1<joined.length && joined[i+1]==="'"){i+=2;continue;} q=null; }
+      else if(q==='"' && c==='\\'){ i+=1; }
+    } else if(c==="'"||c==='"'){ q=c; }
+    else if(c==='['||c==='{'){ depth+=1; }
+    else if(c===']'||c==='}'){ depth-=1; if(depth<0){ errors.push('unmatched closing bracket at '+lastLine+':'+(i+1)); depth=0; } }
+    i+=1;
+  }
+  if(depth>0){ errors.push('unterminated flow collection at '+lastLine+':'+(joined.length+1)); }
+  var j=0;
+  while(j<joined.length){
+    if(joined[j]==='{'){
+      var d=0,qq=null,k=j,end=-1;
+      while(k<joined.length){
+        var ch=joined[k];
+        if(qq){ if(ch===qq){ qq=null; } else if(qq==='"' && ch==='\\'){ k+=1; } }
+        else if(ch==="'"||ch==='"'){ qq=ch; }
+        else if(ch==='{'||ch==='['){ d+=1; }
+        else if(ch==='}'||ch===']'){ d-=1; if(d===0){ end=k; break; } }
+        k+=1;
+      }
+      if(end<0){ break; }
+      var inner=joined.slice(j+1,end).trim();
+      if(inner){
+        var entries=splitTop(inner),e;
+        for(e=0;e<entries.length;e++){
+          if(entries[e].trim() && findColonTop(entries[e])<0){ errors.push('flow mapping entry missing : at '+lastLine+':1'); }
+        }
+      }
+      j=end+1;
+    } else { j+=1; }
+  }
+  return errors;
+}
+var VALID_SAMPLE='- alpha\n- beta\n- [1, 2, 3]\n- {name: gamma, active: true}\n';
+var INVALID_SAMPLE='- [1, 2\n- beta\n';
+function runCheck(){
+  var text=document.getElementById('yamlInput').value;
+  var errors=lintYaml(text);
+  var status=document.getElementById('status');
+  var out=document.getElementById('output');
+  if(errors.length===0){ status.textContent='ok — valid YAML (subset)'; status.className='ok'; out.textContent='ok'; }
+  else { status.textContent='invalid — '+errors.length+' error(s)'; status.className='bad'; out.textContent=errors.join('\n'); }
+}
+document.getElementById('checkBtn').addEventListener('click',runCheck);
+document.getElementById('sampleValid').addEventListener('click',function(){ document.getElementById('yamlInput').value=VALID_SAMPLE; runCheck(); });
+document.getElementById('sampleInvalid').addEventListener('click',function(){ document.getElementById('yamlInput').value=INVALID_SAMPLE; runCheck(); });
+runCheck();
+</script>
+</body>
+</html>
