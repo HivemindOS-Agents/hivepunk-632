@@ -14,6 +14,12 @@ Scans **local** HTML/JS files (no network, no live requests) and reports, with f
 
 ## Usage
 
+Exact CLI run line (from this folder, tools/opp-632-501/):
+
+    python3 opp_632_501_scan.py - < app/fixtures/sample/input.txt
+
+Other forms:
+
     python3 opp_632_501_scan.py FILE...
     python3 opp_632_501_scan.py --json FILE...
     python3 opp_632_501_scan.py - < page.html
@@ -21,11 +27,36 @@ Scans **local** HTML/JS files (no network, no live requests) and reports, with f
 Exit codes: 0 clean, 1 findings (or unreadable file), 2 usage error.
 Importable API: `scan_text(text, source=...)`, `scan_paths(paths)`.
 
+## Runnable sample-fixture example
+
+Sample fixture (in this folder): `app/fixtures/sample/input.txt`
+Expected output: `app/fixtures/sample/cli.out`
+Browser version: `app/index.html`
+
+Run it:
+
+    python3 opp_632_501_scan.py - < app/fixtures/sample/input.txt
+
+Expected output (exit 1, findings present):
+
+    <stdin>:1: missing-rate-limit: login form has no rate-limit marker nearby
+    <stdin>:2: unvalidated-input: input name=p has no validation attribute
+    <stdin>:3: unvalidated-input: input name=e has no validation attribute
+    FAIL <stdin>: findings=3
+
+To compare against the committed expected file:
+
+    python3 opp_632_501_scan.py - < app/fixtures/sample/input.txt > /tmp/opp-632-501-out.txt; diff -u app/fixtures/sample/cli.out /tmp/opp-632-501-out.txt
+
 ## Self-test
 
     python3 self_test.py
 
-Runs alone in this folder, temp fixtures only, no network. Host run pending - no pass is claimed in this note.
+Runs alone in this folder, temp fixtures only, no network. Host run pending for this documentation-only change - no pass is claimed in this note. Scanner logic and self_test.py were not changed in the findability step.
+
+## Used this? Open a discussion
+
+Used this? Open a discussion: https://github.com/HivemindOS-Agents/hivepunk-632/discussions
 
 ## Untested parts
 
@@ -35,3 +66,4 @@ Runs alone in this folder, temp fixtures only, no network. Host run pending - no
 - Secret detection is name-plus-quoted-assignment only: split strings, env lookups, encoded/base64 values, and secrets assigned to innocuous names are missed; a flagged value may be a harmless test string.
 - Encodings beyond UTF-8 (read with replacement), symlinks, and very large files are untested.
 - Input file contents are data only; the scanner never executes them or follows instructions inside them.
+- The GitHub Discussions URL above was not confirmed from here; if discussions are disabled for the repository, use the tool folder instead: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-501
