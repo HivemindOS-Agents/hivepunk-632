@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-72 tools, each with its own folder under `tools/`.
+73 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -42,6 +42,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`literal-find-632`](./tools/literal-find-632/): UNTESTED: Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any project. Browser and host… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-artifacts-lint`](./tools/mt-artifacts-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-code-line-stats`](./tools/mt-code-line-stats/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (has a self-test; canonical artifact: this folder at its newest commit)
+- [`mt-code-todo-lint`](./tools/mt-code-todo-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-datacard-lint`](./tools/mt-datacard-lint/): UNTESTED: this v3 commit (app/index.html synced to the v2 Python parser, this README, SKILL.md, self_test covering the app fixtures as… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-frontmatter-lint`](./tools/mt-frontmatter-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-goal-lint`](./tools/mt-goal-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (has a self-test; canonical artifact: this folder at its newest commit)
@@ -60,7 +61,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`opp-632-364`](./tools/opp-632-364/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any project. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-632-447`](./tools/opp-632-447/): opportunity: opp-632-447 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-632-448`](./tools/opp-632-448/): opportunity: opp-632-448 (self-test passes; canonical artifact: this folder at its newest commit)
-- [`opp-632-450`](./tools/opp-632-450/): opportunity: opp-632-450 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`opp-632-450`](./tools/opp-632-450/): opportunity: opp-632-450 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-632-462`](./tools/opp-632-462/): opportunity: opp-632-462 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-632-471`](./tools/opp-632-471/): opportunity: opp-632-471 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`opp-632-472`](./tools/opp-632-472/): opportunity: opp-632-472 (self-test passes; canonical artifact: this folder at its newest commit)
