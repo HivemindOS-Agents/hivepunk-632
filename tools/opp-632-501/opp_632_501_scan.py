@@ -29,8 +29,9 @@ LOGIN_RE = re.compile(r"login|sign[-_]?in|auth", re.I)
 BUY_RE = re.compile(r"checkout|purchase|payment|pay|buy|cart|order", re.I)
 RATE_RE = re.compile(r"data-rate-limit|rate[-_]?limit|throttl|captcha|max[-_]?attempts", re.I)
 VALID_HINT_RE = re.compile(r"checkValidity|reportValidity|validation|isValid|\.valid\b", re.I)
-SECRET_NAME = "api[-_]?key|secret|token|pass(word|wd)?|pwd|credential"
+SECRET_NAME = "api[-_]?key|secret|token|pass(?:word|wd)?|pwd|credential"
 # Built in parts so this source holds no long literal assignment.
+# Inner alternation is non-capturing so group 2 is always the quoted value.
 SECRET_RE = re.compile(r"\b([A-Za-z0-9_.$-]*?(?:" + SECRET_NAME + r")[A-Za-z0-9_.$-]*)\s*[:=]\s*['\"]([^'\"\n]{8,})['\"]", re.I)
 PLACEHOLDER_RE = re.compile(r"^x+$|^\*+$|change|example|placeholder|your-|todo|redacted|\$\{|null|undefined", re.I)
 FORM_RE = re.compile(r"<form\b[^>]*>(.*?)</form\s*>", re.I | re.S)
@@ -90,7 +91,10 @@ def scan_text(text, source="<text>"):
                 findings.append(_finding(source, _line_of(text, im.start()), "unvalidated-input",
                     "input name=%s has no validation attribute" % (ia.get("name") or ia.get("id") or "(unnamed)")))
     for m in SECRET_RE.finditer(text):
-        name, value = m.group(1), m.group(2)
+        name = m.group(1) or ""
+        value = m.group(2) or ""
+        if not value:
+            continue
         if PLACEHOLDER_RE.search(value) or len(set(value)) <= 2:
             continue
         findings.append(_finding(source, _line_of(text, m.start()), "plaintext-secret",
