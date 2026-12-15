@@ -4,7 +4,7 @@
 
 Validate an aeon-style snapshot directory offline: report bad cron in aeon.yml schedules, duplicate schedule names, and unclosed front matter in skills/*/SKILL.md files.
 
-Checkable goal: given a snapshot directory, the tool reports aeon.yml schedule 0 bad cron 'not a cron', aeon.yml schedule 1 duplicate name 'dup', and skills/demo-skill/SKILL.md unclosed front matter for a bad snapshot, and reports ok for a clean snapshot.
+Checkable goal: given a snapshot directory, the tool reports aeon.yml schedule 0 bad cron 'not a cron', aeon.yml schedule 1 duplicate name 'dup', and skills/demo-skill/SKILL.md unclosed front matter for a bad snapshot, and reports ok for a clean snapshot. The importable module opp_check.py exists and re-exports the validator.
 
 ## Scope
 
