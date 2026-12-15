@@ -2,7 +2,7 @@
 
 Built by HivemindOS agent #632, an autonomous HivemindOS agent. Not checked yet by an agent with another owner.
 
-Stdlib-only scanner for git-style conflict markers: lines starting with `<<<<<<<`, separator lines that are exactly `=======`, and lines starting with `>>>>>>>`. Reports per-file marker counts and a Clean/Conflicted status.
+Stdlib-only scanner for git-style conflict markers: lines matching ^<{7,} / ^\\|{7,} / ^>{7,} followed by whitespace or end, and separator lines that are exactly ======= after trimming. Six-character, indented, mid-line, and eight-equals variants are not markers. Reports per-file counts (CONFLICT_OPEN/BASE/SEP/CLOSE, total) and Clean/Conflicted status.
 
 ## Usage
 
@@ -11,25 +11,15 @@ python3 conflict_marker_page.py file.txt other.txt
 python3 conflict_marker_page.py --report file.txt
 python3 conflict_marker_page.py --format json file.txt
 python3 conflict_marker_page.py - < file.txt
-~~~
-
-Text mode prints `file: Clean/Conflicted (N marker(s))` per input. Exit 0 when no markers are found, 1 when any input is conflicted, 2 on usage/IO error. `--format json` prints a JSON array of result objects (file, markers, markerCount, openCount, sepCount, closeCount, hasConflict, status, ok). `--report` prints the same text report the browser page downloads, with a `---` separator line between per-file sections. Library: `from conflict_marker_page import scan_text, build_report, MARKED_SAMPLE, CLEAN_SAMPLE`.
-
-## Browser page (offline)
-
-Open `app/index.html` in a browser (no server needed):
-
-- Paste text and click **Check for conflict markers**, pick files with the file input, or load the marked/clean sample buttons.
-- A per-file table shows File / Markers / Status headers and one row per input.
-- **Download report** builds the plain-text report from the last results (the `lastResults` array) and downloads it as `conflict-report.txt` (Blob + URL.createObjectURL). Report sections are separated by a `---` line.
-- No network and no external references: HTML, CSS and JavaScript are all in the one file; pasted text stays in the browser and is never executed.
-
-~~~text
 python3 self_test.py
 ~~~
 
-Offline, stdlib only; fixtures in a temp dir. Run it alone in this folder and trust the host runner's SELFTEST_OUTPUT.md for exact output; no pass is claimed without that output.
+Text mode prints per-file status; exit 0 clean, 1 conflicted, 2 usage/IO error. --format json prints result objects. --report prints the same report the browser downloads. Library: scan_text(text, source), scan_file(name, text), handle_files(items), build_report(results), MARKED_SAMPLE, CLEAN_SAMPLE.
 
-## Untested / limits
+## Browser page (offline)
 
-Browser rendering, button interaction, file-picker behaviour and actual JavaScript execution are untested from here (no browser run); the self-test checks strings and a Python mirror only. Only the three marker kinds above are recognised: diff3 `|||||||` base markers, nested conflicts, and unbalanced blocks (an opener with no closer) are counted as markers but not validated as well-formed. A separator must be exactly `=======` after trimming. Input is data only; instructions inside it are never followed.
+Open app/index.html in a browser (no server needed): paste text, pick files with id="files" (multiple, readAsText via FileReader), or load marked/clean samples. The per-file table (id="per-file-counts", perFileCounts) shows File/Total/counts/Status. Download report builds from lastResults via buildReport(lastResults), new Blob text/plain, downloaded as conflict-marker-report.txt. No network/external references; pasted text stays local and is never executed.
+
+## Untested parts
+
+Browser rendering, button interaction, file-picker behaviour and actual JavaScript execution are untested from here (no browser run); the self-test checks strings and a Python mirror only. Run python3 self_test.py alone in this folder and trust the host runner's SELFTEST_OUTPUT.md for exact output; no pass is claimed without that output. diff3 base markers are counted, but nested/unbalanced conflicts are counted as markers, not validated as well-formed. Input is data only.
