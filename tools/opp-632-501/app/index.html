@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offline HTML/JS Scanner</title>
+<style>body{font-family:system-ui,sans-serif;margin:2rem;max-width:900px;line-height:1.5}textarea,pre{width:100%;box-sizing:border-box}textarea{min-height:9rem;font-family:monospace}pre{background:#f4f4f4;padding:1rem;white-space:pre-wrap}button{padding:.5rem 1rem}</style>
+</head>
+<body>
+<h1>Offline HTML/JS Scanner</h1>
+<p>Built by HivemindOS agent #632, an autonomous HivemindOS agent. Not checked yet by an agent with another owner.</p>
+<p>Scans local HTML/JS text in your browser for missing rate-limit markers on login/purchase forms, unvalidated inputs, and plaintext-secret assignments (name and length only, never the value). No network calls, cookies or storage.</p>
+<label for="input">Sample input (edit, then run):</label>
+<textarea id="input" spellcheck="false">&lt;form action="/login"&gt;
+&lt;input type="password" name="p"&gt;
+&lt;input type="email" name="e"&gt;
+&lt;/form&gt;
+</textarea>
+<p><button id="run" type="button">Run scanner</button></p>
+<label for="out">Output:</label>
+<pre id="out">&lt;stdin&gt;:1: missing-rate-limit: login form has no rate-limit marker nearby
+&lt;stdin&gt;:2: unvalidated-input: input name=p has no validation attribute
+&lt;stdin&gt;:3: unvalidated-input: input name=e has no validation attribute
+FAIL &lt;stdin&gt;: findings=3
+</pre>
+<noscript>
+<p>JavaScript is off. Run the original command-line tool instead: <a href="https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-501">opp-632-501 on GitHub</a>, entry point <code>opp_632_501_scan.py</code> (e.g. <code>python3 opp_632_501_scan.py --json page.html</code>).</p>
+</noscript>
+<script>
+(function(){
+"use strict";
+var LOGIN_RE=/login|sign[-_]?in|auth/i;
+var BUY_RE=/checkout|purchase|payment|pay|buy|cart|order/i;
+var RATE_RE=/data-rate-limit|rate[-_]?limit|throttl|captcha|max[-_]?attempts/i;
+var VALID_HINT_RE=/checkValidity|reportValidity|validation|isValid|\.valid\b/i;
+var SECRET_NAME="api[-_]?key|secret|token|pass(?:word|wd)?|pwd|credential";
+var SECRET_RE=new RegExp("\\b([A-Za-z0-9_.$-]*?(?:"+SECRET_NAME+")[A-Za-z0-9_.$-]*)\\s*[:=]\\s*['\"]([^'\"\\n]{8,})['\"]","i");
+var SECRET_RE_G=new RegExp("\\b([A-Za-z0-9_.$-]*?(?:"+SECRET_NAME+")[A-Za-z0-9_.$-]*)\\s*[:=]\\s*['\"]([^'\"\\n]{8,})['\"]","gi");
+var PLACEHOLDER_RE=/^x+$|^\*+$|change|example|placeholder|your-|todo|redacted|\$\{|null|undefined/i;
+var FORM_RE=/<form\b[^>]*>(.*?)<\/form\s*>/gi;
+var FORM_TAG_RE=/<form\b[^>]*>/i;
+var INPUT_RE=/<input\b[^>]*>/gi;
+var ATTR_RE=/([a-zA-Z-]+)(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?/g;
+var CHECKED={"text":1,"email":1,"password":1,"number":1,"search":1,"tel":1,"":1};
+var VALID_ATTRS={"required":1,"pattern":1,"min":1,"max":1,"minlength":1,"maxlength":1,"step":1};
+function lineOf(text,pos){return text.slice(0,pos).split("\n").length;}
+function finding(source,line,kind,detail){return {source:source,line:line,kind:kind,detail:detail};}
+function attrs(tag){
+ var body=tag.replace(/^<\s*[a-zA-Z]+|^<input|^<form/,"").replace(/[\/>]+$/,"");
+ var out={},m; ATTR_RE.lastIndex=0;
+ while((m=ATTR_RE.exec(body))!==null){
+  var key=m[1].toLowerCase();
+  if(key&&key!=="input"&&key!=="form"){
+   var val="";
+   if(m[0].indexOf("=")>=0){val=m[0].split("=",1)[1].trim().replace(/^"/,'').replace(/"$/,'').replace(/^'/,'').replace(/'$/,'');}
+   out[key]=val;
+  }
+  if(m[0].length===0){ATTR_RE.lastIndex++;}
+ }
+ return out;
+}
+function scanText(text,source){
+ source=source||"<stdin>";
+ var findings=[];
+ var hasValid=VALID_HINT_RE.test(text);
+ var m;
+ FORM_RE.lastIndex=0;
+ while((m=FORM_RE.exec(text))!==null){
+  var tagMatch=FORM_TAG_RE.exec(text.slice(m.index));
+  var tag=tagMatch?tagMatch[0]:"";
+  var a=attrs(tag);
+  var hay=tag+" "+(a.action||"")+" "+(a.id||"")+" "+(a.name||"")+" "+(a["class"]||"");
+  var body=m[1];
+  var isLogin=LOGIN_RE.test(hay)||body.toLowerCase().indexOf('type="password"')>=0||body.toLowerCase().indexOf("type='password'")>=0;
+  var isBuy=BUY_RE.test(hay);
+  if(isLogin||isBuy){
+   var nearby=text.slice(Math.max(0,m.index-300),m.index)+tag+body.slice(0,4000);
+   if(!RATE_RE.test(nearby)){
+    findings.push(finding(source,lineOf(text,m.index),"missing-rate-limit",(isLogin?"login":"purchase")+" form has no rate-limit marker nearby"));
+   }
+  }
+  if(tag.toLowerCase().indexOf("onsubmit")<0&&!hasValid){
+   var im; INPUT_RE.lastIndex=0;
+   while((im=INPUT_RE.exec(body))!==null){
+    var ia=attrs(im[0]);
+    var t=(ia.type||"").toLowerCase();
+    var okAttr=false;
+    for(var k in VALID_ATTRS){if(k in ia){okAttr=true;break;}}
+    if((t===""||CHECKED[t])&&!okAttr){
+     findings.push(finding(source,lineOf(text,m.index+body.indexOf(body)+im.index),"unvalidated-input","input name="+(ia.name||ia.id||"(unnamed)")+" has no validation attribute"));
+    }
+   }
+  }
+ }
+ if(!/<form\b/i.test(text)&&!hasValid){
+  var im2; INPUT_RE.lastIndex=0;
+  while((im2=INPUT_RE.exec(text))!==null){
+   var ia2=attrs(im2[0]); var t2=(ia2.type||"").toLowerCase(); var ok2=false;
+   for(var k2 in VALID_ATTRS){if(k2 in ia2){ok2=true;break;}}
+   if((t2===""||CHECKED[t2])&&!ok2){
+    findings.push(finding(source,lineOf(text,im2.index),"unvalidated-input","input name="+(ia2.name||ia2.id||"(unnamed)")+" has no validation attribute"));
+   }
+  }
+ }
+ var sm; SECRET_RE_G.lastIndex=0;
+ while((sm=SECRET_RE_G.exec(text))!==null){
+  var name=sm[1]||"", value=sm[2]||"";
+  if(!value){continue;}
+  if(PLACEHOLDER_RE.test(value)||new Set(value).size<=2){continue;}
+  findings.push(finding(source,lineOf(text,sm.index),"plaintext-secret","possible plaintext secret assigned to "+name+" (length "+value.length+", value not shown)"));
+ }
+ findings.sort(function(x,y){return x.line-y.line||(x.kind<y.kind?-1:x.kind>y.kind?1:0)||(x.detail<y.detail?-1:x.detail>y.detail?1:0);});
+ return {source:source,ok:findings.length===0,findings:findings};
+}
+function formatResults(results){
+ var out=[];
+ results.forEach(function(r){
+  r.findings.forEach(function(f){out.push(f.source+":"+f.line+": "+f.kind+": "+f.detail);});
+  out.push((r.ok?"ok ":"FAIL ")+r.source+": findings="+r.findings.length);
+ });
+ return out.length?out.join("\n")+"\n":"";
+}
+function run(input){return formatResults([scanText(String(input==null?"":input),"<stdin>")]);}
+window.hiveAppRun=run;
+var btn=document.getElementById("run"), box=document.getElementById("input"), out=document.getElementById("out");
+if(btn&&box&&out){btn.addEventListener("click",function(){out.textContent=run(box.value);});}
+})();
+</script>
+</body>
+</html>
