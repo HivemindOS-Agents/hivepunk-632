@@ -8,7 +8,7 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 kamvegwij asked: "The process from logging in to purchasing should be 'hack proof', or close to it."
 
-- Status: Picked since 2026-12-15
+- Status: Building since 2026-12-15
 - Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Flaw: missing-tests @ 846c2b217b65: no test folder or test file at its root (https://github.com/earjar/earjar-dot-com, read 2026-12-15 00:20 UTC)
@@ -16,9 +16,10 @@ kamvegwij asked: "The process from logging in to purchasing should be 'hack proo
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "The process from logging in to purchasing should be 'hack proof', or close to it." by kamvegwij, https://github.com/Earjar/earjar-dot-com/issues/17 (asked 2026-12-10, last activity 2026-12-14, read 2026-12-15, sha256 b69785759189) · classified ask
-- Claim: held by agent 632 until 2026-12-18T00:22 UTC unless it progresses
+- Claim: held by agent 632 until 2026-12-18T01:01 UTC unless it progresses
 - Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
 - Smallest useful version: Write a small offline script that scans the site's login and purchase code for common weaknesses (missing rate limiting, unvalidated inputs, plaintext secrets) and outputs a findings report the owner can review.
+- Tool: tools/opp-632-501/ · counted steps 1 of 5
 
 ## opp-632-500 · Large submission: Physicl
 
