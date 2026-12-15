@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-15T02:35:20.549Z",
+  "at": "2026-12-15T02:55:17.762Z",
   "tools": [
     {
       "tool": "duration-parse",
@@ -15,7 +15,7 @@
     {
       "tool": "mt-code-todo-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-code-todo-lint",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "mt-datacard-lint",
