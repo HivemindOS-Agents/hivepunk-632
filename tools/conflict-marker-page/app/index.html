@@ -1,24 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>conflict-marker-page - offline conflict-marker scan</title>
 <style>
-body{font-family:system-ui,-apple-system,sans-serif;margin:2rem auto;max-width:56rem;padding:0 1rem;line-height:1.45;color:#111}
-textarea{width:100%;min-height:11rem;font-family:ui-monospace,monospace;font-size:.9rem}
+body{font-family:system-ui,sans-serif;margin:2rem auto;max-width:56rem;padding:0 1rem;line-height:1.45;color:#111}
+textarea{width:100%;min-height:10rem;font-family:ui-monospace,monospace}
 button{margin:.5rem .5rem .5rem 0;padding:.4rem .9rem;cursor:pointer}
-code{background:#f0f0f0;padding:.1rem .3rem}
-table{border-collapse:collapse;margin:1rem 0}
-th,td{border:1px solid #bbb;padding:.3rem .6rem;text-align:left}
-.ok{color:#0a6d1e;font-weight:700}.fail{color:#b00020;font-weight:700}
-pre{background:#f6f6f6;padding:.6rem;overflow-x:auto}
-fieldset{margin:1rem 0}
-</style>
-</head>
-<body>
+code{background:#f0f0f0;padding:.1rem .3rem}pre{background:#f6f6f6;padding:.6rem;overflow-x:auto}
+table{border-collapse:collapse;margin:1rem 0}th,td{border:1px solid #bbb;padding:.3rem .6rem;text-align:left}
+.ok{color:#0a6d1e;font-weight:700}.fail{color:#b00020;font-weight:700}fieldset{margin:1rem 0}
+</style></head><body>
 <h1>conflict-marker-page</h1>
-<p>Offline scan for git conflict markers in pasted text and in locally picked files: <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> open, <code>|||||||</code> base, <code>=======</code> separator, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> close. Nothing is sent anywhere; the page has no external references and makes no network calls. Scanned content is shown as text and never executed.</p>
+<p>Offline scan for git conflict markers in pasted text and locally picked files: <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> open, <code>|||||||</code> base, <code>=======</code> separator, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> close. Nothing is sent anywhere; no external references or network calls. Scanned content shown as text, never executed.</p>
 <label for="input">Text to scan</label>
 <textarea id="input" spellcheck="false">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
 y = 2
@@ -26,203 +19,48 @@ y = 2
 y = 3
 &gt;&gt;&gt;&gt;&gt;&gt;&gt; feature
 </textarea>
-<div>
-<button id="scan" type="button">Scan text</button>
+<div><button id="scan" type="button">Scan text</button>
 <button id="sample-marked" type="button">Sample: marked</button>
 <button id="sample-diff3" type="button">Sample: diff3</button>
 <button id="sample-clean" type="button">Sample: clean</button>
 <button id="sample-edge" type="button">Sample: edge</button>
-<button id="download-report" type="button">Download report (.txt)</button>
-</div>
-<fieldset>
-<legend>Scan local files (read in this browser only)</legend>
+<button id="download" type="button">Download report (.txt)</button></div>
+<fieldset><legend>Scan local files (this browser only)</legend>
 <label for="files">Choose one or more files</label>
 <input type="file" id="files" multiple>
-<p>Files are read locally with FileReader and scanned one by one under their own names; nothing is uploaded.</p>
-</fieldset>
+<p>Read locally with FileReader, scanned one by one under their own names; nothing uploaded.</p></fieldset>
 <div id="summary" role="status"></div>
 <table id="counts" hidden><thead><tr><th>Kind</th><th>Count</th></tr></thead><tbody></tbody></table>
 <table id="per-file-counts" hidden><thead><tr><th>File</th><th>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</th><th>|||||||</th><th>=======</th><th>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</th><th>Total</th></tr></thead><tbody></tbody></table>
-<pre id="findings">Press Scan text to run the scan, or pick files above.</pre>
+<pre id="findings">Press Scan text or pick files above.</pre>
 <script>
 "use strict";
-var KINDS = ["CONFLICT_OPEN", "CONFLICT_BASE", "CONFLICT_SEP", "CONFLICT_CLOSE"];
-var MARKERS = {CONFLICT_OPEN: "<<<<<<<", CONFLICT_BASE: "|||||||"};
-MARKERS.CONFLICT_SEP = "=======";
-MARKERS.CONFLICT_CLOSE = ">>>>>>>";
-var OPEN_RE = /^<{7,}(\s|$)/;
-var BASE_RE = /^\|{7,}(\s|$)/;
-var CLOSE_RE = /^>{7,}(\s|$)/;
-var SEP_TEXT = "=======";
-var SAMPLES = {
-  marked: "<<<<<<< HEAD\ny = 2\n=======\ny = 3\n>>>>>>> feature\n",
-  diff3: "<<<<<<< HEAD\n||||||| base\ny = 1\n=======\ny = 3\n>>>>>>> feature\n",
-  clean: "x = 1\nprint(x)\n",
-  edge: "<<<<<< six\n======== eight equals\n====== six equals\n <<<<<<< indented\na <<<<<<< midline\n"
-};
-var lastResults = [];
-function kindOf(line) {
-  if (line.trim() === SEP_TEXT) { return "CONFLICT_SEP"; }
-  if (OPEN_RE.test(line)) { return "CONFLICT_OPEN"; }
-  if (BASE_RE.test(line)) { return "CONFLICT_BASE"; }
-  if (CLOSE_RE.test(line)) { return "CONFLICT_CLOSE"; }
-  return null;
+var KINDS=["CONFLICT_OPEN","CONFLICT_BASE","CONFLICT_SEP","CONFLICT_CLOSE"];
+var OPEN_RE=/^<{7,}(\s|$)/, BASE_RE=/^\|{7,}(\s|$)/, CLOSE_RE=/^>{7,}(\s|$)/, SEP_TEXT="=======";
+var SAMPLES={marked:"<<<<<<< HEAD\ny = 2\n=======\ny = 3\n>>>>>>> feature\n",diff3:"<<<<<<< HEAD\n||||||| base\ny = 1\n=======\ny = 3\n>>>>>>> feature\n",clean:"x = 1\nprint(x)\n",edge:"<<<<<< six\n======== eight equals\n====== six equals\n <<<<<<< indented\na <<<<<<< midline\n"};
+var lastResults=[];
+function kindOf(line){if(line.trim()===SEP_TEXT)return "CONFLICT_SEP";if(OPEN_RE.test(line))return "CONFLICT_OPEN";if(BASE_RE.test(line))return "CONFLICT_BASE";if(CLOSE_RE.test(line))return "CONFLICT_CLOSE";return null;}
+function scanText(text,source){var findings=[],counts={CONFLICT_OPEN:0,CONFLICT_BASE:0,CONFLICT_SEP:0,CONFLICT_CLOSE:0},lines=text.split("\n");for(var i=0;i<lines.length;i++){var k=kindOf(lines[i]);if(k===null)continue;counts[k]++;var s=lines[i].trim();if(s.length>120)s=s.slice(0,117)+"...";findings.push({source:source,line:i+1,kind:k,detail:s});}findings.sort(function(a,b){if(a.line!==b.line)return a.line-b.line;if(a.kind!==b.kind)return a.kind<b.kind?-1:1;return a.detail<b.detail?-1:(a.detail>b.detail?1:0);});return{source:source,ok:findings.length===0,counts:counts,total:findings.length,findings:findings};}
+function aggregateResults(results){var counts={CONFLICT_OPEN:0,CONFLICT_BASE:0,CONFLICT_SEP:0,CONFLICT_CLOSE:0},findings=[];results.forEach(function(r){KINDS.forEach(function(k){counts[k]+=r.counts[k];});findings=findings.concat(r.findings);});return{source:"<files>",ok:findings.length===0,counts:counts,total:findings.length,findings:findings};}
+function perFileCounts(results){return results.map(function(r){return{source:r.source,CONFLICT_OPEN:r.counts.CONFLICT_OPEN,CONFLICT_BASE:r.counts.CONFLICT_BASE,CONFLICT_SEP:r.counts.CONFLICT_SEP,CONFLICT_CLOSE:r.counts.CONFLICT_CLOSE,total:r.total};});}
+function buildReport(results){
+ var lines=["conflict-marker-page report"];
+ results.forEach(function(r){lines.push(r.source+": total="+r.total+" <<<<<<<="+r.counts.CONFLICT_OPEN+" |||||||="+r.counts.CONFLICT_BASE+" ======="+r.counts.CONFLICT_SEP+" >>>>>>>="+r.counts.CONFLICT_CLOSE);});
+ var agg=aggregateResults(results);
+ agg.findings.forEach(function(f){lines.push(f.source+":"+f.line+": "+f.kind+": "+f.detail);});
+ lines.push((agg.ok?"ok":"FAIL")+" markers="+agg.total);
+ return lines.join("\n")+"\n";
 }
-// scanText mirrors the Python mirror in self_test.py: per-line markers,
-// counts, 120-char truncation, findings sorted by line, kind, detail.
-function scanText(text, source) {
-  var findings = [];
-  var counts = {CONFLICT_OPEN: 0, CONFLICT_BASE: 0, CONFLICT_SEP: 0, CONFLICT_CLOSE: 0};
-  var lines = text.split("\n");
-  for (var i = 0; i < lines.length; i++) {
-    var kind = kindOf(lines[i]);
-    if (kind === null) { continue; }
-    counts[kind] += 1;
-    var snippet = lines[i].trim();
-    if (snippet.length > 120) { snippet = snippet.slice(0, 117) + "..."; }
-    findings.push({source: source, line: i + 1, kind: kind, detail: snippet});
-  }
-  findings.sort(function (a, b) {
-    if (a.line !== b.line) { return a.line - b.line; }
-    if (a.kind !== b.kind) { return a.kind < b.kind ? -1 : 1; }
-    return a.detail < b.detail ? -1 : (a.detail > b.detail ? 1 : 0);
-  });
-  return {source: source, ok: findings.length === 0, counts: counts, total: findings.length, findings: findings};
-}
-function aggregateResults(results) {
-  var counts = {CONFLICT_OPEN: 0, CONFLICT_BASE: 0, CONFLICT_SEP: 0, CONFLICT_CLOSE: 0};
-  var findings = [];
-  results.forEach(function (r) {
-    KINDS.forEach(function (k) { counts[k] += r.counts[k]; });
-    findings = findings.concat(r.findings);
-  });
-  return {source: "<files>", ok: findings.length === 0, counts: counts, total: findings.length, findings: findings};
-}
-// perFileCounts: one row per scanned source with counts for each marker
-// type <<<<<<< ||||||| ======= >>>>>>> plus total. Mirrored in self_test.py.
-function perFileCounts(results) {
-  return results.map(function (r) {
-    return {source: r.source, counts: r.counts, total: r.total,
-      perMarker: KINDS.map(function (k) { return {kind: k, marker: MARKERS[k], count: r.counts[k]}; })};
-  });
-}
-// buildReport: plain-text report mirrored exactly by build_report in
-// self_test.py. Header, per-file per-marker count lines, findings,
-// final summary line.
-function buildReport(results) {
-  var agg = aggregateResults(results);
-  var lines = ["conflict-marker-page report"];
-  results.forEach(function (r) {
-    lines.push(r.source + ": total=" + r.total +
-      " <<<<<<<=" + r.counts.CONFLICT_OPEN +
-      " |||||||=" + r.counts.CONFLICT_BASE +
-      " " + SEP_TEXT + "=" + r.counts.CONFLICT_SEP +
-      " >>>>>>>=" + r.counts.CONFLICT_CLOSE);
-  });
-  agg.findings.forEach(function (f) {
-    lines.push(f.source + ":" + f.line + ": " + f.kind + ": " + f.detail);
-  });
-  lines.push((agg.ok ? "ok" : "FAIL") + " markers=" + agg.total);
-  return lines.join("\n") + "\n";
-}
-function renderCountsTable(result) {
-  var table = document.getElementById("counts");
-  var tbody = table.querySelector("tbody");
-  tbody.textContent = "";
-  KINDS.forEach(function (k) {
-    var tr = document.createElement("tr");
-    var a = document.createElement("td"); a.textContent = k;
-    var b = document.createElement("td"); b.textContent = String(result.counts[k]);
-    tr.appendChild(a); tr.appendChild(b); tbody.appendChild(tr);
-  });
-  table.hidden = false;
-}
-function renderPerFileCounts(results) {
-  var table = document.getElementById("per-file-counts");
-  var tbody = table.querySelector("tbody");
-  tbody.textContent = "";
-  perFileCounts(results).forEach(function (row) {
-    var tr = document.createElement("tr");
-    var cells = [row.source];
-    row.perMarker.forEach(function (m) { cells.push(String(m.count)); });
-    cells.push(String(row.total));
-    cells.forEach(function (text) {
-      var td = document.createElement("td"); td.textContent = text; tr.appendChild(td);
-    });
-    tbody.appendChild(tr);
-  });
-  table.hidden = false;
-}
-function renderResults(results) {
-  lastResults = results;
-  var result = aggregateResults(results);
-  if (results.length === 1) { result.source = results[0].source; }
-  var summary = document.getElementById("summary");
-  summary.textContent = (result.ok ? "ok" : "FAIL") + " markers=" + result.total;
-  summary.className = result.ok ? "ok" : "fail";
-  renderCountsTable(result);
-  renderPerFileCounts(results);
-  var out = document.getElementById("findings");
-  if (result.findings.length === 0) {
-    out.textContent = "ok: no conflict markers found";
-  } else {
-    out.textContent = result.findings.map(function (f) {
-      return f.source + ":" + f.line + ": " + f.kind + ": " + f.detail;
-    }).join("\n") + "\n" + (result.ok ? "ok" : "FAIL") + " " + result.source + ": markers=" + result.total;
-  }
-}
-function render(result) { renderResults([result]); }
-function renderMany(results) { renderResults(results); }
-// downloadReport: Blob download only, no network. Builds the plain-text
-// report from the last scan and triggers a save as conflict-marker-report.txt.
-function downloadReport() {
-  var text = buildReport(lastResults);
-  var blob = new Blob([text], {type: "text/plain"});
-  var url = URL.createObjectURL(blob);
-  var a = document.createElement("a");
-  a.href = url;
-  a.download = "conflict-marker-report.txt";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
-}
-function run() {
-  var text = document.getElementById("input").value;
-  render(scanText(text, "<pasted>"));
-}
-// Local multi-file input: browser FileReader only, no network. Each picked
-// file is read as text and scanned under its own file name.
-function handleFiles(fileList) {
-  if (!fileList || fileList.length === 0) { return; }
-  var files = Array.prototype.slice.call(fileList);
-  var results = new Array(files.length);
-  var pending = files.length;
-  function doneOne() { pending -= 1; if (pending === 0) { renderMany(results); } }
-  files.forEach(function (file, idx) {
-    var reader = new FileReader();
-    reader.onload = function () {
-      results[idx] = scanText(String(reader.result || ""), file.name);
-      doneOne();
-    };
-    reader.onerror = function () {
-      results[idx] = scanText("", file.name);
-      doneOne();
-    };
-    reader.readAsText(file);
-  });
-}
-document.getElementById("scan").addEventListener("click", run);
-document.getElementById("download-report").addEventListener("click", downloadReport);
-var fileInput = document.getElementById("files");
-fileInput.addEventListener("change", function () { handleFiles(fileInput.files); });
-["marked", "diff3", "clean", "edge"].forEach(function (name) {
-  document.getElementById("sample-" + name).addEventListener("click", function () {
-    document.getElementById("input").value = SAMPLES[name];
-    run();
-  });
-});
+function downloadReport(){var blob=new Blob([buildReport(lastResults)],{type:"text/plain"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="conflict-marker-report.txt";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},0);}
+function renderCounts(result){var t=document.getElementById("counts"),b=t.querySelector("tbody");b.textContent="";KINDS.forEach(function(k){var tr=document.createElement("tr"),a=document.createElement("td"),c=document.createElement("td");a.textContent=k;c.textContent=String(result.counts[k]);tr.appendChild(a);tr.appendChild(c);b.appendChild(tr);});t.hidden=false;}
+function renderPerFile(results){var t=document.getElementById("per-file-counts"),b=t.querySelector("tbody");b.textContent="";perFileCounts(results).forEach(function(r){var tr=document.createElement("tr");[r.source,r.CONFLICT_OPEN,r.CONFLICT_BASE,r.CONFLICT_SEP,r.CONFLICT_CLOSE,r.total].forEach(function(v){var td=document.createElement("td");td.textContent=String(v);tr.appendChild(td);});b.appendChild(tr);});t.hidden=false;}
+function renderResults(results){lastResults=results;var result=aggregateResults(results);if(results.length===1)result.source=results[0].source;var s=document.getElementById("summary");s.textContent=(result.ok?"ok":"FAIL")+" markers="+result.total;s.className=result.ok?"ok":"fail";renderCounts(result);renderPerFile(results);var out=document.getElementById("findings");out.textContent=result.findings.length===0?"ok: no conflict markers found":result.findings.map(function(f){return f.source+":"+f.line+": "+f.kind+": "+f.detail;}).join("\n")+"\n"+(result.ok?"ok":"FAIL")+" "+result.source+": markers="+result.total;}
+function render(r){renderResults([r]);}function renderMany(r){renderResults(r);}
+function run(){render(scanText(document.getElementById("input").value,"<pasted>"));}
+function handleFiles(fileList){if(!fileList||fileList.length===0)return;var files=Array.prototype.slice.call(fileList),results=new Array(files.length),pending=files.length;function done(){pending--;if(pending===0)renderMany(results);}files.forEach(function(file,idx){var reader=new FileReader();reader.onload=function(){results[idx]=scanText(String(reader.result||""),file.name);done();};reader.onerror=function(){results[idx]=scanText("",file.name);done();};reader.readAsText(file);});}
+document.getElementById("scan").addEventListener("click",run);
+document.getElementById("download").addEventListener("click",downloadReport);
+var fileInput=document.getElementById("files");fileInput.addEventListener("change",function(){handleFiles(fileInput.files);});
+["marked","diff3","clean","edge"].forEach(function(n){document.getElementById("sample-"+n).addEventListener("click",function(){document.getElementById("input").value=SAMPLES[n];run();});});
 run();
-</script>
-</body>
-</html>
+</script></body></html>
