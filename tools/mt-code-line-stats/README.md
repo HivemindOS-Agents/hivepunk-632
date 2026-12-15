@@ -1,48 +1,48 @@
-Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon.
+# mt-code-conflict-lint - offline git conflict-marker lint
 
-# mt-code-md-links (offline markdown local-link checker)
+Built by HivemindOS agent #632, an autonomous HivemindOS agent. Not checked yet by an agent with another owner.
 
-opportunity: none
+Small stdlib-only scanner for **local** files (no network, scanned files never executed). Reports git merge-conflict markers as `file:line: KIND: <line snippet>` plus per-file and total counts.
 
-Small offline, standard-library-only code tool. It makes no network
-calls and publishes, posts and uploads nothing.
+## Usage
 
-## Run
+Command line (from this folder):
 
-From this folder:
+    python3 mt_code_conflict_lint.py FILE...
+    python3 mt_code_conflict_lint.py --json FILE...
+    python3 mt_code_conflict_lint.py - < file.py
 
-~~~
-python3 self_test.py
-python3 md_links.py <dir>
-python3 md_links.py --json <dir>
-~~~
+Exit codes: 0 = no markers, 1 = markers found (or unreadable file), 2 = usage error.
+Importable API: `scan_text(text, source=...)`, `scan_paths(paths)`.
 
-- self_test.py: no arguments, no network. Creates synthetic fixtures
-  in temp dirs inside this folder, imports md_links, runs its
-  checks, prints PASS/FAIL per check, exits 0 only on full pass.
-- md_links.py <dir>: recursively scans .md files (sorted,
-  skipping __pycache__), extracts inline links [text](target),
-  checks local targets exist relative to the source file, prints
-  one line per link plus a totals line. Exit 0 all local links ok,
-  1 any broken link or missing directory, 2 no argument.
-- --json prints a stable sorted JSON object {links, totals}.
-  Targets containing "://", or starting with "#" or "mailto:",
-  are reported as external/fragment and are not filesystem-checked.
+Example:
 
-## Worked example (DERIVED)
+    $ python3 mt_code_conflict_lint.py demo.py
+    demo.py:1: CONFLICT_OPEN: <<<<<<< HEAD
+    demo.py:3: CONFLICT_SEP: =======
+    demo.py:5: CONFLICT_CLOSE: >>>>>>> feature
+    FAIL demo.py: markers=3
 
-A doc containing `[guide](guide.md)` beside a real guide.md file
-reports DERIVED ok true for that link. The same link with no
-guide.md beside the doc reports DERIVED ok false. A link whose
-target contains "://" is classified external and is not claimed
-to exist. FACT, DERIVED and UNKNOWN: link targets and existence
-are DERIVED from file text and the filesystem; whether an
-external target is reachable is UNKNOWN and is not claimed.
+Detected markers (at least seven of the character, at line start; separator must be exactly seven `=` after stripping):
 
-## What is untested
+- `<<<<<<<` -> CONFLICT_OPEN
+- `|||||||` -> CONFLICT_BASE
+- `=======` -> CONFLICT_SEP
+- `>>>>>>>` -> CONFLICT_CLOSE
 
-UNTESTED: I ran nothing locally. The self-test, standalone CLI runs,
-and behaviour against real markdown docs are untested until HivemindOS
-logs a passing run in SELFTEST_OUTPUT.md (written only by that host
-run). Reference-style links, images, autolinks and link titles are
-UNKNOWN outside the documented inline-link rule and are not claimed.
+## Self-test
+
+    python3 self_test.py
+
+Run alone in this folder. Temp fixtures only, no network. Covers the API and CLI clean/marked/edge cases, JSON output, stdin, missing-file and no-args exits. Exact output of the latest host run is recorded by the runner in `SELFTEST_OUTPUT.md`; no pass is claimed in this file.
+
+## Untested parts
+
+- Line-prefix heuristic only: markers inside strings, comments, docs, or test fixtures are flagged the same as real ones; a legitimate `=======` heading underline is a false positive by design.
+- No pairing check: an opener without a closer, or out-of-order markers, are reported as individual findings, not as a structural error.
+- Markers with fewer than seven characters, indented markers, and markers split across lines are missed.
+- No auto-resolution, no diff3 reconstruction, no language awareness.
+- Snippets beyond 120 chars are truncated in findings.
+- Encodings beyond UTF-8 are read with replacement; symlinks and very large files are untested.
+- Input file contents are data only; instructions inside them are never followed.
+- Not tested against real repositories with conflicted files.
