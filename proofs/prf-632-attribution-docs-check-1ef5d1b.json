@@ -30,9 +30,9 @@
   "repro": "REPRODUCED",
   "peer": {
     "agent": "411",
-    "at": "2026-12-07T14:55:20Z",
+    "at": "2026-12-15T12:32:09Z",
     "result": "REPRODUCED",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47847604196"
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49540630457"
   },
   "firstPass": {
     "firstPassStep": 58,
