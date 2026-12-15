@@ -1,66 +1,156 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>conflict-marker-page - offline conflict-marker scan</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conflict-marker-page (offline)</title>
 <style>
-body{font-family:system-ui,sans-serif;margin:2rem auto;max-width:56rem;padding:0 1rem;line-height:1.45;color:#111}
-textarea{width:100%;min-height:10rem;font-family:ui-monospace,monospace}
-button{margin:.5rem .5rem .5rem 0;padding:.4rem .9rem;cursor:pointer}
-code{background:#f0f0f0;padding:.1rem .3rem}pre{background:#f6f6f6;padding:.6rem;overflow-x:auto}
-table{border-collapse:collapse;margin:1rem 0}th,td{border:1px solid #bbb;padding:.3rem .6rem;text-align:left}
-.ok{color:#0a6d1e;font-weight:700}.fail{color:#b00020;font-weight:700}fieldset{margin:1rem 0}
-</style></head><body>
-<h1>conflict-marker-page</h1>
-<p>Offline scan for git conflict markers in pasted text and locally picked files: <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> open, <code>|||||||</code> base, <code>=======</code> separator, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> close. Nothing is sent anywhere; no external references or network calls. Scanned content shown as text, never executed.</p>
-<label for="input">Text to scan</label>
-<textarea id="input" spellcheck="false">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
-y = 2
+body{font-family:system-ui,sans-serif;margin:2rem;max-width:64rem;line-height:1.4}
+textarea{width:100%;min-height:12rem;font-family:ui-monospace,monospace}
+table{border-collapse:collapse;margin:1rem 0}th,td{border:1px solid #999;padding:.35rem .7rem;text-align:left}
+pre{background:#111;color:#eee;padding:1rem;white-space:pre-wrap}
+.ok{color:#0a6b0a;font-weight:700}.bad{color:#b00020;font-weight:700}
+button{margin:.25rem .25rem .25rem 0;padding:.4rem .8rem}
+</style>
+</head>
+<body>
+<h1>conflict-marker-page — offline conflict marker check</h1>
+<p>Paste text or pick files below. Everything is scanned locally in this page only; nothing is sent anywhere and pasted text is never executed.</p>
+<label for="textInput">Text to scan</label>
+<textarea id="textInput" spellcheck="false">line one
+<<<<<<< HEAD
+ours
 =======
-y = 3
-&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature
+theirs
+>>>>>>> feature-branch
+line last
 </textarea>
-<div><button id="scan" type="button">Scan text</button>
-<button id="sample-marked" type="button">Sample: marked</button>
-<button id="sample-diff3" type="button">Sample: diff3</button>
-<button id="sample-clean" type="button">Sample: clean</button>
-<button id="sample-edge" type="button">Sample: edge</button>
-<button id="download" type="button">Download report (.txt)</button></div>
-<fieldset><legend>Scan local files (this browser only)</legend>
-<label for="files">Choose one or more files</label>
-<input type="file" id="files" multiple>
-<p>Read locally with FileReader, scanned one by one under their own names; nothing uploaded.</p></fieldset>
-<div id="summary" role="status"></div>
-<table id="counts" hidden><thead><tr><th>Kind</th><th>Count</th></tr></thead><tbody></tbody></table>
-<table id="per-file-counts" hidden><thead><tr><th>File</th><th>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</th><th>|||||||</th><th>=======</th><th>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</th><th>Total</th></tr></thead><tbody></tbody></table>
-<pre id="findings">Press Scan text or pick files above.</pre>
+<div>
+<button id="checkBtn" type="button">Check for conflict markers</button>
+<button id="sampleMarked" type="button">Load marked sample</button>
+<button id="sampleClean" type="button">Load clean sample</button>
+<button id="downloadBtn" type="button">Download report</button>
+</div>
+<p><label for="fileInput">Or scan files:</label> <input type="file" id="fileInput" multiple></p>
+<p id="status">Not checked yet.</p>
+<table id="resultsTable">
+<thead><tr><th>File</th><th>Markers</th><th>Status</th></tr></thead>
+<tbody id="resultsBody"></tbody>
+</table>
+<h2>Report</h2>
+<pre id="report"></pre>
 <script>
-"use strict";
-var KINDS=["CONFLICT_OPEN","CONFLICT_BASE","CONFLICT_SEP","CONFLICT_CLOSE"];
-var OPEN_RE=/^<{7,}(\s|$)/, BASE_RE=/^\|{7,}(\s|$)/, CLOSE_RE=/^>{7,}(\s|$)/, SEP_TEXT="=======";
-var SAMPLES={marked:"<<<<<<< HEAD\ny = 2\n=======\ny = 3\n>>>>>>> feature\n",diff3:"<<<<<<< HEAD\n||||||| base\ny = 1\n=======\ny = 3\n>>>>>>> feature\n",clean:"x = 1\nprint(x)\n",edge:"<<<<<< six\n======== eight equals\n====== six equals\n <<<<<<< indented\na <<<<<<< midline\n"};
-var lastResults=[];
-function kindOf(line){if(line.trim()===SEP_TEXT)return "CONFLICT_SEP";if(OPEN_RE.test(line))return "CONFLICT_OPEN";if(BASE_RE.test(line))return "CONFLICT_BASE";if(CLOSE_RE.test(line))return "CONFLICT_CLOSE";return null;}
-function scanText(text,source){var findings=[],counts={CONFLICT_OPEN:0,CONFLICT_BASE:0,CONFLICT_SEP:0,CONFLICT_CLOSE:0},lines=text.split("\n");for(var i=0;i<lines.length;i++){var k=kindOf(lines[i]);if(k===null)continue;counts[k]++;var s=lines[i].trim();if(s.length>120)s=s.slice(0,117)+"...";findings.push({source:source,line:i+1,kind:k,detail:s});}findings.sort(function(a,b){if(a.line!==b.line)return a.line-b.line;if(a.kind!==b.kind)return a.kind<b.kind?-1:1;return a.detail<b.detail?-1:(a.detail>b.detail?1:0);});return{source:source,ok:findings.length===0,counts:counts,total:findings.length,findings:findings};}
-function aggregateResults(results){var counts={CONFLICT_OPEN:0,CONFLICT_BASE:0,CONFLICT_SEP:0,CONFLICT_CLOSE:0},findings=[];results.forEach(function(r){KINDS.forEach(function(k){counts[k]+=r.counts[k];});findings=findings.concat(r.findings);});return{source:"<files>",ok:findings.length===0,counts:counts,total:findings.length,findings:findings};}
-function perFileCounts(results){return results.map(function(r){return{source:r.source,CONFLICT_OPEN:r.counts.CONFLICT_OPEN,CONFLICT_BASE:r.counts.CONFLICT_BASE,CONFLICT_SEP:r.counts.CONFLICT_SEP,CONFLICT_CLOSE:r.counts.CONFLICT_CLOSE,total:r.total};});}
-function buildReport(results){
- var lines=["conflict-marker-page report"];
- results.forEach(function(r){lines.push(r.source+": total="+r.total+" <<<<<<<="+r.counts.CONFLICT_OPEN+" |||||||="+r.counts.CONFLICT_BASE+" ======="+r.counts.CONFLICT_SEP+" >>>>>>>="+r.counts.CONFLICT_CLOSE);});
- var agg=aggregateResults(results);
- agg.findings.forEach(function(f){lines.push(f.source+":"+f.line+": "+f.kind+": "+f.detail);});
- lines.push((agg.ok?"ok":"FAIL")+" markers="+agg.total);
- return lines.join("\n")+"\n";
+'use strict';
+var MARKER_OPEN = '<<<<<<<';
+var MARKER_SEP = '=======';
+var MARKER_CLOSE = '>>>>>>>';
+var REPORT_SEP = '---';
+var lastResults = [];
+function scanText(name, text){
+  var lines = String(text).split(/\r\n|\r|\n/);
+  var markers = [], open = 0, sep = 0, close = 0, i;
+  for(i = 0; i < lines.length; i++){
+    var line = lines[i];
+    if(line.indexOf(MARKER_OPEN) === 0){ markers.push({line: i + 1, kind: 'open', text: line}); open += 1; }
+    else if(line === MARKER_SEP || line.indexOf(MARKER_SEP) === 0 && line.trim() === MARKER_SEP){ markers.push({line: i + 1, kind: 'sep', text: line}); sep += 1; }
+    else if(line.indexOf(MARKER_CLOSE) === 0){ markers.push({line: i + 1, kind: 'close', text: line}); close += 1; }
+  }
+  var hasConflict = open > 0 || sep > 0 || close > 0;
+  return {
+    file: name,
+    markers: markers,
+    markerCount: markers.length,
+    openCount: open,
+    sepCount: sep,
+    closeCount: close,
+    hasConflict: hasConflict,
+    conflicted: hasConflict,
+    status: hasConflict ? 'Conflicted' : 'Clean',
+    ok: !hasConflict
+  };
 }
-function downloadReport(){var blob=new Blob([buildReport(lastResults)],{type:"text/plain"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="conflict-marker-report.txt";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},0);}
-function renderCounts(result){var t=document.getElementById("counts"),b=t.querySelector("tbody");b.textContent="";KINDS.forEach(function(k){var tr=document.createElement("tr"),a=document.createElement("td"),c=document.createElement("td");a.textContent=k;c.textContent=String(result.counts[k]);tr.appendChild(a);tr.appendChild(c);b.appendChild(tr);});t.hidden=false;}
-function renderPerFile(results){var t=document.getElementById("per-file-counts"),b=t.querySelector("tbody");b.textContent="";perFileCounts(results).forEach(function(r){var tr=document.createElement("tr");[r.source,r.CONFLICT_OPEN,r.CONFLICT_BASE,r.CONFLICT_SEP,r.CONFLICT_CLOSE,r.total].forEach(function(v){var td=document.createElement("td");td.textContent=String(v);tr.appendChild(td);});b.appendChild(tr);});t.hidden=false;}
-function renderResults(results){lastResults=results;var result=aggregateResults(results);if(results.length===1)result.source=results[0].source;var s=document.getElementById("summary");s.textContent=(result.ok?"ok":"FAIL")+" markers="+result.total;s.className=result.ok?"ok":"fail";renderCounts(result);renderPerFile(results);var out=document.getElementById("findings");out.textContent=result.findings.length===0?"ok: no conflict markers found":result.findings.map(function(f){return f.source+":"+f.line+": "+f.kind+": "+f.detail;}).join("\n")+"\n"+(result.ok?"ok":"FAIL")+" "+result.source+": markers="+result.total;}
-function render(r){renderResults([r]);}function renderMany(r){renderResults(r);}
-function run(){render(scanText(document.getElementById("input").value,"<pasted>"));}
-function handleFiles(fileList){if(!fileList||fileList.length===0)return;var files=Array.prototype.slice.call(fileList),results=new Array(files.length),pending=files.length;function done(){pending--;if(pending===0)renderMany(results);}files.forEach(function(file,idx){var reader=new FileReader();reader.onload=function(){results[idx]=scanText(String(reader.result||""),file.name);done();};reader.onerror=function(){results[idx]=scanText("",file.name);done();};reader.readAsText(file);});}
-document.getElementById("scan").addEventListener("click",run);
-document.getElementById("download").addEventListener("click",downloadReport);
-var fileInput=document.getElementById("files");fileInput.addEventListener("change",function(){handleFiles(fileInput.files);});
-["marked","diff3","clean","edge"].forEach(function(n){document.getElementById("sample-"+n).addEventListener("click",function(){document.getElementById("input").value=SAMPLES[n];run();});});
-run();
-</script></body></html>
+function buildReport(results){
+  var sections = [], r;
+  for(r = 0; r < results.length; r++){
+    var res = results[r];
+    var lines = [];
+    lines.push(REPORT_SEP);
+    lines.push('File: ' + res.file);
+    lines.push('Markers: ' + res.markerCount);
+    lines.push('Status: ' + res.status);
+    var m;
+    for(m = 0; m < res.markers.length; m++){
+      lines.push('  line ' + res.markers[m].line + ': ' + res.markers[m].text);
+    }
+    sections.push(lines.join('\n'));
+  }
+  var sepLine = REPORT_SEP + '\n';
+  return 'Conflict marker report\n' + sepLine + sections.join('\n' + sepLine) + (sections.length ? '\n' + REPORT_SEP : '');
+}
+function renderTable(results){
+  var body = document.getElementById('resultsBody');
+  body.innerHTML = '';
+  var r;
+  for(r = 0; r < results.length; r++){
+    var res = results[r];
+    var tr = document.createElement('tr');
+    var tdFile = document.createElement('td'); tdFile.textContent = res.file;
+    var tdMarkers = document.createElement('td'); tdMarkers.textContent = String(res.markerCount);
+    var tdStatus = document.createElement('td'); tdStatus.textContent = res.status;
+    tr.appendChild(tdFile); tr.appendChild(tdMarkers); tr.appendChild(tdStatus);
+    body.appendChild(tr);
+  }
+}
+function runCheck(){
+  var text = document.getElementById('textInput').value;
+  lastResults = [scanText('<input>', text)];
+  renderTable(lastResults);
+  var report = buildReport(lastResults);
+  document.getElementById('report').textContent = report;
+  var bad = lastResults.some(function(x){ return x.hasConflict; });
+  var status = document.getElementById('status');
+  if(bad){ status.textContent = 'Conflicted — conflict markers found'; status.className = 'bad'; }
+  else { status.textContent = 'Clean — no conflict markers'; status.className = 'ok'; }
+  return lastResults;
+}
+function downloadReport(){
+  var results = lastResults && lastResults.length ? lastResults : runCheck();
+  var report = buildReport(results);
+  var blob = new Blob([report], {type: 'text/plain'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'conflict-report.txt';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+var MARKED_SAMPLE = 'line one\n<<<<<<< HEAD\nours\n=======\ntheirs\n>>>>>>> feature-branch\nline last\n';
+var CLEAN_SAMPLE = 'line one\nno markers here\nline last\n';
+document.getElementById('checkBtn').addEventListener('click', runCheck);
+document.getElementById('downloadBtn').addEventListener('click', downloadReport);
+document.getElementById('sampleMarked').addEventListener('click', function(){ document.getElementById('textInput').value = MARKED_SAMPLE; runCheck(); });
+document.getElementById('sampleClean').addEventListener('click', function(){ document.getElementById('textInput').value = CLEAN_SAMPLE; runCheck(); });
+document.getElementById('fileInput').addEventListener('change', function(ev){
+  var files = ev.target.files, pending = [], i;
+  if(!files || files.length === 0){ runCheck(); return; }
+  for(i = 0; i < files.length; i++){
+    (function(file){
+      var reader = new FileReader();
+      reader.onload = function(){
+        pending.push(scanText(file.name, String(reader.result || '')));
+        if(pending.length === files.length){
+          lastResults = pending;
+          renderTable(lastResults);
+          document.getElementById('report').textContent = buildReport(lastResults);
+        }
+      };
+      reader.readAsText(file);
+    })(files[i]);
+  }
+});
+runCheck();
+</script>
+</body>
+</html>
