@@ -59,6 +59,8 @@ function scanText(text, source){
   findings.sort(function(a,b){ return a.line-b.line || (a.kind<b.kind?-1:1) || (a.detail<b.detail?-1:1); });
   return {source:source, file:source, ok:findings.length===0, counts:counts, total:findings.length, markerCount:findings.length, findings:findings, markers:findings, status:findings.length?'Conflicted':'Clean', hasConflict:findings.length>0};
 }
+function countMarkers(text){ return scanText(text).total; }
+function scanFile(name, text){ return scanText(text, name); }
 function handleFiles(items){
   var results = items.map(function(it){ return scanText(it[1], it[0]); });
   var counts = {CONFLICT_OPEN:0, CONFLICT_BASE:0, CONFLICT_SEP:0, CONFLICT_CLOSE:0};
@@ -78,6 +80,7 @@ function buildReport(results){
 }
 var MARKED_SAMPLE = '<<<<<<< HEAD\ny = 2\n=======\ny = 3\n>>>>>>> feature\n';
 var CLEAN_SAMPLE = 'x = 1\nprint(x)\n';
+function demo(){ return [scanText(MARKED_SAMPLE,'marked-sample'), scanText(CLEAN_SAMPLE,'clean-sample')]; }
 function renderTable(results){
   var body = document.getElementById('perFileCounts'); body.innerHTML='';
   results.forEach(function(r){
@@ -120,6 +123,7 @@ document.getElementById('files').addEventListener('change', function(ev){
   }
 });
 runCheck();
+if (typeof window !== 'undefined') window.demo = demo;
 </script>
 </body>
 </html>
