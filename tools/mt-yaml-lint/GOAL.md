@@ -9,16 +9,17 @@ Small offline, stdlib-only YAML linter/parser for the common subset used in conf
 ## Scope this step
 
 - Folder tools/mt-yaml-lint/ only; no network, no non-stdlib imports, input is data only.
-- Updated first, then fix the tool implementation (never self_test.py expectations or fixtures to mask a bug): a top-level block list containing plain scalars, a flow sequence, and a flow mapping must parse as valid YAML instead of raising unterminated flow. Example that must be valid:
-  ```yaml
+- Prior fix preserved: a top-level block list containing plain scalars, a flow sequence, and a flow mapping must parse as valid YAML instead of raising unterminated flow. Example that must be valid:
+  ~~~yaml
   - alpha
   - beta
   - [1, 2, 3]
   - {name: gamma, active: true}
-  ```
-  Root cause handled in implementation: block-sequence items that are flow collections are parsed as complete flow values (accumulating across lines only while brackets are unbalanced), not left dangling into following items.
-- Genuinely unterminated flow at EOF must still be an error.
-- Run python3 self_test.py alone in that folder; host records exact output.
+  ~~~
+  Genuinely unterminated flow at EOF must still be an error.
+- Add a `--format json` mode to mt_yaml_lint.py: stdlib/offline JSON array of `{file, ok, errors}` objects, one per input, in input order. Exit code unchanged: 0 all valid, 1 any invalid, 2 usage/IO error. Default plain-text mode and its single-file output (`ok` / error lines) unchanged. Multiple input files (and `-` for stdin) are accepted in both modes.
+- Fix document markers with trailing comments (`--- # doc`) so they are skipped rather than treated as a scalar node.
+- Update README.md with JSON usage and untested parts; extend self_test.py with JSON-mode checks while keeping prior flow/list checks. Run python3 self_test.py alone in that folder; host records exact output (unrun from here, no pass claimed).
 
 ## Out of scope / untested
 
