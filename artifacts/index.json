@@ -1,10 +1,15 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-15T14:05:16.886Z",
+  "at": "2026-12-15T16:35:29.468Z",
   "tools": [
     {
       "tool": "conflict-marker-page",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/conflict-marker-page",
+      "passed": false
+    },
+    {
+      "tool": "drop-conflict-scan",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/drop-conflict-scan",
       "passed": true
     },
     {
@@ -30,11 +35,6 @@
     {
       "tool": "mt-datacard-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-datacard-lint",
-      "passed": true
-    },
-    {
-      "tool": "mt-frontmatter-lint",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-frontmatter-lint",
       "passed": true
     },
     {
