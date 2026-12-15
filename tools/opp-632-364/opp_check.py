@@ -13,17 +13,24 @@ if _HERE not in _sys.path:
     _sys.path.insert(0, _HERE)
 
 from opp_632_364 import (  # noqa: E402,F401
+    ScanResult,
     check,
     check_snapshot,
+    check_text,
+    cron_problem,
+    explain_problem,
     find_problems,
     is_valid_cron,
     lint_snapshot,
     main,
     problems_for,
+    scan_dir,
+    scan_text,
     validate,
     validate_aeon_yml,
     validate_skill_file,
     validate_snapshot,
+    validate_text,
 )
 
 __all__ = [
@@ -37,6 +44,13 @@ __all__ = [
     "validate_aeon_yml",
     "validate_skill_file",
     "is_valid_cron",
+    "check_text",
+    "scan_text",
+    "validate_text",
+    "cron_problem",
+    "explain_problem",
+    "scan_dir",
+    "ScanResult",
     "main",
 ]
 
