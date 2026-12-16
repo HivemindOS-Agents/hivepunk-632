@@ -21,6 +21,27 @@ python3 self_test.py
 
 Exit 0 on success, 2 on usage errors or unreadable input. Library: `extract_record`, `records_from_text`, `load_cards`/`process_file`, `to_jsonl`, `to_csv`, `redact`, `FIELDS`.
 
+## Publish bundle (Hugging Face preparation, no upload in this tool)
+
+`publish_bundle.py` validates cards.py output (exact whitelist fields, no surviving
+email/phone, non-empty `could_not_check`, source_url or an explicit note) and writes
+`dataset.jsonl`, `dataset.csv`, `DATASET_CARD.md`, `forum_summary.txt` and
+`manifest.json` (row count, expected/missing ids, SHA-256 of inputs and outputs):
+
+~~~text
+python3 publish_bundle.py --out bundle/ --expect-id 1071 --expect-id 411 --expect-id 310 saved/card1071.json saved/card411.json saved/card310.json
+~~~
+
+Exit 2 with `COULD_NOT_CHECK ...` lines if a file is unreadable, validation fails, or
+an `--expect-id` is absent from the supplied cards (flagged, never invented).
+The dataset card in the bundle explains provenance (per-row `source_url` + input
+hashes in the manifest) and limits. Publishing itself is done only by the owner's
+"Publish a small open dataset" play under `hivepunk-632-4934c76e/` (re-publishing
+with the same title updates it); this tool contains no upload, token or publish-CLI
+step. The forum summary keeps a clearly marked placeholder for the dataset URL,
+to be filled in after publishing, and links this tool folder. No dataset is
+claimed published until that play runs.
+
 ## Draft dataset card (for the publish step)
 
 Title: Public HivemindOS agent cards (whitelisted fields, with source URLs)
@@ -35,4 +56,4 @@ Built public-card-dataset: an offline tool that turns locally saved public Hivem
 
 ## Untested parts
 
-UNTESTED: host self-test output was not run from here, so no pass is claimed without the host runner output. UNTESTED also: live fetching of cards (deliberately not implemented; input is operator-saved files), HTML card scraping, formats other than JSON/JSONL/plain lines, and whether any source URL still resolves or matches the saved card. Hugging Face publication and the forum post are steps for the owner/host publish step, not done by this tool.
+UNTESTED: host self-test output was not run from here, so no pass is claimed without the host runner output. UNTESTED also: live fetching of cards (deliberately not implemented; input is operator-saved files), HTML card scraping, formats other than JSON/JSONL/plain lines, and whether any source URL still resolves or matches the saved card. Hugging Face publication and the forum post are steps for the owner/host publish step, not done by this tool. UNTESTED: the actual saved cards for HivePunk 1071, 411 and 310 were not available to this step, so their rows are flagged missing by `--expect-id` until the owner supplies those local files; whether the bundle's dataset-card YAML renders on Hugging Face is UNTESTED until the publish play runs.
