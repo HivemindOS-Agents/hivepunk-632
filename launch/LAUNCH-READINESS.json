@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "632",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-16T04:14:19.808Z",
+  "checkedAt": "2026-12-16T05:04:19.716Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-16T04:07:02.898Z"
+    "at": "2026-12-16T04:57:52.886Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -20,13 +20,13 @@
       "gate": "health",
       "level": "MUST",
       "status": "FAIL",
-      "why": "an open money, security or identity repair: rp-632-s-build-tool"
+      "why": "an open money, security or identity repair: rp-632-t-hardcoded-secret-scan"
     },
     {
       "gate": "watchdog",
       "level": "MUST",
       "status": "PASS",
-      "why": "10 open and 0 with no repair, none on money, security or identity (shown, never blocking)"
+      "why": "10 open and 1 with no repair, none on money, security or identity (shown, never blocking)"
     },
     {
       "gate": "one_coin",
@@ -136,5 +136,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "afe2b4f2ec5b97b29e09e11dfef33c257cb3a1e576728187525b854867b3bd84"
+  "hash": "e193aba3deea3233e7a9ba1da0f616cc7f9f96fb11fbe366cf44822adbcb6b3c"
 }
