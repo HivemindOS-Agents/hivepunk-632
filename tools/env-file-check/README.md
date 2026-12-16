@@ -19,7 +19,7 @@ SINGLE='x'
 export EXPORTED=1
 ~~~
 
-That sample validates clean (exit 0). Library: `check_text(text)`, `check_bytes(data)`, `check_file(path)`, `parse_env(text)` returning `ok`, `problems`, `entries`, `order`/`keys`, `count`.
+That sample validates clean (exit 0). Library: `check_text(text)`, `check_bytes(data)`, `check_file(path)`, `parse_env(text)` returning `ok`, `problems`, `warnings` (always present; an empty list for the clean sample and for current checks), `entries`, `order`/`keys`, `count`.
 
 ## Usage
 
