@@ -1,127 +1,113 @@
 #!/usr/bin/env python3
-"""Validate a .env file, offline. Stdlib-only.
+"""Offline .env file checker, stdlib-only. Inputs are data only.
 
-Checks: KEY format, duplicate keys, missing '=', empty or
-whitespace-only values, unquoted spaces, quote balance.
-Optional JSON schema: {"required": [KEY, ...]} (also accepts
-"required_keys"). Values whose key looks secret
-(PASSWORD/SECRET/TOKEN/API_KEY/PRIVATE_KEY/CREDENTIAL/AUTH)
-and that are unquoted produce a warning, not a problem.
-Inputs are data only. Exit: 0 clean, 1 findings, 2 parse/usage.
+Checks: missing '=', empty/invalid key names, duplicate keys,
+unterminated quoted values, NUL bytes and invalid UTF-8.
+Comments (#) and blank lines are allowed. An optional 'export'
+prefix and spaces around '=' are allowed. Exit: 0 clean,
+1 findings, 2 usage.
 """
 import json, re, sys
 from pathlib import Path
-__all__ = ["parse_env", "check_env", "check_file", "load_schema", "main"]
-KEY_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
-SECRET_RE = re.compile(r"(PASSWORD|PASSWD|SECRET|TOKEN|API[_-]?KEY|PRIVATE[_-]?KEY|CREDENTIAL|AUTH)", re.I)
+__all__ = ["check_text", "check_bytes", "check_file", "parse_env", "parse_text", "validate_env", "validate", "check_env", "lint_env", "main"]
+_KEY_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 
-def load_schema(path):
-    data = json.loads(Path(path).read_text(encoding="utf-8"))
-    if not isinstance(data, dict):
-        raise ValueError("schema must be a JSON object")
-    req = data.get("required", data.get("required_keys", []))
-    if not isinstance(req, list) or not all(isinstance(x, str) for x in req):
-        raise ValueError("schema required must be a list of strings")
-    return {"required": list(req)}
-
-def check_env(text, required=None):
-    problems, warnings, entries = [], [], []
-    seen = {}
-    lines = text.splitlines()
-    for lineno, raw in enumerate(lines, 1):
+def parse_env(text, filename=""):
+    problems = []
+    entries = {}
+    order = []
+    if isinstance(text, bytes):
+        try:
+            text = text.decode("utf-8")
+        except UnicodeDecodeError as exc:
+            return {"ok": False, "problems": ["not valid UTF-8: %s" % exc], "entries": {}, "order": [], "file": filename}
+    if "\x00" in text:
+        problems.append("contains NUL byte")
+    for lineno, raw in enumerate(str(text).splitlines(), 1):
         line = raw.strip()
         if not line or line.startswith("#"):
             continue
-        body = line
-        if body.startswith("export "):
-            body = body[len("export "):].lstrip()
-        if "=" not in body:
-            problems.append("line %d: missing '=' in %r" % (lineno, line))
+        if line.startswith("export ") or line.startswith("export\t"):
+            line = line[7:].strip()
+        if "=" not in line:
+            problems.append("line %d: missing '='" % lineno)
             continue
-        key_part, value_part = body.split("=", 1)
-        key = key_part.strip()
-        value = value_part.strip()
-        if not KEY_RE.match(key):
-            problems.append("line %d: invalid key %r" % (lineno, key))
-        if key in seen:
-            problems.append("line %d: duplicate key %r (first at line %d)" % (lineno, key, seen[key]))
-        else:
-            seen[key] = lineno
-        entries.append({"key": key, "line": lineno})
-        if value == "":
-            problems.append("line %d: key %r has empty value" % (lineno, key))
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip()
+        if not key:
+            problems.append("line %d: empty key" % lineno)
             continue
-        if value_part.strip() == "" and value_part != "":
-            problems.append("line %d: key %r has whitespace-only value" % (lineno, key))
-            continue
-        quoted = value[:1] in ("'", '"')
-        if quoted:
-            if len(value) < 2 or value[-1] != value[0]:
-                problems.append("line %d: key %r has unbalanced quotes: %r" % (lineno, key, value))
-            elif value[1:-1] == "":
-                problems.append("line %d: key %r has empty quoted value" % (lineno, key))
-        else:
-            if "'" in value or '"' in value:
-                problems.append("line %d: key %r has unbalanced quotes: %r" % (lineno, key, value))
-            if " " in value or "\t" in value:
-                problems.append("line %d: key %r has unquoted spaces: %r" % (lineno, key, value))
-            if SECRET_RE.search(key):
-                warnings.append("line %d: secret-looking key %r has unquoted value -- quote it or use a secrets store" % (lineno, key))
-    for req in required or []:
-        if req not in seen:
-            problems.append("missing required key: %s" % req)
-    return {"ok": not problems, "problems": problems, "warnings": warnings,
-            "keys": [e["key"] for e in entries], "entries": entries, "lines": len(lines)}
+        if not _KEY_RE.match(key):
+            problems.append("line %d: invalid key name %r" % (lineno, key))
+        if key in entries:
+            problems.append("line %d: duplicate key %r" % (lineno, key))
+        if value[:1] in ("\"", "'"):
+            quote = value[0]
+            if len(value) < 2 or not value.endswith(quote):
+                problems.append("line %d: unterminated quoted value for %r" % (lineno, key))
+            else:
+                value = value[1:-1]
+        elif value.endswith(("\"", "'")) and value[:1] not in ("\"", "'"):
+            problems.append("line %d: unterminated quoted value for %r" % (lineno, key))
+        if key not in entries:
+            order.append(key)
+        entries[key] = value
+    return {"ok": not problems, "problems": problems, "entries": entries, "order": order, "keys": list(order), "count": len(order), "file": filename}
 
-def parse_env(text, required=None):
-    return check_env(text, required)
+def check_text(text, filename=""):
+    return parse_env(text, filename=filename)
 
-def check_file(path, schema=None):
-    text = Path(path).read_text(encoding="utf-8")
-    required = (schema or {}).get("required") if schema else None
-    rep = check_env(text, required)
+def check_bytes(data, filename=""):
+    return parse_env(data, filename=filename)
+
+def check_file(path):
+    p = Path(path)
+    try:
+        data = p.read_bytes()
+    except OSError as exc:
+        return {"ok": False, "problems": ["unreadable input: %s" % exc], "entries": {}, "order": [], "keys": [], "count": 0, "file": str(path)}
+    rep = parse_env(data, filename=str(path))
     rep["file"] = str(path)
     return rep
 
+validate_env = check_text
+validate = check_text
+check_env = check_text
+lint_env = check_text
+parse_text = parse_env
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    fmt, schema_path, pos = "text", None, []
+    fmt, pos = "text", []
     i = 0
     while i < len(argv):
         a = argv[i]
         if a in ("-h", "--help"):
-            print("usage: env_check.py [--format text|json] [--schema SCHEMA.json] FILE.env"); return 0
+            print("usage: env_check.py [--format text|json] FILE..."); return 0
         elif a == "--format":
             i += 1; fmt = argv[i] if i < len(argv) else ""
         elif a.startswith("--format="): fmt = a.split("=", 1)[1]
-        elif a == "--schema":
-            i += 1; schema_path = argv[i] if i < len(argv) else None
-        elif a.startswith("--schema="): schema_path = a.split("=", 1)[1]
         elif a.startswith("-"): print("unknown option: %s" % a, file=sys.stderr); return 2
         else: pos.append(a)
         i += 1
-    if fmt not in ("text", "json") or len(pos) != 1:
-        print("usage: env_check.py [--format text|json] [--schema SCHEMA.json] FILE.env", file=sys.stderr); return 2
-    if not Path(pos[0]).is_file():
-        print("unreadable input: %s" % pos[0], file=sys.stderr); return 2
-    schema = None
-    try:
-        if schema_path:
-            if not Path(schema_path).is_file():
-                print("unreadable schema: %s" % schema_path, file=sys.stderr); return 2
-            schema = load_schema(schema_path)
-        rep = check_file(pos[0], schema)
-    except Exception as e:
-        print("PROBLEM %s" % e, file=sys.stderr); return 2
+    if fmt not in ("text", "json") or not pos:
+        print("usage: env_check.py [--format text|json] FILE...", file=sys.stderr); return 2
+    reports = []
+    for p in pos:
+        if not Path(p).is_file():
+            print("unreadable input: %s" % p, file=sys.stderr); return 2
+        reports.append(check_file(p))
+    ok = all(r["ok"] for r in reports)
     if fmt == "json":
-        print(json.dumps(rep, indent=2))
-    elif rep["ok"]:
-        print("ok %s (%d keys)" % (pos[0], len(rep["keys"])))
-        for w in rep["warnings"]: print("WARNING %s" % w)
+        print(json.dumps({"ok": ok, "files": reports}, indent=2))
     else:
-        for p in rep["problems"]: print("PROBLEM %s" % p, file=sys.stderr)
-        for w in rep["warnings"]: print("WARNING %s" % w)
-    return 0 if rep["ok"] else 1
+        for r in reports:
+            if r["ok"]:
+                print("ok %s (%d entries)" % (r["file"], r["count"]))
+            else:
+                for p in r["problems"]: print("PROBLEM %s: %s" % (r["file"], p), file=sys.stderr)
+    return 0 if ok else 1
 
 if __name__ == "__main__":
     sys.exit(main())
