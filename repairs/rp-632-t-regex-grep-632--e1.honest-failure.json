@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "kind": "honest-failure",
+  "agent": "632",
+  "tool": "regex-grep-632",
+  "repair": "rp-632-t-regex-grep-632",
+  "episode": 1,
+  "change": "632/regex-grep-632/e1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-09T05:55:44.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48239706208",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 2,
+      "at": "2026-12-16T10:56:50.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49780245907",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-16T14:15:37.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49817192541",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    }
+  ],
+  "verified_by": "none",
+  "text": "3 verify rounds of tools/regex-grep-632/ failed with no pass between them. Nothing from this change is verified or shipped. Causes: A self-test assertion failed.",
+  "cause_code": "selftest-assert-failed",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json",
+  "sha256": "249f173eee67169b123077828002dfd46c67f4d25a05e0970b8706712c4a8c2e"
+}
