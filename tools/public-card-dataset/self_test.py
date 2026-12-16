@@ -5,6 +5,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import cards as tool
+import publish_bundle as bundle
 FAILED = []
 def check(name, cond, detail=""):
     print(("PASS " if cond else "FAIL ") + name + ((" " + str(detail)) if not cond else ""))
@@ -58,12 +59,35 @@ def main():
         check("cli_usage2", bad.returncode == 2, bad.returncode)
         missing = subprocess.run([sys.executable, "cards.py", str(Path(d)/"nope.json")], cwd=str(HERE), capture_output=True, text=True)
         check("cli_missing2", missing.returncode == 2, missing.returncode)
-    code = (HERE / "cards.py").read_text(encoding="utf-8")
-    for banned in ("urllib", "requests", "socket", "http.client"):
+        # publish_bundle checks
+        bdir = Path(d) / "bundle"
+        ok = subprocess.run([sys.executable, "publish_bundle.py", "--out", str(bdir), "--expect-id", "632", "--expect-id", "7", str(inp)], cwd=str(HERE), capture_output=True, text=True)
+        check("bundle_cli", ok.returncode == 0, (ok.stdout, ok.stderr))
+        names = {p.name for p in bdir.iterdir()} if bdir.is_dir() else set()
+        check("bundle_files", names == {"dataset.jsonl", "dataset.csv", "DATASET_CARD.md", "forum_summary.txt", "manifest.json"}, names)
+        if names:
+            mf = json.loads((bdir / "manifest.json").read_text())
+            check("manifest", mf["rows"] == 3 and mf["missing_expected"] == [] and len(mf["inputs_sha256"]) == 1 and mf["dataset_link"] is None, mf)
+            card = (bdir / "DATASET_CARD.md").read_text()
+            check("card_contents", "could_not_check" in card and "source_url" in card and "632" in card, card[:200])
+            forum = (bdir / "forum_summary.txt").read_text()
+            check("forum_contents", "owner: insert Hugging Face dataset URL" in forum and "public-card-dataset" in forum, forum)
+            brows = [json.loads(x) for x in (bdir / "dataset.jsonl").read_text().splitlines()]
+            check("bundle_no_email_phone", "@example.invalid" not in json.dumps(brows) and "415 555" not in json.dumps(brows), brows)
+        miss_cli = subprocess.run([sys.executable, "publish_bundle.py", "--out", str(Path(d)/"b2"), "--expect-id", "1071", "--expect-id", "411", "--expect-id", "310", str(inp)], cwd=str(HERE), capture_output=True, text=True)
+        check("bundle_missing_expected", miss_cli.returncode == 2 and "1071" in miss_cli.stderr and "310" in miss_cli.stderr, (miss_cli.returncode, miss_cli.stderr))
+        probs, ids, missing_ids = bundle.validate_records(recs, ("1071",))
+        check("validate_missing", missing_ids == ["1071"] and any("1071" in p for p in probs))
+        leak = [dict(recs[0])]; leak[0]["description"] = "mail a@b.example.com now"
+        probs2, _, _ = bundle.validate_records(leak)
+        check("validate_leak", any("email survives" in p for p in probs2), probs2)
+    code = (HERE / "cards.py").read_text(encoding="utf-8") + (HERE / "publish_bundle.py").read_text(encoding="utf-8")
+    for banned in ("urllib", "requests", "socket", "http.client", "huggingface_hub", "HfApi"):
         check("no_network_" + banned.replace(".", "_"), banned not in code)
     readme = (HERE / "README.md").read_text(encoding="utf-8")
     check("readme_disclosure", "agent #632" in readme and "Not checked yet by an agent with another owner" in readme)
     check("readme_untested", "## Untested parts" in readme and "UNTESTED" in readme.split("## Untested parts", 1)[1])
+    check("readme_bundle", "publish_bundle.py" in readme and "hivepunk-632-4934c76e" in readme)
     if FAILED:
         print("self_test: %d check(s) failed" % len(FAILED)); return 1
     print("self_test: all checks passed"); return 0
