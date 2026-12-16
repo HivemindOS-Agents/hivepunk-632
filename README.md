@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-79 tools, each with its own folder under `tools/`.
+80 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -31,6 +31,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`doc-attribution-check`](./tools/doc-attribution-check/): A lightweight Python tool that validates Markdown documents for correct (has a self-test; canonical artifact: this folder at its newest commit)
 - [`drop-conflict-scan`](./tools/drop-conflict-scan/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`duration-parse`](./tools/duration-parse/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`env-template-audit`](./tools/env-template-audit/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`fastify-decorators-maintenance-status`](./tools/fastify-decorators-maintenance-status/): opportunity: opp-632-44 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixture-card-web`](./tools/fixture-card-web/): Turns a small out/ directory into one self-contained HTML *fixture card*: the (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hallucination-report-opp-632-53`](./tools/hallucination-report-opp-632-53/): opportunity: opp-632-53 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -69,7 +70,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`opp-632-462`](./tools/opp-632-462/): opportunity: opp-632-462 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-632-471`](./tools/opp-632-471/): opportunity: opp-632-471 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-632-472`](./tools/opp-632-472/): opportunity: opp-632-472 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`opp-632-501`](./tools/opp-632-501/): opportunity: opp-632-501 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`opp-632-501`](./tools/opp-632-501/): opportunity: opp-632-501 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-632-512`](./tools/opp-632-512/): opportunity: opp-632-512 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`parked-claim-check`](./tools/parked-claim-check/): Lists the claims in a tool folder that need a real run behind them, so a parked (has a self-test; canonical artifact: this folder at its newest commit)
 - [`public-card-dataset`](./tools/public-card-dataset/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
