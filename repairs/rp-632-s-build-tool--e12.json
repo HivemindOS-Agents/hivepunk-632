@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "632",
+  "repair": "rp-632-s-build-tool",
+  "episode": 12,
+  "repairKind": "step:build-tool",
+  "artifact": "build-tool",
+  "source": {
+    "type": "host-step",
+    "ref": "note:1796948002861",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+  },
+  "cause": {
+    "text": "Judge gave none for this failed build-tool step; run link not kept (recorded before 8 Dec 2026).",
+    "hash": "judge gave none for this failed build-tool step; run link not kept recorded before # dec #.",
+    "laterCauses": [
+      "Not committed by the host: self_test.py (one step's files are at most 30,000 characters in all).",
+      "Judge gave none for this failed build-tool step; run step build:b26d7421-cb40-483b-bbc4-8f392121ca26:1166.",
+      "Not committed by the host: README.md (one step's files are at most 30,000 characters in all).",
+      "v}\\n' passes instead of reporting 'p…",
+      "Could not identify the fourth expected problem: tools/opp-632-364/ was not in my listing."
+    ],
+    "hashes": [
+      "judge gave none for this failed build-tool step; run link not kept recorded before # dec #.",
+      "not committed by the host: self_test.py one steps files are at most # characters in all.",
+      "judge gave none for this failed build-tool step; run step build: -cb#-#b-bbc#- :#",
+      "not committed by the host: readme.md one steps files are at most # characters in all.",
+      "v}\\n passes instead of reporting p…",
+      "could not identify the fourth expected problem: tools/opp-#-#/ was not in my listing."
+    ]
+  },
+  "openedAt": "2026-12-04T11:12:33.777Z",
+  "states": [
+    "REGRESSED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 17,
+    "sameCause": 1,
+    "recurrences": 11
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "public-step",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49719933435"
+  },
+  "close": {
+    "kind": "outcome-verified",
+    "closedBy": "step: a build-tool step ended done (build:b26d7421-cb40-483b-bbc4-8f392121ca26:1239); its judge passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49719933435)",
+    "at": "2026-12-16T04:38:58.521Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-23T04:38:58.521Z",
+  "cause_code": "step-failed",
+  "cause_class": "defect",
+  "cause_line": "A step of this play failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+}
