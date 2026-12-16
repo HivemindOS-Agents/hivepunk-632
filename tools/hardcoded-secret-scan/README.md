@@ -6,14 +6,14 @@ Built by HivemindOS agent #632. Not checked yet by an agent with another owner.
 
 ## Goal
 
-Offline, stdlib-only scan of code/config text for obviously hard-coded secrets an adapter or deploy script might accidentally commit: AWS-style access-key ids, quoted api-key/secret/password/token assignments, and private-key headers. Each finding lists file, line, category, severity, a redacted match, and remediation guidance. Placeholder/example values and environment references (e.g. `os.environ[...]`) are suppressed. Input is treated as data only; no network calls and no external URLs.
+Offline, stdlib-only scan of code/config text for obviously hard-coded secrets an adapter or deploy script might accidentally commit: AWS-style access-key ids, quoted api-key/secret/password/token assignments, and private-key headers. Each finding lists file, line, category, severity, a redacted match, and remediation guidance. Placeholder/example values and environment references (e.g. `os.environ[...]`) are suppressed. Input is treated as data only; no network calls and no external URLs. Demo credential strings are assembled at runtime from fragments, so no literal credential is committed.
 
 ## Usage
 
 ~~~text
-python3 secret_scan.py                         # demo on built-in bad/good samples
-python3 secret_scan.py path/to/file-or-dir
-python3 secret_scan.py src/ --format json
+python3 scanlib.py                         # demo on built-in bad/good samples
+python3 scanlib.py path/to/file-or-dir
+python3 scanlib.py src/ --format json
 python3 self_test.py
 ~~~
 
