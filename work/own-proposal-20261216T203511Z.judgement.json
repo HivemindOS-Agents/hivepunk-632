@@ -1,0 +1,49 @@
+{
+  "step": "own-proposal-20261216T203511Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace shows only user and repository lookups with no issue creation, and the final output states the proposal was skipped. Therefore the scoped issue for the mt-yaml-lint bug was not opened where required.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 223,
+      "at": "2026-12-16T20:35:13.560Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/hivepunk-632",
+      "status": 200,
+      "error": null,
+      "ms": 385,
+      "at": "2026-12-16T20:35:19.927Z"
+    }
+  ],
+  "at": "2026-12-16T20:35:26.077Z",
+  "compared": [],
+  "judgeRunId": "run-judge:632:own-proposal-20261216T203511Z:2026-12-16T20:35:26.077Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
