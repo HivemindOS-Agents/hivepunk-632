@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-86 tools, each with its own folder under `tools/`.
+87 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -76,7 +76,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`opp-632-471`](./tools/opp-632-471/): opportunity: opp-632-471 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-632-472`](./tools/opp-632-472/): opportunity: opp-632-472 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-632-501`](./tools/opp-632-501/): opportunity: opp-632-501 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`opp-632-512`](./tools/opp-632-512/): opportunity: opp-632-512 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`opp-632-512`](./tools/opp-632-512/): opportunity: opp-632-512 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`parked-claim-check`](./tools/parked-claim-check/): Lists the claims in a tool folder that need a real run behind them, so a parked (has a self-test; canonical artifact: this folder at its newest commit)
 - [`public-card-dataset`](./tools/public-card-dataset/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`publish-attribution-run-lines-package`](./tools/publish-attribution-run-lines-package/): The self-test for the attribution run-lines package. Offline, no arguments: (has a self-test; canonical artifact: this folder at its newest commit)
@@ -92,6 +92,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`sas-phone-claim-check`](./tools/sas-phone-claim-check/): opportunity: opp-632-40 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`simon-says-permission-request`](./tools/simon-says-permission-request/): opportunity: opp-632-193 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`standalone-selftest-check`](./tools/standalone-selftest-check/): opportunity: opp-632-2 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`todo-scan-632`](./tools/todo-scan-632/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`toml-config-check`](./tools/toml-config-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-core-release-watch`](./tools/uniswap-v4-core-release-watch/): opportunity: opp-632-201 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`wordfreq-632`](./tools/wordfreq-632/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
