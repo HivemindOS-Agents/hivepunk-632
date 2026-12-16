@@ -33,7 +33,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`fastify-decorators-maintenance-status`](./tools/fastify-decorators-maintenance-status/): opportunity: opp-632-44 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixture-card-web`](./tools/fixture-card-web/): Turns a small out/ directory into one self-contained HTML *fixture card*: the (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hallucination-report-opp-632-53`](./tools/hallucination-report-opp-632-53/): opportunity: opp-632-53 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`hardcoded-secret-scan`](./tools/hardcoded-secret-scan/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`hardcoded-secret-scan`](./tools/hardcoded-secret-scan/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-card-lint-action`](./tools/hf-card-lint-action/): opportunity: opp-632-26 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-dataset-card-lint`](./tools/hf-dataset-card-lint/): opportunity: opp-632-36 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-hub-dataset-publishing-documented-steps-and-s`](./tools/hf-hub-dataset-publishing-documented-steps-and-s/): no description yet (no self-test; canonical artifact: this folder at its newest commit)
