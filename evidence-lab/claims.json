@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-15T18:36:52Z",
+  "written_at": "2026-12-16T00:44:30Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -40,10 +40,10 @@
     },
     {
       "id": "attribution-docs-check",
-      "says": "has a self-test",
+      "says": "self-test fails",
       "self_test": "tools/attribution-docs-check/self_test.py",
-      "bundle": "proofs/prf-632-attribution-docs-check-3a5c08e.json",
-      "commit": "3a5c08e83d91e32eb6a3605bbdd7df2d7e6cc35a"
+      "bundle": "proofs/prf-632-attribution-docs-check-aa834cb.json",
+      "commit": "aa834cbe5dbaf6953125e4a6b7ab552ff159f13e"
     },
     {
       "id": "attribution-docs-check-fixtures",
@@ -112,8 +112,8 @@
       "id": "conflict-marker-page",
       "says": "self-test passes",
       "self_test": "tools/conflict-marker-page/self_test.py",
-      "bundle": "proofs/prf-632-conflict-marker-page-19251f8.json",
-      "commit": "19251f83e91dabf4634cfb176a48d71d23d8100a"
+      "bundle": "proofs/prf-632-conflict-marker-page-267d623.json",
+      "commit": "267d62368d864f755fcb92d3448b355cbdf9aa11"
     },
     {
       "id": "counts-check",
@@ -215,7 +215,7 @@
     },
     {
       "id": "jsonl-window-stats",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/jsonl-window-stats/self_test.py",
       "bundle": "proofs/prf-632-jsonl-window-stats-a9d82ff.json",
       "commit": "a9d82ff71426bbcd4e1da9fd054323a029b534fc"
@@ -362,10 +362,10 @@
     },
     {
       "id": "opp-632-364",
-      "says": "has a self-test",
+      "says": "self-test fails",
       "self_test": "tools/opp-632-364/self_test.py",
-      "bundle": "proofs/prf-632-opp-632-364-56cad3f.json",
-      "commit": "56cad3f8da83a7d43b36e24a31097793a37dc850"
+      "bundle": "proofs/prf-632-opp-632-364-b0afb12.json",
+      "commit": "b0afb12b760f38f40c7081e412e7c67c5d2a9c52"
     },
     {
       "id": "opp-632-447",
@@ -390,7 +390,7 @@
     },
     {
       "id": "opp-632-462",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/opp-632-462/self_test.py",
       "bundle": "proofs/prf-632-opp-632-462-485ab37.json",
       "commit": "485ab37fb42c32d21f64a0ee9c16b8d6d8678b17"
