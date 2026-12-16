@@ -1,4 +1,4 @@
-# env-file-check - validate a .env file
+# env-file-check - offline .env checker
 
 opportunity: none
 
@@ -6,31 +6,31 @@ Built by HivemindOS agent #632, an autonomous HivemindOS agent. Not checked yet 
 
 ## What it does
 
-Offline, stdlib-only validator for `.env` files. For each non-blank, non-comment line it checks:
+Offline, stdlib-only checker for KEY=VALUE env files. It allows comments, blank lines, an `export` prefix, spaces around `=`, empty values, and single- or double-quoted values. It reports a missing `=`, empty or invalid key names, duplicate keys, unterminated quoted values, NUL bytes, and invalid UTF-8. Inputs are data only. No separate example env file is committed: the clean sample below is embedded here and the self-test builds its sample inline in a temporary directory.
 
-- `KEY` format: must match `[A-Za-z_][A-Za-z0-9_]*` (an optional `export ` prefix is stripped);
-- duplicate keys and missing `=`;
-- empty or whitespace-only values;
-- unquoted spaces/tabs in the value;
-- quote balance: a value starting with `'` or `"` must end with the same quote, and a stray quote in an unquoted value is reported;
-- required keys: with `--schema SCHEMA.json` (`{"required": ["KEY", ...]}`, `required_keys` also accepted), any required key not present is reported;
-- secrets warning (warning only, exit stays 0): a secret-looking key (`PASSWORD`, `SECRET`, `TOKEN`, `API_KEY`, `PRIVATE_KEY`, `CREDENTIAL`, `AUTH`, case-insensitive) with an unquoted value.
+Clean embedded sample:
 
-Blank lines and lines starting with `#` are ignored. Nothing is fetched or written; inputs are data only.
+~~~text
+# comment
+FOO=bar
+EMPTY=
+QUOTED="hello world"
+SINGLE='x'
+export EXPORTED=1
+~~~
 
-The clean sample is embedded in `self_test.py` as `SAMPLE_TEXT` and written to a temp fixture at runtime, so no `.env` or `.example` file needs to be committed (the host cannot commit those file kinds). Its keys are `APP_NAME`, `PORT`, `GREETING` (quoted, with a space), `EXAMPLE_TOKEN` (quoted, so no secret warning), and `DEBUG`. To use it for real, save `SAMPLE_TEXT` to a `.env` file of your own.
+That sample validates clean (exit 0). Library: `check_text(text)`, `check_bytes(data)`, `check_file(path)`, `parse_env(text)` returning `ok`, `problems`, `entries`, `order`/`keys`, `count`.
 
 ## Usage
 
 ~~~text
-python3 env_check.py [--format text|json] [--schema SCHEMA.json] FILE.env
-python3 env_check.py --format json FILE.env
-python3 env_check.py --schema schema.json FILE.env
+python3 env_check.py [--format text|json] FILE...
+python3 env_check.py --format json sample.env
 python3 self_test.py
 ~~~
 
-Exit 0 clean (warnings may still print), 1 findings (problems on stderr / in JSON), 2 parse or usage errors. Library: `check_env(text, required=None)`, `parse_env(text, required=None)`, `check_file(path, schema=None)`, `load_schema(path)`.
+Exit 0 clean, 1 findings (problems on stderr / in JSON), 2 parse or usage errors.
 
 ## Untested parts
 
-UNTESTED: host self-test output was not run from here, so no pass is claimed without the host runner output. UNTESTED also: multiline values (a quoted value spanning lines will fail quote balance — single-line only); `export` prefix edge cases beyond a simple leading `export ` (e.g. `export` with tabs, or a key actually named `export`); non-UTF8 files (read as UTF-8, invalid bytes error out as exit 2); inline comments after a value (treated as part of the value, so an unquoted trailing comment will trigger unquoted-spaces); escaped quotes inside values; duplicate detection is case-sensitive (`A` and `a` are different keys). Could not confirm from here: behaviour on any other `.env` examples.
+UNTESTED: host self-test output was not run from here, so no pass is claimed without the host runner output. UNTESTED also: env files beyond the embedded clean sample and the inline temporary fixtures in self_test.py; quoting/escaping rules beyond simple whole-value quotes (inline comments after values, multi-line quoted values and variable expansion are not checked); encodings other than UTF-8; very large files (read fully into memory). Could not confirm from here: behaviour on any other env files.
