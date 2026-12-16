@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-16T05:05:11.303Z",
+  "at": "2026-12-16T06:03:54.408Z",
   "tools": [
     {
       "tool": "attribution-docs-check",
@@ -10,7 +10,7 @@
     {
       "tool": "bundle-preflight-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/bundle-preflight-check",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "conflict-marker-page",
@@ -20,6 +20,11 @@
     {
       "tool": "drop-conflict-scan",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/drop-conflict-scan",
+      "passed": true
+    },
+    {
+      "tool": "env-template-audit",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/env-template-audit",
       "passed": true
     },
     {
@@ -33,11 +38,6 @@
       "passed": true
     },
     {
-      "tool": "mt-code-todo-lint",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-code-todo-lint",
-      "passed": true
-    },
-    {
       "tool": "mt-yaml-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-yaml-lint",
       "passed": true
@@ -48,11 +48,6 @@
       "passed": false
     },
     {
-      "tool": "opp-632-501",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-501",
-      "passed": true
-    },
-    {
       "tool": "opp-632-512",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-512",
       "passed": true
@@ -61,6 +56,11 @@
       "tool": "public-card-dataset",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/public-card-dataset",
       "passed": true
+    },
+    {
+      "tool": "toml-config-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/toml-config-check",
+      "passed": false
     }
   ]
 }
