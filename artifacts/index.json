@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-16T08:55:18.105Z",
+  "at": "2026-12-16T10:05:20.299Z",
   "tools": [
     {
       "tool": "attribution-docs-check",
@@ -10,11 +10,6 @@
     {
       "tool": "bundle-preflight-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/bundle-preflight-check",
-      "passed": true
-    },
-    {
-      "tool": "conflict-marker-page",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/conflict-marker-page",
       "passed": true
     },
     {
@@ -30,7 +25,7 @@
     {
       "tool": "env-file-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/env-file-check",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "env-template-audit",
@@ -41,6 +36,11 @@
       "tool": "hardcoded-secret-scan",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hardcoded-secret-scan",
       "passed": true
+    },
+    {
+      "tool": "line-ending-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/line-ending-check",
+      "passed": false
     },
     {
       "tool": "opp-632-364",
