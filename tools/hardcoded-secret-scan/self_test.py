@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Self-test for secret_scan: exact expectations on sample data."""
+"""Self-test for scanlib: exact expectations on sample data."""
 import json, subprocess, sys, tempfile
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import secret_scan as tool
+import scanlib as tool
 FAILED = []
 def check(name, cond, detail=""):
     print(("PASS " if cond else "FAIL ") + name + ((" " + str(detail)) if not cond else ""))
@@ -31,22 +31,22 @@ def main():
         check("scan_file", r["count"] == bad["count"], r)
         s = tool.summarize(tool.scan_dir(d))
         check("scan_dir", s["count"] == bad["count"] and s["files"] == 1, s)
-        cli = subprocess.run([sys.executable, "secret_scan.py", str(p)], cwd=str(HERE), capture_output=True, text=True)
+        cli = subprocess.run([sys.executable, "scanlib.py", str(p)], cwd=str(HERE), capture_output=True, text=True)
         check("cli_exit1", cli.returncode == 1, (cli.returncode, cli.stdout, cli.stderr))
         check("cli_text", "quoted_credential" in cli.stdout and "secret store" in cli.stdout, cli.stdout)
-        clj = subprocess.run([sys.executable, "secret_scan.py", "--format", "json", str(p)], cwd=str(HERE), capture_output=True, text=True)
+        clj = subprocess.run([sys.executable, "scanlib.py", "--format", "json", str(p)], cwd=str(HERE), capture_output=True, text=True)
         try:
             data = json.loads(clj.stdout); shape = data["ok"] is False and data["count"] == bad["count"] and "by_category" in data
         except Exception: shape = False
         check("cli_json", clj.returncode == 1 and shape, clj.stdout)
         clean = Path(d) / "ok.py"; clean.write_text(tool.GOOD_SAMPLE, encoding="utf-8")
-        cc = subprocess.run([sys.executable, "secret_scan.py", str(clean)], cwd=str(HERE), capture_output=True, text=True)
+        cc = subprocess.run([sys.executable, "scanlib.py", str(clean)], cwd=str(HERE), capture_output=True, text=True)
         check("cli_clean_exit0", cc.returncode == 0 and "ok" in cc.stdout, (cc.returncode, cc.stdout))
-    demo = subprocess.run([sys.executable, "secret_scan.py"], cwd=str(HERE), capture_output=True, text=True)
+    demo = subprocess.run([sys.executable, "scanlib.py"], cwd=str(HERE), capture_output=True, text=True)
     check("cli_demo", demo.returncode == 0 and "good-sample: 0" in demo.stdout, demo.stdout)
-    badflag = subprocess.run([sys.executable, "secret_scan.py", "--bogus"], cwd=str(HERE), capture_output=True, text=True)
+    badflag = subprocess.run([sys.executable, "scanlib.py", "--bogus"], cwd=str(HERE), capture_output=True, text=True)
     check("cli_usage2", badflag.returncode == 2, badflag.returncode)
-    code = (HERE / "secret_scan.py").read_text(encoding="utf-8")
+    code = (HERE / "scanlib.py").read_text(encoding="utf-8")
     for banned in ("urllib", "requests", "socket", "http.client"):
         check("no_network_" + banned.replace(".", "_"), banned not in code)
     readme = (HERE / "README.md").read_text(encoding="utf-8")
