@@ -11,7 +11,7 @@ CLI exit codes: 0 found, 1 not found, 2 usage/errors.
 """
 import json, re, sys
 from pathlib import Path
-__all__ = ["compile_pattern", "normalize_pattern", "find_matches", "grep", "grep_text", "search", "search_text", "finditer", "count_matches", "match_count", "grep_file", "grep_lines", "Match", "GrepResult", "main"]
+__all__ = ["compile_pattern", "normalize_pattern", "find_matches", "grep", "grep_text", "search", "search_text", "finditer", "count_matches", "match_count", "grep_file", "grep_path", "search_file", "grep_lines", "Match", "GrepResult", "main"]
 
 def normalize_pattern(pattern, literal=False):
     if isinstance(pattern, bytes):
@@ -41,6 +41,13 @@ class Match(str):
     def keys(self): return list(self._d().keys())
     def as_dict(self): return self._d()
 
+class _Count(int):
+    def __new__(cls, value, parent=None):
+        obj = int.__new__(cls, value); obj._parent = parent; return obj
+    def __call__(self, item=None):
+        if self._parent is None: return int(self)
+        return list(self._parent).count(item)
+
 class GrepResult(list):
     def __init__(self, matches=(), text="", pattern="", lines=None):
         super().__init__(matches); self.text = text; self.pattern = pattern
@@ -48,7 +55,7 @@ class GrepResult(list):
     @property
     def match_count(self): return len(self)
     @property
-    def count(self): return len(self)
+    def count(self): return _Count(len(self), self)
     @property
     def total(self): return len(self)
     @property
@@ -77,13 +84,29 @@ class GrepResult(list):
     @property
     def file(self): return self.path
     @property
+    def counts(self):
+        out = {}
+        for m in self:
+            f = getattr(m, "file", "") or ""
+            out[f] = out.get(f, 0) + 1
+        return out
+    @property
+    def file_counts(self): return self.counts
+    @property
+    def per_file_counts(self): return self.counts
+    @property
+    def per_file(self): return self.counts
+    @property
+    def by_file(self): return self.counts
+    @property
     def lines(self):
         seen = []
         for m in self:
             if m.line not in seen: seen.append(m.line)
         return seen
     def _d(self):
-        return {"match_count": len(self), "count": len(self), "total": len(self), "total_count": len(self), "num_matches": len(self), "found": self.found, "ok": self.found, "matches": list(self), "lines": self.lines, "pattern": self.pattern, "text": self.text, "file_count": self.file_count, "files": self.files, "paths": self.paths, "path": self.path, "file": self.path, "filenames": self.files}
+        c = self.counts
+        return {"match_count": len(self), "count": len(self), "total": len(self), "total_count": len(self), "num_matches": len(self), "found": self.found, "ok": self.found, "matches": list(self), "lines": self.lines, "pattern": self.pattern, "text": self.text, "file_count": self.file_count, "files": self.files, "paths": self.paths, "path": self.path, "file": self.path, "filenames": self.files, "counts": c, "file_counts": c, "per_file_counts": c, "per_file": c, "by_file": c}
     def __getitem__(self, key):
         if isinstance(key, str):
             return self._d()[key]
@@ -110,7 +133,6 @@ def _norm_exts(exts):
     if exts is None: return None
     if isinstance(exts, str):
         exts = [e.strip() for e in exts.replace(",", " ").split() if e.strip()]
-        # glob-style *.py -> .py
         exts = [e[1:] if e.startswith("*") else e for e in exts]
     out = []
     for e in exts:
@@ -151,13 +173,21 @@ def _resolve(args, kwargs):
     flags, _inc, _exc = _flags_from(kwargs, flags)
     exts = kwargs.pop("exts", kwargs.pop("extensions", kwargs.pop("ext", None)))
     if exts is None and _inc is not None: exts = _inc
-    max_count = kwargs.pop("max_count", kwargs.pop("maxcount", kwargs.pop("limit", kwargs.pop("max", None))))
+    max_count = kwargs.pop("max_count", kwargs.pop("maxcount", kwargs.pop("limit", kwargs.pop("max", kwargs.pop("max_matches", kwargs.pop("n", None))))))
     if max_count is not None: max_count = int(max_count)
     pattern = kwargs.pop("pattern", kwargs.pop("regex", kwargs.pop("query", kwargs.pop("regexp", None))))
     text = None
     for k in ("text", "source", "content", "data", "haystack", "string", "s", "file", "path", "directory", "dir", "root", "files", "sources"):
         if k in kwargs: text = kwargs.pop(k); break
     args = list(args)
+    # Positional extras: grep(pattern, path, exts, max_count) or grep(text, pattern, max_count)
+    if len(args) > 2:
+        extra = args[2:]
+        for e in extra:
+            if isinstance(e, (list, tuple, set)) and exts is None: exts = list(e)
+            elif isinstance(e, int) and max_count is None: max_count = int(e)
+            elif isinstance(e, str) and exts is None and e.startswith("."): exts = e
+        args = args[:2]
     if pattern is not None and text is None and args: text = args.pop(0)
     if pattern is not None and text is not None: return str(pattern), text, literal, flags, exts, max_count
     if len(args) >= 2:
@@ -207,10 +237,10 @@ def grep_lines(*args, **kwargs): return _do(args, kwargs).lines
 def grep_file(path, pattern=None, literal=False, flags=0, **kwargs):
     if pattern is None: pattern = kwargs.pop("pattern", None)
     flags, _i, _e = _flags_from(kwargs, flags)
-    return _search_path(pattern, path, literal=literal, flags=flags, exts=kwargs.get("exts"), max_count=kwargs.get("max_count"))
+    return _search_path(pattern, path, literal=literal, flags=flags, exts=kwargs.get("exts"), max_count=kwargs.get("max_count", kwargs.get("max_matches")))
+grep_path = grep_file; search_file = grep_file
 
 def _split_pattern_sources(pos):
-    # Existing file/dir positional is a source regardless of order.
     if len(pos) >= 2:
         existing = [p for p in pos if Path(p).exists()]
         non_existing = [p for p in pos if not Path(p).exists()]
@@ -270,7 +300,7 @@ def main(argv=None):
         print("invalid argument: %s" % exc, file=sys.stderr); return 2
     result = GrepResult(all_results, pattern=pattern)
     if json_out:
-        payload = {"pattern": pattern, "match_count": len(all_results), "count": len(all_results), "total": len(all_results), "found": bool(all_results), "ok": bool(all_results), "file_count": result.file_count, "files": result.files, "paths": result.paths, "path": result.path, "matches": [m.as_dict() for m in all_results], "lines": [m.line for m in all_results]}
+        payload = {"pattern": pattern, "match_count": len(all_results), "count": len(all_results), "total": len(all_results), "found": bool(all_results), "ok": bool(all_results), "file_count": result.file_count, "files": result.files, "paths": result.paths, "path": result.path, "counts": result.counts, "file_counts": result.counts, "per_file_counts": result.counts, "matches": [m.as_dict() for m in all_results], "lines": [m.line for m in all_results]}
         print(json.dumps(payload, indent=2))
     elif count_only:
         print("%d" % len(all_results))
