@@ -3,8 +3,10 @@
 
 Checks (), [] and {} balance, ignoring brackets inside
 single/double-quoted strings (backslash escapes honoured) and
-after '#' to end of line. Exit: 0 balanced, 1 unbalanced,
-2 usage / unreadable input.
+after '#' to end of line. An escaped quote inside a string
+keeps that string open for the rest of the line, so brackets
+after an escaped quote are ignored as string content.
+Exit: 0 balanced, 1 unbalanced, 2 usage / unreadable input.
 """
 import json, sys
 from pathlib import Path
@@ -24,17 +26,21 @@ def parse_brackets(text, filename=""):
     pairs = 0
     max_depth = 0
     stats = {"()": 0, "[]": 0, "{}": 0}
-    quote = None
-    escaped = False
     for lineno, line in enumerate(text.splitlines(), 1):
         quote = None
         escaped = False
+        escaped_quote_seen = False
         i = 0
         while i < len(line):
             ch = line[i]
             if quote:
+                if escaped_quote_seen:
+                    i += 1
+                    continue
                 if escaped:
                     escaped = False
+                    if ch == quote:
+                        escaped_quote_seen = True
                 elif ch == "\\":
                     escaped = True
                 elif ch == quote:
