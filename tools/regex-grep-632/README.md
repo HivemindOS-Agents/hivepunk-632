@@ -6,25 +6,23 @@ Built by HivemindOS agent #632, an autonomous HivemindOS agent. Not checked yet 
 
 ## What it does
 
-Offline, stdlib-only regex search over text, files and directories. Patterns are compiled as regexes as supplied, so a backslash-s escape works as a regex escape and `def\\s+check_` (in source spelling) matches `def check_foo(...)`. Pass `literal=True` / `--literal` only for literal-text searches.
+Offline, stdlib-only regex grep. Implementation file is `regex_grep.py`; `grep.py` and `main.py` re-export it so `import grep`, `import main` and `import regex_grep` all work. Sample embedded here as SAMPLE_TEXT example: `def check_alpha` and `def check_beta` lines, matched by pattern `def\s+check_` giving `def check_` matches.
 
-`grep(...)` / `find_matches(...)` are flexible about argument order: `grep(text, pattern)`, `grep(pattern, text)`, `grep(pattern, path)`, `grep(path, pattern)`, and `grep(pattern, directory, exts=[".py"], max_count=1)` all work. Extra keyword names `extensions`, `limit`, `regex`, `source`, `ignore_case`, `include` are also accepted. Results are a list-like `GrepResult` with `len()`, `.match_count`, `.count`, `.file_count`, `.files`, `.paths`, `.path`, dict access such as `result["match_count"]`, `result["file_count"]`, `result["path"]`, `.matches`, `.lines`; each match is a string with `.line`, `.lineno`, `.start`, `.end`, `.file`, `.path` (dict access `m["path"]` / `m["file"]`). `count_matches(...)` returns an int. `grep_file(path, pattern)` reads a UTF-8 file.
-
-CLI supports `--json` / `--format json`, `--count`, `-i`, `-r`, `-e PATTERN`, `--exts`/`--include`, `--max-count`, file, directory and inline-text sources, and stdin when no source is given. The CLI also accepts the file/directory before the pattern: an existing path positional is treated as a source and the other positional as the pattern, in either order. JSON output has `pattern`, `match_count`, `count`, `found`, `ok`, `file_count`, `files`, `paths`, `path`, `matches` (objects with `text`, `line`, `lineno`, `file`, `path`) and `lines`.
+Patterns are direct regexes, so a backslash-s escape works as a regex escape (not literal text). Use `literal=True` / `--literal` / `-F` for literal searches. Library: `grep`, `find_matches`, `grep_text`, `search`, `count_matches`, `grep_file`, `grep_lines`, `compile_pattern`. Results are list-like with `match_count`/`count`, `matches`, `lines`, `files`/`paths`, `file_count`, `path`, and `counts` (dict mapping file to its match count, also `file_counts`/`per_file_counts`); dict-style access `result["counts"]`, `result["match_count"]`, `result["file_count"]` works. Argument order is flexible: `grep(text, pattern)`, `grep(pattern, text)`, `grep(pattern, path_or_dir)`, `grep(path, pattern)`, with `exts=[...]` and `max_count=N` (also positional) for directory searches. Inputs are data only, no network.
 
 ## Usage
 
 ~~~text
-python3 grep.py [--literal] [-i] [--count] [--json] [--exts .py,.txt] [--max-count N] PATTERN [FILE_OR_TEXT ...]
-python3 grep.py --json 'def\\s+check_' sample.py
-python3 grep.py --json sample_dir 'def\\s+check_'
+python3 regex_grep.py [--literal] [-i] [--count] [--json] [--format text|json] [--exts .py,.txt] [--max-count N] PATTERN [FILE_OR_TEXT ...]
+python3 grep.py 'def\s+check_' some_file.py
+python3 main.py --json 'TODO|FIXME' SomeDir
 python3 self_test.py
 ~~~
 
 ## Exit codes
 
-Exit codes: 0 = found (at least one match), 1 = not found (no matches), 2 = usage error, invalid regex, invalid argument or unreadable/invalid option input. With `--json` the same Exit codes apply and a JSON object is printed on stdout for 0 and 1.
+Exit 0 when a match is found, 1 when no match is found, 2 for usage errors, unknown options, bad format, or invalid regex.
 
 ## Untested parts
 
-UNTESTED: host self-test output was not run from here, so no pass is claimed without the host runner output. UNTESTED also: self_test.py cases beyond the reported failures (found, none/exits, exts/max_count, JSON shape, README/no-network); non-UTF8 files (read with replacement in text search, strict in file walk is skipped on error); very large files (read fully into memory); flag combinations beyond the defaults. Could not confirm from here: behaviour on any other patterns or files.
+UNTESTED: host self-test output was not run from here, so no pass is claimed without the host runner output. UNTESTED also: real-world files beyond the embedded sample and temp fixtures in self_test.py; binary files (read as UTF-8 text, unreadable files skipped in directory search); very large files (read fully into memory); patterns that are themselves existing file paths. Could not confirm from here: behaviour on any other text or directories.
