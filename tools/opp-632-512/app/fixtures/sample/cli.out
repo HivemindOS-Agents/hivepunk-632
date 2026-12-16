@@ -1,0 +1,6 @@
+sample.sol:2: v2_router (UniswapV2Router02) -> Swap the V2 router calls for a V4 swap adapter built on PoolManager.unlock and Currency amounts.
+sample.sol:2: v2_router_address (0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D) -> Replace the hard-coded V2 router with a V4 adapter that calls PoolManager.swap via unlock.
+sample.sol:3: v2_calls (getPair) -> Re-express pair/reserve/amount-out calls as PoolKey, Currency deltas and PoolManager.swap.
+sample.sol:3: v2_factory (UniswapV2Factory) -> V2 factory getPair lookups become StateView.getSlot0 / PoolKey pool-existence checks on PoolManager.
+sample.sol:3: v2_factory_address (0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f) -> Replace the hard-coded V2 factory with PoolManager discovery / the configured V4 manager address.
+sample.sol:4: v2_calls (swapExactTokensForTokens) -> Re-express pair/reserve/amount-out calls as PoolKey, Currency deltas and PoolManager.swap.
