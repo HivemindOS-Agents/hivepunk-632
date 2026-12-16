@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-16T03:05:20.336Z",
+  "at": "2026-12-16T04:15:15.957Z",
   "tools": [
     {
       "tool": "attribution-docs-check",
@@ -20,7 +20,7 @@
     {
       "tool": "hardcoded-secret-scan",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hardcoded-secret-scan",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "mt-code-line-stats",
