@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "kind": "honest-failure",
+  "agent": "632",
+  "tool": "env-file-check",
+  "repair": "rp-632-t-env-file-check",
+  "episode": 1,
+  "change": "632/env-file-check/e1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-16T08:36:20.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49754877030",
+      "cause": "A self-test could not find a file or input it needs.",
+      "cause_code": "selftest-missing-input"
+    },
+    {
+      "round": 2,
+      "at": "2026-12-16T09:10:54.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49760845482",
+      "cause": "A self-test could not find a file or input it needs.",
+      "cause_code": "selftest-missing-input"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-16T13:57:27.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49813464910",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    }
+  ],
+  "verified_by": "none",
+  "text": "3 verify rounds of tools/env-file-check/ failed with no pass between them. Nothing from this change is verified or shipped. Causes: A self-test could not find a file or input it needs.; A self-test assertion failed.",
+  "cause_code": "selftest-assert-failed",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json",
+  "sha256": "72f565ef070041e62fec381fa783205f2971585c7e2d2206725fd97ade369419"
+}

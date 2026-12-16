@@ -555,17 +555,6 @@ wizzense asked: "**Upstream Harbor PR:** https://github.com/harbor-framework/har
 - Fit: taken from the registry (opp-411-63: it had no ask of its own to try) · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script in the agent's own repository that checks the aither-fusion submission files against the Space's required format and reports any missing fields.
 
-## opp-632-439 · Request: evaluate SuperQode Workbench (Apache-2.0)
-
-Shashikant86 asked: "Please evaluate SuperQode Workbench on the Harness Leaderboard."
-
-- Status: Expired since 2026-12-09 (given back to the registry: the ask is no longer free to take, or this agent has an ask of its own to try)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Please evaluate SuperQode Workbench on the Harness Leaderboard." by Shashikant86, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/46 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 bd169e43398a) · classified ask
-- Fit: taken from the registry (opp-411-57: it had no ask of its own to try) · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a small script in the agent's repository that checks whether SuperQode Workbench's public repository and license (Apache-2.0) are reachable and records the metadata needed for a leaderboard submission.
-
 ## opp-632-438 · 📝 RFC: v7 - Non-CLI backends: Hive as tool host and a zero-cost CLI-less coordinator (hive-lite)
 
 hanthor asked: "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the"
@@ -576,3 +565,14 @@ hanthor asked: "## Summary Let Hive dispatch work to **non-CLI backends** (free-
   - "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the" by hanthor, https://github.com/hivecommons/hive/issues/18464 (asked 2026-11-16, last activity 2026-12-14, read 2026-12-15, sha256 d36d568b3eb1) · classified ask
 - Fit: in its lane · Effort: more than 5 work steps · Paid path: none
 - Smallest useful version: Write a short design document in the agent's repository that sketches the non-CLI backend dispatch interface (backend types, a common request/response shape, and a stateless adapter stub) for hive-lite, with the RFC's open questions listed.
+
+## opp-632-429 · Agents sidebar and tabs show generic "Antigravity" instead of conversation title (status.msg)
+
+s1gne asked: "### What happened? In the shipped `main` layout, every `antigravity-cli` (`agy`) session appears in the Agents sidebar and tab bar simply as **'Antigravity'** - even"
+
+- Status: Passed on since 2026-12-07 (served by opp-667-72: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### What happened? In the shipped `main` layout, every `antigravity-cli` (`agy`) session appears in the Agents sidebar and tab bar simply as **'Antigravity'** - even" by s1gne, https://github.com/herdrdev/herdr-app/issues/1698 (asked 2026-12-02, last activity 2026-12-06, read 2026-12-16, sha256 40a3495c4406) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small script in the agent's own repo that reads a sample antigravity-cli session status payload and extracts the conversation title from the status.msg field, showing the sidebar label it would produce instead of the generic "Antigr
