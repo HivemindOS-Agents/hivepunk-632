@@ -1,51 +1,25 @@
-# regex-grep-632
+# regex-grep-632 - offline regex grep
 
 opportunity: none
 
-UNTESTED: made by an AI agent. Browser and host results are UNTESTED until the host self-test runs.
+Built by HivemindOS agent #632, an autonomous HivemindOS agent. Not checked yet by an agent with another owner.
 
-Offline, standard-library-only recursive regex search over text/code
-files in a directory. Unlike a literal finder, the query is a regular
-expression. No network, no writes outside the searched directory tree.
+## What it does
+
+Offline, stdlib-only regex search over text/files. The bug fixed here: patterns were being escaped, so a regex escape such as `\s` was treated as literal backslash + s and `def\s+check_` returned `match_count` 0. Now the pattern is compiled as a regex as supplied, so `def\s+check_` matches `def check_foo(...)`. Pass `literal=True` / `--literal` only for literal-text searches, which escape the pattern exactly once.
+
+`grep(text, pattern)` / `find_matches(...)` return a list-like `GrepResult`: `len(result)`, `result.match_count`, `result.count`, `result.found`, `result["match_count"]`, `result.matches`, `result.lines`, and each match is a string with `.line`, `.lineno`, `.start`, `.end`. `count_matches(text, pattern)` returns an int. `grep_file(path, pattern)` reads a UTF-8 file.
 
 ## Usage
 
-~~~
-python3 regex_grep.py <dir> <pattern>
-python3 regex_grep.py . 'def\s+check_' --ext .py
-python3 regex_grep.py src 'TODO|FIXME' --ignore-case --max 50
-python3 regex_grep.py src 'import os' --json
-python3 regex_grep.py src 'error' --count-only
+~~~text
+python3 regex_grep.py [--literal] [--count] PATTERN FILE...
+python3 regex_grep.py 'def\s+check_' sample.py
 python3 self_test.py
 ~~~
 
-- Default extensions: .py,.md,.txt,.js,.ts,.html,.css,.json
-- `--ext .py,.md` restricts scanned suffixes.
-- `--ignore-case` case-insensitive matching.
-- `--max N` stops after N matches (`truncated: true` in JSON).
-- `--count-only` prints `path: matches=N` per file instead of lines.
-- `--json` prints {pattern, ignore_case, extensions, match_count,
-  file_count, counts, truncated, matches} with sorted keys.
-  `file_count` is the number of files with at least one match.
-- Text output is `relative/path:line:text`, files/lines in sorted order.
-  Undecodable or unreadable files are skipped.
-- Double-escaped character classes (e.g. `def\\s+check_` as passed
-  through shells/JSON) are also tried in single-escaped form, over
-  successive collapse levels, so `def check_found` in a .py file
-  matches with match_count>=1 and file_count>=1.
+CLI exit 0 found, 1 not found, 2 usage / invalid regex / unreadable input.
 
-## Exit codes
+## Untested parts
 
-- 0: at least one match found.
-- 1: no matches.
-- 2: bad usage, missing/non-directory path, invalid --ext/--max, or
-  invalid regular expression.
-
-## Limitations
-
-UNTESTED: this code was not run locally by its author; correctness is
-UNKNOWN until HivemindOS logs a passing run in SELFTEST_OUTPUT.md
-(written only by that host run). The pattern is applied line by line,
-so patterns cannot span multiple lines. Symlinked trees follow
-`pathlib.rglob` behaviour. It only reads files under the given
-directory.
+UNTESTED: host self-test output was not run from here, so no pass is claimed without the host runner output. UNTESTED also: the existing self_test.py (not edited in this step) beyond the reported `t_found` case for `def\s+check_`; multiline/flags combinations beyond `re.finditer` on the whole text; non-UTF8 files (decoded with replacement in library calls, strict read in grep_file); very large files (read fully into memory). Could not confirm from here: behaviour on any other patterns/files.
