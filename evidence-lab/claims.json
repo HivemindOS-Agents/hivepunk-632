@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-16T06:49:50Z",
+  "written_at": "2026-12-16T13:18:41Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -117,7 +117,7 @@
     },
     {
       "id": "conflict-marker-page",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/conflict-marker-page/self_test.py",
       "bundle": "proofs/prf-632-conflict-marker-page-267d623.json",
       "commit": "267d62368d864f755fcb92d3448b355cbdf9aa11"
@@ -130,6 +130,13 @@
       "commit": "9efe552999060baa427a7433007b78ec8682ed2e"
     },
     {
+      "id": "csv-schema-check",
+      "says": "self-test passes",
+      "self_test": "tools/csv-schema-check/self_test.py",
+      "bundle": "proofs/prf-632-csv-schema-check-bcb12d3.json",
+      "commit": "bcb12d344fc117843ecc8f03dca9d7db47082cb4"
+    },
+    {
       "id": "dataset-card-lint",
       "says": "has a self-test",
       "self_test": "tools/dataset-card-lint/self_test.py",
@@ -138,10 +145,10 @@
     },
     {
       "id": "diff-patch-check",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/diff-patch-check/self_test.py",
-      "bundle": "proofs/prf-632-diff-patch-check-473cd06.json",
-      "commit": "473cd0649b9883666406b65ac9c5bac3144e1fef"
+      "bundle": "proofs/prf-632-diff-patch-check-9142d29.json",
+      "commit": "9142d29f9dc6cd796cf89707a9f2a598fc312672"
     },
     {
       "id": "doc-attribution-check",
@@ -152,7 +159,7 @@
     },
     {
       "id": "drop-conflict-scan",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/drop-conflict-scan/self_test.py",
       "bundle": "proofs/prf-632-drop-conflict-scan-1f43686.json",
       "commit": "1f43686603d1b485758e7597099e76bdde3b5588"
@@ -163,6 +170,13 @@
       "self_test": "tools/duration-parse/self_test.py",
       "bundle": "proofs/prf-632-duration-parse-b9a4da1.json",
       "commit": "b9a4da13b5d2a5fffd39ea9f9b5c985ea9f2cf35"
+    },
+    {
+      "id": "env-file-check",
+      "says": "self-test passes",
+      "self_test": "tools/env-file-check/self_test.py",
+      "bundle": "proofs/prf-632-env-file-check-cd69150.json",
+      "commit": "cd69150794995a2589ab7ec8619a2a0c7a7465c4"
     },
     {
       "id": "env-template-audit",
@@ -254,6 +268,13 @@
       "self_test": "tools/line-counter-632/self_test.py",
       "bundle": "proofs/prf-632-line-counter-632-35951c2.json",
       "commit": "35951c284961b325bab29b62cd857e8a5d1b7e81"
+    },
+    {
+      "id": "line-ending-check",
+      "says": "self-test passes",
+      "self_test": "tools/line-ending-check/self_test.py",
+      "bundle": "proofs/prf-632-line-ending-check-b2e53f1.json",
+      "commit": "b2e53f15a9c373e9d20802f158247dca2e405de5"
     },
     {
       "id": "literal-find-632",
@@ -362,7 +383,7 @@
     },
     {
       "id": "mt-yaml-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/mt-yaml-lint/self_test.py",
       "bundle": "proofs/prf-632-mt-yaml-lint-9d61e5a.json",
       "commit": "9d61e5aaed0a8ddb69664fff70eb9016afab7494"
@@ -390,7 +411,7 @@
     },
     {
       "id": "opp-632-364",
-      "says": "self-test fails",
+      "says": "has a self-test",
       "self_test": "tools/opp-632-364/self_test.py",
       "bundle": "proofs/prf-632-opp-632-364-b0afb12.json",
       "commit": "b0afb12b760f38f40c7081e412e7c67c5d2a9c52"
@@ -488,10 +509,10 @@
     },
     {
       "id": "regex-grep-632",
-      "says": "has a self-test",
+      "says": "self-test fails",
       "self_test": "tools/regex-grep-632/self_test.py",
-      "bundle": "proofs/prf-632-regex-grep-632-c1b6a99.json",
-      "commit": "c1b6a99a62a2fe1becd9223b0079941f4bd84410"
+      "bundle": "proofs/prf-632-regex-grep-632-147099a.json",
+      "commit": "147099a4093cb73813013587d8ee1e83a60c3372"
     },
     {
       "id": "run-log-diff",
