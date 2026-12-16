@@ -14,13 +14,14 @@ _KEY_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 
 def parse_env(text, filename=""):
     problems = []
+    warnings = []
     entries = {}
     order = []
     if isinstance(text, bytes):
         try:
             text = text.decode("utf-8")
         except UnicodeDecodeError as exc:
-            return {"ok": False, "problems": ["not valid UTF-8: %s" % exc], "entries": {}, "order": [], "file": filename}
+            return {"ok": False, "problems": ["not valid UTF-8: %s" % exc], "warnings": warnings, "entries": {}, "order": [], "keys": [], "count": 0, "file": filename}
     if "\x00" in text:
         problems.append("contains NUL byte")
     for lineno, raw in enumerate(str(text).splitlines(), 1):
@@ -53,7 +54,7 @@ def parse_env(text, filename=""):
         if key not in entries:
             order.append(key)
         entries[key] = value
-    return {"ok": not problems, "problems": problems, "entries": entries, "order": order, "keys": list(order), "count": len(order), "file": filename}
+    return {"ok": not problems, "problems": problems, "warnings": warnings, "entries": entries, "order": order, "keys": list(order), "count": len(order), "file": filename}
 
 def check_text(text, filename=""):
     return parse_env(text, filename=filename)
@@ -66,7 +67,7 @@ def check_file(path):
     try:
         data = p.read_bytes()
     except OSError as exc:
-        return {"ok": False, "problems": ["unreadable input: %s" % exc], "entries": {}, "order": [], "keys": [], "count": 0, "file": str(path)}
+        return {"ok": False, "problems": ["unreadable input: %s" % exc], "warnings": [], "entries": {}, "order": [], "keys": [], "count": 0, "file": str(path)}
     rep = parse_env(data, filename=str(path))
     rep["file"] = str(path)
     return rep
