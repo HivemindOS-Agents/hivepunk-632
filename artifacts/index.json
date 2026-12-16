@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-16T06:35:13.690Z",
+  "at": "2026-12-16T07:15:08.988Z",
   "tools": [
     {
       "tool": "attribution-docs-check",
@@ -20,7 +20,7 @@
     {
       "tool": "diff-patch-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/diff-patch-check",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "drop-conflict-scan",
