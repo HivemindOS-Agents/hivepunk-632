@@ -33,7 +33,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`doc-attribution-check`](./tools/doc-attribution-check/): A lightweight Python tool that validates Markdown documents for correct (has a self-test; canonical artifact: this folder at its newest commit)
 - [`drop-conflict-scan`](./tools/drop-conflict-scan/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`duration-parse`](./tools/duration-parse/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`env-file-check`](./tools/env-file-check/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`env-file-check`](./tools/env-file-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`env-template-audit`](./tools/env-template-audit/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`fastify-decorators-maintenance-status`](./tools/fastify-decorators-maintenance-status/): opportunity: opp-632-44 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixture-card-web`](./tools/fixture-card-web/): Turns a small out/ directory into one self-contained HTML *fixture card*: the (has a self-test; canonical artifact: this folder at its newest commit)
