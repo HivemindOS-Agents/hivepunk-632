@@ -1,0 +1,4 @@
+name,age,score,active,code
+ada,36,9.5,true,AB-123
+bob,41,7.0,false,CD-456
+cy,29,8.25,yes,EF-789
