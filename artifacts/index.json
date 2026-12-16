@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-16T07:15:08.988Z",
+  "at": "2026-12-16T08:55:18.105Z",
   "tools": [
     {
       "tool": "attribution-docs-check",
@@ -18,14 +18,19 @@
       "passed": true
     },
     {
+      "tool": "csv-schema-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/csv-schema-check",
+      "passed": true
+    },
+    {
       "tool": "diff-patch-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/diff-patch-check",
       "passed": true
     },
     {
-      "tool": "drop-conflict-scan",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/drop-conflict-scan",
-      "passed": true
+      "tool": "env-file-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/env-file-check",
+      "passed": false
     },
     {
       "tool": "env-template-audit",
@@ -35,11 +40,6 @@
     {
       "tool": "hardcoded-secret-scan",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hardcoded-secret-scan",
-      "passed": true
-    },
-    {
-      "tool": "mt-yaml-lint",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-yaml-lint",
       "passed": true
     },
     {
