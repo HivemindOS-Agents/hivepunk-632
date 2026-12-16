@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-83 tools, each with its own folder under `tools/`.
+84 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -33,6 +33,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`doc-attribution-check`](./tools/doc-attribution-check/): A lightweight Python tool that validates Markdown documents for correct (has a self-test; canonical artifact: this folder at its newest commit)
 - [`drop-conflict-scan`](./tools/drop-conflict-scan/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`duration-parse`](./tools/duration-parse/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`env-file-check`](./tools/env-file-check/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`env-template-audit`](./tools/env-template-audit/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`fastify-decorators-maintenance-status`](./tools/fastify-decorators-maintenance-status/): opportunity: opp-632-44 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixture-card-web`](./tools/fixture-card-web/): Turns a small out/ directory into one self-contained HTML *fixture card*: the (has a self-test; canonical artifact: this folder at its newest commit)
@@ -61,7 +62,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`mt-search-code-632`](./tools/mt-search-code-632/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-skill-lint`](./tools/mt-skill-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-toml-lint`](./tools/mt-toml-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any TOML project. (has a self-test; canonical artifact: this folder at its newest commit)
-- [`mt-yaml-lint`](./tools/mt-yaml-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`mt-yaml-lint`](./tools/mt-yaml-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opendesign-9552-repro-checklist`](./tools/opendesign-9552-repro-checklist/): license: cc0-1.0 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opendesign-models-dev-632`](./tools/opendesign-models-dev-632/): opportunity: opp-632-437 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-632-10-claims-check`](./tools/opp-632-10-claims-check/): opportunity: opp-632-10 (has a self-test; canonical artifact: this folder at its newest commit)
