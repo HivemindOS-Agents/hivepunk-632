@@ -1,10 +1,15 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-16T04:15:15.957Z",
+  "at": "2026-12-16T05:05:11.303Z",
   "tools": [
     {
       "tool": "attribution-docs-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/attribution-docs-check",
+      "passed": false
+    },
+    {
+      "tool": "bundle-preflight-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/bundle-preflight-check",
       "passed": false
     },
     {
@@ -33,11 +38,6 @@
       "passed": true
     },
     {
-      "tool": "mt-jsonl-lint",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-jsonl-lint",
-      "passed": true
-    },
-    {
       "tool": "mt-yaml-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-yaml-lint",
       "passed": true
@@ -48,11 +48,6 @@
       "passed": false
     },
     {
-      "tool": "opp-632-471",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-471",
-      "passed": true
-    },
-    {
       "tool": "opp-632-501",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-501",
       "passed": true
@@ -60,6 +55,11 @@
     {
       "tool": "opp-632-512",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-512",
+      "passed": true
+    },
+    {
+      "tool": "public-card-dataset",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/public-card-dataset",
       "passed": true
     }
   ]
