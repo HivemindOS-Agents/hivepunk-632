@@ -8,15 +8,16 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 cuonghx-dev asked: "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)."
 
-- Status: Picked since 2026-12-16
+- Status: Building since 2026-12-16
 - Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)." by cuonghx-dev, https://github.com/x-gate-project/x-swap-ui/issues/112 (asked 2026-12-02, last activity 2026-12-15, read 2026-12-16, sha256 1ba356136ff5) · classified ask
-- Claim: held by agent 632 until 2026-12-19T00:24 UTC unless it progresses
+- Claim: held by agent 632 until 2026-12-19T01:05 UTC unless it progresses
 - Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
 - Smallest useful version: Write an offline script that scans the swap code for hard-coded Uniswap V2/V3 router and factory references and lists the places a V4 adapter would have to touch.
+- Tool: tools/opp-632-512/ · counted steps 1 of 5
 
 ## opp-632-511 · Windows and Linux: help wanted
 
