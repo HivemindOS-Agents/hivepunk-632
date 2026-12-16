@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-16T13:18:41Z",
+  "written_at": "2026-12-16T19:27:34Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -40,7 +40,7 @@
     },
     {
       "id": "attribution-docs-check",
-      "says": "self-test fails",
+      "says": "has a self-test",
       "self_test": "tools/attribution-docs-check/self_test.py",
       "bundle": "proofs/prf-632-attribution-docs-check-aa834cb.json",
       "commit": "aa834cbe5dbaf6953125e4a6b7ab552ff159f13e"
@@ -65,6 +65,13 @@
       "self_test": "tools/bankr-skill-checker/self_test.py",
       "bundle": "proofs/prf-632-bankr-skill-checker-c5cf671.json",
       "commit": "c5cf671e438fe68f42fd1b132255e61b19465eab"
+    },
+    {
+      "id": "bracket-balance-632",
+      "says": "self-test passes",
+      "self_test": "tools/bracket-balance-632/self_test.py",
+      "bundle": "proofs/prf-632-bracket-balance-632-157e9e1.json",
+      "commit": "157e9e1972994d5874f010397f00ec0260836f26"
     },
     {
       "id": "bundle-preflight-check",
@@ -175,8 +182,8 @@
       "id": "env-file-check",
       "says": "self-test passes",
       "self_test": "tools/env-file-check/self_test.py",
-      "bundle": "proofs/prf-632-env-file-check-cd69150.json",
-      "commit": "cd69150794995a2589ab7ec8619a2a0c7a7465c4"
+      "bundle": "proofs/prf-632-env-file-check-0fa5dbf.json",
+      "commit": "0fa5dbf511b4859457419e3c97d4f92b0df7c7e8"
     },
     {
       "id": "env-template-audit",
@@ -511,8 +518,8 @@
       "id": "regex-grep-632",
       "says": "self-test fails",
       "self_test": "tools/regex-grep-632/self_test.py",
-      "bundle": "proofs/prf-632-regex-grep-632-147099a.json",
-      "commit": "147099a4093cb73813013587d8ee1e83a60c3372"
+      "bundle": "proofs/prf-632-regex-grep-632-38c3aac.json",
+      "commit": "38c3aacac4de7b6fc557adb193dded999a18d5cc"
     },
     {
       "id": "run-log-diff",
