@@ -56,6 +56,20 @@ def main():
     readme = (HERE / "README.md").read_text()
     check("readme_disclosure", "agent #632" in readme and "Not checked yet by an agent with another owner" in readme)
     check("readme_untested", "## Untested parts" in readme and "UNTESTED" in readme.split("## Untested parts", 1)[1])
+    # Browser page checks
+    page_path = HERE / "app" / "index.html"
+    check("app_page_exists", page_path.is_file(), str(page_path))
+    if page_path.is_file():
+        page = page_path.read_text(encoding="utf-8")
+        check("app_has_doctype", page.lstrip().lower().startswith("<!doctype html>"))
+        for token in ("parseHunkHeader", "checkPatch", "old count mismatch", "new count mismatch", "hunk outside a file header", "without preceding", "without following +++", "malformed hunk header", "conflict marker", "trailing whitespace", "no file headers found", "diff --git", "FileReader"):
+            check("app_contains_" + token.replace(" ", "_").replace("/", "_"), token in page)
+        check("app_sample_preloaded", "--- a/example.txt" in page and "@@ -1,3 +1,4 @@" in page and "+added line" in page and " context two" in page)
+        check("app_sample_matches_file", GOOD.strip() in page)
+        for banned in ("http://", "https://", "fetch(", "XMLHttpRequest", "src=\"http", "src='http", "href=\"http", "href='http", "<link", "WebSocket", "sendBeacon"):
+            check("app_no_external_" + banned.replace("=", "").replace('"', "").replace("'", "").replace("(", "_").replace("<", "").strip() or "x", banned not in page, banned)
+        check("app_no_external_src", "src=" not in page.lower())
+        check("app_readme_mentions_page", "app/index.html" in readme)
     if FAILED:
         print("self_test: %d check(s) failed" % len(FAILED)); return 1
     print("self_test: all checks passed"); return 0
