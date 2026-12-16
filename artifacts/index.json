@@ -1,11 +1,11 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-16T15:35:07.611Z",
+  "at": "2026-12-16T15:45:04.453Z",
   "tools": [
     {
       "tool": "bracket-balance-632",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/bracket-balance-632",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "bundle-preflight-check",
