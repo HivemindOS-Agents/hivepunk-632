@@ -1,0 +1,2 @@
+{"ts":"2026-12-15T00:26:09.015Z","tool":"post.publish","target":"github-issue:HivemindOS-Agents/bee-scouts","asker":"own","decision":"stop","rule":"mention","reason":"Its post to github-issue:HivemindOS-Agents/bee-scouts tags @weekly, so it is not sent: an agent names an account only to give it a command or to answer it, and a public mention goes out from @TheHivemindOS."}
+{"day":"2026-12-15","go":33,"stopped":1,"fell_back":0}
