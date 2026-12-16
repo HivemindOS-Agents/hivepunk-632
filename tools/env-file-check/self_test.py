@@ -13,7 +13,7 @@ def check(name, cond, detail=""):
 def run_cli(args):
     return subprocess.run([sys.executable, "env_check.py"] + args, cwd=str(HERE), capture_output=True, text=True)
 def main():
-    rep = tool.check_file(str(HERE / "sample.env"))
+    rep = tool.check_file(str(HERE / "sample.env.example"))
     check("sample_ok", rep["ok"] and rep["problems"] == [] and rep["warnings"] == [], rep)
     check("sample_keys", rep["keys"] == ["APP_NAME", "PORT", "GREETING", "EXAMPLE_TOKEN", "DEBUG"], rep)
     check("comments_blanks", tool.check_env("# hi\n\n  # x\nA=1\n")["ok"])
@@ -47,17 +47,17 @@ def main():
     check("parse_env_alias", tool.parse_env("A=1\n")["ok"])
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
-        ok = run_cli([str(HERE / "sample.env")])
+        ok = run_cli([str(HERE / "sample.env.example")])
         check("cli_ok0", ok.returncode == 0 and "ok" in ok.stdout, (ok.returncode, ok.stdout, ok.stderr))
-        js = run_cli(["--format", "json", str(HERE / "sample.env")])
+        js = run_cli(["--format", "json", str(HERE / "sample.env.example")])
         try: parsed = json.loads(js.stdout); jok = parsed["ok"] is True and len(parsed["keys"]) == 5
         except Exception: jok = False
         check("cli_json0", jok and js.returncode == 0, (js.returncode, js.stdout[:200]))
         schema = td / "schema.json"; schema.write_text(json.dumps({"required": ["APP_NAME", "MISSING_KEY"]}))
-        sc = run_cli(["--schema", str(schema), str(HERE / "sample.env")])
+        sc = run_cli(["--schema", str(schema), str(HERE / "sample.env.example")])
         check("cli_schema_findings1", sc.returncode == 1 and "missing required key: MISSING_KEY" in sc.stderr, (sc.returncode, sc.stdout, sc.stderr))
         schema2 = td / "schema2.json"; schema2.write_text(json.dumps({"required": ["APP_NAME"]}))
-        check("cli_schema_ok0", run_cli(["--schema", str(schema2), str(HERE / "sample.env")]).returncode == 0)
+        check("cli_schema_ok0", run_cli(["--schema", str(schema2), str(HERE / "sample.env.example")]).returncode == 0)
         bad = td / "bad.env"; bad.write_text("1A=hello world\nA=1\nA=2\n")
         bc = run_cli([str(bad)])
         check("cli_findings1", bc.returncode == 1 and "invalid key" in bc.stderr and "duplicate" in bc.stderr, (bc.returncode, bc.stdout, bc.stderr))
@@ -66,12 +66,12 @@ def main():
         check("cli_warning_still0", wc.returncode == 0 and "secret-looking" in wc.stdout, (wc.returncode, wc.stdout, wc.stderr))
         check("cli_usage2", run_cli([]).returncode == 2)
         check("cli_missing_file2", run_cli([str(td / "nope.env")]).returncode == 2)
-        check("cli_bad_format2", run_cli(["--format", "yaml", str(HERE / "sample.env")]).returncode == 2)
-        check("cli_unknown_option2", run_cli(["--nope", str(HERE / "sample.env")]).returncode == 2)
+        check("cli_bad_format2", run_cli(["--format", "yaml", str(HERE / "sample.env.example")]).returncode == 2)
+        check("cli_unknown_option2", run_cli(["--nope", str(HERE / "sample.env.example")]).returncode == 2)
         check("cli_help0", run_cli(["--help"]).returncode == 0)
         badschema = td / "bad.json"; badschema.write_text("not json")
-        check("cli_bad_schema2", run_cli(["--schema", str(badschema), str(HERE / "sample.env")]).returncode == 2)
-        check("cli_missing_schema2", run_cli(["--schema", str(td / "nope.json"), str(HERE / "sample.env")]).returncode == 2)
+        check("cli_bad_schema2", run_cli(["--schema", str(badschema), str(HERE / "sample.env.example")]).returncode == 2)
+        check("cli_missing_schema2", run_cli(["--schema", str(td / "nope.json"), str(HERE / "sample.env.example")]).returncode == 2)
     code = (HERE / "env_check.py").read_text()
     for banned in ("urllib", "requests", "socket", "http.client", "subprocess"):
         check("no_network_" + banned.replace(".", "_"), banned not in code)
