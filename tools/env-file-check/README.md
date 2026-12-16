@@ -18,14 +18,14 @@ Offline, stdlib-only validator for `.env` files. For each non-blank, non-comment
 
 Blank lines and lines starting with `#` are ignored. Nothing is fetched or written; inputs are data only.
 
-The clean example committed with this tool is `sample.env.example` (the `.env` extension is not committable, so the sample uses `.example`; copy it to `.env` to use it for real).
+The clean sample is embedded in `self_test.py` as `SAMPLE_TEXT` and written to a temp fixture at runtime, so no `.env` or `.example` file needs to be committed (the host cannot commit those file kinds). Its keys are `APP_NAME`, `PORT`, `GREETING` (quoted, with a space), `EXAMPLE_TOKEN` (quoted, so no secret warning), and `DEBUG`. To use it for real, save `SAMPLE_TEXT` to a `.env` file of your own.
 
 ## Usage
 
 ~~~text
 python3 env_check.py [--format text|json] [--schema SCHEMA.json] FILE.env
-python3 env_check.py --format json sample.env.example
-python3 env_check.py --schema schema.json sample.env.example
+python3 env_check.py --format json FILE.env
+python3 env_check.py --schema schema.json FILE.env
 python3 self_test.py
 ~~~
 
