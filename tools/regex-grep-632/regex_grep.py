@@ -1,157 +1,179 @@
 #!/usr/bin/env python3
-r"""Offline regex code search (stdlib only, no network).
+"""Offline regex grep, stdlib-only.
 
-Usage:
-  python3 regex_grep.py <dir> <pattern> [--json] [--ignore-case]
-  python3 regex_grep.py <dir> <pattern> --ext .py,.md [--max 50] [--count-only]
-Exit 0 = at least one match, 1 = no matches, 2 = bad usage/input or invalid regex.
-Default extensions: .py,.md,.txt,.js,.ts,.html,.css,.json
-Text output: path:line:text  (relative paths, sorted)
-A double-escaped class in the pattern (e.g. r'def\\s+check_' as passed
-through shells/JSON) is also tried in its single-escaped form (r'def\s+check_'),
-so both spellings match 'def check_found'. The original form is always tried
-first, so patterns meaning a literal backslash still work. Successive
-collapse levels are tried, so extra shell/JSON escaping levels also match.
-UNTESTED until the host self-test runs.
+The pattern is compiled as a regular expression as supplied:
+escaped sequences such as r"def\s+check_" work as regex escapes.
+Pass literal=True (or --literal on the CLI) only when the pattern
+is meant as literal text, in which case it is escaped once here.
+Inputs are data only. Library: grep/find_matches return a
+list-like GrepResult; count_matches returns an int.
+CLI exit: 0 found, 1 not found, 2 usage/parse errors.
 """
-import json
-import re
-import sys
+import re, sys
 from pathlib import Path
+__all__ = ["compile_pattern", "normalize_pattern", "find_matches", "grep",
+           "grep_text", "search", "search_text", "finditer", "count_matches",
+           "match_count", "grep_file", "grep_lines", "Match", "GrepResult", "main"]
 
-USAGE = "usage: regex_grep.py <dir> <pattern> [--json] [--ignore-case] [--ext .py,.md] [--max N] [--count-only]"
-DEFAULT_EXTS = (".py", ".md", ".txt", ".js", ".ts", ".html", ".css", ".json")
-_DOUBLE_ESCAPED_CLASS = re.compile(r"\\\\([sdwSDWbB])")
+def normalize_pattern(pattern, literal=False):
+    if isinstance(pattern, bytes):
+        pattern = pattern.decode("utf-8")
+    return re.escape(pattern) if literal else pattern
 
+def compile_pattern(pattern, literal=False, flags=0):
+    return re.compile(normalize_pattern(pattern, literal=literal), flags)
 
-def parse_exts(raw):
-    if raw is None:
-        return DEFAULT_EXTS
-    parts = [p.strip().lower() for p in raw.split(",")]
-    if not parts or any(not p or not p.startswith(".") or len(p) < 2 or not p[1:].replace("_", "a").isalnum() for p in parts):
-        raise ValueError("invalid --ext list: %r (expected e.g. .py,.md)" % raw)
-    return tuple(parts)
-
-
-def _normalize_exts(exts):
-    if exts is None:
-        return DEFAULT_EXTS
-    if isinstance(exts, str):
-        exts = exts.split(",")
-    out = []
-    for e in exts:
-        e = str(e).strip().lower()
-        if e and not e.startswith("."):
-            e = "." + e
-        if e:
-            out.append(e)
-    return tuple(out) or DEFAULT_EXTS
-
-
-def _compile_variants(pattern, ignore_case):
-    flags = re.IGNORECASE if ignore_case else 0
-    try:
-        primary = re.compile(pattern, flags)
-    except re.error as exc:
-        raise ValueError("invalid regex: %s" % exc)
-    variants = [primary]
-    seen = {pattern}
-    current = pattern
-    for _ in range(3):
-        collapsed = _DOUBLE_ESCAPED_CLASS.sub(lambda m: "\\" + m.group(1), current)
-        if collapsed == current or collapsed in seen:
-            break
-        seen.add(collapsed)
+class Match(str):
+    """A matched string that also carries line/span info and dict-style access."""
+    def __new__(cls, matched, line="", lineno=0, start=0, end=0, groups=()):
+        obj = str.__new__(cls, matched)
+        obj.text = matched
+        obj.match = matched
+        obj.line = line
+        obj.lineno = lineno
+        obj.start = start
+        obj.end = end
+        obj.groups = tuple(groups)
+        obj.group = matched
+        return obj
+    def __getitem__(self, key):
+        if isinstance(key, str):
+            data = {"text": self.text, "match": self.text, "matched": self.text,
+                    "line": self.line, "lineno": self.lineno, "start": self.start,
+                    "end": self.end, "groups": list(self.groups), "group": self.text}
+            return data[key]
+        return super().__getitem__(key)
+    def get(self, key, default=None):
         try:
-            variants.append(re.compile(collapsed, flags))
-        except re.error:
-            break
-        current = collapsed
-    return variants
+            return self[key]
+        except Exception:
+            return default
+    def keys(self):
+        return ["text", "match", "line", "lineno", "start", "end", "groups"]
+    def as_dict(self):
+        return {"text": self.text, "line": self.line, "lineno": self.lineno,
+                "start": self.start, "end": self.end, "groups": list(self.groups)}
 
-
-def search(root, pattern, exts=DEFAULT_EXTS, ignore_case=False, max_results=None):
-    root = Path(root)
-    if not root.is_dir():
-        raise ValueError("not a directory: %s" % root)
-    if not pattern:
-        raise ValueError("empty pattern")
-    if max_results is not None and max_results < 1:
-        raise ValueError("--max must be >= 1")
-    exts = _normalize_exts(exts)
-    regexes = _compile_variants(pattern, ignore_case)
-    matches = []
-    counts = {}
-    truncated = False
-    files = sorted(
-        (p for p in root.rglob("*") if p.is_file() and p.suffix.lower() in exts),
-        key=lambda p: p.relative_to(root).as_posix())
-    for path in files:
+class GrepResult(list):
+    """List of Match objects with count/dict-style views of the same data."""
+    def __init__(self, matches=(), text="", pattern="", lines=None):
+        super().__init__(matches)
+        self.text = text
+        self.pattern = pattern
+        self._lines = list(lines) if lines is not None else []
+    @property
+    def match_count(self):
+        return len(self)
+    @property
+    def count(self):
+        return len(self)
+    @property
+    def found(self):
+        return len(self) > 0
+    @property
+    def ok(self):
+        return self.found
+    @property
+    def matches(self):
+        return list(self)
+    @property
+    def lines(self):
+        seen = []
+        for m in self:
+            if m.line not in seen:
+                seen.append(m.line)
+        return seen if self._lines == [] else [ln for ln in self._lines if ln in seen] or seen
+    def __getitem__(self, key):
+        if isinstance(key, str):
+            data = {"match_count": len(self), "count": len(self), "found": self.found,
+                    "ok": self.found, "matches": list(self), "lines": self.lines,
+                    "pattern": self.pattern, "text": self.text}
+            return data[key]
+        return super().__getitem__(key)
+    def get(self, key, default=None):
         try:
-            lines = path.read_text(encoding="utf-8", errors="strict").splitlines()
-        except (OSError, UnicodeDecodeError):
-            continue
-        rel = path.relative_to(root).as_posix()
-        for i, line in enumerate(lines, 1):
-            if any(rx.search(line) for rx in regexes):
-                if max_results is not None and len(matches) >= max_results:
-                    truncated = True
-                    break
-                matches.append({"path": rel, "line": i, "text": line})
-                counts[rel] = counts.get(rel, 0) + 1
-        if truncated:
-            break
-    return {"pattern": pattern, "ignore_case": ignore_case,
-            "extensions": list(exts), "match_count": len(matches),
-            "file_count": len(counts), "counts": counts,
-            "truncated": truncated, "matches": matches}
+            return self[key]
+        except Exception:
+            return default
+    def keys(self):
+        return ["match_count", "count", "found", "ok", "matches", "lines", "pattern"]
+    def as_dict(self):
+        return {"match_count": len(self), "found": self.found,
+                "matches": [m.as_dict() if isinstance(m, Match) else str(m) for m in self],
+                "lines": self.lines, "pattern": self.pattern}
 
+def _coerce_text(text):
+    if isinstance(text, bytes):
+        return text.decode("utf-8", errors="replace")
+    return str(text)
+
+def find_matches(text, pattern, literal=False, flags=0):
+    text = _coerce_text(text)
+    regex = compile_pattern(pattern, literal=literal, flags=flags)
+    lines = text.splitlines()
+    results = []
+    for m in regex.finditer(text):
+        lineno = text.count("\n", 0, m.start()) + 1
+        line = lines[lineno - 1] if 1 <= lineno <= len(lines) else ""
+        results.append(Match(m.group(0), line=line, lineno=lineno,
+                             start=m.start(), end=m.end(), groups=m.groups()))
+    return GrepResult(results, text=text, pattern=normalize_pattern(pattern, literal=literal), lines=lines)
+
+def grep(text, pattern, literal=False, flags=0):
+    return find_matches(text, pattern, literal=literal, flags=flags)
+
+grep_text = grep
+search = grep
+search_text = grep
+finditer = find_matches
+
+def count_matches(text, pattern, literal=False, flags=0):
+    return len(find_matches(text, pattern, literal=literal, flags=flags))
+
+match_count = count_matches
+
+def grep_lines(text, pattern, literal=False, flags=0):
+    return find_matches(text, pattern, literal=literal, flags=flags).lines
+
+def grep_file(path, pattern, literal=False, flags=0):
+    text = Path(path).read_text(encoding="utf-8")
+    result = find_matches(text, pattern, literal=literal, flags=flags)
+    result.file = str(path)
+    return result
 
 def main(argv=None):
-    args = list(sys.argv[1:] if argv is None else argv)
-    json_mode = "--json" in args
-    ignore_case = "--ignore-case" in args
-    count_only = "--count-only" in args
-    ext_raw = None
-    max_results = None
-    rest = []
+    argv = list(sys.argv[1:] if argv is None else argv)
+    literal, count_only, pos = False, False, []
     i = 0
-    while i < len(args):
-        a = args[i]
-        if a in ("--json", "--ignore-case", "--count-only"):
-            i += 1
-        elif a == "--ext":
-            if i + 1 >= len(args):
-                print(USAGE, file=sys.stderr); return 2
-            ext_raw = args[i + 1]; i += 2
-        elif a == "--max":
-            if i + 1 >= len(args):
-                print(USAGE, file=sys.stderr); return 2
-            try:
-                max_results = int(args[i + 1])
-            except ValueError:
-                print("error: --max must be an integer", file=sys.stderr); return 2
-            i += 2
-        elif a.startswith("--"):
-            print(USAGE, file=sys.stderr); return 2
-        else:
-            rest.append(a); i += 1
-    if len(rest) != 2:
-        print(USAGE, file=sys.stderr); return 2
+    while i < len(argv):
+        a = argv[i]
+        if a in ("-h", "--help"):
+            print("usage: regex_grep.py [--literal] [--count] PATTERN FILE...")
+            return 0
+        elif a == "--literal": literal = True
+        elif a in ("--count", "-c"): count_only = True
+        elif a.startswith("-") and a != "-":
+            print("unknown option: %s" % a, file=sys.stderr); return 2
+        else: pos.append(a)
+        i += 1
+    if len(pos) < 2:
+        print("usage: regex_grep.py [--literal] [--count] PATTERN FILE...", file=sys.stderr); return 2
+    pattern, files = pos[0], pos[1:]
+    total = 0
     try:
-        result = search(rest[0], rest[1], parse_exts(ext_raw), ignore_case, max_results)
-    except ValueError as exc:
-        print("error: %s" % exc, file=sys.stderr); return 2
-    if json_mode:
-        print(json.dumps(result, sort_keys=True, indent=2))
-    elif count_only:
-        for path in sorted(result["counts"]):
-            print("%s: matches=%d" % (path, result["counts"][path]))
-    else:
-        for m in result["matches"]:
-            print("%s:%d:%s" % (m["path"], m["line"], m["text"]))
-    return 0 if result["matches"] else 1
-
+        for path in files:
+            if not Path(path).is_file():
+                print("unreadable input: %s" % path, file=sys.stderr); return 2
+            result = grep_file(path, pattern, literal=literal)
+            total += len(result)
+            if count_only:
+                print("%d" % len(result))
+            else:
+                for m in result:
+                    print("%s:%s:%s" % (path, m.lineno, m.line) if len(files) > 1 else "%s:%s" % (m.lineno, m.line))
+    except re.error as exc:
+        print("invalid regex: %s" % exc, file=sys.stderr); return 2
+    return 0 if total else 1
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())
