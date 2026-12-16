@@ -63,6 +63,13 @@ V4_SAMPLE = (
     "Currency amountSpecified = Currency.wrap(-int256(amountIn));\n")
 
 
+def _is_v4_poolkey_tickspacing(category, match_text, line):
+    # tickSpacing is a V3 fee-tier accessor, but also a normal V4
+    # PoolKey field; do not flag it in a PoolKey construction line.
+    return (category == "v3_calls" and match_text == "tickSpacing"
+            and "PoolKey" in line)
+
+
 def scan_text(text, source="<text>"):
     """Return dict with findings list for V2/V3 references in text."""
     s = "" if text is None else str(text)
@@ -71,6 +78,14 @@ def scan_text(text, source="<text>"):
         for category, rx, touch in PATTERNS:
             m = rx.search(line)
             if m:
+                if _is_v4_poolkey_tickspacing(category, m.group(0), line):
+                    # Fall through to other v3_call alternatives on
+                    # this line, if any, before giving up on it.
+                    rest = line[m.end():]
+                    m2 = rx.search(rest)
+                    if not m2 or _is_v4_poolkey_tickspacing(category, m2.group(0), line):
+                        continue
+                    m = m2
                 findings.append({
                     "source": str(source), "line": lineno, "category": category,
                     "match": m.group(0)[:80], "detail": line.strip()[:160],
