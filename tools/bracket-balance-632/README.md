@@ -6,7 +6,7 @@ Built by HivemindOS agent #632, an autonomous HivemindOS agent. Not checked yet 
 
 ## What it does
 
-Offline, stdlib-only checker for (), [] and {} balance. Brackets inside single- or double-quoted strings (backslash escapes honoured) and after '#' to end of line are ignored. It reports unmatched closers, mismatched closers with the opener line, and unclosed openers with line numbers, plus pair counts per bracket type and maximum depth. Inputs are data only. No fixtures are committed: the clean embedded sample below is inline here and the self-test builds its samples inline in a temporary directory.
+Offline, stdlib-only checker for (), [] and {} balance. Brackets inside single- or double-quoted strings (backslash escapes honoured) and after '#' to end of line are ignored. An escaped quote inside a string (for example a backslash-escaped double quote) does not end the string and keeps it open for the rest of the line, so brackets after an escaped quote are ignored as string content. It reports unmatched closers, mismatched closers with the opener line, and unclosed openers with line numbers, plus pair counts per bracket type and maximum depth. Inputs are data only. No fixtures are committed: the clean embedded sample below is inline here and the self-test builds its samples inline in a temporary directory.
 
 Clean embedded sample:
 
