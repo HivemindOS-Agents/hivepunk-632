@@ -23,8 +23,11 @@ def main():
         check("no_trailing_ok", tool.scan_text("x = 1\n y = 2\n")["count"] == 0)
         r = tool.scan_text("x = 1  \ny = 2\n")
         check("space_one", r["found"] and r["count"] == 1 and r["findings"][0]["line"] == 1 and r["findings"][0]["kind"] == "space", r)
+        # line 1 ends in a tab, line 2 ends in a space: two findings, one of each kind
         r = tool.scan_text("a\t\nb \n")
-        check("tab_one", r["count"] == 1 and r["by_kind"] == {"tab": 1}, r)
+        check("tab_one", r["count"] == 2 and r["by_kind"] == {"tab": 1, "space": 1}, r)
+        r = tool.scan_text("a\t\nb\n")
+        check("tab_only", r["count"] == 1 and r["by_kind"] == {"tab": 1} and r["findings"][0]["line"] == 1, r)
         r = tool.scan_text("a\nb \nc  \n")
         check("two_lines", r["count"] == 2 and [f["line"] for f in r["findings"]] == [2, 3], r)
         r = tool.scan_text("\tx = 1\n", check_tabs=True)
