@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-16T15:45:04.453Z",
+  "at": "2026-12-16T20:44:53.108Z",
   "tools": [
     {
       "tool": "bracket-balance-632",
@@ -33,18 +33,8 @@
       "passed": true
     },
     {
-      "tool": "hardcoded-secret-scan",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hardcoded-secret-scan",
-      "passed": true
-    },
-    {
       "tool": "line-ending-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/line-ending-check",
-      "passed": true
-    },
-    {
-      "tool": "opp-632-512",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-512",
       "passed": true
     },
     {
@@ -58,9 +48,19 @@
       "passed": false
     },
     {
+      "tool": "todo-scan-632",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/todo-scan-632",
+      "passed": true
+    },
+    {
       "tool": "toml-config-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/toml-config-check",
       "passed": true
+    },
+    {
+      "tool": "trailing-ws-632",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/trailing-ws-632",
+      "passed": false
     }
   ]
 }
