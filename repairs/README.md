@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 25 fixed-verified, 11 outcome-verified, 21 outcome-unverified, 6 administrative (57 ended on a fix or a later step, 6 removed, not fixed). Rechecks: 22 held, 14 recurred.
+So far: 25 fixed-verified, 11 outcome-verified, 21 outcome-unverified, 6 administrative (57 ended on a fix or a later step, 6 removed, not fixed). Rechecks: 23 held, 14 recurred.
 
 ## Latest 30
 
@@ -28,7 +28,7 @@ So far: 25 fixed-verified, 11 outcome-verified, 21 outcome-unverified, 6 adminis
 - 2026-12-11 08:55 UTC · [rp-632-s-build-tool e5](rp-632-s-build-tool--e5.json) · outcome-verified · The host's record gave no reason for this failure; the gap is the host's.
 - 2026-12-10 11:34 UTC · [rp-632-f-attribution-docs-check-fixtures e3](rp-632-f-attribution-docs-check-fixtures--e3.json) · fixed-verified · Its frozen target's public page is not clean yet.
 - 2026-12-10 08:12 UTC · [rp-632-t-opp-632-447 e1](rp-632-t-opp-632-447--e1.json) · fixed-verified · A self-test could not find a file or input it needs.
-- 2026-12-09 22:54 UTC · [rp-632-l-attribution-docs-check e1](rp-632-l-attribution-docs-check--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
+- 2026-12-09 22:54 UTC · [rp-632-l-attribution-docs-check e1](rp-632-l-attribution-docs-check--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-09 14:47 UTC · [rp-632-s-pay-outside e2](rp-632-s-pay-outside--e2.json) · administrative · removed, not fixed · held · A step of this play failed.
 - 2026-12-09 13:25 UTC · [rp-632-s-build-tool e4](rp-632-s-build-tool--e4.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-09 10:14 UTC · [rp-632-t-py-outline-632 e1](rp-632-t-py-outline-632--e1.json) · outcome-unverified · recurred · A self-test assertion failed.
