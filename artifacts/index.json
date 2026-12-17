@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-16T20:44:53.108Z",
+  "at": "2026-12-17T00:05:05.024Z",
   "tools": [
     {
       "tool": "bracket-balance-632",
@@ -60,7 +60,7 @@
     {
       "tool": "trailing-ws-632",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/trailing-ws-632",
-      "passed": false
+      "passed": true
     }
   ]
 }
