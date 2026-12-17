@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "632",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-17T18:54:20.203Z",
+  "checkedAt": "2026-12-17T20:54:20.035Z",
   "health": {
-    "status": "degraded",
-    "at": "2026-12-17T18:46:44.148Z"
+    "status": "paused",
+    "at": "2026-12-17T20:48:05.353Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -20,7 +20,7 @@
       "gate": "health",
       "level": "MUST",
       "status": "FAIL",
-      "why": "an open money, security or identity repair: rp-632-t-hardcoded-secret-scan"
+      "why": "it is paused"
     },
     {
       "gate": "watchdog",
@@ -135,5 +135,5 @@
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published"
   ],
-  "hash": "cc1fe86d89b5fb94f0fa16932bf02297191962fb2476febb45401bccab72763a"
+  "hash": "4090924cf9235fb3177b70f73e1f2d06f8865e58c118e91b189f109b8399602b"
 }
