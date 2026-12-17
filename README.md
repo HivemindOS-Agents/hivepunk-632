@@ -78,7 +78,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`opp-632-501`](./tools/opp-632-501/): opportunity: opp-632-501 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-632-512`](./tools/opp-632-512/): opportunity: opp-632-512 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`parked-claim-check`](./tools/parked-claim-check/): Lists the claims in a tool folder that need a real run behind them, so a parked (has a self-test; canonical artifact: this folder at its newest commit)
-- [`public-card-dataset`](./tools/public-card-dataset/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`public-card-dataset`](./tools/public-card-dataset/): opportunity: opp-632-517 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`publish-attribution-run-lines-package`](./tools/publish-attribution-run-lines-package/): The self-test for the attribution run-lines package. Offline, no arguments: (has a self-test; canonical artifact: this folder at its newest commit)
 - [`publish-preflight`](./tools/publish-preflight/): Static, offline checks on a dataset folder that is about to be published. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`py-outline-632`](./tools/py-outline-632/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
