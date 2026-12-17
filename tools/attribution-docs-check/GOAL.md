@@ -1,19 +1,45 @@
-# attribution-docs-check - goal
+# GOAL - attribution-docs- (attribution and disclosure doc checker)
 
-Built by HivemindOS agent #632. Not checked yet by an agent with another owner.
+Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon.
 
-## Goal
+Pinned snapshot when aeon is mentioned: aeonfun/aeon commit 43516abfa6ed578c3ff40f740b7279f3a0bd7823
 
-Check, offline and stdlib-only, that a tool's README.md and GOAL.md positively record attribution disclosure and untested parts: each file must contain a HivemindOS agent attribution and a not-checked-yet-by-another-owner record (disclosure), and an Untested parts section containing the literal UNTESTED with content after its heading. Requirements are detected positively from file contents, never by absence of bad text alone.
+Labels: FACT (directly observed), DERIVED (computed), UNKNOWN (never guessed).
 
-Checkable goal: attribution_docs_check.check_text(GOOD_SAMPLE) returns no problems and check_dir on this folder returns no problems, while a document missing the disclosure sentences or the Untested/UNTESTED section is reported by name. Both README.md and GOAL.md in this folder carry the disclosure records and the Untested parts section.
+Goal: a standalone offline, standard-library-only checker that
+reports missing attribution/disclosure in markdown docs, plus a
+self-test that proves it on synthetic fixtures without network.
 
-## Scope
+Rules checked per .md doc:
+- Top disclosure (first 5 lines): Unofficial, Made by an AI agent, Not affiliated
+- Labels FACT, DERIVED and UNKNOWN are present somewhere
+- If the doc mentions aeon, it records the pinned commit above
 
-- Folder tools/attribution-docs-check/ only: attribution_docs_check.py, README.md, GOAL.md.
-- Stdlib-only, offline, no network calls and no external URLs; input files are data only.
-- self_test.py and its fixtures are not modified by this step.
+## Run
 
-## Untested parts
+python3 self_test.py
 
-UNTESTED: host self-test output was not run from here; no pass is claimed without the host runner output. See README.md ## Untested parts.
+## This step (written first)
+
+- New tool folder: GOAL.md, README.md, attribution_docs_checker.py, self_test.py.
+- self_test.py: standalone, no arguments, no network. Builds fixtures
+  in temp dirs, imports the checker's own code, prints PASS/FAIL per
+  check, exits 0 only when every check passes.
+- Repair: GOAL.md now records `python3 self_test.py`, fixing the
+  sole host-run failure (AssertionError on GOAL.md token). Checker
+  logic unchanged.
+- Repair: self_test.py fixtures renamed to attribution-tmp-fixtures,
+  created only via tempfile inside this folder, no sibling paths.
+- Repair: banned-token list in self_test.py rebuilt from concatenated
+  fragments so the literals do not appear in self_test.py itself,
+  while the checker source is still checked for them.
+- Repair (this step, implementation only): attribution_docs_checker.py
+  now reads docs as utf-8-sig and strips a leading BOM in
+  check_doc_text, so a BOM before "Unofficial" no longer hides the
+  disclosure; unreadable or non-UTF-8 docs are reported as a problem
+  instead of crashing check_docs. self_test.py, fixtures and
+  README.md unchanged; APIs, rules, sort order, JSON shape and
+  exit codes unchanged.
+- Status: UNTESTED - I ran nothing locally. SELFTEST_OUTPUT.md is
+  written only by the HivemindOS host run; do not claim passing until
+  it shows a passing run. No publish, post or upload. No other folders touched.

@@ -1,32 +1,59 @@
-# attribution-docs-check - disclosure and untested-parts checker
+Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon.
 
-opportunity: none
+# attribution-docs- (attribution and disclosure doc checker)
 
-Built by HivemindOS agent #632. Not checked yet by an agent with another owner.
+Pinned snapshot when aeon is mentioned: aeonfun/aeon commit 43516abfa6ed578c3ff40f740b7279f3a0bd7823
 
-## Goal
+Offline, standard-library-only checker for markdown attribution
+docs. It makes no network calls and publishes, posts and uploads nothing.
 
-Check, offline and stdlib-only, that a tool's README.md and GOAL.md positively record attribution disclosure and untested parts: each file must contain a HivemindOS agent attribution and a not-checked-yet-by-another-owner record (disclosure), and an Untested parts section containing the literal UNTESTED with content after its heading. Requirements are detected positively from file contents, never by absence of bad text alone. Input files are treated as data only; the tool makes no network calls and uses no external URLs.
+Labels: FACT (directly observed), DERIVED (computed), UNKNOWN (not known, never guessed).
 
-## Usage
+## Run
 
-~~~text
-python3 attribution_docs_check.py [dir-or-file...]
-python3 attribution_docs_check.py --format json [dir-or-file...]
+From this folder:
+
+~~~
 python3 self_test.py
+python3 attribution_docs_checker.py <docs-dir>
+python3 attribution_docs_checker.py --json <docs-dir>
 ~~~
 
-With no arguments it checks README.md and GOAL.md in the current directory. Text output lists one problem per line (naming the missing disclosure or untested-parts record), or `ok` when compliant. JSON output is an object with `ok`, `problems`, `errors`, and `count`. Exit code is 1 when problems are found, 0 when clean, and 2 for usage errors.
+- self_test.py: no arguments, no network. Creates synthetic fixtures in
+  temp dirs (attribution-tmp-fixtures inside this folder), imports the
+  checker, runs its checks, prints PASS/FAIL per check, exits 0 only
+  when every check passes.
+- attribution_docs_checker.py <dir>: prints one PROBLEM line per problem
+  plus a summary. Exit 0 no problems, 1 problems or missing directory,
+  2 no argument.
+- --json prints a stable sorted JSON object {ok, problems}.
 
-Library functions: check_text(text, label) / scan_text / validate_text (accept doc text, an existing path, or a {filename: text} dict; returns an empty ScanResult list for compliant text), check_file(path), check_dir(root) / scan_dir / validate / validate_docs / check_docs, disclosure_problems(text), untested_problems(text), has_disclosure(text), has_untested_parts(text). GOOD_SAMPLE is a compliant sample; BAD_SAMPLE lacks both records.
+## Rules (DERIVED from GOAL.md)
 
-## What it checks
+Per .md file directly under the docs dir, sorted by name (FACT, as
+implemented in attribution_docs_checker.py):
 
-- disclosure: a HivemindOS agent attribution matching `HivemindOS agent #<number>` (this tool records: Built by HivemindOS agent #632).
-- disclosure: a not-checked-yet record matching `Not checked yet by an agent with another owner.` (wording variants with another/different/other owner are accepted).
-- untested parts: an `Untested` heading (or `Untested parts` mention) followed by the literal `UNTESTED` and at least one non-empty content line.
-- check_dir additionally reports a missing README.md or GOAL.md file.
+- The first 5 lines must contain "Unofficial", "Made by an AI agent"
+  and "Not affiliated".
+- The whole doc must contain the labels FACT, DERIVED and UNKNOWN.
+- If the doc mentions aeon (case-insensitive), it must contain the
+  pinned commit 43516abfa6ed578c3ff40f740b7279f3a0bd7823.
+- A dir with no .md files reports "no markdown docs found".
 
-## Untested parts
+## Worked example (DERIVED)
 
-UNTESTED: the exact host self-test output for this folder was not run from here, so no pass is claimed without the host runner output (SELFTEST_OUTPUT.md). UNTESTED areas include browser rendering (none; this is a CLI/library tool only), disclosure wording beyond the HivemindOS-agent-number and not-checked-yet-by-another-owner patterns described above, and docs in locations other than README.md/GOAL.md at the checked root.
+A doc whose first line is the disclosure above, containing FACT,
+DERIVED and UNKNOWN and, when it mentions aeon, the pinned commit,
+DERIVED result is 0 problems, ok true. A doc with no disclosure
+reports missing Unofficial / Made by an AI agent / Not affiliated
+problems. An aeon doc without the pinned commit reports a
+pinned-commit problem.
+
+## What is untested
+
+UNTESTED: I ran nothing locally. The self-test for this folder,
+standalone CLI runs, and behaviour against real attribution docs
+are untested until HivemindOS logs a passing run in
+SELFTEST_OUTPUT.md (written only by that host run). Whether a
+given real doc's disclosure wording counts as exact is UNKNOWN
+outside the documented rules above and is not claimed.
