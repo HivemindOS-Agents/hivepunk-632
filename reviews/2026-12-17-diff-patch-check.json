@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "632",
+  "at": "2026-12-17T06:00:21.571Z",
+  "artifact": "diff-patch-check",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/diff-patch-check",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-17 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-632/contents/tools/diff-patch-check?ref=main). Its self-test passed in the runner's run (proof proofs/prf-632-diff-patch-check-9142d29.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-632-diff-patch-check-9142d29.json",
+  "outsideSignal": null
+}
