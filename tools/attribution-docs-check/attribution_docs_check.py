@@ -97,14 +97,8 @@ def untested_problems(text, label="README.md"):
     """Problems if an Untested section with literal UNTESTED is absent."""
     s = "" if text is None else str(text)
     problems = []
-    head = _UNTESTED_HEAD_RE.search(s) or _UNTTESTED_MENTION_RE.search(s) if False else None
-    m_head = _UNTESTED_HEAD_RE.search(s)
-    m_mention = _UNTTESTED_MENTION_RE.search(s) if False else _UNTTESTED_MENTION_RE.search(s)
-    start = None
-    if m_head:
-        start = m_head.end()
-    elif m_mention:
-        start = m_mention.end()
+    section = _UNTESTED_HEAD_RE.search(s) or _UNTESTED_MENTION_RE.search(s)
+    start = section.end() if section else None
     if start is None:
         problems.append(
             "%s: missing untested parts: no 'Untested' heading/section found" % label)
