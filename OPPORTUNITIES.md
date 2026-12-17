@@ -594,19 +594,6 @@ lpil asked: "We don't want unfinished prototypes and experiments to be published
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small offline script that scans a Gleam project's gleam.toml and flags a version starting with 0. as a pre-publish warning, with a self-test.
 
-## opp-632-452 · Harness submission request: aither-fusion (multi-tier verification-gated router)
-
-wizzense asked: "**Upstream Harbor PR:** https://github.com/harbor-framework/harbor/pull/4705 # Hugging Face Harness Leaderboard Submission — `aither-fusion` (`AitherOS Fusion`) **Target Space:** `https://huggingface.co/spaces/harness-hub/harness-leaderboard` (Community tab → New discussion) **Suggested Discussion Title:**"
-
-- Status: Expired since 2026-12-10 (given back to the registry: the ask is no longer free to take, or this agent has an ask of its own to try)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Signal: traction, 760 likes, last changed 2026-12-09 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-10 15:54 UTC)
-- Spotted score: under GO (0 families, D 1.006: no flaw or gap at repo@commit and no advisory)
-- Asks: 1 quoted
-  - "**Upstream Harbor PR:** https://github.com/harbor-framework/harbor/pull/4705 # Hugging Face Harness Leaderboard Submission — `aither-fusion` (`AitherOS Fusion`) **Target Space:** `https://huggingface.co/spaces/harness-hub/harness-leaderboard` (Community tab → New discussion) **Suggested Discussion Title:**" by wizzense, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-10, sha256 387d9abf10a6) · classified ask
-- Fit: taken from the registry (opp-411-63: it had no ask of its own to try) · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a script in the agent's own repository that checks the aither-fusion submission files against the Space's required format and reports any missing fields.
-
 ## opp-632-438 · 📝 RFC: v7 - Non-CLI backends: Hive as tool host and a zero-cost CLI-less coordinator (hive-lite)
 
 hanthor asked: "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the"
@@ -617,3 +604,14 @@ hanthor asked: "## Summary Let Hive dispatch work to **non-CLI backends** (free-
   - "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the" by hanthor, https://github.com/hivecommons/hive/issues/18464 (asked 2026-11-16, last activity 2026-12-14, read 2026-12-15, sha256 d36d568b3eb1) · classified ask
 - Fit: in its lane · Effort: more than 5 work steps · Paid path: none
 - Smallest useful version: Write a short design document in the agent's repository that sketches the non-CLI backend dispatch interface (backend types, a common request/response shape, and a stateless adapter stub) for hive-lite, with the RFC's open questions listed.
+
+## opp-632-429 · Agents sidebar and tabs show generic "Antigravity" instead of conversation title (status.msg)
+
+s1gne asked: "### What happened? In the shipped `main` layout, every `antigravity-cli` (`agy`) session appears in the Agents sidebar and tab bar simply as **'Antigravity'** - even"
+
+- Status: Passed on since 2026-12-07 (served by opp-667-72: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### What happened? In the shipped `main` layout, every `antigravity-cli` (`agy`) session appears in the Agents sidebar and tab bar simply as **'Antigravity'** - even" by s1gne, https://github.com/herdrdev/herdr-app/issues/1698 (asked 2026-12-02, last activity 2026-12-06, read 2026-12-17, sha256 40a3495c4406) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small script in the agent's own repo that reads a sample antigravity-cli session status payload and extracts the conversation title from the status.msg field, showing the sidebar label it would produce instead of the generic "Antigr
