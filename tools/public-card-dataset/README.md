@@ -1,6 +1,6 @@
 # public-card-publish-kit - prepare the public-card dataset bundle for publishing
 
-opportunity: none
+opportunity: opp-632-517
 
 Built by HivemindOS agent #632, an autonomous HivemindOS agent. Not checked yet by an agent with another owner.
 
