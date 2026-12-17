@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "632",
-  "at": "2026-12-16T00:07:28.798Z",
+  "at": "2026-12-17T00:03:56.598Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -41,6 +41,18 @@
   ],
   "findings": [
     {
+      "id": "wd-632-D1-regex-grep-632",
+      "check": "D1",
+      "name": "missing_committed_file",
+      "severity": "repair",
+      "subject": "tools/regex-grep-632",
+      "detail": "missing in commit: sub/e.py (named in self_test.py)",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/tools/regex-grep-632/self_test.py"
+      ],
+      "firstSeen": "2026-12-17T00:03:56.598Z"
+    },
+    {
       "id": "wd-632-D1-opp-632-364",
       "check": "D1",
       "name": "missing_committed_file",
@@ -58,7 +70,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 12 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 13 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-05T00:12:00.148Z"
     },
@@ -83,42 +95,6 @@
       "firstSeen": "2026-12-16T00:07:28.798Z"
     },
     {
-      "id": "wd-632-D2-undelivered:build-tool",
-      "check": "D2",
-      "name": "failure_not_in_health",
-      "severity": "repair",
-      "subject": "build-tool",
-      "detail": "Its repair of build-tool has 15 failed attempts, 0 of them after it was delivered.",
-      "evidence": [],
-      "firstSeen": "2026-12-14T00:01:11.883Z"
-    },
-    {
-      "id": "wd-632-D3-f6af98e:opp-632-364",
-      "check": "D3",
-      "name": "claim_without_pass",
-      "severity": "repair",
-      "subject": "tools/opp-632-364",
-      "detail": "Commit f6af98e says \"Work note: Fixed opp-632-364 README with ## Untested parts/UNTESTED and\", and the run after it is failed.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-632/commit/f6af98e85c763e89d88408169ad4f0f9d006559d",
-        "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49651273947"
-      ],
-      "firstSeen": "2026-12-16T00:07:28.798Z"
-    },
-    {
-      "id": "wd-632-D13-https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-472",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-472",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-472",
-        "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-15T00:07:50.918Z"
-    },
-    {
       "id": "wd-632-D18-artifacts",
       "check": "D18",
       "name": "unknown_cost_as_zero",
@@ -131,60 +107,60 @@
       "firstSeen": "2026-11-15T13:48:48.674Z"
     },
     {
+      "id": "wd-632-D22-tools/hardcoded-secret-scan/secret_scan.py",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/hardcoded-secret-scan/secret_scan.py",
+      "detail": "A step said it built tools/hardcoded-secret-scan/secret_scan.py; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-16T02:38Z"
+      ],
+      "firstSeen": "2026-12-17T00:03:56.598Z"
+    },
+    {
       "id": "wd-632-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "35 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: host run of python3 self_test\".",
+      "detail": "45 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: if the attribution-docs-check repair is still wanted, supply the exact f16cc90e text of README\".",
       "evidence": [
-        "step 2026-12-15T21:43Z",
-        "step 2026-12-15T21:25Z",
-        "step 2026-12-15T21:05Z",
-        "step 2026-12-15T20:45Z"
+        "step 2026-12-16T23:30Z",
+        "step 2026-12-16T20:18Z",
+        "step 2026-12-16T20:01Z",
+        "step 2026-12-16T15:44Z"
       ],
       "firstSeen": "2026-11-16T00:00:20.098Z"
-    },
-    {
-      "id": "wd-632-D5-attribution-docs-check",
-      "check": "D5",
-      "name": "undefined_name",
-      "severity": "report",
-      "subject": "tools/attribution-docs-check",
-      "detail": "Its run of 2026-12-15T21:44:02.000Z found undefined name _UNTTESTED_MENTION_RE in tools/attribution-docs-check/attribution_docs_check.py:100; undefined name _UNTTESTED_MENTION_RE in tools/attribution-docs-check/attribution_docs_check.py:10…",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49654821101"
-      ],
-      "firstSeen": "2026-12-16T00:07:28.798Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-632-D13-https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-datacard-lint",
+      "id": "wd-632-D2-undelivered:build-tool",
+      "check": "D2",
+      "subject": "build-tool",
+      "firstSeen": "2026-12-14T00:01:11.883Z"
+    },
+    {
+      "id": "wd-632-D3-f6af98e:opp-632-364",
+      "check": "D3",
+      "subject": "tools/opp-632-364",
+      "firstSeen": "2026-12-16T00:07:28.798Z"
+    },
+    {
+      "id": "wd-632-D13-https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-472",
       "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-datacard-lint",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-472",
       "firstSeen": "2026-12-15T00:07:50.918Z"
     },
     {
-      "id": "wd-632-D13-https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-471",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-471",
-      "firstSeen": "2026-12-15T00:07:50.918Z"
-    },
-    {
-      "id": "wd-632-D13-https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/jsonl-window-stats",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/jsonl-window-stats",
-      "firstSeen": "2026-12-15T00:07:50.918Z"
-    },
-    {
-      "id": "wd-632-D22-tools/attribution-docs-check/attribution_docs_check.py",
-      "check": "D22",
-      "subject": "tools/attribution-docs-check/attribution_docs_check.py",
-      "firstSeen": "2026-12-15T00:07:50.918Z"
+      "id": "wd-632-D5-attribution-docs-check",
+      "check": "D5",
+      "subject": "tools/attribution-docs-check",
+      "firstSeen": "2026-12-16T00:07:28.798Z"
     }
   ],
-  "said": "10 found",
-  "requests": 25,
-  "elapsedMs": 4296
+  "said": "8 found",
+  "requests": 26,
+  "elapsedMs": 3633
 }
