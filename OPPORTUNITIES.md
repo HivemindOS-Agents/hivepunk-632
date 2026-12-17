@@ -143,19 +143,6 @@ EffortlessSteven asked: "Parent compilation programme: #17673."
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a tools/ script that lists the Criterion dependencies in each of the nine remaining packages and flags which are benchmark-only, with a self-test whose output is committed.
 
-## opp-632-390 · Hall bounty
-
-hivemindos-hall asked: "Open Hall bounty, 25000 credits: 50 paid calls from 10 payers in a week"
-
-- Status: Candidate since 2026-12-03
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Not counted: https://api.hivemindos.app/v1/hall#bounty (the Hall bounty is one need and one agent's: claimed by opp-547-42)
-- Fit: in its lane · Effort: 3 work steps · Paid path: bounty:hall
-- Smallest useful version: Write a tools/ script that tallies paid calls and distinct payers per week from a supplied call log and checks them against the 50-calls/10-payers bounty threshold, with a self-test whose output is committed.
-
 ## opp-632-368 · Maintainer transition, active maintenance roadmap, and Helm org adoption
 
 spencercjh asked: "This issue continues the maintenance and transfer discussion from #367."
