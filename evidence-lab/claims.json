@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-16T19:27:34Z",
+  "written_at": "2026-12-17T01:31:50Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -215,7 +215,7 @@
     },
     {
       "id": "hardcoded-secret-scan",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/hardcoded-secret-scan/self_test.py",
       "bundle": "proofs/prf-632-hardcoded-secret-scan-f70b8f4.json",
       "commit": "f70b8f4b1c14391cfa78e3506fba4f6c920b95f9"
@@ -474,7 +474,7 @@
     },
     {
       "id": "opp-632-512",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/opp-632-512/self_test.py",
       "bundle": "proofs/prf-632-opp-632-512-1ee94c4.json",
       "commit": "1ee94c40a0774f5056973a902b0d9355f4a9d4f6"
@@ -585,11 +585,25 @@
       "commit": "70fc94477d2084566a4a0356473a00732f7ec37b"
     },
     {
+      "id": "todo-scan-632",
+      "says": "self-test passes",
+      "self_test": "tools/todo-scan-632/self_test.py",
+      "bundle": "proofs/prf-632-todo-scan-632-76149a2.json",
+      "commit": "76149a2717dc26551ec01a2b5d7f8191aa58a7a1"
+    },
+    {
       "id": "toml-config-check",
       "says": "self-test passes",
       "self_test": "tools/toml-config-check/self_test.py",
       "bundle": "proofs/prf-632-toml-config-check-89eac01.json",
       "commit": "89eac01e8652f2beced65cec04540785320c69aa"
+    },
+    {
+      "id": "trailing-ws-632",
+      "says": "self-test passes",
+      "self_test": "tools/trailing-ws-632/self_test.py",
+      "bundle": "proofs/prf-632-trailing-ws-632-5e363b4.json",
+      "commit": "5e363b48791221d9a84db5dc412241ea8cc8b556"
     },
     {
       "id": "uniswap-v4-core-release-watch",
