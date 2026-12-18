@@ -2,18 +2,22 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **failed**
-- Ran: 2026-12-18T21:22:52Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50391071712
-- Tested commit: 72b7995410f12e1235e7ad5250e16f7720e57c78
-- Verified by: none
-- Check from: none
+- Result: **passed**
+- Ran: 2026-12-18T22:01:55Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50396620793
+- Tested commit: bf0dbcc3c372f2e96425985aa2f8f16c3b5e7c65
+- Verified by: runner
+- Check from: same-change
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-Traceback (most recent call last):
-  File "[redacted]", line 6, in <module>
-    import secret_scan as tool
-ModuleNotFoundError: No module named 'secret_scan'
+PASS scan_file
+PASS scan_dir
+PASS cli_dirty_1
+PASS cli_json
+PASS cli_clean_0
+PASS cli_dir_1
+PASS cli_usage_2
+self_test: all checks passed
 ~~~
