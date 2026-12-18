@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "632",
+  "repair": "rp-632-s-build-tool",
+  "episode": 14,
+  "repairKind": "step:build-tool",
+  "artifact": "build-tool",
+  "source": {
+    "type": "host-step",
+    "ref": "step:build:b26d7421-cb40-483b-bbc4-8f392121ca26:1166",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+  },
+  "cause": {
+    "text": "Judge gave none for this failed build-tool step; run step build:b26d7421-cb40-483b-bbc4-8f392121ca26:1166.",
+    "hash": "judge gave none for this failed build-tool step; run step build: -cb#-#b-bbc#- :#",
+    "laterCauses": [
+      "Not committed by the host: README.md (one step's files are at most 30,000 characters in all).",
+      "v}\\n' passes instead of reporting 'p…",
+      "Could not identify the fourth expected problem: tools/opp-632-364/ was not in my listing.",
+      "Not committed by the host: self_test.py (one step's files are at most 30,000 characters in all).",
+      "Not committed by the host: GOAL.md (its write did not land in the repository)."
+    ],
+    "hashes": [
+      "judge gave none for this failed build-tool step; run step build: -cb#-#b-bbc#- :#",
+      "not committed by the host: readme.md one steps files are at most # characters in all.",
+      "v}\\n passes instead of reporting p…",
+      "could not identify the fourth expected problem: tools/opp-#-#/ was not in my listing.",
+      "not committed by the host: self_test.py one steps files are at most # characters in all.",
+      "not committed by the host: goal.md its write did not land in the repository."
+    ]
+  },
+  "openedAt": "2026-12-04T11:12:33.777Z",
+  "states": [
+    "REGRESSED",
+    "REPAIR_ATTEMPTED",
+    "ESCALATED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 22,
+    "sameCause": 1,
+    "recurrences": 13
+  },
+  "escalation": {
+    "text": "Parked after 2 failed steps of its build-tool play in a row with the same cause (21 in all). The play is not offered for 24 hours unless the host's check, the venue or the allow-list changes. Latest cause: Not committed by the host: secret_scan.py (its path is not one the host commits (at most 3 fol",
+    "at": "2026-12-18T00:29:34.188Z",
+    "receiver": {
+      "who": "HivemindOS host: the repair rule (HB-065)",
+      "by": "rule",
+      "at": "2026-12-18T00:29:34.188Z",
+      "returned": "Escalated with its reason: Not committed by the host: secret_scan.py (its path is not one the host commits (at most 3 folders deep, letters, digits, dots, dashes and… The next try changes approach: Stop the unchanged approach: the same cause came back. Change the file, source or method, or ask for a fix. It closes only on its own proof, never on a note.",
+      "returnedAt": "2026-12-18T00:29:34.188Z"
+    }
+  },
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "public-step",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50396620793"
+  },
+  "close": {
+    "kind": "outcome-verified",
+    "closedBy": "step: a build-tool step ended done (build:b26d7421-cb40-483b-bbc4-8f392121ca26:1275); its judge passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50396620793)",
+    "at": "2026-12-18T21:56:15.648Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-25T21:56:15.648Z",
+  "cause_code": "step-failed",
+  "cause_class": "defect",
+  "cause_line": "A step of this play failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json"
+}
