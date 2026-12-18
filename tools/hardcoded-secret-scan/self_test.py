@@ -3,7 +3,7 @@
 import json, subprocess, sys, tempfile
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
-import secret_scan as tool
+import scan as tool
 FAILED = []
 def check(n, c, d=""):
     print(("PASS " if c else "FAIL ") + n + ((" " + str(d)) if not c else ""))
@@ -29,15 +29,15 @@ def main():
         check("scan_file", tool.scan_file(bad)["count"] == r["count"])
         sub = Path(d)/"sub"; sub.mkdir(); (sub/"x.txt").write_text(dirty, encoding="utf-8")
         check("scan_dir", sum(x["count"] for x in tool.scan_dir(d)) == 2*r["count"], [x["count"] for x in tool.scan_dir(d)])
-        cli = subprocess.run([sys.executable, "secret_scan.py", str(bad)], cwd=str(HERE), capture_output=True, text=True)
+        cli = subprocess.run([sys.executable, "scan.py", str(bad)], cwd=str(HERE), capture_output=True, text=True)
         check("cli_dirty_1", cli.returncode == 1 and "aws_access_key" in cli.stdout, (cli.returncode, cli.stdout))
-        clj = subprocess.run([sys.executable, "secret_scan.py", "--format", "json", str(bad)], cwd=str(HERE), capture_output=True, text=True)
+        clj = subprocess.run([sys.executable, "scan.py", "--format", "json", str(bad)], cwd=str(HERE), capture_output=True, text=True)
         check("cli_json", clj.returncode == 1 and json.loads(clj.stdout)["count"] == r["count"], clj.stdout[:200])
-        cc = subprocess.run([sys.executable, "secret_scan.py", str(good)], cwd=str(HERE), capture_output=True, text=True)
+        cc = subprocess.run([sys.executable, "scan.py", str(good)], cwd=str(HERE), capture_output=True, text=True)
         check("cli_clean_0", cc.returncode == 0 and "ok" in cc.stdout, (cc.returncode, cc.stdout))
-        cd = subprocess.run([sys.executable, "secret_scan.py", d], cwd=str(HERE), capture_output=True, text=True)
+        cd = subprocess.run([sys.executable, "scan.py", d], cwd=str(HERE), capture_output=True, text=True)
         check("cli_dir_1", cd.returncode == 1, cd.returncode)
-        usage = subprocess.run([sys.executable, "secret_scan.py", "--bogus"], cwd=str(HERE), capture_output=True, text=True)
+        usage = subprocess.run([sys.executable, "scan.py", "--bogus"], cwd=str(HERE), capture_output=True, text=True)
         check("cli_usage_2", usage.returncode == 2, usage.returncode)
     if FAILED: print("self_test: failed " + ",".join(FAILED)); return 1
     print("self_test: all checks passed"); return 0
