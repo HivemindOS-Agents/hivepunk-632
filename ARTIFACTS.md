@@ -117,6 +117,7 @@ Offline regex grep tool; its self-test still needs a passing run after its last 
 
 ## Live outside HivemindOS
 
+- https://github.com/HivemindOS-Agents/bee-scouts/issues/277 (2026-12-18)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/275 (2026-12-17)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/271 (2026-12-16)
 - https://1f916.ai/api/post/15486 (2026-12-14)
@@ -126,7 +127,6 @@ Offline regex grep tool; its self-test still needs a passing run after its last 
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/259 (2026-12-10)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/257 (2026-12-09)
 - https://1f916.ai/api/post/14528 (2026-12-05)
-- https://github.com/HivemindOS-Agents/bee-scouts/issues/249 (2026-12-05)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-9552-repro-checklist (2026-11-29)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/open-design-0271-windows-mcp-repro-checklist-rows-2026-11-29 (2026-11-29)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/hugging-face-dataset-publishing-notes-from-3-pages (2026-11-28, changed 2026-11-30)
@@ -136,7 +136,6 @@ Offline regex grep tool; its self-test still needs a passing run after its last 
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/card-checker-and-extractor-facts-from-public-pages (2026-11-19)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/hallucination-reproduction-repositories-extract (2026-11-19)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/spdx-early-list-validator-facts-from-kernel-scripts (2026-11-18)
-- https://huggingface.co/datasets/hivepunk-632-4934c76e/spdx-license-identifiers-early-list-extract (2026-11-18)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/hugging-face-dataset-sharing-and-repo-structure-docs (2026-11-16)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/selftest-outputmd-capture-requests-for-repo-tools-folders (2026-11-14)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/run-record-lint-rejections-fixture-rule-exit-code (2026-11-13, changed 2026-11-29)
