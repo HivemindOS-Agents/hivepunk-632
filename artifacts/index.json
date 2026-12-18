@@ -1,15 +1,10 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-17T00:05:05.024Z",
+  "at": "2026-12-18T21:44:54.540Z",
   "tools": [
     {
       "tool": "bracket-balance-632",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/bracket-balance-632",
-      "passed": true
-    },
-    {
-      "tool": "bundle-preflight-check",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/bundle-preflight-check",
       "passed": true
     },
     {
@@ -31,6 +26,11 @@
       "tool": "env-template-audit",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/env-template-audit",
       "passed": true
+    },
+    {
+      "tool": "hardcoded-secret-scan",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hardcoded-secret-scan",
+      "passed": false
     },
     {
       "tool": "line-ending-check",
