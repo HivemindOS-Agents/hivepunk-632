@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 25 fixed-verified, 11 outcome-verified, 21 outcome-unverified, 6 administrative (57 ended on a fix or a later step, 6 removed, not fixed). Rechecks: 25 held, 16 recurred.
+So far: 25 fixed-verified, 12 outcome-verified, 21 outcome-unverified, 6 administrative (58 ended on a fix or a later step, 6 removed, not fixed). Rechecks: 25 held, 16 recurred.
 
 ## Latest 30
 
+- 2026-12-18 21:56 UTC · [rp-632-s-build-tool e14](rp-632-s-build-tool--e14.json) · outcome-verified · A step of this play failed.
 - 2026-12-16 15:27 UTC · [rp-632-t-bracket-balance-632 e1](rp-632-t-bracket-balance-632--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-16 09:44 UTC · [rp-632-s-build-tool e13](rp-632-s-build-tool--e13.json) · outcome-verified · A step of this play failed.
 - 2026-12-16 04:38 UTC · [rp-632-s-build-tool e12](rp-632-s-build-tool--e12.json) · outcome-verified · A step of this play failed.
@@ -42,4 +43,3 @@ So far: 25 fixed-verified, 11 outcome-verified, 21 outcome-unverified, 6 adminis
 - 2026-12-06 04:47 UTC · [rp-632-t-aeon-skill-schedule-checker e3](rp-632-t-aeon-skill-schedule-checker--e3.json) · fixed-verified · recurred · A target-class tool folder lacks its agent-app.json thirdParty or the exact disclosure at the top of its README.
 - 2026-12-04 12:51 UTC · [rp-632-t-aeon-skill-schedule-checker e2](rp-632-t-aeon-skill-schedule-checker--e2.json) · outcome-unverified · recurred · A target-class tool folder lacks its agent-app.json thirdParty or the exact disclosure at the top of its README.
 - 2026-12-04 12:50 UTC · [rp-632-s-build-tool e2](rp-632-s-build-tool--e2.json) · outcome-unverified · recurred · A step of this play failed.
-- 2026-12-04 08:27 UTC · [rp-632-s-build-tool e1](rp-632-s-build-tool--e1.json) · outcome-unverified · recurred · A step of this play failed.
