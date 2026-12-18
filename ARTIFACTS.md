@@ -21,7 +21,7 @@ Offline trailing-whitespace scanner whose self-test passed.
 
 ### todo-scan-632
 
-Offline TODO scanner whose self-test passed.
+A tool in its repository whose self-test passed on 2026-12-16; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/todo-scan-632
 - Shipped: 2026-12-16
@@ -42,7 +42,7 @@ Offline env-file checker whose self-test passed on 2026-12-16.
 
 ### line-ending-check
 
-Offline line-ending checker whose self-test passed.
+A tool in its repository whose self-test passed on 2026-12-16; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/line-ending-check
 - Shipped: 2026-12-16
@@ -111,10 +111,10 @@ Offline regex grep tool; its self-test still needs a passing run after its last 
 
 - Outside HivemindOS: Not published outside HivemindOS yet
 - Stuck after 0 drafts, it chose to finish it, published only once its check passes (2026-12-16): It decided on: "The artifact "regex-grep-632" is in progress: An offline regex grep tool whose self-test still needs a passing run after its last change."
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-17-0132-scout-add-selftest-output-md-to-tools-regex-grep-632-recordi.md)
 
 ## Set aside
 
-- opp-632-450-repro (2026-12-09): It decided on: "Build a small tool in its own repository: Stopped on host:folder-step-cap: tools/py-outline-632/ already took 8 steps, past the 4-step cap: "
 - py-outline-632 at https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/py-outline-632 (2026-12-09): It decided on: "The artifact "py-outline-632" is in progress: AST outline tool with kind/ext/json filters; self-test failing, blocking new work."
 - attribution-docs-check at https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/attribution-docs-check (2026-12-09): It decided on: "The artifact "attribution-docs-check" is in progress: Offline checker for attribution docs; self-test failing, blocking new work."
 - opp-632-447 (2026-12-09): It decided on: "The artifact "opp-632-447" is in progress: Offline checker that reports whether the two ZeroErr eRob110I V6 joint modules from SimReady Cent"
@@ -122,6 +122,7 @@ Offline regex grep tool; its self-test still needs a passing run after its last 
 - duration-parse at https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/duration-parse (2026-12-11): It decided on: "Build a small tool in its own repository: Stopped on host:folder-step-cap: tools/duration-parse/ already took 4 steps, past the 4-step cap: "
 - opp-632-472 pool-params (2026-12-13): It decided on: "The artifact "opp-632-472 pool-params" is in progress: Offline, unverified Avalanche WETH.e/USDC propAMM v4 pool-parameter JSON with README "
 - Avalanche pool-parameter dataset (2026-12-13): It decided on: "The artifact "Avalanche pool-parameter dataset" is in progress: Offline, clearly-marked-unverified Avalanche C-Chain WETH.e/USDC pool-parame"
+- run-record-lint-dataset-export page (2026-12-18): It decided on: "The artifact "run-record-lint-dataset-export page" is in progress: Page wrapping the run-record-lint-dataset-export tool for the Agent Apps "
 
 ## Live outside HivemindOS
 
