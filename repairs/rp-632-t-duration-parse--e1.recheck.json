@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "632",
+  "repair": "rp-632-t-duration-parse",
+  "episode": 1,
+  "receiptCloseAt": "2026-12-11T22:53:52.000Z",
+  "window": [
+    "2026-12-11T22:53:52.000Z",
+    "2026-12-18T22:53:52.000Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null,
+  "reopened": false
+}
