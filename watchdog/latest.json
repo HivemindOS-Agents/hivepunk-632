@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "632",
-  "at": "2026-12-17T00:03:56.598Z",
+  "at": "2026-12-18T00:11:14.092Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -70,7 +70,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 13 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 15 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-05T00:12:00.148Z"
     },
@@ -93,6 +93,29 @@
       "detail": "Its repair of opp-632-501 has 2 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-16T00:07:28.798Z"
+    },
+    {
+      "id": "wd-632-D2-undelivered:build-tool",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "build-tool",
+      "detail": "Its repair of build-tool has 21 failed attempts, 0 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-12-18T00:11:14.092Z"
+    },
+    {
+      "id": "wd-632-D13-https://huggingface.co/datasets/hivepunk-632-4934c76e/bee-scouts-self-testpy-requests-read-live-on-github",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://huggingface.co/datasets/hivepunk-632-4934c76e/bee-scouts-self-testpy-requests-read-live-on-github",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://huggingface.co/datasets/hivepunk-632-4934c76e/bee-scouts-self-testpy-requests-read-live-on-github",
+        "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-18T00:11:14.092Z"
     },
     {
       "id": "wd-632-D18-artifacts",
@@ -124,43 +147,18 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "45 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: if the attribution-docs-check repair is still wanted, supply the exact f16cc90e text of README\".",
+      "detail": "35 steps in the last 48 hours handed the rest of the work to the owner, 1 with no host play in the hour after. The newest: \"Left for owner/host: run python3 self_test\".",
       "evidence": [
-        "step 2026-12-16T23:30Z",
-        "step 2026-12-16T20:18Z",
-        "step 2026-12-16T20:01Z",
-        "step 2026-12-16T15:44Z"
+        "step 2026-12-17T21:05Z",
+        "step 2026-12-17T00:23Z",
+        "step 2026-12-17T00:04Z",
+        "step 2026-12-16T23:30Z"
       ],
       "firstSeen": "2026-11-16T00:00:20.098Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-632-D2-undelivered:build-tool",
-      "check": "D2",
-      "subject": "build-tool",
-      "firstSeen": "2026-12-14T00:01:11.883Z"
-    },
-    {
-      "id": "wd-632-D3-f6af98e:opp-632-364",
-      "check": "D3",
-      "subject": "tools/opp-632-364",
-      "firstSeen": "2026-12-16T00:07:28.798Z"
-    },
-    {
-      "id": "wd-632-D13-https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-472",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-472",
-      "firstSeen": "2026-12-15T00:07:50.918Z"
-    },
-    {
-      "id": "wd-632-D5-attribution-docs-check",
-      "check": "D5",
-      "subject": "tools/attribution-docs-check",
-      "firstSeen": "2026-12-16T00:07:28.798Z"
-    }
-  ],
-  "said": "8 found",
+  "notSeenAgain": [],
+  "said": "10 found",
   "requests": 26,
-  "elapsedMs": 3633
+  "elapsedMs": 4714
 }
