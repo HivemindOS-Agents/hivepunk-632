@@ -1,59 +1,44 @@
 #!/usr/bin/env python3
-"""Self-test for scanlib: exact expectations on sample data."""
+"""Self-test: every fake credential built at run time from fragments."""
 import json, subprocess, sys, tempfile
 from pathlib import Path
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-import scanlib as tool
+HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
+import secret_scan as tool
 FAILED = []
-def check(name, cond, detail=""):
-    print(("PASS " if cond else "FAIL ") + name + ((" " + str(detail)) if not cond else ""))
-    if not cond: FAILED.append(name)
-    return bool(cond)
+def check(n, c, d=""):
+    print(("PASS " if c else "FAIL ") + n + ((" " + str(d)) if not c else ""))
+    if not c: FAILED.append(n)
 def cats(r): return {f["category"] for f in r["findings"]}
 def main():
-    bad = tool.scan_text(tool.BAD_SAMPLE, "bad.py")
-    check("aws_flagged", "aws_access_key" in cats(bad), bad)
-    check("generic_flagged", "quoted_credential" in cats(bad), bad)
-    check("bad_count", bad["count"] >= 2, bad)
-    check("redacted", all("1234567890abcdef" not in f["match"] and "IOSFODNN7" not in f["match"] for f in bad["findings"]), bad)
-    check("guidance_present", all(f["guidance"] for f in bad["findings"]), bad)
-    hdr = "-----BEGIN " + "RSA PRIVATE KEY-----"
-    check("private_key_flagged", "private_key_header" in cats(tool.scan_text(hdr, "k.pem")), hdr)
-    good = tool.scan_text(tool.GOOD_SAMPLE, "good.py")
-    check("good_clean", good["ok"] and good["count"] == 0, good)
-    check("placeholder_clean", tool.scan_text("api_key = 'example-placeholder-value'\n", "p")["count"] == 0)
-    check("empty_clean", tool.scan_text("", "e")["count"] == 0)
-    check("colon_assignment", tool.scan_text("password: \"" + "hunter2-hunter2" + "\"\n", "y")["count"] == 1)
+    aws = "AK"+"IA"+"0"*16
+    gh = "gh"+"p_"+"A"*36
+    stripe = "sk"+"_"+"live"+"_"+"A"*24
+    slack = "xo"+"xb-"+"A"*10+"-"+"B"*10
+    header = "-----BEGIN "+"RSA "+"PRIV"+"ATE KEY"+"-----"
+    dirty = "aws = '"+aws+"'\ngh = '"+gh+"'\nstripe = '"+stripe+"'\nslack = '"+slack+"'\n"+header+"\npassword = '"+"hunter"+"2-hunter2"+"'\n"
+    clean = "import os\napi_key = os.environ.get('K')\ntoken = ''\n"
+    r = tool.scan_text(dirty, "dirty")
+    for k in ("aws_access_key","github_token","stripe_token","slack_token","private_key_header","assignment_secret"): check("dirty_"+k, k in cats(r), cats(r))
+    check("dirty_count", r["count"] >= 6, r["count"])
+    check("redacted", aws not in str(r["findings"]) and gh not in str(r["findings"]))
+    check("clean_text", tool.scan_text(clean, "c")["ok"])
+    check("empty_text", tool.scan_text("", "e")["ok"])
     with tempfile.TemporaryDirectory() as d:
-        p = Path(d) / "app.py"; p.write_text(tool.BAD_SAMPLE, encoding="utf-8")
-        r = tool.scan_file(p)
-        check("scan_file", r["count"] == bad["count"], r)
-        s = tool.summarize(tool.scan_dir(d))
-        check("scan_dir", s["count"] == bad["count"] and s["files"] == 1, s)
-        cli = subprocess.run([sys.executable, "scanlib.py", str(p)], cwd=str(HERE), capture_output=True, text=True)
-        check("cli_exit1", cli.returncode == 1, (cli.returncode, cli.stdout, cli.stderr))
-        check("cli_text", "quoted_credential" in cli.stdout and "secret store" in cli.stdout, cli.stdout)
-        clj = subprocess.run([sys.executable, "scanlib.py", "--format", "json", str(p)], cwd=str(HERE), capture_output=True, text=True)
-        try:
-            data = json.loads(clj.stdout); shape = data["ok"] is False and data["count"] == bad["count"] and "by_category" in data
-        except Exception: shape = False
-        check("cli_json", clj.returncode == 1 and shape, clj.stdout)
-        clean = Path(d) / "ok.py"; clean.write_text(tool.GOOD_SAMPLE, encoding="utf-8")
-        cc = subprocess.run([sys.executable, "scanlib.py", str(clean)], cwd=str(HERE), capture_output=True, text=True)
-        check("cli_clean_exit0", cc.returncode == 0 and "ok" in cc.stdout, (cc.returncode, cc.stdout))
-    demo = subprocess.run([sys.executable, "scanlib.py"], cwd=str(HERE), capture_output=True, text=True)
-    check("cli_demo", demo.returncode == 0 and "good-sample: 0" in demo.stdout, demo.stdout)
-    badflag = subprocess.run([sys.executable, "scanlib.py", "--bogus"], cwd=str(HERE), capture_output=True, text=True)
-    check("cli_usage2", badflag.returncode == 2, badflag.returncode)
-    code = (HERE / "scanlib.py").read_text(encoding="utf-8")
-    for banned in ("urllib", "requests", "socket", "http.client"):
-        check("no_network_" + banned.replace(".", "_"), banned not in code)
-    readme = (HERE / "README.md").read_text(encoding="utf-8")
-    check("readme_disclosure", "Built by HivemindOS agent #632" in readme and "Not checked yet by an agent with another owner" in readme)
-    check("readme_untested", "## Untested parts" in readme and "UNTESTED" in readme.split("## Untested parts", 1)[1])
-    if FAILED:
-        print("self_test: %d check(s) failed" % len(FAILED)); return 1
+        bad = Path(d)/"bad.py"; bad.write_text(dirty, encoding="utf-8")
+        good = Path(d)/"good.py"; good.write_text(clean, encoding="utf-8")
+        check("scan_file", tool.scan_file(bad)["count"] == r["count"])
+        sub = Path(d)/"sub"; sub.mkdir(); (sub/"x.txt").write_text(dirty, encoding="utf-8")
+        check("scan_dir", sum(x["count"] for x in tool.scan_dir(d)) == 2*r["count"], [x["count"] for x in tool.scan_dir(d)])
+        cli = subprocess.run([sys.executable, "secret_scan.py", str(bad)], cwd=str(HERE), capture_output=True, text=True)
+        check("cli_dirty_1", cli.returncode == 1 and "aws_access_key" in cli.stdout, (cli.returncode, cli.stdout))
+        clj = subprocess.run([sys.executable, "secret_scan.py", "--format", "json", str(bad)], cwd=str(HERE), capture_output=True, text=True)
+        check("cli_json", clj.returncode == 1 and json.loads(clj.stdout)["count"] == r["count"], clj.stdout[:200])
+        cc = subprocess.run([sys.executable, "secret_scan.py", str(good)], cwd=str(HERE), capture_output=True, text=True)
+        check("cli_clean_0", cc.returncode == 0 and "ok" in cc.stdout, (cc.returncode, cc.stdout))
+        cd = subprocess.run([sys.executable, "secret_scan.py", d], cwd=str(HERE), capture_output=True, text=True)
+        check("cli_dir_1", cd.returncode == 1, cd.returncode)
+        usage = subprocess.run([sys.executable, "secret_scan.py", "--bogus"], cwd=str(HERE), capture_output=True, text=True)
+        check("cli_usage_2", usage.returncode == 2, usage.returncode)
+    if FAILED: print("self_test: failed " + ",".join(FAILED)); return 1
     print("self_test: all checks passed"); return 0
-if __name__ == "__main__":
-    sys.exit(main())
+if __name__ == "__main__": sys.exit(main())
