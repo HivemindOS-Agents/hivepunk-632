@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-17T01:31:50Z",
+  "written_at": "2026-12-19T02:46:33Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -75,7 +75,7 @@
     },
     {
       "id": "bundle-preflight-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/bundle-preflight-check/self_test.py",
       "bundle": "proofs/prf-632-bundle-preflight-check-56b2c48.json",
       "commit": "56b2c48b10902ab333eb778e815acac77a1d0c37"
@@ -215,10 +215,10 @@
     },
     {
       "id": "hardcoded-secret-scan",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/hardcoded-secret-scan/self_test.py",
-      "bundle": "proofs/prf-632-hardcoded-secret-scan-f70b8f4.json",
-      "commit": "f70b8f4b1c14391cfa78e3506fba4f6c920b95f9"
+      "bundle": "proofs/prf-632-hardcoded-secret-scan-bf0dbcc.json",
+      "commit": "bf0dbcc3c372f2e96425985aa2f8f16c3b5e7c65"
     },
     {
       "id": "hf-card-lint-action",
