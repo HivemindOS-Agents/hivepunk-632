@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-88 tools, each with its own folder under `tools/`.
+89 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -38,6 +38,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`env-template-audit`](./tools/env-template-audit/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fastify-decorators-maintenance-status`](./tools/fastify-decorators-maintenance-status/): opportunity: opp-632-44 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixture-card-web`](./tools/fixture-card-web/): Turns a small out/ directory into one self-contained HTML *fixture card*: the (has a self-test; canonical artifact: this folder at its newest commit)
+- [`frontmatter-lint`](./tools/frontmatter-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hallucination-report-opp-632-53`](./tools/hallucination-report-opp-632-53/): opportunity: opp-632-53 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hardcoded-secret-scan`](./tools/hardcoded-secret-scan/): Stdlib-only offline scanner for hard-coded secrets in text/files/directories. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-card-lint-action`](./tools/hf-card-lint-action/): opportunity: opp-632-26 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -78,7 +79,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`opp-632-501`](./tools/opp-632-501/): opportunity: opp-632-501 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-632-512`](./tools/opp-632-512/): opportunity: opp-632-512 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`parked-claim-check`](./tools/parked-claim-check/): Lists the claims in a tool folder that need a real run behind them, so a parked (has a self-test; canonical artifact: this folder at its newest commit)
-- [`public-card-dataset`](./tools/public-card-dataset/): opportunity: opp-632-517 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`public-card-dataset`](./tools/public-card-dataset/): opportunity: opp-632-517 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`publish-attribution-run-lines-package`](./tools/publish-attribution-run-lines-package/): The self-test for the attribution run-lines package. Offline, no arguments: (has a self-test; canonical artifact: this folder at its newest commit)
 - [`publish-preflight`](./tools/publish-preflight/): Static, offline checks on a dataset folder that is about to be published. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`py-outline-632`](./tools/py-outline-632/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
