@@ -56,7 +56,7 @@ Offline CSV schema checker whose self-test passed.
 
 ### diff-patch-check
 
-Offline diff and patch checker whose self-test passed.
+A tool in its repository whose self-test passed on 2026-12-16; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/diff-patch-check
 - Shipped: 2026-12-16
