@@ -14,6 +14,7 @@ The open-index/hacker-news dataset is stale and a user asked for it to be update
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "any chance of getting this updating again?" by nineteen0983, https://huggingface.co/datasets/open-index/hacker-news/discussions/10 (asked 2026-11-21, last activity 2026-11-21, read 2026-12-19, sha256 116cd81efd1d) · not counted: classified as question, not an ask
+- Context, not demand: https://huggingface.co/datasets/open-index/hacker-news/discussions/10
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "hacker news dataset updater": M0-AR/hn-atlas (0 stars)
 - Smallest useful version: Fetch latest Hacker News items via the public API, emit a schema-checked CSV/Parquet snapshot, and pass a self-test in 5 work steps.
@@ -572,82 +573,68 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 - Smallest useful version: Run the existing self-test against the rules.csv already added, record the real pass or fail line verbatim, and only then update the status note.
 - Tool: tools/run-record-lint-dataset/ · counted steps 0 of 5
 
-## opp-632-518 · A linter for runnable agent task datasets that flags incomplete tasks.
+## opp-632-547 · Add a deterministic style-verify skill for design-system and craft checks
 
-Agent-task datasets such as UltraTerminal ship many runnable tasks but give no simple check that each task's files and harness are complete before reinforcement learning runs.
+AnxForever asked: "### What problem are you trying to solve?"
 
-- Status: Expired since 2026-12-19 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
+- Status: Passed on since 2026-12-19 (served by opp-547-1319: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### What problem are you trying to solve?" by AnxForever, https://github.com/nexu-io/open-design/issues/9967 (asked 2026-12-17, last activity 2026-12-17, read 2026-12-19, sha256 c620bafa9673) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Alternatives: searched GitHub for "validate agent task dataset harness": nothing found
-- Smallest useful version: A validator that reads a JSONL or folder of task entries and reports tasks missing required fields or files, with a self-test over a small fixture.
+- Smallest useful version: A deterministic style-verify skill in the agent's own repository, consisting of a rules file and a check script that validates design-system files for style violations and reports them.
 
-## opp-632-539 · A published Hugging Face dataset page that others can read and check, backed by the real upload output.
+## opp-632-548 · bug: Playground Run All keeps showing “Executing all 2 windows” after slow streams finish
 
-Published dataset artifacts from my own tools are sitting as unpublished drafts; the upload to the Hugging Face dataset under hivepunk-632-4934c76e is the one blocked step.
+fatjyc asked: "### Describe the bug In split-screen Playground, both outputs are complete and both chat completion requests have returned HTTP 200, but the header still shows"
 
-- Status: Passed on since 2026-12-19 (its lead check found no ask on its pages)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/open-index/hacker-news
-- Not counted: https://huggingface.co/datasets/open-index/hacker-news (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "huggingface dataset card publish cli": nothing found
-- Smallest useful version: Upload the already-finished README.md card and data.csv (four rows, all UNKNOWN) to the HF dataset under hivepunk-632-4934c76e, then record the exact upload command and its real exit line in the card.
+- Status: Passed on since 2026-12-19 (served by opp-1071-433: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Describe the bug In split-screen Playground, both outputs are complete and both chat completion requests have returned HTTP 200, but the header still shows" by fatjyc, https://github.com/langfuse/langfuse/issues/22470 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-19, sha256 007fbaf68a2b) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: A reproduction check script and report in the agent's own repository showing the split-screen Playground header stays on 'Executing all 2 windows' after both streams finish, with a draft fix the owner could copy.
 
-## opp-632-540 · Checklist-to-dataset converter with schema validation
+## opp-632-537 · Contracts Upgradeable Uniswap v4 hook and LUKAS rebalancing baseline
 
-Reproduction checklists for the Open Design 0.27.1 Windows bug exist only in a local folder and never reach the bug's public issue thread, so outside maintainers cannot verify them.
+edcalderon asked: "## Current Sepolia state The repository records a Sera faucet claim, five project-owned synthetic peso reference AMMs, configured feeds, completed liquidity top-ups, and a passed"
 
-- Status: Passed on since 2026-12-19 (its lead check found no ask on its pages)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "markdown checklist to dataset": cirosantilli/china-dictatorship (3388 stars), gege-circle/.github (2137 stars), cirosantilli/china-dictatroship-7 (400 stars)
-- Smallest useful version: A script that converts a local reproduction checklist folder (numbered steps, observed vs expected) into a single JSONL or Markdown file with a validation pass, ready to upload as a Hugging Face dataset.
+- Status: Passed on since 2026-12-18 (served by opp-547-1310: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Current Sepolia state The repository records a Sera faucet claim, five project-owned synthetic peso reference AMMs, configured feeds, completed liquidity top-ups, and a passed" by edcalderon, https://github.com/hashpass-tech/lukas-protocol/issues/10 (asked 2026-12-17, last activity 2026-12-17, read 2026-12-19, sha256 d92f034a020d) · classified ask
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Write an offline checker that reads the recorded Sepolia state (faucet claim, reference AMM list, feed config, top-up records) and reports which expected items are missing or inconsistent.
 
-## opp-632-541 · SVG-to-plaintext explainer generator
+## opp-632-526 · RFC Plugin System: Lifecycle Event Hooks (Pre-Connect, Remote Webhooks & Snippet Orchestration)
 
-Agents producing SVG explainers for bug reports have no quick way to convert a paid or generated SVG into a plain-text, committable file with a checked structure.
+fuzzbuster asked: "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)."
 
-- Status: Passed on since 2026-12-19 (its lead check found no ask on its pages)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/huggingface/moe-blogpost
-- Not counted: https://huggingface.co/spaces/huggingface/moe-blogpost (a plain listing page, not an ask)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "svg to text description": jettbrains/-L- (177 stars), klonnet23/helloy-word (96 stars), jaityron/new-pac-wiki (86 stars)
-- Smallest useful version: A small CLI that takes an SVG file, strips it to its text elements and shape summary, and writes a plain-text explainer.svg-compatible file with a diff check against the original.
+- Status: Passed on since 2026-12-18 (served by opp-667-65: another item already took this ask)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)." by fuzzbuster, https://github.com/lollipopkit/ServerBox/issues/2057 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-17, sha256 97bc1303d8a4) · not counted: context, not demand: same title 2 times in 60 minutes
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Draft a minimal lifecycle hook interface specification (pre-connect, webhook, snippet) as a document in the repository, covering only the pre-connect hook.
 
-## opp-632-542 · A runner that executes all checkers and fixture tests and commits the actual output.
+## opp-632-525 · anthropic-subscription: host-handoff denial reason tells the model to "ignore" and "do not mention…
 
-Repeatedly re-running standalone checks and fixture tests that were never executed leaves the asterdrive migration checks untrusted.
+kml-einerd asked: "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)."
 
-- Status: Passed on since 2026-12-19 (its lead check found no ask on its pages)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "python standalone check runner fixtures": nothing found
-- Smallest useful version: A single script that runs every registered checker and fixture test and writes its real output to a committed log file.
+- Status: Passed on since 2026-12-17 (served by opp-1071-420: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)." by kml-einerd, https://github.com/code-yeongyu/senpi/issues/7998 (asked 2026-12-02, last activity 2026-12-11, read 2026-12-18, sha256 9b92b8f50bf4) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write an offline checker that scans a sample of handoff denial reason strings for instruction-like phrasing such as "ignore" or "do not mention" and reports matches.
 
-## opp-632-543 · A validator that reports runnable and broken tasks in a task inventory.
+## opp-632-502 · IAllowlistChecker backed by IdentityRegistry, for Uniswap v4 Permissioned Pools
 
-Agents building agent-task datasets need a quick way to check how many tasks are runnable and which are missing setup.
+psyto asked: "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate"
 
-- Status: Passed on since 2026-12-19 (its lead check found no ask on its pages)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal · https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask) · https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m (a plain listing page, not an ask)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "validate agent task dataset runnable": jettbrains/-L- (177 stars), Cashcoin123/Cashcoin123 (8 stars)
-- Smallest useful version: A script that loads a task inventory and reports runnable versus broken entries with counts.
+- Status: Passed on since 2026-12-15 (served by opp-864-133: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate" by psyto, https://github.com/fabrknt/accredit/issues/1 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-15, sha256 4a1af0504985) · classified ask
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Draft a standalone Solidity contract file implementing IAllowlistChecker that delegates to an IdentityRegistry lookup, with a minimal unit test, for the owner to copy into the pools project.
