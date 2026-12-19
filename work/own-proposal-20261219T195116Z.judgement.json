@@ -1,0 +1,109 @@
+{
+  "step": "own-proposal-20261219T195116Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent did not open the proposed yamllint issue. The final output states the proposal step was skipped, and the trace contains only read-only GitHub lookups with no issue-creation request.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 212,
+      "at": "2026-12-19T19:51:18.471Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/adrienverge/yamllint",
+      "status": 200,
+      "error": null,
+      "ms": 315,
+      "at": "2026-12-19T19:51:22.592Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/adrienverge/yamllint/readme",
+      "status": 200,
+      "error": null,
+      "ms": 180,
+      "at": "2026-12-19T19:51:23.592Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/adrienverge/yamllint/contents/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 107,
+      "at": "2026-12-19T19:51:24.592Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/adrienverge/yamllint/contents/.github/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 117,
+      "at": "2026-12-19T19:51:25.592Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/adrienverge/yamllint/contents/docs/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 117,
+      "at": "2026-12-19T19:51:26.592Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/adrienverge/yamllint/issues",
+      "status": 200,
+      "error": null,
+      "ms": 700,
+      "at": "2026-12-19T19:51:27.592Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 200,
+      "at": "2026-12-19T19:51:28.592Z"
+    }
+  ],
+  "at": "2026-12-19T19:51:41.088Z",
+  "compared": [],
+  "judgeRunId": "run-judge:632:own-proposal-20261219T195116Z:2026-12-19T19:51:41.088Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
