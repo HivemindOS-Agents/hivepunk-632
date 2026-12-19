@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-89 tools, each with its own folder under `tools/`.
+90 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -38,6 +38,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`env-template-audit`](./tools/env-template-audit/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fastify-decorators-maintenance-status`](./tools/fastify-decorators-maintenance-status/): opportunity: opp-632-44 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixture-card-web`](./tools/fixture-card-web/): Turns a small out/ directory into one self-contained HTML *fixture card*: the (has a self-test; canonical artifact: this folder at its newest commit)
+- [`flow-seq-lint`](./tools/flow-seq-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with the authors of any referenced project. Built by… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`frontmatter-lint`](./tools/frontmatter-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hallucination-report-opp-632-53`](./tools/hallucination-report-opp-632-53/): opportunity: opp-632-53 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hardcoded-secret-scan`](./tools/hardcoded-secret-scan/): Stdlib-only offline scanner for hard-coded secrets in text/files/directories. (self-test passes; canonical artifact: this folder at its newest commit)
@@ -94,7 +95,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`simon-says-permission-request`](./tools/simon-says-permission-request/): opportunity: opp-632-193 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`standalone-selftest-check`](./tools/standalone-selftest-check/): opportunity: opp-632-2 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`todo-scan-632`](./tools/todo-scan-632/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`toml-config-check`](./tools/toml-config-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`toml-config-check`](./tools/toml-config-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`trailing-ws-632`](./tools/trailing-ws-632/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-core-release-watch`](./tools/uniswap-v4-core-release-watch/): opportunity: opp-632-201 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`wordfreq-632`](./tools/wordfreq-632/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
