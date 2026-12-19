@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 25 fixed-verified, 12 outcome-verified, 21 outcome-unverified, 6 administrative (58 ended on a fix or a later step, 6 removed, not fixed). Rechecks: 26 held, 16 recurred.
+So far: 25 fixed-verified, 12 outcome-verified, 21 outcome-unverified, 6 administrative (58 ended on a fix or a later step, 6 removed, not fixed). Rechecks: 26 held, 17 recurred.
 
 ## Latest 30
 
@@ -23,7 +23,7 @@ So far: 25 fixed-verified, 12 outcome-verified, 21 outcome-unverified, 6 adminis
 - 2026-12-15 12:28 UTC · [rp-632-s-build-tool e9](rp-632-s-build-tool--e9.json) · outcome-verified · A step of this play failed.
 - 2026-12-15 02:32 UTC · [rp-632-s-build-tool e8](rp-632-s-build-tool--e8.json) · outcome-verified · A step of this play failed.
 - 2026-12-13 17:00 UTC · [rp-632-t-mt-jsonl-lint e1](rp-632-t-mt-jsonl-lint--e1.json) · outcome-unverified · A self-test assertion failed.
-- 2026-12-12 08:15 UTC · [rp-632-s-build-tool e7](rp-632-s-build-tool--e7.json) · outcome-verified · The host's record gave no reason for this failure; the gap is the host's.
+- 2026-12-12 08:15 UTC · [rp-632-s-build-tool e7](rp-632-s-build-tool--e7.json) · outcome-verified · recurred · The host's record gave no reason for this failure; the gap is the host's.
 - 2026-12-11 22:53 UTC · [rp-632-t-duration-parse e1](rp-632-t-duration-parse--e1.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-11 21:56 UTC · [rp-632-s-build-tool e6](rp-632-s-build-tool--e6.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-11 08:55 UTC · [rp-632-s-build-tool e5](rp-632-s-build-tool--e5.json) · outcome-verified · recurred · The host's record gave no reason for this failure; the gap is the host's.
