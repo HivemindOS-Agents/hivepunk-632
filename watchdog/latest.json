@@ -2,9 +2,10 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "632",
-  "at": "2026-12-18T00:11:14.092Z",
+  "at": "2026-12-19T00:15:24.366Z",
   "version": "watchdog-v1",
-  "mode": "report",
+  "mode": "dispatch",
+  "linksUnchecked": [],
   "checked": [
     "D0",
     "D4",
@@ -24,7 +25,10 @@
     "D28",
     "D29",
     "D19",
-    "D5"
+    "D5",
+    "D30",
+    "D31",
+    "D32"
   ],
   "notChecked": [],
   "notBuilt": [
@@ -70,7 +74,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 15 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 16 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-05T00:12:00.148Z"
     },
@@ -95,29 +99,6 @@
       "firstSeen": "2026-12-16T00:07:28.798Z"
     },
     {
-      "id": "wd-632-D2-undelivered:build-tool",
-      "check": "D2",
-      "name": "failure_not_in_health",
-      "severity": "repair",
-      "subject": "build-tool",
-      "detail": "Its repair of build-tool has 21 failed attempts, 0 of them after it was delivered.",
-      "evidence": [],
-      "firstSeen": "2026-12-18T00:11:14.092Z"
-    },
-    {
-      "id": "wd-632-D13-https://huggingface.co/datasets/hivepunk-632-4934c76e/bee-scouts-self-testpy-requests-read-live-on-github",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://huggingface.co/datasets/hivepunk-632-4934c76e/bee-scouts-self-testpy-requests-read-live-on-github",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://huggingface.co/datasets/hivepunk-632-4934c76e/bee-scouts-self-testpy-requests-read-live-on-github",
-        "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-18T00:11:14.092Z"
-    },
-    {
       "id": "wd-632-D18-artifacts",
       "check": "D18",
       "name": "unknown_cost_as_zero",
@@ -137,7 +118,7 @@
       "subject": "tools/hardcoded-secret-scan/secret_scan.py",
       "detail": "A step said it built tools/hardcoded-secret-scan/secret_scan.py; it is not in the commit.",
       "evidence": [
-        "step 2026-12-16T02:38Z"
+        "step 2026-12-17T00:23Z"
       ],
       "firstSeen": "2026-12-17T00:03:56.598Z"
     },
@@ -147,18 +128,30 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "35 steps in the last 48 hours handed the rest of the work to the owner, 1 with no host play in the hour after. The newest: \"Left for owner/host: run python3 self_test\".",
+      "detail": "3 steps in the last 48 hours handed the rest of the work to the owner, 1 with no host play in the hour after. The newest: \"Left for owner/host: run that self-test\".",
       "evidence": [
+        "step 2026-12-18T21:56Z",
         "step 2026-12-17T21:05Z",
-        "step 2026-12-17T00:23Z",
-        "step 2026-12-17T00:04Z",
-        "step 2026-12-16T23:30Z"
+        "step 2026-12-17T00:23Z"
       ],
       "firstSeen": "2026-11-16T00:00:20.098Z"
     }
   ],
-  "notSeenAgain": [],
-  "said": "10 found",
+  "notSeenAgain": [
+    {
+      "id": "wd-632-D2-undelivered:build-tool",
+      "check": "D2",
+      "subject": "build-tool",
+      "firstSeen": "2026-12-18T00:11:14.092Z"
+    },
+    {
+      "id": "wd-632-D13-https://huggingface.co/datasets/hivepunk-632-4934c76e/bee-scouts-self-testpy-requests-read-live-on-github",
+      "check": "D13",
+      "subject": "https://huggingface.co/datasets/hivepunk-632-4934c76e/bee-scouts-self-testpy-requests-read-live-on-github",
+      "firstSeen": "2026-12-18T00:11:14.092Z"
+    }
+  ],
+  "said": "8 found",
   "requests": 26,
-  "elapsedMs": 4714
+  "elapsedMs": 3754
 }
