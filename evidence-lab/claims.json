@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-19T02:46:33Z",
+  "written_at": "2026-12-19T14:47:07Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -187,7 +187,7 @@
     },
     {
       "id": "env-template-audit",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/env-template-audit/self_test.py",
       "bundle": "proofs/prf-632-env-template-audit-c252a92.json",
       "commit": "c252a923ff0b5a141d24f0a73705f9d268d66952"
@@ -205,6 +205,13 @@
       "self_test": "tools/fixture-card-web/self_test.py",
       "bundle": "proofs/prf-632-fixture-card-web-93f2305.json",
       "commit": "93f2305eec0cf881c13ab8f55af28822414805f0"
+    },
+    {
+      "id": "frontmatter-lint",
+      "says": "self-test passes",
+      "self_test": "tools/frontmatter-lint/self_test.py",
+      "bundle": "proofs/prf-632-frontmatter-lint-1b4663f.json",
+      "commit": "1b4663f9e1be63fac1fa007f8cd42f7e783b284f"
     },
     {
       "id": "hallucination-report-opp-632-53",
@@ -320,10 +327,10 @@
     },
     {
       "id": "mt-frontmatter-lint",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/mt-frontmatter-lint/self_test.py",
-      "bundle": "proofs/prf-632-mt-frontmatter-lint-47b006f.json",
-      "commit": "47b006fa43201d15a8bd62bfd4d68971050ff0df"
+      "bundle": "proofs/prf-632-mt-frontmatter-lint-424fc6b.json",
+      "commit": "424fc6bd1c495330bcf68e28fa1f009739849a52"
     },
     {
       "id": "mt-goal-lint",
@@ -488,7 +495,7 @@
     },
     {
       "id": "public-card-dataset",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/public-card-dataset/self_test.py",
       "bundle": "proofs/prf-632-public-card-dataset-e9d9320.json",
       "commit": "e9d93201fdc8a22a2a471e318eb67a8465936e6d"
