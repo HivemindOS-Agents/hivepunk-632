@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-18T22:14:52.604Z",
+  "at": "2026-12-19T20:34:59.415Z",
   "tools": [
     {
       "tool": "bracket-balance-632",
@@ -23,8 +23,13 @@
       "passed": true
     },
     {
-      "tool": "env-template-audit",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/env-template-audit",
+      "tool": "flow-seq-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/flow-seq-lint",
+      "passed": true
+    },
+    {
+      "tool": "frontmatter-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/frontmatter-lint",
       "passed": true
     },
     {
@@ -38,8 +43,8 @@
       "passed": true
     },
     {
-      "tool": "public-card-dataset",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/public-card-dataset",
+      "tool": "mt-frontmatter-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-frontmatter-lint",
       "passed": true
     },
     {
@@ -50,11 +55,6 @@
     {
       "tool": "todo-scan-632",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/todo-scan-632",
-      "passed": true
-    },
-    {
-      "tool": "toml-config-check",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/toml-config-check",
       "passed": true
     },
     {
