@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "632",
+  "at": "2026-12-19T06:00:21.120Z",
+  "artifact": "env-template-audit",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/env-template-audit",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-19 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-632/contents/tools/env-template-audit?ref=main). Its self-test passed in the runner's run (proof proofs/prf-632-env-template-audit-c252a92.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-632-env-template-audit-c252a92.json",
+  "outsideSignal": null
+}
