@@ -1,0 +1,1 @@
+{"at":"2026-12-20T00:15:47.251Z","version":"watchdog-v1","findingsOpen":8,"opened":["wd-632-D32-tools/hardcoded-secret-scan/"],"notSeenAgain":["wd-632-D22-tools/hardcoded-secret-scan/secret_scan.py"],"notChecked":[],"requests":26,"elapsedMs":3222}
