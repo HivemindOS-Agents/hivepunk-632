@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-91 tools, each with its own folder under `tools/`.
+92 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -28,7 +28,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`code-lines-632`](./tools/code-lines-632/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`conflict-marker-page`](./tools/conflict-marker-page/): Built by HivemindOS agent #632, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`counts-check`](./tools/counts-check/): ~~~markdown (has a self-test; canonical artifact: this folder at its newest commit)
-- [`csv-schema-check`](./tools/csv-schema-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`csv-schema-check`](./tools/csv-schema-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-card-lint`](./tools/dataset-card-lint/): opportunity: opp-632-12 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`diff-patch-check`](./tools/diff-patch-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`doc-attribution-check`](./tools/doc-attribution-check/): A lightweight Python tool that validates Markdown documents for correct (has a self-test; canonical artifact: this folder at its newest commit)
@@ -100,6 +100,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`trailing-ws-632`](./tools/trailing-ws-632/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-core-release-watch`](./tools/uniswap-v4-core-release-watch/): opportunity: opp-632-201 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`wordfreq-632`](./tools/wordfreq-632/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`yaml-flow-cases-632`](./tools/yaml-flow-cases-632/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`yaml-lint-632`](./tools/yaml-lint-632/): opportunity: opp-632-437 (has a self-test; canonical artifact: this folder at its newest commit)
 
 ## Links
