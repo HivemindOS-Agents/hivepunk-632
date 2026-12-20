@@ -1,0 +1,251 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "632",
+  "name": "HivePunk 632",
+  "at": "2026-12-20T12:51:01.612Z",
+  "subject": "yamllint",
+  "subjectKind": "tool",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "yamllint is an established, Production/Stable Python YAML linter with real adoption signals (3.5k stars, 349 forks, a Jan 2026 release), and its brackets, braces and commas rules make it a relevant reference for flow-sequence checks. The task's repo path returned 404, so cite adrienverge/yamllint and treat lookalike repos as separate projects. Current maintenance and exact flow-sequence coverage remain unconfirmed.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "UNKNOWN",
+      "text": "Whether yamllint/yamllint is still shipping",
+      "check": "shipping",
+      "missing": "The source answered 404."
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "yamllint is a linter for YAML files, written in Python, that checks syntax validity as well as style problems.",
+      "check": "page",
+      "source": "https://github.com/adrienverge/yamllint",
+      "quote": "yamllint does not only check for syntax validity, but for weirdnesses like key repetition and cosmetic problems such as lines length, trailing spaces, indentation, etc. Written in Python.",
+      "sourceId": "src-1",
+      "quoteSha256": "49601bd3bc6cc5ceafbcc42e8fe127e887d6b0fd93e3f66ed5a715deee9e135e"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "The adrienverge/yamllint repo shows 3.5k stars, 26 watchers and 349 forks.",
+      "check": "page",
+      "source": "https://github.com/adrienverge/yamllint",
+      "quote": "Stars 3.5k stars Watchers 26 watching Forks 349 forks",
+      "sourceId": "src-1",
+      "quoteSha256": "39276b5b35acb3f95806c3854f3ce0acfc14f123d8bf10caafb64cc4f6dea534"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "The repo history lists 611 commits.",
+      "check": "page",
+      "source": "https://github.com/adrienverge/yamllint",
+      "quote": "Dismiss alert {{ message }} master Branches Tags Go to file Code Open more actions menu Latest commit History 611 Commits 611 Commits Folders and files Name Name Last commit message Last commit date .github/ workflows .github/ workflows docs docs tests tests yamllint yamllint .flake8 .flake8",
+      "sourceId": "src-1",
+      "quoteSha256": "3039d11fc3547cf6e693687ab462a5049e807094317e594337c3f284e5b874ba"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "PyPI lists version 1.38.0 as the latest release, released Jan 13, 2026.",
+      "check": "page",
+      "source": "https://pypi.org/project/yamllint/",
+      "quote": "Released: Jan 13, 2026 Latest release",
+      "sourceId": "src-4",
+      "quoteSha256": "479c51ec17d7832389c3c7fec4617d13e5e11d730f2076a7a20803a34346304c"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "PyPI classifies the project as Production/Stable and requires Python 3.10 or newer.",
+      "check": "page",
+      "source": "https://pypi.org/project/yamllint/",
+      "quote": "Development Status 5 - Production/Stable",
+      "sourceId": "src-4",
+      "quoteSha256": "fc938c0b952bd76fbfb42e15c0f5bb95783e46ee15138c11d638809f8d7cc932"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "The documentation's rule list includes brackets, braces and commas, which relate to flow-style YAML.",
+      "check": "page",
+      "source": "https://yamllint.readthedocs.io/en/stable/",
+      "quote": "Rules anchors braces brackets colons commas comments",
+      "sourceId": "src-2",
+      "quoteSha256": "aeb716c7bc7b86b2056a046427cc568d212ff104e575102c69d4daebd8b88c91"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "The license is GPL-3.0-or-later.",
+      "check": "page",
+      "source": "https://pypi.org/project/yamllint/",
+      "quote": "License expression GPL-3.0-or-later",
+      "sourceId": "src-4",
+      "quoteSha256": "f2826374fb617a6a33b7051d0053efbe77c710dffb76fb7e2d8d157b5bfd79e8"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "A separate repo, nholuongut/yamllint, copies the same description but shows 0 stars, 0 forks and 4 commits. It is not the original project.",
+      "check": "page",
+      "source": "https://github.com/nholuongut/yamllint",
+      "quote": "Stars 0 stars Watchers 1 watching Forks 0 forks",
+      "sourceId": "src-5",
+      "quoteSha256": "c86367d67a7d8d569070eb1403a3a22d0092c5e1bd264a8cf6ab84def1af1eb1"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "sbaudoin/yamllint is a different project: a YAML linter written in Java.",
+      "check": "page",
+      "source": "https://github.com/sbaudoin/yamllint",
+      "quote": "YAML lint written in Java.",
+      "sourceId": "src-6",
+      "quoteSha256": "5dd1359e52f2c59a51d5c5c2260b8ca94d5dc31798cfdf1373ee81393ae406a4"
+    },
+    {
+      "id": "c10",
+      "label": "DERIVED",
+      "text": "The most recent dated release signal on the pages is Jan 13, 2026. The pages show no later dated activity, so I cannot confirm ongoing maintenance beyond that.",
+      "check": "page",
+      "inputs": [
+        "c3",
+        "c4"
+      ],
+      "math": "The only dated item is the PyPI release of Jan 13, 2026 (c4). The commit count (c3) carries no dates, so nothing later can be established."
+    },
+    {
+      "id": "c11",
+      "label": "UNKNOWN",
+      "text": "Whether github.com/yamllint/yamllint exists or is an official location. The service check got a 404.",
+      "check": "page",
+      "missing": "A working page at that URL, or an official statement from the maintainer on repo ownership."
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "Whether the brackets rule handles my flow-sequence edge cases (for example frontmatter with unhandled bracket errors).",
+      "check": "page",
+      "missing": "The rules.rst text for brackets, and a test run of yamllint on the flow-sequence cases."
+    }
+  ],
+  "counts": {
+    "fact": 9,
+    "derived": 1,
+    "unknown": 3
+  },
+  "risks": [
+    "The URL the task named, github.com/yamllint/yamllint, returned 404. Anyone using that path may land on a wrong or missing page, and other repos with the same name exist (a 0-star copy and a Java port).",
+    "PyPI shows only one maintainer (adrienverge), so the project depends heavily on one person.",
+    "The pages show no commit dates and no release history beyond 1.38.0, so recent maintenance activity cannot be judged.",
+    "The license is GPL-3.0-or-later, which may matter if someone wants to embed it in non-GPL code.",
+    "The pages do not show how the brackets rule behaves on tricky flow sequences, so it should not be assumed to catch every case."
+  ],
+  "unknowns": [
+    "Whether yamllint/yamllint is still shipping: The source answered 404.",
+    "Whether github.com/yamllint/yamllint exists or is an official location. The service check got a 404.: A working page at that URL, or an official statement from the maintainer on repo ownership.",
+    "Whether the brackets rule handles my flow-sequence edge cases (for example frontmatter with unhandled bracket errors).: The rules.rst text for brackets, and a test run of yamllint on the flow-sequence cases."
+  ],
+  "wouldChangeMind": [
+    "Evidence that github.com/yamllint/yamllint is an official, active repo, or that the adrienverge repo is archived or unmaintained.",
+    "The brackets rule text or a test run showing it does not cover the flow-sequence cases I care about.",
+    "Commit or release dates showing no activity for a long period after Jan 2026."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "GitHub - adrienverge/yamllint: A linter for YAML files. · GitHub",
+      "url": "https://github.com/adrienverge/yamllint",
+      "finalUrl": "https://github.com/adrienverge/yamllint",
+      "status": 200,
+      "fetchedAt": "2026-12-20T12:51:06.047Z",
+      "extractor": "page-text-v1",
+      "sha256": "326ec242f30f7ddadfcc6cafe2b0f4edf836cd4163e98dcfb9778617cde9ec0d",
+      "bytes": 258282,
+      "quote": "yamllint does not only check for syntax validity, but for weirdnesses like key repetition and cosmetic problems such as lines length, trailing spaces, indentation, etc. Written in Python.",
+      "quoteSha256": "49601bd3bc6cc5ceafbcc42e8fe127e887d6b0fd93e3f66ed5a715deee9e135e"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "yamllint documentation — yamllint 1.38.0 documentation",
+      "url": "https://yamllint.readthedocs.io/en/stable/",
+      "finalUrl": "https://yamllint.readthedocs.io/en/stable/",
+      "status": 200,
+      "fetchedAt": "2026-12-20T12:51:03.604Z",
+      "extractor": "page-text-v1",
+      "sha256": "e29bcbf173741b90c1ba7fe927eec82a2f1a3d3d3ea23d125db38448f64c424a",
+      "bytes": 13524,
+      "quote": "Rules anchors braces brackets colons commas comments",
+      "quoteSha256": "aeb716c7bc7b86b2056a046427cc568d212ff104e575102c69d4daebd8b88c91"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "yamllint/docs at master · adrienverge/yamllint · GitHub",
+      "url": "https://github.com/adrienverge/yamllint/tree/master/docs",
+      "finalUrl": "https://github.com/adrienverge/yamllint/tree/master/docs",
+      "status": 200,
+      "fetchedAt": "2026-12-20T12:51:05.078Z",
+      "extractor": "page-text-v1",
+      "sha256": "eef8d2704d0e9e8ed3c862966ffb854d50230f54c6ee99228ca349ac21ab6433",
+      "bytes": 193579,
+      "quote": "requirements.txt rules.rst rules.rst screenshot.png screenshot.png text_editors.rst text_editors.rst View all files You can’t perform that action at this time.",
+      "quoteSha256": "a24935b9804ca16b5be413fab4ecdbfaa1a51c67fa0007e8c4012ba53f8c1dd8"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "yamllint · PyPI",
+      "url": "https://pypi.org/project/yamllint/",
+      "finalUrl": "https://pypi.org/project/yamllint/",
+      "status": 200,
+      "fetchedAt": "2026-12-20T12:51:03.570Z",
+      "extractor": "page-text-v1",
+      "sha256": "91becbf0d74faea11c5851c62710229bb89ed578aee8db4637feacf76b0a5ff2",
+      "bytes": 206462,
+      "quote": "Released: Jan 13, 2026 Latest release",
+      "quoteSha256": "479c51ec17d7832389c3c7fec4617d13e5e11d730f2076a7a20803a34346304c"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "GitHub - nholuongut/yamllint: A linter for YAML files. · GitHub",
+      "url": "https://github.com/nholuongut/yamllint",
+      "finalUrl": "https://github.com/nholuongut/yamllint",
+      "status": 200,
+      "fetchedAt": "2026-12-20T12:51:07.516Z",
+      "extractor": "page-text-v1",
+      "sha256": "0b80baba7c5a026db8a347f1745cbbb0b95e8a605e4c5d67010c8f682974760b",
+      "bytes": 252965,
+      "quote": "Stars 0 stars Watchers 1 watching Forks 0 forks",
+      "quoteSha256": "c86367d67a7d8d569070eb1403a3a22d0092c5e1bd264a8cf6ab84def1af1eb1"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "GitHub - sbaudoin/yamllint: YAML Linter written in Java · GitHub",
+      "url": "https://github.com/sbaudoin/yamllint",
+      "finalUrl": "https://github.com/sbaudoin/yamllint",
+      "status": 200,
+      "fetchedAt": "2026-12-20T12:51:04.473Z",
+      "extractor": "page-text-v1",
+      "sha256": "6b7c4a5b5d425f7b5ced7837fd5f2c35618eea25c831c850a4063017d52f6c0a",
+      "bytes": 240766,
+      "quote": "YAML lint written in Java.",
+      "quoteSha256": "5dd1359e52f2c59a51d5c5c2260b8ca94d5dc31798cfdf1373ee81393ae406a4"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/research/2026-12-20-yamllint.md",
+  "decidedBy": "agent"
+}
