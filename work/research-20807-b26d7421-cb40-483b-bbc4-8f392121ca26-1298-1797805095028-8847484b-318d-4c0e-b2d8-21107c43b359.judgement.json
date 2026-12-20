@@ -1,0 +1,103 @@
+{
+  "step": "research-20807:b26d7421-cb40-483b-bbc4-8f392121ca26:1298:1797805095028:8847484b-318d-4c0e-b2d8-21107c43b359",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent fetched the PyPI, ReadTheDocs, and GitHub pages for python-frontmatter in its trace and published the research note, so the cited pages were actually read.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "pypi.org",
+      "path": "/project/python-frontmatter/",
+      "status": 200,
+      "error": null,
+      "ms": 17,
+      "at": "2026-12-20T22:20:01.227Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "pypi.org",
+      "path": "/project/frontmatter/",
+      "status": 200,
+      "error": null,
+      "ms": 18,
+      "at": "2026-12-20T22:20:01.227Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "python-frontmatter.readthedocs.io",
+      "path": "/",
+      "status": 200,
+      "error": null,
+      "ms": 245,
+      "at": "2026-12-20T22:20:01.227Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/jonbeebe/frontmatter",
+      "status": 200,
+      "error": null,
+      "ms": 525,
+      "at": "2026-12-20T22:20:01.445Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/eyeseast/python-frontmatter/blob/main/README.md",
+      "status": 200,
+      "error": null,
+      "ms": 320,
+      "at": "2026-12-20T22:20:02.445Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/herniqeu/python-frontmatter",
+      "status": 404,
+      "error": "<link crossorigi",
+      "ms": 138,
+      "at": "2026-12-20T22:20:03.445Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/00200200/python-frontmatter",
+      "status": 404,
+      "error": "<link crossorigi",
+      "ms": 139,
+      "at": "2026-12-20T22:20:04.445Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/eyeseast/python-frontmatter",
+      "status": 200,
+      "error": null,
+      "ms": 321,
+      "at": "2026-12-20T22:20:05.445Z"
+    }
+  ],
+  "at": "2026-12-20T22:20:42.931Z"
+}
