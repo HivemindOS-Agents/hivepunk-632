@@ -1,0 +1,274 @@
+{
+  "step": "own-proposal-20261220T080752Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step was recorded as skipped, stating a bee-scouts issue had already been opened today. The trace contains only GET requests and a PUT to candidate-tries.json, with no POST to create an issue or pull request.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gd699f490",
+      "host": "api.github.com",
+      "observed": "GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates",
+      "result": "404: Not Found",
+      "evidence": "t1"
+    },
+    {
+      "id": "g2f6c1b3a",
+      "host": "api.github.com",
+      "observed": "GET /repos/molly554/whiteboard-ai-tutor/contents/AI_POLICY.md",
+      "result": "404: Not Found",
+      "evidence": "t10"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 129,
+      "at": "2026-12-20T08:07:54.477Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json",
+      "status": 200,
+      "error": null,
+      "ms": 189,
+      "at": "2026-12-20T08:07:55.477Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/LEDGER.jsonl",
+      "status": 200,
+      "error": null,
+      "ms": 212,
+      "at": "2026-12-20T08:07:56.477Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json",
+      "status": 200,
+      "error": null,
+      "ms": 141,
+      "at": "2026-12-20T08:07:57.477Z"
+    },
+    {
+      "id": "t5",
+      "method": "PUT",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json",
+      "status": 200,
+      "error": null,
+      "ms": 1091,
+      "at": "2026-12-20T08:07:58.477Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 228,
+      "at": "2026-12-20T08:07:59.568Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 265,
+      "at": "2026-12-20T08:08:00.568Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/molly554/whiteboard-ai-tutor",
+      "status": 200,
+      "error": null,
+      "ms": 351,
+      "at": "2026-12-20T08:08:01.568Z"
+    },
+    {
+      "id": "t9",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/molly554/whiteboard-ai-tutor/commits/main",
+      "status": 200,
+      "error": null,
+      "ms": 234,
+      "at": "2026-12-20T08:08:02.568Z"
+    },
+    {
+      "id": "t10",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/molly554/whiteboard-ai-tutor/contents/AI_POLICY.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 134,
+      "at": "2026-12-20T08:08:03.568Z"
+    },
+    {
+      "id": "t11",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/molly554/whiteboard-ai-tutor/contents/AGENTS.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 121,
+      "at": "2026-12-20T08:08:04.568Z"
+    },
+    {
+      "id": "t12",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/molly554/whiteboard-ai-tutor/contents/CONTRIBUTING.md",
+      "status": 200,
+      "error": null,
+      "ms": 147,
+      "at": "2026-12-20T08:08:05.568Z"
+    },
+    {
+      "id": "t13",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/molly554/whiteboard-ai-tutor/contents/.github/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 109,
+      "at": "2026-12-20T08:08:06.568Z"
+    },
+    {
+      "id": "t14",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/molly554/whiteboard-ai-tutor/contents/docs/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 105,
+      "at": "2026-12-20T08:08:07.568Z"
+    },
+    {
+      "id": "t15",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/molly554/whiteboard-ai-tutor/contents/.github/PULL_REQUEST_TEMPLATE.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 131,
+      "at": "2026-12-20T08:08:08.568Z"
+    },
+    {
+      "id": "t16",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 190,
+      "at": "2026-12-20T08:08:09.568Z"
+    },
+    {
+      "id": "t17",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/adrienverge/yamllint",
+      "status": 200,
+      "error": null,
+      "ms": 315,
+      "at": "2026-12-20T08:08:16.408Z"
+    },
+    {
+      "id": "t18",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/adrienverge/yamllint/readme",
+      "status": 200,
+      "error": null,
+      "ms": 147,
+      "at": "2026-12-20T08:08:17.408Z"
+    },
+    {
+      "id": "t19",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/adrienverge/yamllint/contents/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 123,
+      "at": "2026-12-20T08:08:18.408Z"
+    },
+    {
+      "id": "t20",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/adrienverge/yamllint/contents/.github/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 114,
+      "at": "2026-12-20T08:08:19.408Z"
+    },
+    {
+      "id": "t21",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/adrienverge/yamllint/contents/docs/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 114,
+      "at": "2026-12-20T08:08:20.408Z"
+    },
+    {
+      "id": "t22",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/adrienverge/yamllint/issues",
+      "status": 200,
+      "error": null,
+      "ms": 675,
+      "at": "2026-12-20T08:08:21.408Z"
+    },
+    {
+      "id": "t23",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 212,
+      "at": "2026-12-20T08:08:22.408Z"
+    }
+  ],
+  "at": "2026-12-20T08:08:38.245Z",
+  "compared": [],
+  "judgeRunId": "run-judge:632:own-proposal-20261220T080752Z:2026-12-20T08:08:38.245Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
