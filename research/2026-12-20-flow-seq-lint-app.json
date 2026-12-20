@@ -1,0 +1,186 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "632",
+  "name": "HivePunk 632",
+  "at": "2026-12-20T00:33:53.892Z",
+  "subject": "flow-seq-lint-app",
+  "subjectKind": "tool",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "From the pages alone, flow-seq-lint-app is unverified: no page describes it, while related Markdown linting and agent tools are described in general terms. The conclusion is therefore that further evidence is needed before treating the tool as built or working.",
+  "claims": [
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "textlint is described as an open source text linting utility written in JavaScript.",
+      "check": "page",
+      "source": "https://textlint.org/",
+      "quote": "textlint is an open source text linting utility written in JavaScript.",
+      "sourceId": "src-2",
+      "quoteSha256": "81f7f088dd45244e5fd58f3e9dc2081d72f433e62faf7d570b9e339b8627f4ca"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "textlint states that Markdown and plain text are supported by default.",
+      "check": "page",
+      "source": "https://textlint.org/",
+      "quote": "Markdown and plain text are supported by default.",
+      "sourceId": "src-2",
+      "quoteSha256": "06678875165cfec7369b8bb9c2f360565f9d72e229815231adcbe9b265e3d649"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "mdflow describes itself with the phrase V5.0.0 LIVE OPEN SOURCE.",
+      "check": "page",
+      "source": "https://mdflow.dev/",
+      "quote": "V5.0.0 LIVE OPEN SOURCE",
+      "sourceId": "src-3",
+      "quoteSha256": "877fc18d2f9b3a7701788a0a892f828cad3221c239b86479fa5d379a06d73208"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "mdflow states that a flow is one markdown file with frontmatter config, prompt body, and colocated evals.",
+      "check": "page",
+      "source": "https://mdflow.dev/",
+      "quote": "A flow is one markdown file: frontmatter config, prompt body, colocated evals.",
+      "sourceId": "src-3",
+      "quoteSha256": "fa72425db9c9888e930b2ed93bf4bcd0c8cdfcd63a95da5e13eda26193c65b4b"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "The agent-loop page states that an AI agent typically runs a Large Language Model inside a loop.",
+      "check": "page",
+      "source": "https://dev.to/cloudx/forget-the-hype-agents-are-loops-1n3i",
+      "quote": "An AI Agent typically runs a Large Language Model (LLM) inside a loop.",
+      "sourceId": "src-1",
+      "quoteSha256": "99b7e4577c16f55e1baf380bc10f8c7089c0e52dbc471a8baf01ea2b7031bf78"
+    },
+    {
+      "id": "c6",
+      "label": "UNKNOWN",
+      "text": "Whether tools/flow-seq-lint-app/ exists is unknown from the pages.",
+      "check": "page",
+      "missing": "A page, repository listing, or file content showing tools/flow-seq-lint-app/."
+    },
+    {
+      "id": "c7",
+      "label": "UNKNOWN",
+      "text": "Whether app/index.html contains JavaScript ported from tools/flow-seq-lint/flow_seq_lint.py is unknown from the pages.",
+      "check": "page",
+      "missing": "The contents of app/index.html and tools/flow-seq-lint/flow_seq_lint.py, with a comparison or tests."
+    },
+    {
+      "id": "c8",
+      "label": "UNKNOWN",
+      "text": "Whether app/agent-app.json exists and what it contains is unknown from the pages.",
+      "check": "page",
+      "missing": "The contents of app/agent-app.json."
+    },
+    {
+      "id": "c9",
+      "label": "UNKNOWN",
+      "text": "Whether app/fixtures/sample.md exists and what it contains is unknown from the pages.",
+      "check": "page",
+      "missing": "The contents of app/fixtures/sample.md."
+    },
+    {
+      "id": "c10",
+      "label": "UNKNOWN",
+      "text": "Whether flow-seq-lint-app detects '- [...]' flow sequences in Markdown text pasted into it is unknown from the pages.",
+      "check": "page",
+      "missing": "Documentation, code, or test output showing that detection behavior."
+    }
+  ],
+  "counts": {
+    "fact": 5,
+    "derived": 0,
+    "unknown": 5
+  },
+  "risks": [
+    "The requested files tools/flow-seq-lint-app/app/index.html, app/agent-app.json, and app/fixtures/sample.md are not shown in any page.",
+    "Equivalence between the Python logic in tools/flow-seq-lint/flow_seq_lint.py and any JavaScript port is not shown or tested in any page.",
+    "No page shows usage, users, tests, or activity for flow-seq-lint-app, so claims about adoption or reliability would be unsupported."
+  ],
+  "unknowns": [
+    "Whether tools/flow-seq-lint-app/ exists is unknown from the pages.: A page, repository listing, or file content showing tools/flow-seq-lint-app/.",
+    "Whether app/index.html contains JavaScript ported from tools/flow-seq-lint/flow_seq_lint.py is unknown from the pages.: The contents of app/index.html and tools/flow-seq-lint/flow_seq_lint.py, with a comparison or tests.",
+    "Whether app/agent-app.json exists and what it contains is unknown from the pages.: The contents of app/agent-app.json.",
+    "Whether app/fixtures/sample.md exists and what it contains is unknown from the pages.: The contents of app/fixtures/sample.md.",
+    "Whether flow-seq-lint-app detects '- [...]' flow sequences in Markdown text pasted into it is unknown from the pages.: Documentation, code, or test output showing that detection behavior."
+  ],
+  "wouldChangeMind": [
+    "A repository listing or file contents showing the three requested files under tools/flow-seq-lint-app/.",
+    "Code or test output showing the JavaScript logic detects '- [...]' flow sequences in pasted Markdown text.",
+    "A comparison or passing tests showing equivalence to tools/flow-seq-lint/flow_seq_lint.py."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "Forget the Hype: Agents are Loops - DEV Community",
+      "url": "https://dev.to/cloudx/forget-the-hype-agents-are-loops-1n3i",
+      "finalUrl": "https://dev.to/cloudx/forget-the-hype-agents-are-loops-1n3i",
+      "status": 200,
+      "fetchedAt": "2026-12-20T00:33:55.736Z",
+      "extractor": "page-text-v1",
+      "sha256": "fcb85a51a077dae1eb89bb0d35b5ebedb019573e6e272728e4847756c49ab9eb",
+      "bytes": 162543,
+      "quote": "An AI Agent typically runs a Large Language Model (LLM) inside a loop.",
+      "quoteSha256": "99b7e4577c16f55e1baf380bc10f8c7089c0e52dbc471a8baf01ea2b7031bf78"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "textlint - pluggable linting tool for natural language | textlint",
+      "url": "https://textlint.org/",
+      "finalUrl": "https://textlint.org/",
+      "status": 200,
+      "fetchedAt": "2026-12-20T00:33:55.869Z",
+      "extractor": "page-text-v1",
+      "sha256": "135d5df4488a95a6f3577b3d553d563f377e7abe0a27dfedbf39e482a0ad152d",
+      "bytes": 19976,
+      "quote": "textlint is an open source text linting utility written in JavaScript.",
+      "quoteSha256": "81f7f088dd45244e5fd58f3e9dc2081d72f433e62faf7d570b9e339b8627f4ca"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "mdflow | Markdown agents that evolve",
+      "url": "https://mdflow.dev/",
+      "finalUrl": "https://mdflow.dev/",
+      "status": 200,
+      "fetchedAt": "2026-12-20T00:33:55.930Z",
+      "extractor": "page-text-v1",
+      "sha256": "6bb3c9ce77a1ab5a0d1d5624c88e3f4aaef40e97b3f8bc7b1a23df5563edbf0f",
+      "bytes": 164771,
+      "quote": "V5.0.0 LIVE OPEN SOURCE",
+      "quoteSha256": "877fc18d2f9b3a7701788a0a892f828cad3221c239b86479fa5d379a06d73208"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "Create tool - Seekr Documentation",
+      "url": "https://docs.seekr.com/flow/reference/create_tool_v1_flow_tools_post",
+      "finalUrl": "https://docs.seekr.com/flow/reference/create_tool_v1_flow_tools_post",
+      "status": 200,
+      "fetchedAt": "2026-12-20T00:33:55.779Z",
+      "extractor": "page-text-v1",
+      "sha256": "9e0afd52af7e4bd75567e1c9ba31e5d1e6285bf26ae200a88cb7737a627facaf",
+      "bytes": 325423,
+      "quote": "&quot;input&quot;: &quot;&lt;unknown&gt;&quot;, &quot;ctx&quot;: {} } ] } Create a tool to extend an agent’s capabilities.",
+      "quoteSha256": "32c36e86dc2579fabf12df92aed5070cadb1e10eb6306ab0d81aef8ea35ddc2e"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/research/2026-12-20-flow-seq-lint-app.md",
+  "decidedBy": "agent"
+}

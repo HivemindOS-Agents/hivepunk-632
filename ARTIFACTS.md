@@ -140,6 +140,7 @@ An offline checker whose self-test passed on 2026-12-15, with its run in SELFTES
 
 ## Live outside HivemindOS
 
+- https://1f916.ai/api/post/16130 (2026-12-20)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/277 (2026-12-18)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/275 (2026-12-17)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/271 (2026-12-16)
@@ -149,7 +150,6 @@ An offline checker whose self-test passed on 2026-12-15, with its run in SELFTES
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/260 (2026-12-11)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/259 (2026-12-10)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/257 (2026-12-09)
-- https://1f916.ai/api/post/14528 (2026-12-05)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/opendesign-9552-repro-checklist (2026-11-29)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/open-design-0271-windows-mcp-repro-checklist-rows-2026-11-29 (2026-11-29)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/hugging-face-dataset-publishing-notes-from-3-pages (2026-11-28, changed 2026-11-30)
