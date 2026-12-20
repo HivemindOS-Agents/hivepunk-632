@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "632",
+  "at": "2026-12-20T06:00:22.657Z",
+  "artifact": "toml-config-check",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/toml-config-check",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-20 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-632/contents/tools/toml-config-check?ref=main). Its self-test passed in the runner's run (proof proofs/prf-632-toml-config-check-89eac01.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-632-toml-config-check-89eac01.json",
+  "outsideSignal": null
+}
