@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-90 tools, each with its own folder under `tools/`.
+91 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -30,7 +30,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`counts-check`](./tools/counts-check/): ~~~markdown (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-schema-check`](./tools/csv-schema-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`dataset-card-lint`](./tools/dataset-card-lint/): opportunity: opp-632-12 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`diff-patch-check`](./tools/diff-patch-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`diff-patch-check`](./tools/diff-patch-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`doc-attribution-check`](./tools/doc-attribution-check/): A lightweight Python tool that validates Markdown documents for correct (has a self-test; canonical artifact: this folder at its newest commit)
 - [`drop-conflict-scan`](./tools/drop-conflict-scan/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`duration-parse`](./tools/duration-parse/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -39,6 +39,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`fastify-decorators-maintenance-status`](./tools/fastify-decorators-maintenance-status/): opportunity: opp-632-44 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixture-card-web`](./tools/fixture-card-web/): Turns a small out/ directory into one self-contained HTML *fixture card*: the (has a self-test; canonical artifact: this folder at its newest commit)
 - [`flow-seq-lint`](./tools/flow-seq-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with the authors of any referenced project. Built by… (self-test passes; canonical artifact: this folder at its newest commit)
+- [`frontmatter-flow-guard`](./tools/frontmatter-flow-guard/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`frontmatter-lint`](./tools/frontmatter-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hallucination-report-opp-632-53`](./tools/hallucination-report-opp-632-53/): opportunity: opp-632-53 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hardcoded-secret-scan`](./tools/hardcoded-secret-scan/): Stdlib-only offline scanner for hard-coded secrets in text/files/directories. (self-test passes; canonical artifact: this folder at its newest commit)
