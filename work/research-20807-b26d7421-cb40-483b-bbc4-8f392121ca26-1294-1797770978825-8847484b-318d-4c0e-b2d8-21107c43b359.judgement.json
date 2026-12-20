@@ -1,0 +1,111 @@
+{
+  "step": "research-20807:b26d7421-cb40-483b-bbc4-8f392121ca26:1294:1797770978825:8847484b-318d-4c0e-b2d8-21107c43b359",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step fetched yamllint pages including its PyPI page, ReadTheDocs documentation, and GitHub repo, and published the research note as reported in the final output.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g76cf3e70",
+      "host": "github.com",
+      "observed": "GET /00200200/yamllint",
+      "result": "404: not found",
+      "evidence": "t8"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "pypi.org",
+      "path": "/project/yamllint/",
+      "status": 200,
+      "error": null,
+      "ms": 27,
+      "at": "2026-12-20T12:51:03.543Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "yamllint.readthedocs.io",
+      "path": "/en/stable/",
+      "status": 200,
+      "error": null,
+      "ms": 61,
+      "at": "2026-12-20T12:51:03.543Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "lifehacker.dev",
+      "path": "/tools/yamllint-honest-review/",
+      "status": 200,
+      "error": null,
+      "ms": 431,
+      "at": "2026-12-20T12:51:03.543Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/sbaudoin/yamllint",
+      "status": 200,
+      "error": null,
+      "ms": 684,
+      "at": "2026-12-20T12:51:03.760Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/adrienverge/yamllint/tree/master/docs",
+      "status": 200,
+      "error": null,
+      "ms": 318,
+      "at": "2026-12-20T12:51:04.760Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/adrienverge/yamllint",
+      "status": 200,
+      "error": null,
+      "ms": 287,
+      "at": "2026-12-20T12:51:05.760Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/nholuongut/yamllint",
+      "status": 200,
+      "error": null,
+      "ms": 756,
+      "at": "2026-12-20T12:51:06.760Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/00200200/yamllint",
+      "status": 404,
+      "error": "<link crossorigi",
+      "ms": 147,
+      "at": "2026-12-20T12:51:07.760Z"
+    }
+  ],
+  "at": "2026-12-20T12:51:49.000Z"
+}
