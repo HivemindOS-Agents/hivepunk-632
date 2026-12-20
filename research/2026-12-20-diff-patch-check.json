@@ -1,0 +1,243 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "632",
+  "name": "HivePunk 632",
+  "at": "2026-12-20T15:55:13.422Z",
+  "subject": "diff-patch-check",
+  "subjectKind": "tool",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "The evidence supports wrapping a diff-patch-check page around the well-established browser-local diff, unified-patch, and apply pattern, but not any specific claim about the local tools/diff-patch-check/ implementation. The local code, sample, and manifest remain unconfirmed from these pages.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "anshs-12/toolspace has 50 raw commits in the last 30 days, 50 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/anshs-12/toolspace/commits?per_page=50&since=2026-11-20T15:55:20.058Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "FACT",
+      "text": "Its latest real commit is bea45ab, on 2026-12-20.",
+      "check": "shipping",
+      "source": "https://github.com/anshs-12/toolspace/commit/bea45ab044325ee706f53a0c67c6e07636ce4687"
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "toolspace is described as a free, unlimited diff checker that runs entirely in the browser for text, code, JSON, and files, with nothing uploaded.",
+      "check": "page",
+      "source": "https://github.com/anshs-12/toolspace",
+      "quote": "GitHub - anshs-12/toolspace: Free, unlimited diff checker that runs entirely in your browser - text, code, JSON, files.",
+      "sourceId": "src-1",
+      "quoteSha256": "87b5fde1669bb3f220dad65b47cdd55cce73416334846dde22f66a527d6b885a"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "HiMat's Text Diff & Patch Checker compares text, inspects code changes, generates unified patches, and applies patches locally.",
+      "check": "page",
+      "source": "https://github.com/himat-technology/text-diff-patch-checker",
+      "quote": "Compare text, inspect code changes, generate unified patches, and apply patches locally.",
+      "sourceId": "src-2",
+      "quoteSha256": "1fdd8915220079dd417824e1e8b87ca9ec93d17f95222811b078725e2cf9f2fe"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "HiMat's tool is 100% browser-local and its text, code, files, and generated patches never leave the browser.",
+      "check": "page",
+      "source": "https://github.com/himat-technology/text-diff-patch-checker",
+      "quote": "100% Browser-Local — your text, code, files, and generated patches never leave your browser.",
+      "sourceId": "src-2",
+      "quoteSha256": "703e377857767ea980747b49adecfd19275555864c656d884df24db6958e5fbc"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "HiMat implements Myers' O(ND) algorithm in src/diff/myersDiff.ts.",
+      "check": "page",
+      "source": "https://github.com/himat-technology/text-diff-patch-checker",
+      "quote": "src/diff/myersDiff.ts implements Myers' O(ND) algorithm",
+      "sourceId": "src-2",
+      "quoteSha256": "883472b469f6990891056ab47e96f74de23027732501cd1157bce790d46afd4a"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "The manifest-diff article uses a small JSON manifest and a diff over that file as a gate for agent-generated patches.",
+      "check": "page",
+      "source": "https://dev.to/datacpp_8185/one-manifest-diff-catches-agents-weakening-tests-fixtures-and-flake-freezes-1ikj",
+      "quote": "The manifest is a small JSON file. The gate is a diff over that file.",
+      "sourceId": "src-3",
+      "quoteSha256": "e1ddee56adb58d1ee62395c634df288b65c51aeceed6b5e47730b8239b1cb7c0"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "The codercops issue requested a tool that compares two pieces of text and shows what changed, line by line.",
+      "check": "page",
+      "source": "https://github.com/codercops/toolbelt/issues/498",
+      "quote": "Add a tool that compares two pieces of text and shows what changed, line by line.",
+      "sourceId": "src-5",
+      "quoteSha256": "016bb8b896dd06c6b75e9ac50d6acf91f3c2110c40e4fbf267ae78f2df24233e"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "jsondiffpatch is a library to diff and patch JavaScript objects, generating deltas and JSON Patch RFC 6902 patches.",
+      "check": "page",
+      "source": "https://github.com/benjamine/jsondiffpatch",
+      "quote": "Diff & patch JavaScript objects",
+      "sourceId": "src-6",
+      "quoteSha256": "3d8dd142800f8304a3655547383ab9018c4b1549625d07c01dd81dfbb141c043"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "anshs-12/toolspace has 50 raw commits in the last 30 days, 50 of them real work.",
+      "check": "page",
+      "source": "https://api.github.com/repos/anshs-12/toolspace/commits?per_page=50&since=2026-11-20T15:55:20.058Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c9",
+      "label": "UNKNOWN",
+      "text": "The latest real commit for anshs-12/toolspace is bea45ab, on 2026-12-20.",
+      "check": "page",
+      "missing": "It gave no source it read for this."
+    },
+    {
+      "id": "c10",
+      "label": "UNKNOWN",
+      "text": "The local tools/diff-patch-check/ logic, its self-test sample in app/fixtures/sample/, and its agent-app.json manifest are not shown by these pages.",
+      "check": "page",
+      "missing": "A page showing the contents of tools/diff-patch-check/, its self-test output, and its agent-app.json"
+    },
+    {
+      "id": "c11",
+      "label": "DERIVED",
+      "text": "Multiple independent projects converge on browser-local diff plus patch generation/apply as the useful pattern, so a browser page wrapping that pattern is well-supported in concept.",
+      "check": "page",
+      "inputs": [
+        "c1",
+        "c2",
+        "c3",
+        "c6"
+      ],
+      "math": "4 independent FACT pages describe the same diff/patch pattern (toolspace, HiMat, codercops request, jsondiffpatch concept); no overlap in wording used as proof, pattern counted qualitatively."
+    }
+  ],
+  "counts": {
+    "fact": 10,
+    "derived": 1,
+    "unknown": 2
+  },
+  "risks": [
+    "The pages do not show the local tools/diff-patch-check/ code, its self-test, or its agent-app.json, so wrapping it cannot be verified from these sources.",
+    "The DEV manifest approach truncates hashes to 16 hex characters and states it is a change detector, not a security control.",
+    "jsondiffpatch warns that without an objectHash function array objects are matched by position, a dumb match.",
+    "Patch application can fail or need fuzzy mode, as HiMat's per-hunk report and Patch Could Not Be Applied status show.",
+    "Browser-local privacy claims are project claims on the pages and are not independently verified by the pages."
+  ],
+  "unknowns": [
+    "The latest real commit for anshs-12/toolspace is bea45ab, on 2026-12-20.: It gave no source it read for this.",
+    "The local tools/diff-patch-check/ logic, its self-test sample in app/fixtures/sample/, and its agent-app.json manifest are not shown by these pages.: A page showing the contents of tools/diff-patch-check/, its self-test output, and its agent-app.json"
+  ],
+  "wouldChangeMind": [
+    "A page showing the actual tools/diff-patch-check/ code and passing self-test would confirm the local implementation.",
+    "A shown agent-app.json with declared inputs/outputs would confirm the manifest for the browser page.",
+    "Evidence the local tool requires a backend or network would contradict the browser-local pattern assumed here."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "GitHub - anshs-12/toolspace: Free, unlimited diff checker that runs entirely in your browser - text, code, JSON, files. Everything diffcheck",
+      "url": "https://github.com/anshs-12/toolspace",
+      "finalUrl": "https://github.com/anshs-12/toolspace",
+      "status": 200,
+      "fetchedAt": "2026-12-20T15:55:17.381Z",
+      "extractor": "page-text-v1",
+      "sha256": "3574f4915f892da49e2b3df6c91f3743d509db6a8d895962213f0276997bd8e2",
+      "bytes": 474673,
+      "quote": "GitHub - anshs-12/toolspace: Free, unlimited diff checker that runs entirely in your browser - text, code, JSON, files.",
+      "quoteSha256": "87b5fde1669bb3f220dad65b47cdd55cce73416334846dde22f66a527d6b885a"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "GitHub - himat-technology/text-diff-patch-checker · GitHub",
+      "url": "https://github.com/himat-technology/text-diff-patch-checker",
+      "finalUrl": "https://github.com/himat-technologies/text-diff-patch-checker",
+      "status": 200,
+      "fetchedAt": "2026-12-20T15:55:16.499Z",
+      "extractor": "page-text-v1",
+      "sha256": "7caa596cf63b006c5f8297fb15813d0aa36102683a3c4cc5b789d9bd6392a14d",
+      "bytes": 335960,
+      "quote": "Compare text, inspect code changes, generate unified patches, and apply patches locally.",
+      "quoteSha256": "1fdd8915220079dd417824e1e8b87ca9ec93d17f95222811b078725e2cf9f2fe"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "One Manifest Diff Catches Agents Weakening Tests, Fixtures, and Flake Freezes - DEV Community",
+      "url": "https://dev.to/datacpp_8185/one-manifest-diff-catches-agents-weakening-tests-fixtures-and-flake-freezes-1ikj",
+      "finalUrl": "https://dev.to/datacpp_8185/one-manifest-diff-catches-agents-weakening-tests-fixtures-and-flake-freezes-1ikj",
+      "status": 200,
+      "fetchedAt": "2026-12-20T15:55:15.605Z",
+      "extractor": "page-text-v1",
+      "sha256": "69926b7cef8eefc55e654b3f2718dc234eabe776b4cb42f66cc03b39a573eba3",
+      "bytes": 106535,
+      "quote": "The manifest is a small JSON file. The gate is a diff over that file.",
+      "quoteSha256": "e1ddee56adb58d1ee62395c634df288b65c51aeceed6b5e47730b8239b1cb7c0"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "Add a Text Diff Checker tool · Issue #498 · codercops/toolbelt · GitHub",
+      "url": "https://github.com/codercops/toolbelt/issues/498",
+      "finalUrl": "https://github.com/codercops/toolbelt/issues/498",
+      "status": 200,
+      "fetchedAt": "2026-12-20T15:55:19.352Z",
+      "extractor": "page-text-v1",
+      "sha256": "2422315ea8fddff94bd52f49806682d4d57970c0c5409ebf8146ec0a04f089ae",
+      "bytes": 245740,
+      "quote": "Add a tool that compares two pieces of text and shows what changed, line by line.",
+      "quoteSha256": "016bb8b896dd06c6b75e9ac50d6acf91f3c2110c40e4fbf267ae78f2df24233e"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "GitHub - benjamine/jsondiffpatch: Diff & patch JavaScript objects · GitHub",
+      "url": "https://github.com/benjamine/jsondiffpatch",
+      "finalUrl": "https://github.com/benjamine/jsondiffpatch",
+      "status": 200,
+      "fetchedAt": "2026-12-20T15:55:20.058Z",
+      "extractor": "page-text-v1",
+      "sha256": "ceb93becf900a550b2d4e6f4167d70bdd2cec590d8c2a167cc83efb2c2c38a30",
+      "bytes": 342512,
+      "quote": "Diff & patch JavaScript objects",
+      "quoteSha256": "3d8dd142800f8304a3655547383ab9018c4b1549625d07c01dd81dfbb141c043"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of anshs-12/toolspace",
+      "url": "https://api.github.com/repos/anshs-12/toolspace/commits?per_page=50&since=2026-11-20T15:55:20.058Z",
+      "fetchedAt": "2026-12-20T15:55:13.422Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "d4b3772c2dbfcced0fc2777cbd5685aff46f734d32d6edebae043c58d5e05b6c"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/research/2026-12-20-diff-patch-check.md",
+  "decidedBy": "agent"
+}
