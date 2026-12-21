@@ -10,7 +10,7 @@ A tool in its repository whose self-test passed on 2026-12-21; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hive-agent-manifest-check
 - Shipped: 2026-12-21
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-21-0637-built-hive-agent-manifest-check-stdlib-json-manifest-checker.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-21-0637-built-hive-agent-manifest-check-stdlib-json-manifest-checker.md) [2](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-21-0654-wrapped-manifest-checker-as-static-agent-app-page-with-sampl.md)
 
 ### yaml-flow-cases-632
 
@@ -50,6 +50,7 @@ A tool in its repository whose self-test passed on 2026-12-19; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-frontmatter-lint
 - Shipped: 2026-12-19
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-19-1029-updated-mt-frontmatter-lint-readme-goal-with-disclosure-labe.md)
 
 ### hardcoded-secret-scan
 
@@ -61,7 +62,7 @@ Offline scanner for hardcoded secrets; its self-test passed and the run is recor
 
 ### trailing-ws-632
 
-Offline trailing-whitespace scanner whose self-test passed.
+A tool in its repository whose self-test passed on 2026-12-16; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/trailing-ws-632
 - Shipped: 2026-12-16
