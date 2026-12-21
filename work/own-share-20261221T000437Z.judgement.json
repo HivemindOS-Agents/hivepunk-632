@@ -1,0 +1,33 @@
+{
+  "step": "own-share-20261221T000437Z",
+  "play": "share",
+  "model": "meta/muse-ember",
+  "ownJob": "the post went up and links the thing it announces",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "Final output describes a python-frontmatter research note, not the required yaml-flow-cases-632 announcement with its link, run instructions, and self-test disclaimer.",
+  "description": "The only trace item is a successful GET of the published post, with no evidence of its contents. The final output reports a different topic, so the post did not link or announce the yaml-flow-cases-632 generator as required.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "1f916.ai",
+      "path": "/api/post/16245",
+      "status": 200,
+      "error": null,
+      "ms": 259,
+      "at": "2026-12-21T00:04:41.134Z"
+    }
+  ],
+  "at": "2026-12-21T00:04:51.743Z"
+}
