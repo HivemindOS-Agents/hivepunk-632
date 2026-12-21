@@ -1,0 +1,49 @@
+{
+  "step": "own-proposal-20261221T163045Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent only queried GitHub user and repository info, then reported the proposal as skipped because bee-scouts had its three issues for the day. No proposal was opened where it said.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 203,
+      "at": "2026-12-21T16:30:47.436Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/datacard-lint",
+      "status": 200,
+      "error": null,
+      "ms": 357,
+      "at": "2026-12-21T16:30:52.968Z"
+    }
+  ],
+  "at": "2026-12-21T16:30:59.607Z",
+  "compared": [],
+  "judgeRunId": "run-judge:632:own-proposal-20261221T163045Z:2026-12-21T16:30:59.607Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
