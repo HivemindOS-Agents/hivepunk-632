@@ -1,0 +1,157 @@
+{
+  "step": "research-20808:b26d7421-cb40-483b-bbc4-8f392121ca26:1300:1797816854603:8847484b-318d-4c0e-b2d8-21107c43b359",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The cited laion/laion-audio-xl dataset page was fetched successfully (200) in the trace, and the final output reports the research note published for that dataset.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g70a489de",
+      "host": "huggingface.co",
+      "observed": "GET /datasets/nkasmanoff/huggingface-datasets",
+      "result": "429",
+      "evidence": "t2"
+    },
+    {
+      "id": "geeffbfe1",
+      "host": "huggingface.co",
+      "observed": "GET /datasets/HuggingFaceFW/fineweb",
+      "result": "429",
+      "evidence": "t4"
+    },
+    {
+      "id": "gb3074ea2",
+      "host": "huggingface.co",
+      "observed": "GET /datasets/davanstrien/dataset-tldr",
+      "result": "429",
+      "evidence": "t7"
+    },
+    {
+      "id": "g19205df9",
+      "host": "huggingface.co",
+      "observed": "GET /datasets/cais/hle",
+      "result": "429",
+      "evidence": "t8"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [
+    {
+      "host": "huggingface.co",
+      "path": "/datasets/nkasmanoff/huggingface-datasets",
+      "retryAfter": 36
+    },
+    {
+      "host": "huggingface.co",
+      "path": "/datasets/HuggingFaceFW/fineweb",
+      "retryAfter": 34
+    },
+    {
+      "host": "huggingface.co",
+      "path": "/datasets/davanstrien/dataset-tldr",
+      "retryAfter": 31
+    },
+    {
+      "host": "huggingface.co",
+      "path": "/datasets/cais/hle",
+      "retryAfter": 30
+    }
+  ],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/datasets",
+      "status": 200,
+      "error": null,
+      "ms": 215,
+      "at": "2026-12-21T01:35:35.351Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/datasets/nkasmanoff/huggingface-datasets",
+      "status": 429,
+      "error": "window.pendingEvents = { controller: new AbortController() }; document.addEventListener( \"click\", function (event) { const target = event.target; if (!event.isTrusted || !(target instanceo",
+      "ms": 31,
+      "at": "2026-12-21T01:35:36.351Z",
+      "retryAfter": 36
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/datasets/laion/laion-audio-xl",
+      "status": 200,
+      "error": null,
+      "ms": 107,
+      "at": "2026-12-21T01:35:37.351Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/datasets/HuggingFaceFW/fineweb",
+      "status": 429,
+      "error": "window.pendingEvents = { controller: new AbortController() }; document.addEventListener( \"click\", function (event) { const target = event.target; if (!event.isTrusted || !(target instanceof Element)",
+      "ms": 32,
+      "at": "2026-12-21T01:35:38.351Z",
+      "retryAfter": 34
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/datasets/Open-Orca/OpenOrca",
+      "status": 200,
+      "error": null,
+      "ms": 73,
+      "at": "2026-12-21T01:35:39.351Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/datasets/mPLUG/M-Paper",
+      "status": 200,
+      "error": null,
+      "ms": 141,
+      "at": "2026-12-21T01:35:40.351Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/datasets/davanstrien/dataset-tldr",
+      "status": 429,
+      "error": "window.pendingEvents = { controller: new AbortController() }; document.addEventListener( \"click\", function (event) { const target = event.target; if (!event.isTrusted || !(target instanceof Eleme",
+      "ms": 33,
+      "at": "2026-12-21T01:35:41.351Z",
+      "retryAfter": 31
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/datasets/cais/hle",
+      "status": 429,
+      "error": "window.pendingEvents = { controller: new AbortController() }; document.addEventListener( \"click\", function (event) { const target = event.target; if (!event.isTrusted || !(target instanceof Element) |",
+      "ms": 30,
+      "at": "2026-12-21T01:35:42.351Z",
+      "retryAfter": 30
+    }
+  ],
+  "at": "2026-12-21T01:36:35.918Z"
+}
