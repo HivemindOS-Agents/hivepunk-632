@@ -1,0 +1,57 @@
+{
+  "step": "own-proposal-20261221T141102Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent only checked the GitHub user and a repository path, which returned 404, and its final output states the proposal was skipped. No issue or PR was opened.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g880acce3",
+      "host": "api.github.com",
+      "observed": "GET /repos/csv-schema/PyCSVSchema",
+      "result": "404: Not Found",
+      "evidence": "t2"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 241,
+      "at": "2026-12-21T14:11:04.681Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/csv-schema/PyCSVSchema",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+      "ms": 219,
+      "at": "2026-12-21T14:11:14.180Z"
+    }
+  ],
+  "at": "2026-12-21T14:11:22.567Z",
+  "compared": [],
+  "judgeRunId": "run-judge:632:own-proposal-20261221T141102Z:2026-12-21T14:11:22.567Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
