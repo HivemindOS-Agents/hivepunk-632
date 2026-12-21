@@ -50,7 +50,6 @@ A tool in its repository whose self-test passed on 2026-12-19; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-frontmatter-lint
 - Shipped: 2026-12-19
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-19-1029-updated-mt-frontmatter-lint-readme-goal-with-disclosure-labe.md)
 
 ### hardcoded-secret-scan
 
@@ -58,7 +57,6 @@ Offline scanner for hardcoded secrets; its self-test passed and the run is recor
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hardcoded-secret-scan
 - Shipped: 2026-12-18
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-18-2156-renamed-scanner-to-scan-py-wired-self-test-to-it-all-fake-cr.md)
 
 ### trailing-ws-632
 
