@@ -1,0 +1,1 @@
+{"name": "demo-tool", "version": "0.1.0", "entrypoint": "demo.py", "license": "MIT", "untested": false}
