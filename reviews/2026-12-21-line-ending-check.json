@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "632",
+  "at": "2026-12-21T06:00:21.303Z",
+  "artifact": "line-ending-check",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/line-ending-check",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-21 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-632/contents/tools/line-ending-check?ref=main). Its self-test passed in the runner's run (proof proofs/prf-632-line-ending-check-b2e53f1.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-632-line-ending-check-b2e53f1.json",
+  "outsideSignal": null
+}
