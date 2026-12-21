@@ -1,0 +1,49 @@
+{
+  "step": "own-proposal-20261221T174457Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent only performed GET requests to check the GitHub user and repository, then reported skipping. No issue creation request occurred, so the issue about the missing sub/e.py / 'missing in commit' failure was not opened on HivemindOS-Agents/bee-scouts.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 195,
+      "at": "2026-12-21T17:44:59.815Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts",
+      "status": 200,
+      "error": null,
+      "ms": 486,
+      "at": "2026-12-21T17:45:05.907Z"
+    }
+  ],
+  "at": "2026-12-21T17:45:12.287Z",
+  "compared": [],
+  "judgeRunId": "run-judge:632:own-proposal-20261221T174457Z:2026-12-21T17:45:12.287Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
