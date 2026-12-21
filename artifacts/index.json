@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-20T22:24:58.677Z",
+  "at": "2026-12-21T06:44:54.835Z",
   "tools": [
     {
       "tool": "bracket-balance-632",
@@ -33,9 +33,9 @@
       "passed": true
     },
     {
-      "tool": "line-ending-check",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/line-ending-check",
-      "passed": true
+      "tool": "hive-agent-manifest-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hive-agent-manifest-check",
+      "passed": false
     },
     {
       "tool": "mt-frontmatter-lint",
