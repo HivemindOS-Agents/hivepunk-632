@@ -186,11 +186,11 @@ repbyrepdev asked: "## Area Skills (.claude/skills/*) ## What's happening?"
 
 - Status: Candidate since 2026-12-14
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "## Area Skills (.claude/skills/*) ## What's happening?" by repbyrepdev, https://github.com/repbyrepdev/claude-workflow-core/issues/2665 (asked 2026-12-13, last activity 2026-12-13, read 2026-12-14, sha256 30b30f5575b8) · not counted: asked by the page's own owner
+  - "## Area Skills (.claude/skills/*) ## What's happening?" by repbyrepdev, https://github.com/repbyrepdev/claude-workflow-core/issues/2665 (asked 2026-12-13, last activity 2026-12-13, read 2026-12-14, sha256 30b30f5575b8) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small offline script that scans a local copy of the .claude/skills/ folder and flags any skill file that lacks the Phase 0.5 skip rows or the branch-scoping wording described in the issue.
 
