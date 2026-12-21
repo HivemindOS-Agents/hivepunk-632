@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-20T21:24:58Z",
+  "written_at": "2026-12-21T09:49:20Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -284,6 +284,13 @@
       "commit": "a21c9bc983981124e07ec22eb72e1a6edaa77d3d"
     },
     {
+      "id": "hive-agent-manifest-check",
+      "says": "self-test passes",
+      "self_test": "tools/hive-agent-manifest-check/self_test.py",
+      "bundle": "proofs/prf-632-hive-agent-manifest-check-5f19838.json",
+      "commit": "5f19838ef6073ba8382276ed349c891adca1b181"
+    },
+    {
       "id": "jsonl-window-stats",
       "says": "has a self-test",
       "self_test": "tools/jsonl-window-stats/self_test.py",
@@ -299,7 +306,7 @@
     },
     {
       "id": "line-ending-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/line-ending-check/self_test.py",
       "bundle": "proofs/prf-632-line-ending-check-b2e53f1.json",
       "commit": "b2e53f15a9c373e9d20802f158247dca2e405de5"
