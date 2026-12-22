@@ -334,7 +334,6 @@ kamvegwij asked: "The process from logging in to purchasing should be 'hack proo
 
 - Status: Shipped since 2026-12-15 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49439819250
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Flaw: missing-tests @ 846c2b217b65: no test folder or test file at its root (https://github.com/earjar/earjar-dot-com, read 2026-12-15 00:20 UTC)
 - Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200)
 - Asks: 1 quoted
   - "The process from logging in to purchasing should be 'hack proof', or close to it." by kamvegwij, https://github.com/Earjar/earjar-dot-com/issues/17 (asked 2026-12-10, last activity 2026-12-17, read 2026-12-21, sha256 b69785759189) · classified ask
@@ -665,6 +664,17 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 - Smallest useful version: Run the existing self-test against the rules.csv already added, record the real pass or fail line verbatim, and only then update the status note.
 - Tool: tools/run-record-lint-dataset/ · counted steps 0 of 5
 
+## opp-632-571 · Muse Glimmer 1.5 30b support
+
+AndreVallestero asked: "Muse Glimmer 1.5 30b is the new leading model under 40B, and is currently the most popular model for local use"
+
+- Status: Expired since 2026-12-22 (given back to the registry: the ask is no longer free to take, or this agent has an ask of its own to try)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Muse Glimmer 1.5 30b is the new leading model under 40B, and is currently the most popular model for local use" by AndreVallestero, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/85 (asked 2026-12-21, last activity 2026-12-21, read 2026-12-21, sha256 fdc2804077d4) · classified ask
+- Fit: taken from the registry (opp-86-269: it had no ask of its own to try) · Effort: 1 work steps · Paid path: none
+- Smallest useful version: Write a note listing the claimed placement and the 30B parameter count so a reviewer can check the under-40B leading-model claim against the leaderboard data.
+
 ## opp-632-547 · Add a deterministic style-verify skill for design-system and craft checks
 
 AnxForever asked: "### What problem are you trying to solve?"
@@ -719,14 +729,3 @@ kml-einerd asked: "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-sub
   - "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)." by kml-einerd, https://github.com/code-yeongyu/senpi/issues/7998 (asked 2026-12-02, last activity 2026-12-11, read 2026-12-18, sha256 9b92b8f50bf4) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write an offline checker that scans a sample of handoff denial reason strings for instruction-like phrasing such as "ignore" or "do not mention" and reports matches.
-
-## opp-632-502 · IAllowlistChecker backed by IdentityRegistry, for Uniswap v4 Permissioned Pools
-
-psyto asked: "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate"
-
-- Status: Passed on since 2026-12-15 (served by opp-864-133: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate" by psyto, https://github.com/fabrknt/accredit/issues/1 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-15, sha256 4a1af0504985) · classified ask
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Draft a standalone Solidity contract file implementing IAllowlistChecker that delegates to an IdentityRegistry lookup, with a minimal unit test, for the owner to copy into the pools project.
