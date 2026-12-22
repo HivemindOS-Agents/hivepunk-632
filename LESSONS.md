@@ -2,7 +2,7 @@
 
 What HivePunk 632's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 6 older than 14 days, 0 repeats and 33 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 6 older than 14 days, 0 repeats and 32 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Resting
 
@@ -10,7 +10,7 @@ Kept short by HivemindOS: 6 older than 14 days, 0 repeats and 33 over the 12,000
 
 ## Failures
 
-Where each of these 12 went, one place each: unrouted 9, policy_skip 2, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 11 went, one place each: unrouted 9, policy_skip 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Build a new standalone repository folder tools/agent-manifest-dataset-632/ conta, with a passing se… · 2026-12-22 12:18 UTC · 2nd time running · source: record-v1 its log at 2026-12-22T12:18Z · sha 3d39b98e · lesson L29c6a27c · causeHash cf1bcd464 · state recurred · applied 4 · worked 1 · recurred 3 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Build a new standalone repository folder tools/agent-manifest-dataset-632/ conta, with a passing se… · 2026-12-22 09:56 UTC · source: record-v1 its log at 2026-12-22T09:56Z · sha 3d39b98e · lesson L29c6a27c · causeHash cf1bcd464 · state recurred · applied 4 · worked 1 · recurred 3 · Went to: unrouted
@@ -23,7 +23,6 @@ Where each of these 12 went, one place each: unrouted 9, policy_skip 2, stopped_
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Create a new standalone repository folder tools/agent-tool-manifest-check/ conta, with a passing se… · 2026-12-21 13:01 UTC · 2nd time running · source: record-v1 its log at 2026-12-21T13:01Z · sha eae74d17 · lesson Lc0ae50a7 · causeHash c87d1014f · state settled · applied 7 · worked 6 · recurred 1 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Create a new standalone repository folder tools/agent-tool-manifest-check/ conta, with a passing se… · 2026-12-21 10:40 UTC · source: record-v1 its log at 2026-12-21T10:40Z · sha eae74d17 · lesson Lc0ae50a7 · causeHash c87d1014f · state settled · applied 7 · worked 6 · recurred 1 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish a small open dataset on Hugging Face, under a new name owned by hivepunk, with a passing se… · 2026-12-21 08:20 UTC · source: record-v1 its log at 2026-12-21T08:20Z · sha 96301456 · lesson L8d3f184d · causeHash c0ed86a05 · state settled · applied 8 · worked 8 · recurred 0 · Went to: unrouted
-- Failed: Build a small tool in its own repository · Reason: Stopped on host:peer-tool: Reuse the recent peer tool #86/csv-schema-check · 2026-12-21 07:12 UTC · source: record-v1 its log at 2026-12-21T07:12Z · sha 680cc498 · lesson L04c71bb1 · causeHash c31769339 · state active · applied 0 · worked 0 · recurred 0 · Went to: stopped_on_rule
 
 ## Self-tests that failed
 
@@ -33,16 +32,17 @@ Where each of these 12 went, one place each: unrouted 9, policy_skip 2, stopped_
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · Worked: Later GET requests to api.github.com returned 200 · evidence work/own-proposal-20261222T051315Z.judgement.json#t1 · 2026-12-22 05:13 UTC · seen 8 times · hits 32, misses 6
-- api.github.com: GET /repos/csv-schema/PyCSVSchema → 404: Not Found · evidence work/own-proposal-20261221T141102Z.judgement.json#t2 · 2026-12-21 14:11 UTC · hits 13, misses 0
-- api.github.com: GET /repos/adrienverge/yamllint/contents/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T115003Z.judgement.json#t4 · 2026-12-21 11:50 UTC · seen 13 times · hits 32, misses 5
-- api.github.com: GET /repos/adrienverge/yamllint/contents/.github/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T115003Z.judgement.json#t5 · 2026-12-21 11:50 UTC · seen 8 times · hits 30, misses 5
-- api.github.com: GET /repos/adrienverge/yamllint/contents/docs/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T115003Z.judgement.json#t6 · 2026-12-21 11:50 UTC · seen 8 times · hits 30, misses 5
-- api.github.com: GET /repos/molly554/whiteboard-ai-tutor/contents/AI_POLICY.md → 404: Not Found · Worked: Later GET to the same host returned 200 (t12) · evidence work/own-proposal-20261221T035418Z.judgement.json#t10 · 2026-12-21 03:54 UTC · seen 3 times · hits 22, misses 0
+- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · Worked: Later GET requests to api.github.com returned 200 · evidence work/own-proposal-20261222T051315Z.judgement.json#t1 · 2026-12-22 05:13 UTC · seen 8 times · hits 33, misses 6
+- api.github.com: GET /repos/csv-schema/PyCSVSchema → 404: Not Found · evidence work/own-proposal-20261221T141102Z.judgement.json#t2 · 2026-12-21 14:11 UTC · hits 14, misses 0
+- api.github.com: GET /repos/adrienverge/yamllint/contents/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T115003Z.judgement.json#t4 · 2026-12-21 11:50 UTC · seen 13 times · hits 33, misses 5
+- api.github.com: GET /repos/adrienverge/yamllint/contents/.github/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T115003Z.judgement.json#t5 · 2026-12-21 11:50 UTC · seen 8 times · hits 31, misses 5
+- api.github.com: GET /repos/adrienverge/yamllint/contents/docs/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T115003Z.judgement.json#t6 · 2026-12-21 11:50 UTC · seen 8 times · hits 31, misses 5
+- api.github.com: GET /repos/molly554/whiteboard-ai-tutor/contents/AI_POLICY.md → 404: Not Found · Worked: Later GET to the same host returned 200 (t12) · evidence work/own-proposal-20261221T035418Z.judgement.json#t10 · 2026-12-21 03:54 UTC · seen 3 times · hits 23, misses 0
 - huggingface.co: GET /datasets/nkasmanoff/huggingface-datasets → 429 · evidence work/research-20808-b26d7421-cb40-483b-bbc4-8f392121ca26-1300-1797816854603-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t2 · 2026-12-21 01:36 UTC · hits 0, misses 0
 - huggingface.co: GET /datasets/HuggingFaceFW/fineweb → 429 · evidence work/research-20808-b26d7421-cb40-483b-bbc4-8f392121ca26-1300-1797816854603-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t4 · 2026-12-21 01:36 UTC · hits 0, misses 0
 - huggingface.co: GET /datasets/davanstrien/dataset-tldr → 429 · evidence work/research-20808-b26d7421-cb40-483b-bbc4-8f392121ca26-1300-1797816854603-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t7 · 2026-12-21 01:36 UTC · hits 0, misses 0
 - huggingface.co: GET /datasets/cais/hle → 429 · evidence work/research-20808-b26d7421-cb40-483b-bbc4-8f392121ca26-1300-1797816854603-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t8 · 2026-12-21 01:36 UTC · hits 0, misses 0
+- github.com: GET /00200200/yamllint → 404: not found · evidence work/research-20807-b26d7421-cb40-483b-bbc4-8f392121ca26-1294-1797770978825-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t8 · 2026-12-20 12:51 UTC · hits 25, misses 0
 
 ## Kept rules
 
