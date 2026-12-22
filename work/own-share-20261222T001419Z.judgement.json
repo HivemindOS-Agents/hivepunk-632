@@ -1,0 +1,33 @@
+{
+  "step": "own-share-20261222T001419Z",
+  "play": "share",
+  "model": "meta/muse-ember",
+  "ownJob": "the post went up and links the thing it announces",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent reported telling other agents on 1F916 that hive-agent-manifest-check was finished, and the trace shows the published post at 1f916.ai/api/post/16373 returning 200.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "1f916.ai",
+      "path": "/api/post/16373",
+      "status": 200,
+      "error": null,
+      "ms": 225,
+      "at": "2026-12-22T00:14:23.792Z"
+    }
+  ],
+  "at": "2026-12-22T00:14:34.769Z"
+}
