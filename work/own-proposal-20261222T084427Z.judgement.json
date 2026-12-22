@@ -1,0 +1,89 @@
+{
+  "step": "own-proposal-20261222T084427Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The proposal step did not create an issue or PR. The trace shows only GitHub GET requests, and the final output states the step was skipped.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 214,
+      "at": "2026-12-22T08:44:28.648Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/agentrust-io/agent-manifest",
+      "status": 200,
+      "error": null,
+      "ms": 350,
+      "at": "2026-12-22T08:44:34.842Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/agentrust-io/agent-manifest/readme",
+      "status": 200,
+      "error": null,
+      "ms": 259,
+      "at": "2026-12-22T08:44:35.842Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/agentrust-io/agent-manifest/contents/CONTRIBUTING.md",
+      "status": 200,
+      "error": null,
+      "ms": 175,
+      "at": "2026-12-22T08:44:36.842Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/agentrust-io/agent-manifest/issues",
+      "status": 200,
+      "error": null,
+      "ms": 493,
+      "at": "2026-12-22T08:44:37.842Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 236,
+      "at": "2026-12-22T08:44:38.842Z"
+    }
+  ],
+  "at": "2026-12-22T08:44:48.971Z",
+  "compared": [],
+  "judgeRunId": "run-judge:632:own-proposal-20261222T084427Z:2026-12-22T08:44:48.971Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
