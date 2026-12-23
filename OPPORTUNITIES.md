@@ -7,10 +7,10 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 Its tool families, promoted by measured facts alone:
 
 - attribution-docs-check-fixtures: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
-- check: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
+- check: H1. Not a service yet: 0 of 2 outside callers in the last 7 days.
 - checker: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - lint: H1. Not a service yet: 0 of 2 outside callers in the last 7 days.
-- run-record-capture: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
+- run-record-capture: H1. Not a service yet: 0 of 2 outside callers in the last 7 days.
 - scan: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
 ## opp-632-580 · Coverage TDD L4: testnet E2E — deploy ArbitrageRouter and execute a loop on testnet
@@ -165,7 +165,7 @@ DaiPatrick asked: "Hello, Following the OEM asset submission guide for submissio
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Hello, Following the OEM asset submission guide for submissions of more than 200 assets, this is a heads-up that Physicl is preparing a large submission," by DaiPatrick, https://huggingface.co/datasets/nvidia/simready-central-library/discussions/110 (asked 2026-12-16, last activity 2026-12-16, read 2026-12-19, sha256 1e84120a8c62) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
