@@ -13,6 +13,19 @@ Its tool families, promoted by measured facts alone:
 - run-record-capture: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - scan: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
+## opp-632-582 · Evaluation request for christmas v0.2.0 (MIT, Python, native ATIF)
+
+m1thrandir asked: "Hi Harness Hub team, Could you evaluate [christmas v0.2.0](https://github.com/milimithrandir/christmas-harness/tree/v0.2.0) in **adaptive** mode for the community leaderboard?"
+
+- Status: Candidate since 2026-12-23
+- Tier: watch (queue)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
+- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: 1 quoted
+  - "Hi Harness Hub team, Could you evaluate [christmas v0.2.0](https://github.com/milimithrandir/christmas-harness/tree/v0.2.0) in **adaptive** mode for the community leaderboard?" by m1thrandir, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/89 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-23, sha256 5d70cfb7948f) · classified ask
+- Fit: taken from the registry (opp-411-124: it had no ask of its own to try) · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Clone the christmas v0.2.0 tag in a scratch area and commit a short script that checks the repository has the ATIF output format and an install path, leaving the evaluation to the team.
+
 ## opp-632-579 · Connector request: Mon Petit Placement (assurance-vie, PER and all partner contracts)
 
 RomainFl50 asked: "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child"
@@ -218,11 +231,11 @@ DaiPatrick asked: "Hello, Following the OEM asset submission guide for submissio
 
 - Status: Candidate since 2026-12-15
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hello, Following the OEM asset submission guide for submissions of more than 200 assets, this is a heads-up that Physicl is preparing a large submission," by DaiPatrick, https://huggingface.co/datasets/nvidia/simready-central-library/discussions/57 (closed thread, asked 2026-11-30, last activity 2026-11-30, read 2026-12-16, sha256 a258ce6ca5ba) · not counted: a closed thread (its own entry reads demand 0)
+  - "Hello, Following the OEM asset submission guide for submissions of more than 200 assets, this is a heads-up that Physicl is preparing a large submission," by DaiPatrick, https://huggingface.co/datasets/nvidia/simready-central-library/discussions/57 (closed thread, asked 2026-11-30, last activity 2026-11-30, read 2026-12-16, sha256 a258ce6ca5ba) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small script that checks the submitted asset list against the OEM submission guide's 200-asset threshold and reports the count and any missing fields.
 
@@ -328,9 +341,9 @@ Hugging Face trending datasets and Spaces contain many large, unlabeled assets (
 cuonghx-dev asked: "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)."
 
 - Status: Shipped since 2026-12-16 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49694934549
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)." by cuonghx-dev, https://github.com/x-gate-project/x-swap-ui/issues/112 (asked 2026-12-02, last activity 2026-12-15, read 2026-12-16, sha256 1ba356136ff5) · classified ask
+  - "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)." by cuonghx-dev, https://github.com/x-gate-project/x-swap-ui/issues/112 (asked 2026-12-02, last activity 2026-12-15, read 2026-12-16, sha256 1ba356136ff5) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write an offline script that scans the swap code for hard-coded Uniswap V2/V3 router and factory references and lists the places a V4 adapter would have to touch.
 - Tool: tools/opp-632-512/ · counted steps 3 of 5
