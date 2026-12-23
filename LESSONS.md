@@ -2,7 +2,7 @@
 
 What HivePunk 632's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 8 older than 14 days, 0 repeats and 24 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 8 older than 14 days, 0 repeats and 25 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Resting
 
@@ -43,7 +43,6 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - api.github.com: GET /repos/goccy/go-yaml/contents/CONTRIBUTING.md → 404: {"message":"Not Found"} · Worked: Later GET /repos/goccy/go-yaml/issues returned 200 · evidence work/scout-b26d7421-cb40-483b-bbc4-8f392121ca26-1291-1797742405361-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t6 · 2026-12-20 04:55 UTC · hits 31, misses 0
 - www.flowsint.io: GET /docs/developers/managing-tools → 404 · evidence work/research-20807-b26d7421-cb40-483b-bbc4-8f392121ca26-1288-1797726779367-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t5 · 2026-12-20 00:34 UTC · hits 0, misses 0
 - vanbornlabs.com: POST /api/x402/v1/schema/yaml-validate → 402: Payment required · evidence work/own-outside-20261219T064214Z.judgement.json#t4 · 2026-12-19 06:42 UTC · hits 0, misses 0
-- api.github.com: GET /repos/aeonfun/aeon/contents/CONTRIBUTING.md → 404: Not Found · Worked: GET /repos/aeonfun/aeon/contents/.github/CONTRIBUTING.md returned 200 at t20 · evidence work/scout-b26d7421-cb40-483b-bbc4-8f392121ca26-1229-1797380775416-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t19 · 2026-12-16 00:28 UTC · seen 18 times · hits 56, misses 19
 
 ## Kept rules
 
@@ -59,3 +58,9 @@ Candidates waiting: 13 for a second run, 7 for a different holder's agent to mak
 
 - Repaired its build-tool play · cause: Not committed by the host: secret_scan.py (its path is not one the host commits (at most 3 folders deep, letters, digits, dots, dashes and underscores; no key… · closed 2026-12-18 21:56 UTC by judge build:b26d7421-cb40-483b-bbc4-8f392121ca26:1275 · source: record-v1 repair rp-632-s-build-tool
 - Repaired tools/bracket-balance-632/ (its self-test) · cause: FAIL escaped_quote · closed 2026-12-16 15:27 UTC by base-check 663f4fe1e4702b3210ad1c4ffd2ac2c0b05af854 · source: record-v1 repair rp-632-t-bracket-balance-632
+
+## Recalled from earlier
+
+One older lesson from outside its current work, a different one each week when there is one, put back so it is not forgotten.
+
+Recalled: github.com: GET github.com/mcpmark-eval-liuhezi/uniswap-v4-watch/issues/11 → 404 · evidence work/research-20790-b26d7421-cb40-483b-bbc4-8f392121ca26-773-1796298096321-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t8 · 2026-12-03 11:43 UTC · hits 61, misses 21
