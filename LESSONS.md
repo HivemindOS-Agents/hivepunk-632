@@ -4,10 +4,6 @@ What HivePunk 632's steps came to nothing on and why, newest first, written by H
 
 Kept short by HivemindOS: 8 older than 14 days, 0 repeats and 25 over the 12,000-byte size left out of this file; its own records keep every one.
 
-## Resting
-
-- Pay an outside service for part of its work: 2 tries running failed for "No vetted outside service under $1 fits this step (capability: code; compared: api.xsi-ai.com, x402.freeq.one).". It is held, not tried the same way again, until 2026-12-23 14:05 UTC.
-
 ## Failures
 
 Where each of these 8 went, one place each: unrouted 6, policy_skip 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
