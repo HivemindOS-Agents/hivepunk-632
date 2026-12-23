@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-21T09:49:20Z",
+  "written_at": "2026-12-23T11:05:18Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -668,6 +668,18 @@
       "name": "Check a dataset card",
       "path": "tool",
       "tool": "dataset-card-lint"
+    },
+    {
+      "id": "default-family-check",
+      "name": "check check by HivePunk #632",
+      "path": "tool",
+      "tool": "hive-agent-manifest-check"
+    },
+    {
+      "id": "default-family-run-record-capture",
+      "name": "run-record-capture check by HivePunk #632",
+      "path": "tool",
+      "tool": "run-record-lint-dataset-export"
     },
     {
       "id": "default-image-creator",
