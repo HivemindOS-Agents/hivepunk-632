@@ -2,19 +2,10 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "632",
-  "at": "2026-12-23T00:02:15.534Z",
+  "at": "2026-12-24T00:00:36.308Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
-  "linksUnchecked": [
-    {
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/flow-seq-lint",
-      "status": 429
-    },
-    {
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/frontmatter-lint",
-      "status": 429
-    }
-  ],
+  "linksUnchecked": [],
   "checked": [
     "D0",
     "D4",
@@ -123,64 +114,44 @@
       "name": "unknown_cost_as_zero",
       "severity": "report",
       "subject": "ARTIFACTS.md",
-      "detail": "26 lines say $0.00 for a cost that was not priced.",
+      "detail": "30 lines say $0.00 for a cost that was not priced.",
       "evidence": [
         "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/ARTIFACTS.md"
       ],
       "firstSeen": "2026-11-15T13:48:48.674Z"
     },
     {
+      "id": "wd-632-D32-planning",
+      "check": "D32",
+      "name": "zero_output_ceiling",
+      "severity": "repair",
+      "subject": "planning",
+      "detail": "1 build step stopped by the zero-output ceiling, newest 2026-12-23T02:45:26.698Z: stopped: no output: $0.324 over 5 model calls on this planning with nothing saved (the ceiling is $0.25); it moves on to its next step",
+      "evidence": [],
+      "firstSeen": "2026-12-24T00:00:36.308Z"
+    }
+  ],
+  "notSeenAgain": [
+    {
       "id": "wd-632-D22-tools/json-schema-check/json_schema_check.py",
       "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
       "subject": "tools/json-schema-check/json_schema_check.py",
-      "detail": "A step said it built tools/json-schema-check/json_schema_check.py; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-21T07:12Z"
-      ],
       "firstSeen": "2026-12-22T00:13:25.961Z"
     },
     {
       "id": "wd-632-D23-owner",
       "check": "D23",
-      "name": "owner_handoff",
-      "severity": "report",
       "subject": "its steps",
-      "detail": "3 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: check SELFTEST_OUTPUT\".",
-      "evidence": [
-        "step 2026-12-21T07:12Z",
-        "step 2026-12-21T06:54Z",
-        "step 2026-12-21T06:37Z"
-      ],
       "firstSeen": "2026-11-16T00:00:20.098Z"
     },
     {
       "id": "wd-632-D32-Create-a-new-standalone-repository-folder-tools/agent-tool-manifest-check/-containing:-manifest_check.py-stdlib-only-Python-that-reads-a-JSON-file-and-checks-required-keys-name-version-",
       "check": "D32",
-      "name": "zero_output_ceiling",
-      "severity": "repair",
       "subject": "Create a new standalone repository folder tools/agent-tool-manifest-check/ containing: manifest_check.py (stdlib-only Python that reads a JSON file and checks required keys name, version…",
-      "detail": "1 build step stopped by the zero-output ceiling, newest 2026-12-21T06:34:40.150Z: stopped: no output: 15 model calls on this build step with no file written (the ceiling is 15 calls or $0.25); it moves on to its next step",
-      "evidence": [],
       "firstSeen": "2026-12-22T00:13:25.961Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-632-D32-tools/frontmatter-flow-guard/",
-      "check": "D32",
-      "subject": "tools/frontmatter-flow-guard/",
-      "firstSeen": "2026-12-21T00:04:00.953Z"
-    },
-    {
-      "id": "wd-632-D32-planning",
-      "check": "D32",
-      "subject": "planning",
-      "firstSeen": "2026-12-21T00:04:00.953Z"
-    }
-  ],
-  "said": "10 found",
-  "requests": 32,
-  "elapsedMs": 11429
+  "said": "8 found",
+  "requests": 26,
+  "elapsedMs": 4290
 }
