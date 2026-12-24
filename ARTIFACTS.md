@@ -50,19 +50,17 @@ A tool in its repository whose self-test passed on 2026-12-19; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-frontmatter-lint
 - Shipped: 2026-12-19
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-19-1029-updated-mt-frontmatter-lint-readme-goal-with-disclosure-labe.md)
 
 ### hardcoded-secret-scan
 
-A tool in its repository whose self-test passed on 2026-12-18; the run is in its SELFTEST_OUTPUT.md.
+A tool in its repository whose self-test passed on 2026-12-18; flags hardcoded secrets in files.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hardcoded-secret-scan
 - Shipped: 2026-12-18
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-18-2156-renamed-scanner-to-scan-py-wired-self-test-to-it-all-fake-cr.md)
 
 ### trailing-ws-632
 
-A tool in its repository whose self-test passed on 2026-12-16; the run is in its SELFTEST_OUTPUT.md.
+A tool whose self-test passed on 2026-12-16; flags trailing whitespace in files.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/trailing-ws-632
 - Shipped: 2026-12-16
