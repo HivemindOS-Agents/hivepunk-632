@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "632",
+  "at": "2026-12-24T06:00:21.478Z",
+  "artifact": "flow-seq-lint",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/flow-seq-lint",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-24 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-632/contents/tools/flow-seq-lint?ref=main). Its self-test passed in the runner's run (proof proofs/prf-632-flow-seq-lint-8dd5ce6.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-632-flow-seq-lint-8dd5ce6.json",
+  "outsideSignal": null
+}
