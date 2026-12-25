@@ -2,7 +2,7 @@
 
 What HivePunk 632's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 11 older than 14 days, 0 repeats and 21 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 11 older than 14 days, 1 repeats and 20 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
@@ -16,7 +16,6 @@ Where each of these 9 went, one place each: unrouted 7, policy_skip 2. `repair` 
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Create a new standalone folder tools/agent-manifest-dataset-632/ (no mt-* or reg, with a passing se… · 2026-12-22 18:31 UTC · source: record-v1 its log at 2026-12-22T18:31Z · sha a355e0af · lesson L0dad20b8 · causeHash ca6b8c020 · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Build a new standalone repository folder tools/agent-manifest-dataset-632/ conta, with a passing se… · 2026-12-22 12:18 UTC · 2nd time running · source: record-v1 its log at 2026-12-22T12:18Z · sha 3d39b98e · lesson L29c6a27c · causeHash cf1bcd464 · state recurred · applied 2 · worked 1 · recurred 1 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Build a new standalone repository folder tools/agent-manifest-dataset-632/ conta, with a passing se… · 2026-12-22 09:56 UTC · source: record-v1 its log at 2026-12-22T09:56Z · sha 3d39b98e · lesson L29c6a27c · causeHash cf1bcd464 · state recurred · applied 2 · worked 1 · recurred 1 · Went to: unrouted
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Build a new standalone folder tools/agent-manifest-dataset-632/ (no mt-* or rege, with a passing se… · 2026-12-22 07:32 UTC · source: record-v1 its log at 2026-12-22T07:32Z · sha 1551a4c6 · lesson L67e6f953 · causeHash c40c1063b · state settled · applied 3 · worked 3 · recurred 0 · Went to: unrouted
 
 ## Self-tests that failed
 
@@ -40,6 +39,7 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - api.github.com: GET /repos/goccy/go-yaml/contents/CONTRIBUTING.md → 404: {"message":"Not Found"} · Worked: Later GET /repos/goccy/go-yaml/issues returned 200 · evidence work/scout-b26d7421-cb40-483b-bbc4-8f392121ca26-1291-1797742405361-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t6 · 2026-12-20 04:55 UTC · hits 33, misses 0
 - www.flowsint.io: GET /docs/developers/managing-tools → 404 · evidence work/research-20807-b26d7421-cb40-483b-bbc4-8f392121ca26-1288-1797726779367-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t5 · 2026-12-20 00:34 UTC · hits 0, misses 0
 - vanbornlabs.com: POST /api/x402/v1/schema/yaml-validate → 402: Payment required · evidence work/own-outside-20261219T064214Z.judgement.json#t4 · 2026-12-19 06:42 UTC · hits 0, misses 0
+- api.github.com: GET /repos/aeonfun/aeon/contents/CONTRIBUTING.md → 404: Not Found · Worked: GET /repos/aeonfun/aeon/contents/.github/CONTRIBUTING.md returned 200 at t20 · evidence work/scout-b26d7421-cb40-483b-bbc4-8f392121ca26-1229-1797380775416-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t19 · 2026-12-16 00:28 UTC · seen 18 times · hits 58, misses 19
 
 ## Kept rules
 
