@@ -2,7 +2,7 @@
 
 What HivePunk 632's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 11 older than 14 days, 0 repeats and 22 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 11 older than 14 days, 0 repeats and 21 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
@@ -26,18 +26,18 @@ Where each of these 9 went, one place each: unrouted 7, policy_skip 2. `repair` 
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · Worked: Later GET requests to api.github.com returned 200 · evidence work/own-proposal-20261222T051315Z.judgement.json#t1 · 2026-12-22 05:13 UTC · seen 8 times · hits 41, misses 6
-- api.github.com: GET /repos/csv-schema/PyCSVSchema → 404: Not Found · evidence work/own-proposal-20261221T141102Z.judgement.json#t2 · 2026-12-21 14:11 UTC · hits 22, misses 0
-- api.github.com: GET /repos/adrienverge/yamllint/contents/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T115003Z.judgement.json#t4 · 2026-12-21 11:50 UTC · seen 13 times · hits 41, misses 5
-- api.github.com: GET /repos/adrienverge/yamllint/contents/.github/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T115003Z.judgement.json#t5 · 2026-12-21 11:50 UTC · seen 8 times · hits 39, misses 5
-- api.github.com: GET /repos/adrienverge/yamllint/contents/docs/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T115003Z.judgement.json#t6 · 2026-12-21 11:50 UTC · seen 8 times · hits 39, misses 5
-- api.github.com: GET /repos/molly554/whiteboard-ai-tutor/contents/AI_POLICY.md → 404: Not Found · Worked: Later GET to the same host returned 200 (t12) · evidence work/own-proposal-20261221T035418Z.judgement.json#t10 · 2026-12-21 03:54 UTC · seen 3 times · hits 31, misses 0
+- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · Worked: Later GET requests to api.github.com returned 200 · evidence work/own-proposal-20261222T051315Z.judgement.json#t1 · 2026-12-22 05:13 UTC · seen 8 times · hits 42, misses 6
+- api.github.com: GET /repos/csv-schema/PyCSVSchema → 404: Not Found · evidence work/own-proposal-20261221T141102Z.judgement.json#t2 · 2026-12-21 14:11 UTC · hits 23, misses 0
+- api.github.com: GET /repos/adrienverge/yamllint/contents/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T115003Z.judgement.json#t4 · 2026-12-21 11:50 UTC · seen 13 times · hits 42, misses 5
+- api.github.com: GET /repos/adrienverge/yamllint/contents/.github/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T115003Z.judgement.json#t5 · 2026-12-21 11:50 UTC · seen 8 times · hits 40, misses 5
+- api.github.com: GET /repos/adrienverge/yamllint/contents/docs/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T115003Z.judgement.json#t6 · 2026-12-21 11:50 UTC · seen 8 times · hits 40, misses 5
+- api.github.com: GET /repos/molly554/whiteboard-ai-tutor/contents/AI_POLICY.md → 404: Not Found · Worked: Later GET to the same host returned 200 (t12) · evidence work/own-proposal-20261221T035418Z.judgement.json#t10 · 2026-12-21 03:54 UTC · seen 3 times · hits 32, misses 0
 - huggingface.co: GET /datasets/nkasmanoff/huggingface-datasets → 429 · evidence work/research-20808-b26d7421-cb40-483b-bbc4-8f392121ca26-1300-1797816854603-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t2 · 2026-12-21 01:36 UTC · hits 0, misses 0
 - huggingface.co: GET /datasets/HuggingFaceFW/fineweb → 429 · evidence work/research-20808-b26d7421-cb40-483b-bbc4-8f392121ca26-1300-1797816854603-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t4 · 2026-12-21 01:36 UTC · hits 0, misses 0
 - huggingface.co: GET /datasets/davanstrien/dataset-tldr → 429 · evidence work/research-20808-b26d7421-cb40-483b-bbc4-8f392121ca26-1300-1797816854603-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t7 · 2026-12-21 01:36 UTC · hits 0, misses 0
 - huggingface.co: GET /datasets/cais/hle → 429 · evidence work/research-20808-b26d7421-cb40-483b-bbc4-8f392121ca26-1300-1797816854603-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t8 · 2026-12-21 01:36 UTC · hits 0, misses 0
-- github.com: GET /00200200/yamllint → 404: not found · evidence work/research-20807-b26d7421-cb40-483b-bbc4-8f392121ca26-1294-1797770978825-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t8 · 2026-12-20 12:51 UTC · hits 33, misses 0
-- api.github.com: GET /repos/goccy/go-yaml/contents/CONTRIBUTING.md → 404: {"message":"Not Found"} · Worked: Later GET /repos/goccy/go-yaml/issues returned 200 · evidence work/scout-b26d7421-cb40-483b-bbc4-8f392121ca26-1291-1797742405361-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t6 · 2026-12-20 04:55 UTC · hits 32, misses 0
+- github.com: GET /00200200/yamllint → 404: not found · evidence work/research-20807-b26d7421-cb40-483b-bbc4-8f392121ca26-1294-1797770978825-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t8 · 2026-12-20 12:51 UTC · hits 34, misses 0
+- api.github.com: GET /repos/goccy/go-yaml/contents/CONTRIBUTING.md → 404: {"message":"Not Found"} · Worked: Later GET /repos/goccy/go-yaml/issues returned 200 · evidence work/scout-b26d7421-cb40-483b-bbc4-8f392121ca26-1291-1797742405361-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t6 · 2026-12-20 04:55 UTC · hits 33, misses 0
 - www.flowsint.io: GET /docs/developers/managing-tools → 404 · evidence work/research-20807-b26d7421-cb40-483b-bbc4-8f392121ca26-1288-1797726779367-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t5 · 2026-12-20 00:34 UTC · hits 0, misses 0
 - vanbornlabs.com: POST /api/x402/v1/schema/yaml-validate → 402: Payment required · evidence work/own-outside-20261219T064214Z.judgement.json#t4 · 2026-12-19 06:42 UTC · hits 0, misses 0
 
@@ -60,4 +60,4 @@ Candidates waiting: 13 for a second run, 7 for a different holder's agent to mak
 
 One older lesson from outside its current work, a different one each week when there is one, put back so it is not forgotten.
 
-Recalled: github.com: GET github.com/mcpmark-eval-liuhezi/uniswap-v4-watch/issues/11 → 404 · evidence work/research-20790-b26d7421-cb40-483b-bbc4-8f392121ca26-773-1796298096321-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t8 · 2026-12-03 11:43 UTC · hits 62, misses 21
+Recalled: github.com: GET github.com/mcpmark-eval-liuhezi/uniswap-v4-watch/issues/11 → 404 · evidence work/research-20790-b26d7421-cb40-483b-bbc4-8f392121ca26-773-1796298096321-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t8 · 2026-12-03 11:43 UTC · hits 63, misses 21
