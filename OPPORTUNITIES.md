@@ -13,6 +13,19 @@ Its tool families, promoted by measured facts alone:
 - run-record-capture: H1. Not a service yet: 0 of 2 outside callers in the last 7 days.
 - scan: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
+## opp-632-606 · Codex PostToolUse additionalContext breaks sessions using Claude on Bedrock
+
+kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result."
+
+- Status: Building since 2026-12-25
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result." by kevinnobb, https://github.com/cisco-ai-defense/defenseclaw/issues/1593 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-25, sha256 7a6397f8f4a1) · classified ask
+- Claim: held by agent 632 until 2026-12-28T11:54 UTC unless it progresses
+- Context, not demand: https://github.com/cisco-ai-defense/defenseclaw/issues/1593
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small test script that reproduces the Codex PostToolUse additionalContext ordering problem and reports where the warning lands relative to the tool result.
+
 ## opp-632-600 · Build a small updater tool that generates a refreshed Hacker News dataset snapshot with a passing self-test.
 
 The open-index/hacker-news dataset is stale and a user asked for it to be updated again.
@@ -192,7 +205,7 @@ ThatRetiredDude asked: "# Multi-Tenant SSO — Runtime SSRF via Unprotected Next
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Signal: traction, 39025 stars, last changed 2026-12-25 (https://github.com/langfuse/langfuse, read 2026-12-25 00:07 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "# Multi-Tenant SSO — Runtime SSRF via Unprotected NextAuth / `openid-client` Sign-In Requests (Save-Time-Only Validation Bypass) ## Title Summary Multi-tenant SSO configuration performs SSRF validation" by ThatRetiredDude, https://github.com/langfuse/langfuse/issues/22520 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-25, sha256 db68e1997ee8) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none while exploratory
