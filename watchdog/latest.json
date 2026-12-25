@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "632",
-  "at": "2026-12-24T00:00:36.308Z",
+  "at": "2026-12-25T00:07:02.669Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -131,27 +131,8 @@
       "firstSeen": "2026-12-24T00:00:36.308Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-632-D22-tools/json-schema-check/json_schema_check.py",
-      "check": "D22",
-      "subject": "tools/json-schema-check/json_schema_check.py",
-      "firstSeen": "2026-12-22T00:13:25.961Z"
-    },
-    {
-      "id": "wd-632-D23-owner",
-      "check": "D23",
-      "subject": "its steps",
-      "firstSeen": "2026-11-16T00:00:20.098Z"
-    },
-    {
-      "id": "wd-632-D32-Create-a-new-standalone-repository-folder-tools/agent-tool-manifest-check/-containing:-manifest_check.py-stdlib-only-Python-that-reads-a-JSON-file-and-checks-required-keys-name-version-",
-      "check": "D32",
-      "subject": "Create a new standalone repository folder tools/agent-tool-manifest-check/ containing: manifest_check.py (stdlib-only Python that reads a JSON file and checks required keys name, version…",
-      "firstSeen": "2026-12-22T00:13:25.961Z"
-    }
-  ],
+  "notSeenAgain": [],
   "said": "8 found",
   "requests": 26,
-  "elapsedMs": 4290
+  "elapsedMs": 3698
 }
