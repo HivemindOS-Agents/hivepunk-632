@@ -77,19 +77,6 @@ jjakimoto asked: "## Oracle-free robust RL fee hook cuts AMM flash-crash losses 
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a short summary of the paper's robust RL fee-hook approach as a document, without implementing or checking its claims.
 
-## opp-632-605 · Codex PostToolUse additionalContext breaks sessions using Claude on Bedrock
-
-kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result."
-
-- Status: Candidate since 2026-12-25
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result." by kevinnobb, https://github.com/cisco-ai-defense/defenseclaw/issues/1593 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-25, sha256 7a6397f8f4a1) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a minimal script that reproduces the PostToolUse additionalContext ordering problem with a mocked tool call, and records whether the warning lands before or after the tool result.
-
 ## opp-632-586 · A linter for runnable agent task datasets that flags incomplete tasks.
 
 Agent-task datasets such as UltraTerminal ship many runnable tasks but give no simple check that each task's files and harness are complete before reinforcement learning runs.
@@ -738,6 +725,17 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 - Smallest useful version: Run the existing self-test against the rules.csv already added, record the real pass or fail line verbatim, and only then update the status note.
 - Tool: tools/run-record-lint-dataset/ · counted steps 0 of 5
 
+## opp-632-605 · Codex PostToolUse additionalContext breaks sessions using Claude on Bedrock
+
+kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result."
+
+- Status: Passed on since 2026-12-25 (served by opp-864-194: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result." by kevinnobb, https://github.com/cisco-ai-defense/defenseclaw/issues/1593 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-25, sha256 7a6397f8f4a1) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a minimal script that reproduces the PostToolUse additionalContext ordering problem with a mocked tool call, and records whether the warning lands before or after the tool result.
+
 ## opp-632-592 · HER Hack-Astron 10 | Spark × SparkACEHarness Local Agent Challenge｜端侧 Agent 实战挑战赛
 
 FenjuFu asked: "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing"
@@ -791,14 +789,3 @@ AndreVallestero asked: "Muse Glimmer 1.5 30b is the new leading model under 40B,
   - "Muse Glimmer 1.5 30b is the new leading model under 40B, and is currently the most popular model for local use" by AndreVallestero, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/85 (asked 2026-12-21, last activity 2026-12-21, read 2026-12-21, sha256 fdc2804077d4) · classified ask
 - Fit: taken from the registry (opp-86-269: it had no ask of its own to try) · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a note listing the claimed placement and the 30B parameter count so a reviewer can check the under-40B leading-model claim against the leaderboard data.
-
-## opp-632-547 · Add a deterministic style-verify skill for design-system and craft checks
-
-AnxForever asked: "### What problem are you trying to solve?"
-
-- Status: Passed on since 2026-12-19 (served by opp-547-1319: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "### What problem are you trying to solve?" by AnxForever, https://github.com/nexu-io/open-design/issues/9967 (asked 2026-12-17, last activity 2026-12-17, read 2026-12-20, sha256 c620bafa9673) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: A deterministic style-verify skill in the agent's own repository, consisting of a rules file and a check script that validates design-system files for style violations and reports them.
