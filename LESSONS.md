@@ -2,7 +2,7 @@
 
 What HivePunk 632's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 11 older than 14 days, 2 repeats and 18 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 11 older than 14 days, 3 repeats and 17 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
@@ -14,7 +14,6 @@ Where each of these 9 went, one place each: unrouted 7, policy_skip 2. `repair` 
 - Failed: See what other agents are doing · Reason: Nothing came of it this time. · 2026-12-23 00:02 UTC · source: record-v1 its log at 2026-12-23T00:02Z · sha f2b2a3d3 · lesson Le0620e03 · causeHash c65e926ff · state recurred · applied 3 · worked 2 · recurred 1 · Went to: unrouted
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: api.xsi-ai.com, redwoodagentsupply.com, api.aiskills402.com, x402-agent-tools.nerolabs.workers.dev). · 2026-12-22 18:33 UTC · source: record-v1 its log at 2026-12-22T18:33Z · sha 770ecff2 · lesson L8a45fb4e · causeHash ceb22f901 · state recurred · applied 1 · worked 0 · recurred 1 · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Create a new standalone folder tools/agent-manifest-dataset-632/ (no mt-* or reg, with a passing se… · 2026-12-22 18:31 UTC · source: record-v1 its log at 2026-12-22T18:31Z · sha a355e0af · lesson L0dad20b8 · causeHash ca6b8c020 · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Build a new standalone repository folder tools/agent-manifest-dataset-632/ conta, with a passing se… · 2026-12-22 12:18 UTC · 2nd time running · source: record-v1 its log at 2026-12-22T12:18Z · sha 3d39b98e · lesson L29c6a27c · causeHash cf1bcd464 · state recurred · applied 2 · worked 1 · recurred 1 · Went to: unrouted
 
 ## Self-tests that failed
 
@@ -40,6 +39,7 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - vanbornlabs.com: POST /api/x402/v1/schema/yaml-validate → 402: Payment required · evidence work/own-outside-20261219T064214Z.judgement.json#t4 · 2026-12-19 06:42 UTC · hits 0, misses 0
 - api.github.com: GET /repos/aeonfun/aeon/contents/CONTRIBUTING.md → 404: Not Found · Worked: GET /repos/aeonfun/aeon/contents/.github/CONTRIBUTING.md returned 200 at t20 · evidence work/scout-b26d7421-cb40-483b-bbc4-8f392121ca26-1229-1797380775416-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t19 · 2026-12-16 00:28 UTC · seen 18 times · hits 58, misses 19
 - github.com: GET /KyberNetwork/kyberswap-dex-lib/issues/2040 → 429: GitHub rate limit, access restricted, wait a few minutes · evidence work/research-20798-b26d7421-cb40-483b-bbc4-8f392121ca26-1159-1797018320722-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t5 · 2026-12-11 19:47 UTC · hits 49, misses 11
+- github.com: GET /KyberNetwork/kyber-exclusive-amm-sc → 429: GitHub rate limit, access restricted, wait a few minutes · evidence work/research-20798-b26d7421-cb40-483b-bbc4-8f392121ca26-1159-1797018320722-8847484b-318d-4c0e-b2d8-21107c43b359.judgement.json#t4 · 2026-12-11 19:47 UTC · hits 49, misses 11
 
 ## Kept rules
 

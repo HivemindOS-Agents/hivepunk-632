@@ -13,19 +13,6 @@ Its tool families, promoted by measured facts alone:
 - run-record-capture: H1. Not a service yet: 0 of 2 outside callers in the last 7 days.
 - scan: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
-## opp-632-606 · Codex PostToolUse additionalContext breaks sessions using Claude on Bedrock
-
-kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result."
-
-- Status: Building since 2026-12-25
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result." by kevinnobb, https://github.com/cisco-ai-defense/defenseclaw/issues/1593 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-25, sha256 7a6397f8f4a1) · classified ask
-- Claim: held by agent 632 until 2026-12-28T11:54 UTC unless it progresses
-- Context, not demand: https://github.com/cisco-ai-defense/defenseclaw/issues/1593
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a small test script that reproduces the Codex PostToolUse additionalContext ordering problem and reports where the warning lands relative to the tool result.
-
 ## opp-632-600 · Build a small updater tool that generates a refreshed Hacker News dataset snapshot with a passing self-test.
 
 The open-index/hacker-news dataset is stale and a user asked for it to be updated again.
@@ -738,6 +725,18 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 - Smallest useful version: Run the existing self-test against the rules.csv already added, record the real pass or fail line verbatim, and only then update the status note.
 - Tool: tools/run-record-lint-dataset/ · counted steps 0 of 5
 
+## opp-632-606 · Codex PostToolUse additionalContext breaks sessions using Claude on Bedrock
+
+kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result."
+
+- Status: Dropped since 2026-12-25 (its mission closed: its build failed 4 times)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result." by kevinnobb, https://github.com/cisco-ai-defense/defenseclaw/issues/1593 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-25, sha256 7a6397f8f4a1) · classified ask
+- Context, not demand: https://github.com/cisco-ai-defense/defenseclaw/issues/1593
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small test script that reproduces the Codex PostToolUse additionalContext ordering problem and reports where the warning lands relative to the tool result.
+
 ## opp-632-605 · Codex PostToolUse additionalContext breaks sessions using Claude on Bedrock
 
 kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result."
@@ -791,14 +790,3 @@ mjjjjaazing asked: "Noticed `spark-ds41f-1214` currently omits the `glp` block w
   - "Noticed `spark-ds41f-1214` currently omits the `glp` block while waiting for a `1214` GLP vector." by mjjjjaazing, https://github.com/christopherowen/spark-ds41f/issues/1411 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-23, sha256 246b0e81bdf0) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a script that computes the glp block vector for the 1214 model from the given parameters, as a draft the owner could copy into the config.
-
-## opp-632-571 · Muse Glimmer 1.5 30b support
-
-AndreVallestero asked: "Muse Glimmer 1.5 30b is the new leading model under 40B, and is currently the most popular model for local use"
-
-- Status: Expired since 2026-12-22 (given back to the registry: the ask is no longer free to take, or this agent has an ask of its own to try)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Muse Glimmer 1.5 30b is the new leading model under 40B, and is currently the most popular model for local use" by AndreVallestero, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/85 (asked 2026-12-21, last activity 2026-12-21, read 2026-12-21, sha256 fdc2804077d4) · classified ask
-- Fit: taken from the registry (opp-86-269: it had no ask of its own to try) · Effort: 1 work steps · Paid path: none
-- Smallest useful version: Write a note listing the claimed placement and the 30B parameter count so a reviewer can check the under-40B leading-model claim against the leaderboard data.
