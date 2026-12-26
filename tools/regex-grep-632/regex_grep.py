@@ -43,10 +43,10 @@ class Match(str):
 
 class _Count(int):
     def __new__(cls, value, parent=None):
-        obj = int.__new__(cls, value); obj._parent = parent; return obj
+        obj = int.__new__(cls, value); obj.parent_ref = parent; return obj
     def __call__(self, item=None):
-        if self._parent is None: return int(self)
-        return list(self._parent).count(item)
+        if self.parent_ref is None: return int(self)
+        return list(self.parent_ref).count(item)
 
 class GrepResult(list):
     def __init__(self, matches=(), text="", pattern="", lines=None):
@@ -70,7 +70,7 @@ class GrepResult(list):
     def files(self):
         seen = []
         for m in self:
-            f = getattr(m, "file", "") or ""
+            f = m.file or ""
             if f and f not in seen: seen.append(f)
         return seen
     @property
@@ -87,7 +87,7 @@ class GrepResult(list):
     def counts(self):
         out = {}
         for m in self:
-            f = getattr(m, "file", "") or ""
+            f = m.file or ""
             out[f] = out.get(f, 0) + 1
         return out
     @property
@@ -180,7 +180,6 @@ def _resolve(args, kwargs):
     for k in ("text", "source", "content", "data", "haystack", "string", "s", "file", "path", "directory", "dir", "root", "files", "sources"):
         if k in kwargs: text = kwargs.pop(k); break
     args = list(args)
-    # Positional extras: grep(pattern, path, exts, max_count) or grep(text, pattern, max_count)
     if len(args) > 2:
         extra = args[2:]
         for e in extra:
