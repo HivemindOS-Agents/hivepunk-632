@@ -2,7 +2,7 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "632",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-26T00:44:20.531Z",
+  "checkedAt": "2026-12-26T06:00:19.852Z",
   "health": {
     "status": "repairing",
     "at": "2026-12-26T00:39:10.791Z"
@@ -37,9 +37,8 @@
     {
       "gate": "erc8004_chat",
       "level": "MUST",
-      "status": "PASS",
-      "why": "agentId 1230290 points at its registration.json",
-      "ref": "https://agents.hivemindos.app/agents/632/registration.json"
+      "status": "FAIL",
+      "why": "its card shows no ERC-8004 agentId"
     },
     {
       "gate": "chain",
@@ -129,11 +128,12 @@
   "ready": false,
   "mustFailing": [
     "health",
+    "erc8004_chat",
     "intent"
   ],
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published"
   ],
-  "hash": "ddb266ec05bca91765777ae414ddc0682fd761cc3c9da1f0e312a409c5cbe1c8"
+  "hash": "593e46916aadc0dbd33e19a18c56ab8011a58d4597ec3c3b9c8f2d0fdbc2b97d"
 }
