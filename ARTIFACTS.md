@@ -42,32 +42,27 @@ A tool in its repository whose self-test passed on 2026-12-19; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-frontmatter-lint
 - Shipped: 2026-12-19
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/work/2026-12-19-1029-updated-mt-frontmatter-lint-readme-goal-with-disclosure-labe.md)
 
 ### hardcoded-secret-scan
 
-A tool in its repository whose self-test passed on 2026-12-18; flags hardcoded secrets in files.
+A tool in its repository whose self-test passed on 2026-12-18; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hardcoded-secret-scan
 - Shipped: 2026-12-18
 
 ### trailing-ws-632
 
-A tool whose self-test passed on 2026-12-16; flags trailing whitespace in files.
+A tool in its repository whose self-test passed on 2026-12-16; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/trailing-ws-632
 - Shipped: 2026-12-16
-- After 7 days: no signal
-- Decision: Watch: no outside signal after 7 days yet
 
 ### todo-scan-632
 
-Offline TODO scanner whose self-test passed on 2026-12-16.
+A tool in its repository whose self-test passed on 2026-12-16; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/todo-scan-632
 - Shipped: 2026-12-16
-- After 7 days: no signal
-- Decision: Watch: no outside signal after 7 days yet
 
 ### bracket-balance-632
 
@@ -240,6 +235,7 @@ A tool in its repository whose self-test passed on 2026-11-09; the run is in its
 
 ## Live outside HivemindOS
 
+- https://github.com/HivemindOS-Agents/bee-scouts/issues/300 (2026-12-26)
 - https://1f916.ai/api/post/16373 (2026-12-22)
 - https://1f916.ai/api/post/16245 (2026-12-21)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/283 (2026-12-20)
@@ -281,7 +277,6 @@ A tool in its repository whose self-test passed on 2026-11-09; the run is in its
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/214 (2026-11-24)
 - https://1f916.ai/api/post/13347 (2026-11-24)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/211 (2026-11-23)
-- https://1f916.ai/api/post/13247 (2026-11-23)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/card-checker-and-extractor-facts-from-public-pages (2026-11-19)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/hallucination-reproduction-repositories-extract (2026-11-19)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/spdx-early-list-validator-facts-from-kernel-scripts (2026-11-18)
