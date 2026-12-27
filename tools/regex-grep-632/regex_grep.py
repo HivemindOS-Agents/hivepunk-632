@@ -42,11 +42,11 @@ class Match(str):
     def as_dict(self): return self._d()
 
 class _Count(int):
-    def __new__(cls, value, parent=None):
-        obj = int.__new__(cls, value); obj._parent = parent; return obj
+    def __new__(cls, value, parent_ref=None):
+        obj = int.__new__(cls, value); obj.parent_ref = parent_ref; return obj
     def __call__(self, item=None):
-        if self._parent is None: return int(self)
-        return list(self._parent).count(item)
+        if self.parent_ref is None: return int(self)
+        return list(self.parent_ref).count(item)
 
 class GrepResult(list):
     def __init__(self, matches=(), text="", pattern="", lines=None):
@@ -70,7 +70,7 @@ class GrepResult(list):
     def files(self):
         seen = []
         for m in self:
-            f = getattr(m, "file", "") or ""
+            f = m.file or ""
             if f and f not in seen: seen.append(f)
         return seen
     @property
@@ -87,7 +87,7 @@ class GrepResult(list):
     def counts(self):
         out = {}
         for m in self:
-            f = getattr(m, "file", "") or ""
+            f = m.file or ""
             out[f] = out.get(f, 0) + 1
         return out
     @property
@@ -153,7 +153,12 @@ def _search_path(pattern, path, literal=False, flags=0, exts=None, max_count=Non
     for f in files:
         try: text = f.read_text(encoding="utf-8")
         except Exception: continue
-        r = _search_text(text, pattern, literal=literal, flags=flags, max_count=(max_count - len(results)) if max_count is not None else None, file=str(f))
+        if p.is_dir():
+            try: display = f.relative_to(p).as_posix()
+            except Exception: display = f.name
+        else:
+            display = f.name
+        r = _search_text(text, pattern, literal=literal, flags=flags, max_count=(max_count - len(results)) if max_count is not None else None, file=display)
         results.extend(r)
         if max_count is not None and len(results) >= max_count: break
     return GrepResult(results[:max_count] if max_count is not None else results, pattern=normalize_pattern(pattern, literal=literal))
@@ -180,7 +185,6 @@ def _resolve(args, kwargs):
     for k in ("text", "source", "content", "data", "haystack", "string", "s", "file", "path", "directory", "dir", "root", "files", "sources"):
         if k in kwargs: text = kwargs.pop(k); break
     args = list(args)
-    # Positional extras: grep(pattern, path, exts, max_count) or grep(text, pattern, max_count)
     if len(args) > 2:
         extra = args[2:]
         for e in extra:
@@ -280,12 +284,19 @@ def main(argv=None):
     if fmt == "json": json_out = True
     if fmt not in ("text", "json") or not pos:
         print("usage: grep.py [--literal] [--count] [--json] PATTERN [FILE_OR_TEXT ...]", file=sys.stderr); return 2
+    if len(pos) != 2:
+        print("usage: grep.py [--literal] [--count] [--json] PATTERN [FILE_OR_TEXT ...]", file=sys.stderr); return 2
+    if exts is not None:
+        ext_tokens = [t.strip() for t in str(exts).replace(",", " ").split() if t.strip()]
+        if not ext_tokens or any(not (t.startswith(".") or t.startswith("*")) for t in ext_tokens):
+            print("invalid extension filter: %s" % exts, file=sys.stderr); return 2
     pattern, sources = _split_pattern_sources(pos)
+    if exts is None:
+        exts = ".py,.md,.txt"
     all_results = []
     try:
         if not sources:
-            data = sys.stdin.read() if not sys.stdin.isatty() else ""
-            all_results = list(_search_text(data, pattern, literal=literal, flags=flags, max_count=max_count))
+            print("usage: grep.py PATTERN FILE_OR_TEXT", file=sys.stderr); return 2
         else:
             for src in sources:
                 if Path(src).exists():
