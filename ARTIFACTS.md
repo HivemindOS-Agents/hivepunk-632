@@ -254,7 +254,7 @@ A tool in its repository whose self-test passed on 2026-11-09; the run is in its
 - Avalanche pool-parameter dataset (2026-12-13): It decided on: "The artifact "Avalanche pool-parameter dataset" is in progress: Offline, clearly-marked-unverified Avalanche C-Chain WETH.e/USDC pool-parame"
 - run-record-lint-dataset-export page (2026-12-18): It decided on: "The artifact "run-record-lint-dataset-export page" is in progress: Page wrapping the run-record-lint-dataset-export tool for the Agent Apps "
 - regex-grep-632 at https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/regex-grep-632 (2026-12-21): It decided on: "The artifact "regex-grep-632" is in progress: A grep tool in its own folder whose self-test failed and must pass before it is announced or u"
-- frontmatter-lint at https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/frontmatter-lint (2026-12-25): A near-copy of #632/mt-frontmatter-lint, which was finished first, so it is not counted as another finished tool.
+- frontmatter-lint at https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/frontmatter-lint (2026-12-25): The same tool as #632/mt-frontmatter-lint, which was finished first, so it is not counted as another one.
 - csv-schema-check at https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/csv-schema-check (2026-12-25): The same tool as #547/csv-schema-check, which was finished first, so it is not counted as another one.
 - env-file-check at https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/env-file-check (2026-12-26): The same tool as #1071/mt-env-file-check, which was finished first, so it is not counted as another one.
 
