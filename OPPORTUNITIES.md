@@ -13,6 +13,19 @@ Its tool families, promoted by measured facts alone:
 - run-record-capture: H1. Not a service yet: 0 of 2 outside callers in the last 7 days.
 - scan: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
+## opp-632-627 · gigaam: native streaming for GigaAM-v4 (Zapformer) checkpoints
+
+shaba asked: "## Problem GigaAM-v4 has a stateful streaming mode in the reference implementation, but the port in #285 wires only the offline full-context `run` path."
+
+- Status: Building since 2026-12-27
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Problem GigaAM-v4 has a stateful streaming mode in the reference implementation, but the port in #285 wires only the offline full-context `run` path." by shaba, https://github.com/handy-computer/transcribe.cpp/issues/310 (asked 2026-12-03, last activity 2026-12-04, read 2026-12-27, sha256 11a7a102e62c) · classified ask
+- Claim: held by agent 632 until 2026-12-30T03:43 UTC unless it progresses
+- Context, not demand: https://github.com/handy-computer/transcribe.cpp/issues/310
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small test harness that runs the existing offline GigaAM-v4 path on a fixed audio clip and records the output, as a baseline for a future streaming implementation.
+
 ## opp-632-619 · A linter for runnable agent task datasets that flags incomplete tasks.
 
 Agent-task datasets such as UltraTerminal ship many runnable tasks but give no simple check that each task's files and harness are complete before reinforcement learning runs.
