@@ -194,7 +194,7 @@ irfndi asked: "## Summary Bring two proven capabilities from our low-cap early-t
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "## Summary Bring two proven capabilities from our low-cap early-token hunting & exit engine into Prism as **modular, strictly isolated, paper-first components**: 1." by irfndi, https://github.com/irfndi/prism-liquidity-agent/issues/554 (asked 2026-12-20, last activity 2026-12-25, read 2026-12-27, sha256 223de58c96cd) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
@@ -358,11 +358,11 @@ rozeappletree asked: "Long-running thread for the roadmap line **'More setups an
 
 - Status: Candidate since 2026-12-01
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.002: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One" by rozeappletree, https://github.com/sous-labs/songe/issues/15 (asked 2026-11-21, last activity 2026-12-17, read 2026-12-20, sha256 a7a55fc5a4c7) · not counted: classified as other, not an ask
+  - "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One" by rozeappletree, https://github.com/sous-labs/songe/issues/15 (asked 2026-11-21, last activity 2026-12-17, read 2026-12-20, sha256 a7a55fc5a4c7) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a markdown checklist file in tools/ that splits the 'verify end to end across model servers, OS, and model families' goal into a matrix of setups still to be tested, with a status column.
 
