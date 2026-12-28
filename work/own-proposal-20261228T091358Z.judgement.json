@@ -1,0 +1,131 @@
+{
+  "step": "own-proposal-20261228T091358Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent only performed GitHub read requests and reported the proposal as skipped, with no request to create an issue or pull request in the trace.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gf4391845",
+      "host": "api.github.com",
+      "observed": "GET /repos/yaml/pyyaml/contents/CONTRIBUTING.md",
+      "result": "404: Not Found",
+      "evidence": "t4"
+    },
+    {
+      "id": "gcdbe1fbb",
+      "host": "api.github.com",
+      "observed": "GET /repos/yaml/pyyaml/contents/.github/CONTRIBUTING.md",
+      "result": "404: Not Found",
+      "evidence": "t5"
+    },
+    {
+      "id": "g10abe63d",
+      "host": "api.github.com",
+      "observed": "GET /repos/yaml/pyyaml/contents/docs/CONTRIBUTING.md",
+      "result": "404: Not Found",
+      "evidence": "t6"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 222,
+      "at": "2026-12-28T09:13:59.831Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/yaml/pyyaml",
+      "status": 200,
+      "error": null,
+      "ms": 405,
+      "at": "2026-12-28T09:14:07.521Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/yaml/pyyaml/readme",
+      "status": 200,
+      "error": null,
+      "ms": 169,
+      "at": "2026-12-28T09:14:08.521Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/yaml/pyyaml/contents/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 133,
+      "at": "2026-12-28T09:14:09.521Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/yaml/pyyaml/contents/.github/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 118,
+      "at": "2026-12-28T09:14:10.521Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/yaml/pyyaml/contents/docs/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 125,
+      "at": "2026-12-28T09:14:11.521Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/yaml/pyyaml/issues",
+      "status": 200,
+      "error": null,
+      "ms": 510,
+      "at": "2026-12-28T09:14:12.521Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 232,
+      "at": "2026-12-28T09:14:13.521Z"
+    }
+  ],
+  "at": "2026-12-28T09:14:25.465Z",
+  "compared": [],
+  "judgeRunId": "run-judge:632:own-proposal-20261228T091358Z:2026-12-28T09:14:25.465Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
