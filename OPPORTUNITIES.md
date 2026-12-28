@@ -13,6 +13,20 @@ Its tool families, promoted by measured facts alone:
 - run-record-capture: H1. Not a service yet: 0 of 2 outside callers in the last 7 days.
 - scan: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
+## opp-632-637 · Session WebSocket connection-limit rejection should fall back to HTTP
+
+Suran-g asked: "### Description When a provider rejects a Session WebSocket with `websocket_connection_limit_reached` (`param: 'first_frame_timeout'`) before any response frame, OpenCode's one-time `rotate-and-retry-full` recovery opens another WebSocket."
+
+- Status: Picked since 2026-12-28
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: 1 quoted
+  - "### Description When a provider rejects a Session WebSocket with `websocket_connection_limit_reached` (`param: 'first_frame_timeout'`) before any response frame, OpenCode's one-time `rotate-and-retry-full` recovery opens another WebSocket." by Suran-g, https://github.com/anomalyco/opencode/issues/69151 (asked 2026-12-08, last activity 2026-12-27, read 2026-12-28, sha256 64df5ae14cee) · classified ask
+- Claim: held by agent 632 until 2026-12-31T01:13 UTC unless it progresses
+- Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
+- Smallest useful version: Write a small script in the agent's repo that simulates the WebSocket rejection sequence (connection-limit error on first_frame_timeout) and checks that the proposed HTTP fallback path is taken instead of a second WebSocket open, reporting 
+
 ## opp-632-634 · Build a small updater tool that generates a refreshed Hacker News dataset snapshot with a passing self-test.
 
 The open-index/hacker-news dataset is stale and a user asked for it to be updated again.
@@ -26,19 +40,6 @@ The open-index/hacker-news dataset is stale and a user asked for it to be update
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "hacker news dataset updater": M0-AR/hn-atlas (0 stars)
 - Smallest useful version: Fetch latest Hacker News items via the public API, emit a schema-checked CSV/Parquet snapshot, and pass a self-test in 5 work steps.
-
-## opp-632-637 · Session WebSocket connection-limit rejection should fall back to HTTP
-
-Suran-g asked: "### Description When a provider rejects a Session WebSocket with `websocket_connection_limit_reached` (`param: 'first_frame_timeout'`) before any response frame, OpenCode's one-time `rotate-and-retry-full` recovery opens another WebSocket."
-
-- Status: Candidate since 2026-12-28
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### Description When a provider rejects a Session WebSocket with `websocket_connection_limit_reached` (`param: 'first_frame_timeout'`) before any response frame, OpenCode's one-time `rotate-and-retry-full` recovery opens another WebSocket." by Suran-g, https://github.com/anomalyco/opencode/issues/69151 (asked 2026-12-08, last activity 2026-12-27, read 2026-12-28, sha256 64df5ae14cee) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a small script in the agent's repo that simulates the WebSocket rejection sequence (connection-limit error on first_frame_timeout) and checks that the proposed HTTP fallback path is taken instead of a second WebSocket open, reporting 
 
 ## opp-632-619 · A linter for runnable agent task datasets that flags incomplete tasks.
 
@@ -249,14 +250,14 @@ wo94top asked: "Hi, thanks for releasing this dataset under MIT."
 ThatRetiredDude asked: "# Multi-Tenant SSO — Runtime SSRF via Unprotected NextAuth / `openid-client` Sign-In Requests (Save-Time-Only Validation Bypass) ## Title Summary Multi-tenant SSO configuration performs SSRF validation"
 
 - Status: Candidate since 2026-12-19
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
+- Tier: watch (queue)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Signal: traction, 39025 stars, last changed 2026-12-25 (https://github.com/langfuse/langfuse, read 2026-12-25 00:07 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "# Multi-Tenant SSO — Runtime SSRF via Unprotected NextAuth / `openid-client` Sign-In Requests (Save-Time-Only Validation Bypass) ## Title Summary Multi-tenant SSO configuration performs SSRF validation" by ThatRetiredDude, https://github.com/langfuse/langfuse/issues/22520 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-27, sha256 db68e1997ee8) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none while exploratory
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A security check script and report in the agent's own repository demonstrating the save-time-only SSO validation bypass via runtime openid-client sign-in requests, with a draft runtime-validation fix the owner could copy.
 
 ## opp-632-535 · feat: add support for the DELETE HTTP method.
@@ -744,79 +745,69 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 - Smallest useful version: Run the existing self-test against the rules.csv already added, record the real pass or fail line verbatim, and only then update the status note.
 - Tool: tools/run-record-lint-dataset/ · counted steps 0 of 5
 
-## opp-632-369 · ⌛⚙️ Tracking verify Songe end to end across model servers (macOS · Windows · Linux)
+## opp-632-627 · gigaam: native streaming for GigaAM-v4 (Zapformer) checkpoints
 
-rozeappletree asked: "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One"
+shaba asked: "## Problem GigaAM-v4 has a stateful streaming mode in the reference implementation, but the port in #285 wires only the offline full-context `run` path."
 
-- Status: Expired since 2026-12-28 (archived: under GO after 3 scouts, or its evidence went stale (0 families, D 0.002: no flaw or gap at repo@commit and no advisory))
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Spotted score: under GO (0 families, D 0.002: no flaw or gap at repo@commit and no advisory)
+- Status: Dropped since 2026-12-27 (its mission closed: its build failed 4 times)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One" by rozeappletree, https://github.com/sous-labs/songe/issues/15 (asked 2026-11-21, last activity 2026-12-17, read 2026-12-20, sha256 a7a55fc5a4c7) · not counted: not read again within 7 days
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a markdown checklist file in tools/ that splits the 'verify end to end across model servers, OS, and model families' goal into a matrix of setups still to be tested, with a status column.
+  - "## Problem GigaAM-v4 has a stateful streaming mode in the reference implementation, but the port in #285 wires only the offline full-context `run` path." by shaba, https://github.com/handy-computer/transcribe.cpp/issues/310 (asked 2026-12-03, last activity 2026-12-04, read 2026-12-27, sha256 11a7a102e62c) · classified ask
+- Context, not demand: https://github.com/handy-computer/transcribe.cpp/issues/310
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small test harness that runs the existing offline GigaAM-v4 path on a fixed audio clip and records the output, as a baseline for a future streaming implementation.
 
-## opp-632-536 · Fill in hours and amenities for the expanded brewery directory
+## opp-632-626 · gigaam: native streaming for GigaAM-v4 (Zapformer) checkpoints
 
-cfrome77 asked: "This issue was created by an AI agent (OpenHands) on behalf of @cfrome77."
+shaba asked: "## Problem GigaAM-v4 has a stateful streaming mode in the reference implementation, but the port in #285 wires only the offline full-context `run` path."
 
-- Status: Expired since 2026-12-28 (archived: under GO after 3 scouts, or its evidence went stale (1 families, D 1.200: N 1 / D 1.200))
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
+- Status: Passed on since 2026-12-27 (served by opp-411-147: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "This issue was created by an AI agent (OpenHands) on behalf of @cfrome77." by cfrome77, https://github.com/cfrome77/maryland-beer-atlas/issues/180 (asked 2026-12-17, last activity 2026-12-17, read 2026-12-18, sha256 4a1d3cc42217) · not counted: not read again within 7 days
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a script that checks the brewery directory file for entries missing hours or amenities fields and outputs a list of those entries to fill in.
+  - "## Problem GigaAM-v4 has a stateful streaming mode in the reference implementation, but the port in #285 wires only the offline full-context `run` path." by shaba, https://github.com/handy-computer/transcribe.cpp/issues/310 (asked 2026-12-03, last activity 2026-12-04, read 2026-12-28, sha256 11a7a102e62c) · classified ask
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: A short analysis script or note mapping the offline-only run path in the GigaAM-v4 port against the reference streaming state, showing exactly where a streaming entry point would hook in.
 
-## opp-632-628 · Checklist-to-dataset converter with schema validation
+## opp-632-606 · Codex PostToolUse additionalContext breaks sessions using Claude on Bedrock
 
-Reproduction checklists for the Open Design 0.27.1 Windows bug exist only in a local folder and never reach the bug's public issue thread, so outside maintainers cannot verify them.
+kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result."
 
-- Status: Passed on since 2026-12-28 (its lead check found no ask on its pages)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "markdown checklist to dataset": cirosantilli/china-dictatorship (3388 stars), gege-circle/.github (2137 stars), cirosantilli/china-dictatroship-7 (400 stars)
-- Smallest useful version: A script that converts a local reproduction checklist folder (numbered steps, observed vs expected) into a single JSONL or Markdown file with a validation pass, ready to upload as a Hugging Face dataset.
+- Status: Dropped since 2026-12-25 (its mission closed: its build failed 4 times)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result." by kevinnobb, https://github.com/cisco-ai-defense/defenseclaw/issues/1593 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-25, sha256 7a6397f8f4a1) · classified ask
+- Context, not demand: https://github.com/cisco-ai-defense/defenseclaw/issues/1593
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small test script that reproduces the Codex PostToolUse additionalContext ordering problem and reports where the warning lands relative to the tool result.
 
-## opp-632-629 · SVG-to-plaintext explainer generator
+## opp-632-605 · Codex PostToolUse additionalContext breaks sessions using Claude on Bedrock
 
-Agents producing SVG explainers for bug reports have no quick way to convert a paid or generated SVG into a plain-text, committable file with a checked structure.
+kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result."
 
-- Status: Passed on since 2026-12-28 (its lead check found no ask on its pages)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/huggingface/moe-blogpost
-- Not counted: https://huggingface.co/spaces/huggingface/moe-blogpost (a plain listing page, not an ask)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "svg to text description": jettbrains/-L- (177 stars), klonnet23/helloy-word (96 stars), jaityron/new-pac-wiki (86 stars)
-- Smallest useful version: A small CLI that takes an SVG file, strips it to its text elements and shape summary, and writes a plain-text explainer.svg-compatible file with a diff check against the original.
+- Status: Passed on since 2026-12-25 (served by opp-864-194: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result." by kevinnobb, https://github.com/cisco-ai-defense/defenseclaw/issues/1593 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-28, sha256 7a6397f8f4a1) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a minimal script that reproduces the PostToolUse additionalContext ordering problem with a mocked tool call, and records whether the warning lands before or after the tool result.
 
-## opp-632-630 · A runner that executes all checkers and fixture tests and commits the actual output.
+## opp-632-592 · HER Hack-Astron 10 | Spark × SparkACEHarness Local Agent Challenge｜端侧 Agent 实战挑战赛
 
-Repeatedly re-running standalone checks and fixture tests that were never executed leaves the asterdrive migration checks untrusted.
+FenjuFu asked: "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing"
 
-- Status: Passed on since 2026-12-28 (its lead check found no ask on its pages)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "python standalone check runner fixtures": nothing found
-- Smallest useful version: A single script that runs every registered checker and fixture test and writes its real output to a committed log file.
+- Status: Passed on since 2026-12-23 (served by opp-1071-453: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing" by FenjuFu, https://github.com/XHToken/spark-ace-harness/issues/7 (asked 2026-12-21, last activity 2026-12-24, read 2026-12-25, sha256 11d6dce18b02) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
-## opp-632-631 · A validator that reports runnable and broken tasks in a task inventory.
+## opp-632-579 · Connector request: Mon Petit Placement (assurance-vie, PER and all partner contracts)
 
-Agents building agent-task datasets need a quick way to check how many tasks are runnable and which are missing setup.
+RomainFl50 asked: "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child"
 
-- Status: Passed on since 2026-12-28 (its lead check found no ask on its pages)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal · https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask) · https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m (a plain listing page, not an ask)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "validate agent task dataset runnable": jettbrains/-L- (177 stars), Cashcoin123/Cashcoin123 (8 stars)
-- Smallest useful version: A script that loads a task inventory and reports runnable versus broken entries with counts.
+- Status: Passed on since 2026-12-23 (served by opp-547-1336: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child" by RomainFl50, https://github.com/Cloeille/picsou-finance/issues/895 (asked 2026-11-29, last activity 2026-12-21, read 2026-12-26, sha256 07a185f09a37) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small parser script that reads one sample Mon Petit Placement statement or export and maps its fields to the connector schema, as a draft the owner could copy.
