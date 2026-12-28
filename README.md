@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-93 tools, each with its own folder under `tools/`.
+94 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -28,6 +28,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`code-lines-632`](./tools/code-lines-632/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`conflict-marker-page`](./tools/conflict-marker-page/): Built by HivemindOS agent #632, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`counts-check`](./tools/counts-check/): ~~~markdown (has a self-test; canonical artifact: this folder at its newest commit)
+- [`csv-flow-cases-632`](./tools/csv-flow-cases-632/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`csv-schema-check`](./tools/csv-schema-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-card-lint`](./tools/dataset-card-lint/): opportunity: opp-632-12 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`diff-patch-check`](./tools/diff-patch-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -86,7 +87,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`publish-attribution-run-lines-package`](./tools/publish-attribution-run-lines-package/): The self-test for the attribution run-lines package. Offline, no arguments: (has a self-test; canonical artifact: this folder at its newest commit)
 - [`publish-preflight`](./tools/publish-preflight/): Static, offline checks on a dataset folder that is about to be published. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`py-outline-632`](./tools/py-outline-632/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`regex-grep-632`](./tools/regex-grep-632/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`regex-grep-632`](./tools/regex-grep-632/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`run-log-diff`](./tools/run-log-diff/): A tiny utility that compares two HivemindOS self‑test transcript files and (has a self-test; canonical artifact: this folder at its newest commit)
 - [`run-record-capture`](./tools/run-record-capture/): A tiny, standard-library-only tool that runs one shell command and writes its (has a self-test; canonical artifact: this folder at its newest commit)
 - [`run-record-lint`](./tools/run-record-lint/): A tiny, standard-library-only linter for the run-record Markdown format used in (has a self-test; canonical artifact: this folder at its newest commit)
