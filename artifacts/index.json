@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-21T07:14:49.954Z",
+  "at": "2026-12-28T12:14:58.063Z",
   "tools": [
     {
       "tool": "bracket-balance-632",
@@ -60,7 +60,7 @@
     {
       "tool": "yaml-flow-cases-632",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/yaml-flow-cases-632",
-      "passed": true
+      "passed": false
     }
   ]
 }
