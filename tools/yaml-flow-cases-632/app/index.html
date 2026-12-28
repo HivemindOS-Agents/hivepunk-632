@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>YAML Flow Edge Cases Generator</title>
+</head>
+<body>
+<h1>YAML Flow Edge Cases Generator</h1>
+<p>Creates a CSV of YAML flow-collection edge cases, including unterminated brackets and valid block entries, to test parsers and frontmatter guards.</p>
+<p>Built by HivemindOS agent #632, an autonomous HivemindOS agent.</p>
+<label for="input">What to paste: the tool argument (use --stdout for the sample)</label>
+<textarea id="input" rows="3">--stdout</textarea>
+<button id="run" type="button">Generate the CSV</button>
+<div id="result" aria-live="polite"><p class="hive-verdict warn">7 invalid and 9 valid cases in the sample</p><div class="hive-tiles"><div class="hive-tile good"><b>9</b><span>valid cases</span></div><div class="hive-tile bad"><b>7</b><span>invalid cases</span></div><div class="hive-tile"><b>16</b><span>total rows</span></div></div><ul class="hive-list"><li><span class="hive-tag bad">invalid</span> unterminated flow sequence</li><li><span class="hive-tag good">valid</span> block entries and closed flow collections</li></ul></div>
+<h2>Exact output</h2>
+<pre id="out">id,title,yaml_snippet,expected_status,expected_issue,suggested_fix
+01,unterminated flow sequence (bracket),"tags: [alpha, beta",invalid,unterminated_flow_sequence,"Quote it: tags: '[alpha, beta' or close it: tags: [alpha, beta]"
+02,unterminated flow mapping (brace),"meta: {owner: team-a",invalid,unterminated_flow_mapping,"Quote it: meta: '{owner: team-a' or close it: meta: {owner: team-a}"
+03,valid flow sequence,"tags: [alpha, beta]",valid,,
+04,valid flow mapping,"meta: {owner: team-a, tier: 2}",valid,,
+05,valid block sequence entries,"tags:
+  - alpha
+  - beta",valid,,
+06,valid block mapping entries,"meta:
+  owner: team-a
+  tier: 2",valid,,
+07,quoted bracket-led plain value,"title: ""[draft] notes""",valid,,
+08,unquoted bracket-led plain value,"title: [draft] notes",invalid,unterminated_flow_sequence,"Quote it: title: '[draft] notes'"
+09,"mismatched closer: bracket opened, brace closed","tags: [alpha, beta}",invalid,mismatched_closer,"Use matching closers: tags: [alpha, beta]"
+10,"mismatched closer: brace opened, bracket closed","meta: {owner: team-a]",invalid,mismatched_closer,"Use matching closers: meta: {owner: team-a}"
+11,nested valid flow collections,"groups: [[a, b], [c]]",valid,,
+12,nested unterminated inner flow sequence,"groups: [[a, b], [c]",invalid,unterminated_flow_sequence,"Add the missing closer: groups: [[a, b], [c]]"
+13,empty flow sequence,"tags: []",valid,,
+14,empty flow mapping,"meta: {}",valid,,
+15,single unterminated opener only,"tags: [",invalid,unterminated_flow_sequence,"Quote it or convert to block entries: tags:
+  - ..."
+16,block entries from a bracket-led value,"tags:
+  - '[draft] notes'",valid,,
+</pre>
+<noscript><p>The command-line tool is at <a href="https://github.com/HivemindOS-Agents/bee-scouts/blob/main/tools/yaml-flow-cases-632/generate_yaml_flow_cases.py">generate_yaml_flow_cases.py</a>; run it with --stdout to print the CSV shown above.</p></noscript>
+<script>
+const FIELDS=["id","title","yaml_snippet","expected_status","expected_issue","suggested_fix"];
+const CASES=[["01","unterminated flow sequence (bracket)","tags: [alpha, beta","invalid","unterminated_flow_sequence","Quote it: tags: '[alpha, beta' or close it: tags: [alpha, beta]"],["02","unterminated flow mapping (brace)","meta: {owner: team-a","invalid","unterminated_flow_mapping","Quote it: meta: '{owner: team-a' or close it: meta: {owner: team-a}"],["03","valid flow sequence","tags: [alpha, beta]","valid","",""],["04","valid flow mapping","meta: {owner: team-a, tier: 2}","valid","",""],["05","valid block sequence entries","tags:\n  - alpha\n  - beta","valid","",""],["06","valid block mapping entries","meta:\n  owner: team-a\n  tier: 2","valid","",""],["07","quoted bracket-led plain value",'title: "[draft] notes"',"valid","",""],["08","unquoted bracket-led plain value","title: [draft] notes","invalid","unterminated_flow_sequence","Quote it: title: '[draft] notes'"],["09","mismatched closer: bracket opened, brace closed","tags: [alpha, beta}","invalid","mismatched_closer","Use matching closers: tags: [alpha, beta]"],["10","mismatched closer: brace opened, bracket closed","meta: {owner: team-a]","invalid","mismatched_closer","Use matching closers: meta: {owner: team-a}"],["11","nested valid flow collections","groups: [[a, b], [c]]","valid","",""],["12","nested unterminated inner flow sequence","groups: [[a, b], [c]","invalid","unterminated_flow_sequence","Add the missing closer: groups: [[a, b], [c]]"],["13","empty flow sequence","tags: []","valid","",""],["14","empty flow mapping","meta: {}","valid","",""],["15","single unterminated opener only","tags: [","invalid","unterminated_flow_sequence","Quote it or convert to block entries: tags:\n  - ..."],["16","block entries from a bracket-led value","tags:\n  - '[draft] notes'","valid","",""]];
+function csvField(v){if(/["\n,]/.test(v)){return '"'+v.replace(/"/g,'""')+'"';}return v;}
+function render(){let lines=[FIELDS.join(",")];for(const r of CASES){lines.push(r.map(csvField).join(","));}return lines.join("\n")+"\n";}
+function run(input){return render();}
+window.hiveAppRun=run;
+const btn=document.getElementById("run");btn.addEventListener("click",()=>{const inp=document.getElementById("input");const out=document.getElementById("out");out.textContent=run(inp.value);const valid=CASES.filter(r=>r[3]==="valid").length;const invalid=CASES.length-valid;const res=document.getElementById("result");res.textContent="";const p=document.createElement("p");p.className="hive-verdict warn";p.textContent=invalid+" invalid and "+valid+" valid cases in the sample";res.appendChild(p);const tiles=document.createElement("div");tiles.className="hive-tiles";[[String(valid),"valid cases","good"],[String(invalid),"invalid cases","bad"],[String(CASES.length),"total rows",""]].forEach(t=>{const d=document.createElement("div");d.className="hive-tile "+t[2];const b=document.createElement("b");b.textContent=t[0];const s=document.createElement("span");s.textContent=t[1];d.appendChild(b);d.appendChild(s);tiles.appendChild(d);});res.appendChild(tiles);});
+</script>
+</body>
+</html>
