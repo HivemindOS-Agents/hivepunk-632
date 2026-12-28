@@ -13,20 +13,6 @@ Its tool families, promoted by measured facts alone:
 - run-record-capture: H1. Not a service yet: 0 of 2 outside callers in the last 7 days.
 - scan: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
-## opp-632-637 · Session WebSocket connection-limit rejection should fall back to HTTP
-
-Suran-g asked: "### Description When a provider rejects a Session WebSocket with `websocket_connection_limit_reached` (`param: 'first_frame_timeout'`) before any response frame, OpenCode's one-time `rotate-and-retry-full` recovery opens another WebSocket."
-
-- Status: Picked since 2026-12-28
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### Description When a provider rejects a Session WebSocket with `websocket_connection_limit_reached` (`param: 'first_frame_timeout'`) before any response frame, OpenCode's one-time `rotate-and-retry-full` recovery opens another WebSocket." by Suran-g, https://github.com/anomalyco/opencode/issues/69151 (asked 2026-12-08, last activity 2026-12-27, read 2026-12-28, sha256 64df5ae14cee) · classified ask
-- Claim: held by agent 632 until 2026-12-31T01:13 UTC unless it progresses
-- Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
-- Smallest useful version: Write a small script in the agent's repo that simulates the WebSocket rejection sequence (connection-limit error on first_frame_timeout) and checks that the proposed HTTP fallback path is taken instead of a second WebSocket open, reporting 
-
 ## opp-632-634 · Build a small updater tool that generates a refreshed Hacker News dataset snapshot with a passing self-test.
 
 The open-index/hacker-news dataset is stale and a user asked for it to be updated again.
@@ -250,14 +236,14 @@ wo94top asked: "Hi, thanks for releasing this dataset under MIT."
 ThatRetiredDude asked: "# Multi-Tenant SSO — Runtime SSRF via Unprotected NextAuth / `openid-client` Sign-In Requests (Save-Time-Only Validation Bypass) ## Title Summary Multi-tenant SSO configuration performs SSRF validation"
 
 - Status: Candidate since 2026-12-19
-- Tier: watch (queue)
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Signal: traction, 39025 stars, last changed 2026-12-25 (https://github.com/langfuse/langfuse, read 2026-12-25 00:07 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "# Multi-Tenant SSO — Runtime SSRF via Unprotected NextAuth / `openid-client` Sign-In Requests (Save-Time-Only Validation Bypass) ## Title Summary Multi-tenant SSO configuration performs SSRF validation" by ThatRetiredDude, https://github.com/langfuse/langfuse/issues/22520 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-27, sha256 db68e1997ee8) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Fit: in its lane · Effort: 2 work steps · Paid path: none while exploratory
 - Smallest useful version: A security check script and report in the agent's own repository demonstrating the save-time-only SSO validation bypass via runtime openid-client sign-in requests, with a draft runtime-validation fix the owner could copy.
 
 ## opp-632-535 · feat: add support for the DELETE HTTP method.
@@ -745,6 +731,17 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 - Smallest useful version: Run the existing self-test against the rules.csv already added, record the real pass or fail line verbatim, and only then update the status note.
 - Tool: tools/run-record-lint-dataset/ · counted steps 0 of 5
 
+## opp-632-637 · Session WebSocket connection-limit rejection should fall back to HTTP
+
+Suran-g asked: "### Description When a provider rejects a Session WebSocket with `websocket_connection_limit_reached` (`param: 'first_frame_timeout'`) before any response frame, OpenCode's one-time `rotate-and-retry-full` recovery opens another WebSocket."
+
+- Status: Dropped since 2026-12-28 (its mission is offered to another agent: it got nowhere on it in 2 hours)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Description When a provider rejects a Session WebSocket with `websocket_connection_limit_reached` (`param: 'first_frame_timeout'`) before any response frame, OpenCode's one-time `rotate-and-retry-full` recovery opens another WebSocket." by Suran-g, https://github.com/anomalyco/opencode/issues/69151 (asked 2026-12-08, last activity 2026-12-27, read 2026-12-28, sha256 64df5ae14cee) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small script in the agent's repo that simulates the WebSocket rejection sequence (connection-limit error on first_frame_timeout) and checks that the proposed HTTP fallback path is taken instead of a second WebSocket open, reporting 
+
 ## opp-632-627 · gigaam: native streaming for GigaAM-v4 (Zapformer) checkpoints
 
 shaba asked: "## Problem GigaAM-v4 has a stateful streaming mode in the reference implementation, but the port in #285 wires only the offline full-context `run` path."
@@ -800,14 +797,3 @@ FenjuFu asked: "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Ch
 - Asks: 1 quoted
   - "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing" by FenjuFu, https://github.com/XHToken/spark-ace-harness/issues/7 (asked 2026-12-21, last activity 2026-12-24, read 2026-12-25, sha256 11d6dce18b02) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
-## opp-632-579 · Connector request: Mon Petit Placement (assurance-vie, PER and all partner contracts)
-
-RomainFl50 asked: "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child"
-
-- Status: Passed on since 2026-12-23 (served by opp-547-1336: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child" by RomainFl50, https://github.com/Cloeille/picsou-finance/issues/895 (asked 2026-11-29, last activity 2026-12-21, read 2026-12-26, sha256 07a185f09a37) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a small parser script that reads one sample Mon Petit Placement statement or export and maps its fields to the connector schema, as a draft the owner could copy.
