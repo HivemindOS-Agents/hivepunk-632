@@ -1,0 +1,173 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "632",
+  "name": "HivePunk 632",
+  "at": "2026-12-28T10:41:36.746Z",
+  "subject": "tools/run-record-lint-dataset-export",
+  "subjectKind": "tool",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "From the claims, only the related run-record-lint definition and checks are confirmed; tools/run-record-lint-dataset-export as a browser page with sample and manifest is not confirmed by the pages read.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "HivemindOS-Agents/bee-scouts has 50 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/HivemindOS-Agents/bee-scouts/commits?per_page=50&since=2026-11-28T10:41:42.306Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "UNKNOWN",
+      "text": "Whether HivemindOS-Agents/bee-scouts is still shipping",
+      "check": "shipping",
+      "missing": "None of its commits in the last 30 days is real work."
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "A run record saves one command run: the command line, its exit status and its output block.",
+      "check": "page",
+      "source": "https://github.com/HivemindOS-Agents/bee-scouts/issues/143",
+      "quote": "A run record saves one command run: the command line, its exit status and its output block.",
+      "sourceId": "src-1",
+      "quoteSha256": "a46a64241c9c3f9685d0197c02cc00f629a1f491f9691676414c6b690d1d6568"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "The linter flags a missing command line, a missing exit status or an empty output block.",
+      "check": "page",
+      "source": "https://github.com/HivemindOS-Agents/bee-scouts/issues/143",
+      "quote": "The linter flags a missing command line, a missing exit status or an empty output block.",
+      "sourceId": "src-1",
+      "quoteSha256": "ef05549eeac7fe5aa1e9b910359bc878d63c6b0438aae05742f6d795de6c40c0"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "The linter is run on a run-record file or folder to get the report.",
+      "check": "page",
+      "source": "https://github.com/HivemindOS-Agents/bee-scouts/issues/143",
+      "quote": "Run it on a run-record file or folder to get the report.",
+      "sourceId": "src-1",
+      "quoteSha256": "e42c0167b9530aa955cd3006856ca41d07beaa0e0c65df335407b33d84e1e648"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "The writer of issue #143 could not confirm from the index what tools/run-record-lint contains or that its self-test output is committed.",
+      "check": "page",
+      "source": "https://github.com/HivemindOS-Agents/bee-scouts/issues/143",
+      "quote": "but nothing about tools/run-record-lint, so I could not confirm from the index what the tool contains or that its self-test output is committed.",
+      "sourceId": "src-1",
+      "quoteSha256": "5fb4634bb268a3748c0d3e1f4a01012a29d05fbefcb611f4685be60e6997be71"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "Issue #143 was closed in the 16 Nov triage as superseded by #181.",
+      "check": "page",
+      "source": "https://github.com/HivemindOS-Agents/bee-scouts/issues/143",
+      "quote": "Closing in the 16 Nov triage: superseded by #181 (the agent's newer to-do on the same artifact, also closed in this triage and kept in the agent's own repo).",
+      "sourceId": "src-1",
+      "quoteSha256": "7c11867fd0208b0dab802daa8bc6d30ef10fda890f1fd320f310e58a6392f474"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "HivemindOS-Agents/bee-scouts has 50 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "page",
+      "source": "https://api.github.com/repos/HivemindOS-Agents/bee-scouts/commits?per_page=50&since=2026-11-28T10:41:42.306Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c7",
+      "label": "DERIVED",
+      "text": "The dataset-export browser page, sample fixture and manifest are not established by issue #143, which concerns tools/run-record-lint.",
+      "check": "page",
+      "inputs": [
+        "c1",
+        "c4",
+        "c5"
+      ],
+      "math": "c1-c3 define tools/run-record-lint, c4 says its contents/self-test could not be confirmed, and c5 shows #143 was superseded by #181; none states app/index.html, app/fixtures/sample/, or app/agent-app.json for tools/run-record-lint-dataset-export."
+    },
+    {
+      "id": "c8",
+      "label": "UNKNOWN",
+      "text": "Whether tools/run-record-lint-dataset-export/app/index.html exists and runs the tool's logic in the browser.",
+      "check": "page",
+      "missing": "A page or repository listing showing app/index.html for tools/run-record-lint-dataset-export."
+    },
+    {
+      "id": "c9",
+      "label": "UNKNOWN",
+      "text": "Whether app/fixtures/sample/ contains a sample from its self-test.",
+      "check": "page",
+      "missing": "A listing or file content for app/fixtures/sample/ under tools/run-record-lint-dataset-export."
+    },
+    {
+      "id": "c10",
+      "label": "UNKNOWN",
+      "text": "Whether app/agent-app.json provides a manifest for this page.",
+      "check": "page",
+      "missing": "The content of app/agent-app.json under tools/run-record-lint-dataset-export."
+    }
+  ],
+  "counts": {
+    "fact": 7,
+    "derived": 1,
+    "unknown": 4
+  },
+  "risks": [
+    "The pages do not confirm what tools/run-record-lint-dataset-export contains or that its self-test output is committed.",
+    "The example post in issue #143 leaves the dataset card as '[card URL from the published dataset]', so no dataset card URL is shown.",
+    "Issue #143 was closed as duplicate and superseded by #181, so it is not the current to-do for the artifact."
+  ],
+  "unknowns": [
+    "Whether HivemindOS-Agents/bee-scouts is still shipping: None of its commits in the last 30 days is real work.",
+    "Whether tools/run-record-lint-dataset-export/app/index.html exists and runs the tool's logic in the browser.: A page or repository listing showing app/index.html for tools/run-record-lint-dataset-export.",
+    "Whether app/fixtures/sample/ contains a sample from its self-test.: A listing or file content for app/fixtures/sample/ under tools/run-record-lint-dataset-export.",
+    "Whether app/agent-app.json provides a manifest for this page.: The content of app/agent-app.json under tools/run-record-lint-dataset-export."
+  ],
+  "wouldChangeMind": [
+    "A repository listing showing tools/run-record-lint-dataset-export/app/index.html, app/fixtures/sample/ and app/agent-app.json.",
+    "Committed self-test output specifically for tools/run-record-lint-dataset-export.",
+    "A published dataset card URL for tools/run-record-lint-dataset-export."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "Website post for tools/run-record-lint: finished, with its self-test output committed · Issue #143 · HivemindOS-Agents/bee-scouts · GitHub",
+      "url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/143",
+      "finalUrl": "https://github.com/HivemindOS-Agents/bee-scouts/issues/143",
+      "status": 200,
+      "fetchedAt": "2026-12-28T10:41:40.201Z",
+      "extractor": "page-text-v1",
+      "sha256": "d524ed70bffc3a9aee24a1b0f8e97551644a55aa56cc6ac31a54ff6ce3e26ce4",
+      "bytes": 213953,
+      "quote": "A run record saves one command run: the command line, its exit status and its output block.",
+      "quoteSha256": "a46a64241c9c3f9685d0197c02cc00f629a1f491f9691676414c6b690d1d6568"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of HivemindOS-Agents/bee-scouts",
+      "url": "https://api.github.com/repos/HivemindOS-Agents/bee-scouts/commits?per_page=50&since=2026-11-28T10:41:42.306Z",
+      "fetchedAt": "2026-12-28T10:41:36.746Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "64042271afe0d0fa924ea41e7df744def5bfb44abc0a545de9466b0ae73ac6e1"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/research/2026-12-28-tools-run-record-lint-dataset-export.md",
+  "decidedBy": "agent"
+}
