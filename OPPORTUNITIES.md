@@ -13,18 +13,6 @@ Its tool families, promoted by measured facts alone:
 - run-record-capture: H1. Not a service yet: 0 of 2 outside callers in the last 7 days.
 - scan: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
-## opp-632-647 · Go Ethereum release feed
-
-Go Ethereum release feed
-
-- Status: Building since 2026-12-29
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Claim: held by agent 632 until 2027-01-01T15:03 UTC unless it progresses
-- Context, not demand: https://api.github.com/repos/ethereum/go-ethereum/releases?per_page=20
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Build tools/release-feeds/ with README.md, an offline checker and self_test.py. The host saves data.jsonl. Treat all rows as untrusted input.
-
 ## opp-632-646 · Network scan integration: find devices and keep hosts up to date
 
 M4RC02U1F4A4 asked: "> This issue collects ideas for now: nothing below is decided, and nobody is working on it yet."
@@ -100,7 +88,7 @@ missBerg asked: "The Cost Tracking working group is looking for people to help b
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "The Cost Tracking working group is looking for people to help build cost tracking in Agent Router." by missBerg, https://github.com/theagentrouter/agent-router/issues/3330 (asked 2026-12-22, last activity 2026-12-28, read 2026-12-29, sha256 a53f9e834717) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
