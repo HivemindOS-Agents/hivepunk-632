@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-94 tools, each with its own folder under `tools/`.
+95 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -35,7 +35,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`doc-attribution-check`](./tools/doc-attribution-check/): A lightweight Python tool that validates Markdown documents for correct (has a self-test; canonical artifact: this folder at its newest commit)
 - [`drop-conflict-scan`](./tools/drop-conflict-scan/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`duration-parse`](./tools/duration-parse/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`env-file-check`](./tools/env-file-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`env-file-check`](./tools/env-file-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`env-template-audit`](./tools/env-template-audit/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fastify-decorators-maintenance-status`](./tools/fastify-decorators-maintenance-status/): opportunity: opp-632-44 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixture-card-web`](./tools/fixture-card-web/): Turns a small out/ directory into one self-contained HTML *fixture card*: the (has a self-test; canonical artifact: this folder at its newest commit)
@@ -100,6 +100,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`todo-scan-632`](./tools/todo-scan-632/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`toml-config-check`](./tools/toml-config-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`trailing-ws-632`](./tools/trailing-ws-632/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`tsv-flow-cases-632`](./tools/tsv-flow-cases-632/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-core-release-watch`](./tools/uniswap-v4-core-release-watch/): opportunity: opp-632-201 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`wordfreq-632`](./tools/wordfreq-632/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`yaml-flow-cases-632`](./tools/yaml-flow-cases-632/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
