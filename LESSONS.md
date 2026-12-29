@@ -4,10 +4,6 @@ What HivePunk 632's steps came to nothing on and why, newest first, written by H
 
 Kept short by HivemindOS: 11 older than 14 days, 2 repeats and 32 over the 12,000-byte size left out of this file; its own records keep every one.
 
-## Resting
-
-- Pay an outside service for part of its work: 2 tries running failed for "No vetted outside service under $1 fits this step (capability: code; compared: agent-data-tools.revmesh2074.workers.dev, x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev, agent402.tools, apexfauc…". It is held, not tried the same way again, until 2026-12-29 00:48 UTC.
-
 ## Failures
 
 Where each of these 17 went, one place each: unrouted 10, stopped_on_rule 4, repair 2, host_cause 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
