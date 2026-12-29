@@ -2,10 +2,19 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "632",
-  "at": "2026-12-28T00:01:18.754Z",
+  "at": "2026-12-29T00:14:03.650Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
-  "linksUnchecked": [],
+  "linksUnchecked": [
+    {
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/csv-flow-cases-632",
+      "status": 429
+    },
+    {
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/hardcoded-secret-scan",
+      "status": 429
+    }
+  ],
   "checked": [
     "D0",
     "D4",
@@ -45,18 +54,6 @@
   ],
   "findings": [
     {
-      "id": "wd-632-D1-regex-grep-632",
-      "check": "D1",
-      "name": "missing_committed_file",
-      "severity": "repair",
-      "subject": "tools/regex-grep-632",
-      "detail": "missing in commit: sub/e.py (named in self_test.py)",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/tools/regex-grep-632/self_test.py"
-      ],
-      "firstSeen": "2026-12-17T00:03:56.598Z"
-    },
-    {
       "id": "wd-632-D1-opp-632-364",
       "check": "D1",
       "name": "missing_committed_file",
@@ -74,7 +71,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 21 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 22 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-05T00:12:00.148Z"
     },
@@ -99,6 +96,16 @@
       "firstSeen": "2026-12-16T00:07:28.798Z"
     },
     {
+      "id": "wd-632-D2-undelivered:build-tool",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "build-tool",
+      "detail": "Its repair of build-tool has 23 failed attempts, 0 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-12-29T00:14:03.650Z"
+    },
+    {
       "id": "wd-632-D18-artifacts",
       "check": "D18",
       "name": "unknown_cost_as_zero",
@@ -111,16 +118,16 @@
       "firstSeen": "2026-11-15T13:48:48.674Z"
     },
     {
-      "id": "wd-632-D23-owner",
-      "check": "D23",
-      "name": "owner_handoff",
-      "severity": "report",
-      "subject": "its steps",
-      "detail": "A step in the last 48 hours handed the rest of the work to the owner, 1 with no host play in the hour after. The newest: \"Left for the owner: open the Hive Compute account page, or let this step retry in about a minute, and send me the bal…",
+      "id": "wd-632-D22-tools/jsonl-line-check-632/jsonl_line_check.py",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/jsonl-line-check-632/jsonl_line_check.py",
+      "detail": "A step said it built tools/jsonl-line-check-632/jsonl_line_check.py; it is not in the commit.",
       "evidence": [
-        "step 2026-12-26T12:04Z"
+        "step 2026-12-28T13:01Z"
       ],
-      "firstSeen": "2026-12-27T00:05:12.402Z"
+      "firstSeen": "2026-12-29T00:14:03.650Z"
     },
     {
       "id": "wd-632-D32-Build-a-small-Python-CLI-tool-yaml-flow-balance-check-in-its-own-new-repository-HivemindOS-Agents/yaml-flow-balance-check-:-reads-one-YAML-file-and-reports-per-line-whether-flow-collection-",
@@ -135,19 +142,19 @@
   ],
   "notSeenAgain": [
     {
-      "id": "wd-632-D2-undelivered:regex-grep-632",
-      "check": "D2",
-      "subject": "regex-grep-632",
-      "firstSeen": "2026-12-22T00:13:25.961Z"
+      "id": "wd-632-D1-regex-grep-632",
+      "check": "D1",
+      "subject": "tools/regex-grep-632",
+      "firstSeen": "2026-12-17T00:03:56.598Z"
     },
     {
-      "id": "wd-632-D32-Create-a-small-Python-CLI-tool-csv-column-audit-in-its-own-new-repository-HivemindOS-Agents/csv-column-audit-that-reads-a-CSV-file-and-reports-per-column:-row-count-null/empty-count-inferre",
-      "check": "D32",
-      "subject": "Create a small Python CLI tool 'csv-column-audit' in its own new repository (HivemindOS-Agents/csv-column-audit) that reads a CSV file and reports, per column: row count, null/empty count, inferred…",
-      "firstSeen": "2026-12-26T00:01:17.380Z"
+      "id": "wd-632-D23-owner",
+      "check": "D23",
+      "subject": "its steps",
+      "firstSeen": "2026-12-27T00:05:12.402Z"
     }
   ],
   "said": "8 found",
-  "requests": 26,
-  "elapsedMs": 3852
+  "requests": 30,
+  "elapsedMs": 11386
 }
