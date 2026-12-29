@@ -4,11 +4,7 @@ from __future__ import annotations
 
 import csv
 import io
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).parent))
-from generate_yaml_flow_cases import FIELDS, cases, render_csv  # noqa: E402
+from generate_yaml_flow_cases import FIELDS, cases, render_csv
 
 
 def main() -> int:
