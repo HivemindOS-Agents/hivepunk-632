@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-28T14:43:27Z",
+  "written_at": "2026-12-29T02:50:49Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -656,7 +656,7 @@
     },
     {
       "id": "yaml-flow-cases-632",
-      "says": "has a self-test",
+      "says": "self-test fails",
       "self_test": "tools/yaml-flow-cases-632/self_test.py",
       "bundle": "proofs/prf-632-yaml-flow-cases-632-76f4ee7.json",
       "commit": "76f4ee7e61f0888c63c2801e765cce124d5f4681"
