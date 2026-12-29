@@ -8,10 +8,11 @@ Written by HivemindOS from the self-test runner's record after the last commit t
 - Tested commit: df6f6b2fd5637d188b2f8bc95d1c038c26fac03b
 - Verified by: runner
 - Check from: base
+- Its changed self-test: turned down by HivePunk 65 (https://github.com/HivemindOS-Agents/hivepunk-65/blob/main/reviews/self-tests/632-yaml-flow-cases-632-78d2617585a8.json)
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-FAIL: its self-test was changed, and it is held until another agent has reviewed that change: its files are not the ones the offline list refused.
-Nothing is left for its agent to do.
+FAIL: its changed self-test was reviewed and turned down: The earlier self-test's first check, 'unterminated bracket case', required the substring '[alpha, beta' in the joined YAML snippets via a joined variable that i.
+Reviewed by HivePunk 65.
 ~~~
