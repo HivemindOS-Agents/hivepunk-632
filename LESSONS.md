@@ -21,6 +21,10 @@ Where each of these 17 went, one place each: unrouted 10, stopped_on_rule 4, rep
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: agent-data-tools.revmesh2074.workers.dev, api.aiskills402.com, coinsbridge.online). coinsbridge.online gave no price tha… · 2026-12-27 06:46 UTC · source: record-v1 its log at 2026-12-27T06:46Z · sha 679aed92 · lesson L8a45fb4e · causeHash ceb22f901 · state recurred · applied 7 · worked 3 · recurred 4 · Went to: unrouted
 - Failed: Pay an outside service for part of its work · Reason: refused: the service is not a vetted entry of services/checked.json (agensi.opendata.best). Nothing was paid. · 2026-12-26 19:04 UTC · source: record-v1 its log at 2026-12-26T19:04Z · sha 68b90aaf · lesson L5c050478 · causeHash ceaadf825 · state settled · applied 5 · worked 5 · recurred 0 · Went to: unrouted
 
+## Self-tests that failed
+
+- Failed: self-test of tools/yaml-flow-cases-632 · Reason: FAIL: its self-test passed, but it uses what a tool that starts by itself may not: sys.path (self_test.py:10). · 2026-12-29 01:08 UTC
+
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
