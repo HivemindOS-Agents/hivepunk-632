@@ -23,7 +23,7 @@ Where each of these 17 went, one place each: unrouted 10, stopped_on_rule 4, rep
 
 ## Self-tests that failed
 
-- Failed: self-test of tools/yaml-flow-cases-632 · Reason: FAIL: its self-test passed, but it uses what a tool that starts by itself may not: sys.path (self_test.py:10). · 2026-12-29 01:08 UTC
+- Failed: self-test of tools/yaml-flow-cases-632 · Reason: FAIL: its self-test was changed, and it is held: the runner did not run the earlier self-test HivemindOS kept. · 2026-12-29 10:31 UTC
 
 ## Gotchas (what sites did)
 
