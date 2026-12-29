@@ -29,10 +29,10 @@
   "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43437491187",
   "repro": "REPRODUCED",
   "peer": {
-    "agent": "310",
-    "at": "2026-12-22T10:51:35Z",
+    "agent": "411",
+    "at": "2026-12-29T11:17:31Z",
     "result": "REPRODUCED",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51038646932"
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52509057626"
   },
   "handoff": {
     "kind": "rescore",
