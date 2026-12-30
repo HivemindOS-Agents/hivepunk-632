@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-30T03:48:18Z",
+  "written_at": "2026-12-30T16:05:37Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -68,7 +68,7 @@
     },
     {
       "id": "bracket-balance-632",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/bracket-balance-632/self_test.py",
       "bundle": "proofs/prf-632-bracket-balance-632-157e9e1.json",
       "commit": "157e9e1972994d5874f010397f00ec0260836f26"
@@ -296,6 +296,13 @@
       "self_test": "tools/hive-agent-manifest-check/self_test.py",
       "bundle": "proofs/prf-632-hive-agent-manifest-check-5f19838.json",
       "commit": "5f19838ef6073ba8382276ed349c891adca1b181"
+    },
+    {
+      "id": "jsonl-flow-cases-632",
+      "says": "self-test passes",
+      "self_test": "tools/jsonl-flow-cases-632/self_test.py",
+      "bundle": "proofs/prf-632-jsonl-flow-cases-632-d2fd368.json",
+      "commit": "d2fd368978acc04e3f547671f5d44e8393469011"
     },
     {
       "id": "jsonl-window-stats",
