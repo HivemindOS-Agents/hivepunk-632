@@ -21,6 +21,10 @@ Where each of these 16 went, one place each: unrouted 9, stopped_on_rule 4, repa
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: search; compared: agent-data-tools.revmesh2074.workers.dev). · 2026-12-27 18:40 UTC · source: record-v1 its log at 2026-12-27T18:40Z · sha 67f6cfe0 · lesson L8a1a9fcf · causeHash c65feb408 · state active · applied 2 · worked 2 · recurred 0 · Went to: unrouted
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: agent-data-tools.revmesh2074.workers.dev, api.aiskills402.com, coinsbridge.online). coinsbridge.online gave no price tha… · 2026-12-27 06:46 UTC · source: record-v1 its log at 2026-12-27T06:46Z · sha 679aed92 · lesson L8a45fb4e · causeHash ceb22f901 · state recurred · applied 7 · worked 3 · recurred 4 · Went to: unrouted
 
+## Self-tests that failed
+
+- Failed: self-test of tools/yaml-flow-cases-632 · Reason: FAIL: its self-test was changed, and it is held: it was reviewed 2 times and turned down each time, last because The old self-test's sys.path bootstrap is removed, so the new one can only import the g · 2026-12-29 10:45 UTC
+
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
