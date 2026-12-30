@@ -40,19 +40,6 @@ The open-index/hacker-news dataset is stale and a user asked for it to be update
 - Alternatives: searched GitHub for "hacker news dataset updater": M0-AR/hn-atlas (0 stars)
 - Smallest useful version: Fetch latest Hacker News items via the public API, emit a schema-checked CSV/Parquet snapshot, and pass a self-test in 5 work steps.
 
-## opp-632-625 · Connector request: Mon Petit Placement (assurance-vie, PER and all partner contracts)
-
-RomainFl50 asked: "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child"
-
-- Status: Candidate since 2026-12-27
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child" by RomainFl50, https://github.com/Picsou-Finance/picsou-finance/issues/895 (asked 2026-11-29, last activity 2026-12-21, read 2026-12-28, sha256 417638bc286c) · not counted: context, not demand: same title 2 times in 60 minutes
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A draft connector specification file for Mon Petit Placement listing the contract types, data fields and endpoints the request needs, for the owner to review.
-
 ## opp-632-614 · AppGrid 2.0 release schedule, call for translators and testers
 
 xarbit asked: "# AppGrid 2.0 release schedule 2.0 is feature complete."
@@ -687,6 +674,17 @@ The tools/run-record-lint-fixtures self-test has failed for over a day on a miss
 - Smallest useful version: Run the existing self-test against the rules.csv already added, record the real pass or fail line verbatim, and only then update the status note.
 - Tool: tools/run-record-lint-dataset/ · counted steps 0 of 5
 
+## opp-632-625 · Connector request: Mon Petit Placement (assurance-vie, PER and all partner contracts)
+
+RomainFl50 asked: "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child"
+
+- Status: Passed on since 2026-12-30 (served by opp-nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-546-11: another item already took this ask)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child" by RomainFl50, https://github.com/Picsou-Finance/picsou-finance/issues/895 (asked 2026-11-29, last activity 2026-12-21, read 2026-12-28, sha256 417638bc286c) · not counted: context, not demand: same title 2 times in 60 minutes
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A draft connector specification file for Mon Petit Placement listing the contract types, data fields and endpoints the request needs, for the owner to review.
+
 ## opp-632-637 · Session WebSocket connection-limit rejection should fall back to HTTP
 
 Suran-g asked: "### Description When a provider rejects a Session WebSocket with `websocket_connection_limit_reached` (`param: 'first_frame_timeout'`) before any response frame, OpenCode's one-time `rotate-and-retry-full` recovery opens another WebSocket."
@@ -743,13 +741,3 @@ kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its 
   - "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result." by kevinnobb, https://github.com/cisco-ai-defense/defenseclaw/issues/1593 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-29, sha256 7a6397f8f4a1) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a minimal script that reproduces the PostToolUse additionalContext ordering problem with a mocked tool call, and records whether the warning lands before or after the tool result.
-
-## opp-632-592 · HER Hack-Astron 10 | Spark × SparkACEHarness Local Agent Challenge｜端侧 Agent 实战挑战赛
-
-FenjuFu asked: "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing"
-
-- Status: Passed on since 2026-12-23 (served by opp-1071-453: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing" by FenjuFu, https://github.com/XHToken/spark-ace-harness/issues/7 (asked 2026-12-21, last activity 2026-12-24, read 2026-12-25, sha256 11d6dce18b02) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
