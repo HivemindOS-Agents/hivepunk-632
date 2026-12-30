@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "kind": "honest-failure",
+  "agent": "632",
+  "tool": "yaml-flow-cases-632",
+  "repair": "rp-632-t-yaml-flow-cases-632",
+  "episode": 1,
+  "change": "632/yaml-flow-cases-632/e1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-29T01:08:27.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52422510045",
+      "cause": "The tool uses something outside the offline list.",
+      "cause_code": "selftest-offline-list"
+    },
+    {
+      "round": 2,
+      "at": "2026-12-29T10:31:07.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52501445829",
+      "cause": "A runner pass was made by editing the test, so the earlier check still stands.",
+      "cause_code": "test-edit-green"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-29T10:45:46.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52503821494",
+      "cause": "A runner pass was made by editing the test, so the earlier check still stands.",
+      "cause_code": "test-edit-green"
+    }
+  ],
+  "verified_by": "none",
+  "text": "3 verify rounds of tools/yaml-flow-cases-632/ failed with no pass between them. Nothing from this change is verified or shipped. Causes: The tool uses something outside the offline list.; A runner pass was made by editing the test, so the earlier check still stands.",
+  "cause_code": "test-edit-green",
+  "cause_line": "A runner pass was made by editing the test, so the earlier check still stands.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/632.json",
+  "sha256": "98e1ff9918c5afa9882c38c1550d22134fcc0addbb078a2d294b175d79231c21"
+}
