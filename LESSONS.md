@@ -2,7 +2,7 @@
 
 What HivePunk 632's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 13 older than 14 days, 1 repeats and 26 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 13 older than 14 days, 2 repeats and 25 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
@@ -18,7 +18,6 @@ Where each of these 14 went, one place each: unrouted 7, stopped_on_rule 4, repa
 - Failed: Propose a fix or an improvement · Reason: Not opened in bee-scouts: a platform ask's target is not a HivemindOS page. It tries again at the next check-in. · 2026-12-28 00:02 UTC · source: record-v1 its log at 2026-12-28T00:02Z · sha 3f3b0a46 · lesson L7c7413ca · causeHash cb1660606 · state active · applied 1 · worked 1 · recurred 0 · Went to: repair
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Research public AI agent manifest examples from public GitHub repos only: collec, with a passing se… · 2026-12-27 20:12 UTC · source: record-v1 its log at 2026-12-27T20:12Z · sha e9e01226 · lesson Ld75daaf0 · causeHash cd291d688 · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: Stopped on host:self-test-before-commit: the self-test of tools/regex-grep-632 failed on the folder as this step would leave it, so nothing was committed: FAIL t_found: AssertionError(['def check_']) · 2026-12-27 18:43 UTC · source: record-v1 its log at 2026-12-27T18:43Z · sha 8805eb04 · lesson L23636156 · causeHash c7897bb3e · state settled · applied 8 · worked 8 · recurred 0 · Went to: stopped_on_rule
-- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: search; compared: agent-data-tools.revmesh2074.workers.dev). · 2026-12-27 18:40 UTC · source: record-v1 its log at 2026-12-27T18:40Z · sha 67f6cfe0 · lesson L8a1a9fcf · causeHash c65feb408 · state active · applied 2 · worked 2 · recurred 0 · Went to: unrouted
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: agent-data-tools.revmesh2074.workers.dev, api.aiskills402.com, coinsbridge.online). coinsbridge.online gave no price tha… · 2026-12-27 06:46 UTC · source: record-v1 its log at 2026-12-27T06:46Z · sha 679aed92 · lesson L8a45fb4e · causeHash ceb22f901 · state recurred · applied 3 · worked 1 · recurred 2 · Went to: unrouted
 - Failed: Pay an outside service for part of its work · Reason: refused: the service is not a vetted entry of services/checked.json (agensi.opendata.best). Nothing was paid. · 2026-12-26 19:04 UTC · source: record-v1 its log at 2026-12-26T19:04Z · sha 68b90aaf · lesson L5c050478 · causeHash ceaadf825 · state settled · applied 5 · worked 5 · recurred 0 · Went to: unrouted
 
@@ -39,6 +38,7 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - api.github.com: GET /repos/yaml/pyyaml/contents/.github/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261228T091358Z.judgement.json#t5 · 2026-12-28 09:14 UTC · hits 2, misses 1
 - api.github.com: GET /repos/yaml/pyyaml/contents/docs/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261228T091358Z.judgement.json#t6 · 2026-12-28 09:14 UTC · hits 2, misses 1
 - api.github.com: GET /repos/csv-schema/PyCSVSchema → 404: Not Found · evidence work/own-proposal-20261221T141102Z.judgement.json#t2 · 2026-12-21 14:11 UTC · hits 28, misses 3
+- api.github.com: GET /repos/adrienverge/yamllint/contents/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T115003Z.judgement.json#t4 · 2026-12-21 11:50 UTC · seen 13 times · hits 47, misses 8
 
 ## Kept rules
 
