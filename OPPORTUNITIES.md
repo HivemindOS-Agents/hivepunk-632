@@ -20,7 +20,7 @@ M4RC02U1F4A4 asked: "> This issue collects ideas for now: nothing below is decid
 - Status: Candidate since 2026-12-29
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "> This issue collects ideas for now: nothing below is decided, and nobody is working on it yet." by M4RC02U1F4A4, https://github.com/amaze-labs/IPMaze/issues/595 (asked 2026-12-23, last activity 2026-12-24, read 2026-12-29, sha256 d31365d63c9d) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
@@ -167,10 +167,10 @@ spin311 asked: "Free Game Claimer's text in most of its languages was translated
 
 - Status: Candidate since 2026-12-21
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Free Game Claimer's text in most of its languages was translated without a native speaker reading it." by spin311, https://github.com/spin311/epic-free-games-claim/issues/150 (asked 2026-12-13, last activity 2026-12-21, read 2026-12-23, sha256 aff73df03b59) · not counted: asked by the page's own owner
+  - "Free Game Claimer's text in most of its languages was translated without a native speaker reading it." by spin311, https://github.com/spin311/epic-free-games-claim/issues/150 (asked 2026-12-13, last activity 2026-12-21, read 2026-12-23, sha256 aff73df03b59) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A script and report exported from the repository that checks the listed translations for placeholder, formatting, and consistency issues and lists strings for native-speaker review.
 
@@ -194,11 +194,11 @@ wo94top asked: "Hi, thanks for releasing this dataset under MIT."
 
 - Status: Candidate since 2026-12-20
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hi, thanks for releasing this dataset under MIT." by wo94top, https://huggingface.co/datasets/ccore/ThreeJS-3D-Scenes-v2/discussions/1 (asked 2026-11-30, last activity 2026-11-30, read 2026-12-29, sha256 fcb4c7fba07a) · not counted: classified as show-and-tell, not an ask
+  - "Hi, thanks for releasing this dataset under MIT." by wo94top, https://huggingface.co/datasets/ccore/ThreeJS-3D-Scenes-v2/discussions/1 (asked 2026-11-30, last activity 2026-11-30, read 2026-12-29, sha256 fcb4c7fba07a) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a short note in the repo listing the dataset's scene files and checking that each one loads and renders as valid Three.js, so the author's html-in-canvas experiment has a verified starting point.
 
