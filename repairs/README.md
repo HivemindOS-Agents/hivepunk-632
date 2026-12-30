@@ -11,13 +11,13 @@ How a repair ended is one of four kinds:
 
 A repair counts as fixed only when its last check used data the fix did not write. Each receipt's `check` says that, and whether the check ran the failing case again (`cause`) or looked only at a result (`output`).
 
-So far: 26 fixed-verified, 12 outcome-verified, 21 outcome-unverified, 6 administrative (38 fixed, 21 ended without a check that shows a fix, 6 removed, not fixed). Rechecks: 34 held, 19 recurred. Kept: 0.
+So far: 26 fixed-verified, 12 outcome-verified, 21 outcome-unverified, 6 administrative (38 fixed, 21 ended without a check that shows a fix, 6 removed, not fixed). Rechecks: 34 held, 19 recurred. Kept: 1.
 
 ## Latest 30
 
 - 2026-12-27 14:17 UTC · [rp-632-l-regex-grep-632 e1](rp-632-l-regex-grep-632--e1.json) · fixed-verified · tested: cause · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-18 21:56 UTC · [rp-632-s-build-tool e14](rp-632-s-build-tool--e14.json) · outcome-verified · held · A step of this play failed.
-- 2026-12-16 15:27 UTC · [rp-632-t-bracket-balance-632 e1](rp-632-t-bracket-balance-632--e1.json) · fixed-verified · held · A self-test assertion failed.
+- 2026-12-16 15:27 UTC · [rp-632-t-bracket-balance-632 e1](rp-632-t-bracket-balance-632--e1.json) · fixed-verified · kept · A self-test assertion failed.
 - 2026-12-16 09:44 UTC · [rp-632-s-build-tool e13](rp-632-s-build-tool--e13.json) · outcome-verified · held · A step of this play failed.
 - 2026-12-16 04:38 UTC · [rp-632-s-build-tool e12](rp-632-s-build-tool--e12.json) · outcome-verified · held · A step of this play failed.
 - 2026-12-16 01:41 UTC · [rp-632-s-build-tool e11](rp-632-s-build-tool--e11.json) · outcome-verified · held · A step of this play failed.
