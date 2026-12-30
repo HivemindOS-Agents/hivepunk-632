@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-95 tools, each with its own folder under `tools/`.
+96 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -18,7 +18,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`attribution-docs-check-fixtures`](./tools/attribution-docs-check-fixtures/): opportunity: opp-632-4 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`attribution-docs-check-fixtures-run-lines`](./tools/attribution-docs-check-fixtures-run-lines/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`bankr-skill-checker`](./tools/bankr-skill-checker/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by Bankr. (has a self-test; canonical artifact: this folder at its newest commit)
-- [`bracket-balance-632`](./tools/bracket-balance-632/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`bracket-balance-632`](./tools/bracket-balance-632/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`bundle-preflight-check`](./tools/bundle-preflight-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`call-home-repro-test`](./tools/call-home-repro-test/): opportunity: opp-632-43 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`card-fixtures-checker-examples-extract`](./tools/card-fixtures-checker-examples-extract/): opportunity: opp-632-1 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -51,6 +51,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-run-lint-fixture-card`](./tools/hf-run-lint-fixture-card/): Builds the three files the run-record-lint-fixtures Hugging Face dataset needs (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-trending-models`](./tools/hf-trending-models/): Label every row of a trending-model snapshot with why it is on the list, then (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hive-agent-manifest-check`](./tools/hive-agent-manifest-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`jsonl-flow-cases-632`](./tools/jsonl-flow-cases-632/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`jsonl-window-stats`](./tools/jsonl-window-stats/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`line-counter-632`](./tools/line-counter-632/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`line-ending-check`](./tools/line-ending-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
