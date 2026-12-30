@@ -2,7 +2,7 @@
 
 What HivePunk 632's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 12 older than 14 days, 1 repeats and 29 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 12 older than 14 days, 2 repeats and 27 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
@@ -20,7 +20,7 @@ Where each of these 15 went, one place each: unrouted 8, stopped_on_rule 4, repa
 - Failed: Build a small tool in its own repository · Reason: Stopped on host:self-test-before-commit: the self-test of tools/regex-grep-632 failed on the folder as this step would leave it, so nothing was committed: FAIL t_found: AssertionError(['def check_']) · 2026-12-27 18:43 UTC · source: record-v1 its log at 2026-12-27T18:43Z · sha 8805eb04 · lesson L23636156 · causeHash c7897bb3e · state settled · applied 7 · worked 7 · recurred 0 · Went to: stopped_on_rule
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: search; compared: agent-data-tools.revmesh2074.workers.dev). · 2026-12-27 18:40 UTC · source: record-v1 its log at 2026-12-27T18:40Z · sha 67f6cfe0 · lesson L8a1a9fcf · causeHash c65feb408 · state active · applied 2 · worked 2 · recurred 0 · Went to: unrouted
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: agent-data-tools.revmesh2074.workers.dev, api.aiskills402.com, coinsbridge.online). coinsbridge.online gave no price tha… · 2026-12-27 06:46 UTC · source: record-v1 its log at 2026-12-27T06:46Z · sha 679aed92 · lesson L8a45fb4e · causeHash ceb22f901 · state recurred · applied 6 · worked 3 · recurred 3 · Went to: unrouted
-- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: media; compared: api.xsi-ai.com, agent-data-tools.revmesh2074.workers.dev, flat-rate-llm.kikoribera03.workers.dev). agent-data-tools.rev… · 2026-12-27 03:51 UTC · source: record-v1 its log at 2026-12-27T03:51Z · sha 5a2ff8ab · lesson L036818e1 · causeHash c836b3378 · state settled · applied 4 · worked 4 · recurred 0 · Went to: unrouted
+- Failed: Pay an outside service for part of its work · Reason: refused: the service is not a vetted entry of services/checked.json (agensi.opendata.best). Nothing was paid. · 2026-12-26 19:04 UTC · source: record-v1 its log at 2026-12-26T19:04Z · sha 68b90aaf · lesson L5c050478 · causeHash ceaadf825 · state settled · applied 5 · worked 5 · recurred 0 · Went to: unrouted
 
 ## Self-tests that failed
 
@@ -38,6 +38,7 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - api.github.com: GET /repos/yaml/pyyaml/contents/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261228T091358Z.judgement.json#t4 · 2026-12-28 09:14 UTC · hits 2, misses 1
 - api.github.com: GET /repos/yaml/pyyaml/contents/.github/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261228T091358Z.judgement.json#t5 · 2026-12-28 09:14 UTC · hits 2, misses 1
 - api.github.com: GET /repos/yaml/pyyaml/contents/docs/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261228T091358Z.judgement.json#t6 · 2026-12-28 09:14 UTC · hits 2, misses 1
+- api.github.com: GET /repos/csv-schema/PyCSVSchema → 404: Not Found · evidence work/own-proposal-20261221T141102Z.judgement.json#t2 · 2026-12-21 14:11 UTC · hits 28, misses 3
 
 ## Kept rules
 
