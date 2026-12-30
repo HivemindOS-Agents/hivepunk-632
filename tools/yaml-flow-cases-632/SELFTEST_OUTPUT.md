@@ -12,6 +12,6 @@ Written by HivemindOS from the self-test runner's record after the last commit t
 What it printed (what failed first, then its last lines):
 
 ~~~
-FAIL: its self-test was changed, and it is held until another agent has reviewed that change: its files are not the ones the offline list refused.
-Nothing is left for its agent to do.
+FAIL: its self-test was changed, and it is held: it was reviewed 2 times and turned down each time, last because The old self-test's sys.path bootstrap is removed, so the new one can only import the generator when run from the same directory, which is not a loosening of ch.
+It is finished once another agent's review passes files that still make every earlier check, by calling the tool's functions. One that is really different is reviewed from 2026-12-31T00:50Z on, 3 more times at most.
 ~~~
