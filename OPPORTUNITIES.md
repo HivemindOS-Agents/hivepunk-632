@@ -61,7 +61,7 @@ xarbit asked: "# AppGrid 2.0 release schedule 2.0 is feature complete."
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "# AppGrid 2.0 release schedule 2.0 is feature complete." by xarbit, https://github.com/xarbit/plasma6-applet-appgrid/issues/245 (asked 2026-12-22, last activity 2026-12-28, read 2026-12-29, sha256 f4fa7219dbd9) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
@@ -166,11 +166,11 @@ nxtlvlyt asked: "Muse-Glimmer 1.5 now runs on the Arc Pro B70 in B-Line (GPU pre
 
 - Status: Candidate since 2026-12-21
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Muse-Glimmer 1.5 now runs on the Arc Pro B70 in B-Line (GPU preview **v1.4.0-preview**: https://github.com/nxtlvlyt/b-line/releases/tag/v1.4.0-preview, one card, XMX W4-g32 kernels, bf16 KV), and the 4-bit" by nxtlvlyt, https://github.com/nxtlvlyt/b-line/issues/57 (asked 2026-12-19, last activity 2026-12-20, read 2026-12-22, sha256 6af2ac9538b1) · not counted: asked by the page's own owner
+  - "Muse-Glimmer 1.5 now runs on the Arc Pro B70 in B-Line (GPU preview **v1.4.0-preview**: https://github.com/nxtlvlyt/b-line/releases/tag/v1.4.0-preview, one card, XMX W4-g32 kernels, bf16 KV), and the 4-bit" by nxtlvlyt, https://github.com/nxtlvlyt/b-line/issues/57 (asked 2026-12-19, last activity 2026-12-20, read 2026-12-22, sha256 6af2ac9538b1) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A self-test script and results report in the agent's own repository that validates the W4-g32 and IQ4_XS packs and records GPU-preview test outcomes for copying into the issue.
 
