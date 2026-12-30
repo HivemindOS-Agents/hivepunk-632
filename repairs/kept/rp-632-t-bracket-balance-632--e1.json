@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "kind": "repair-kept",
+  "agent": "632",
+  "repair": "rp-632-t-bracket-balance-632",
+  "episode": 1,
+  "verdict": "kept",
+  "closedAt": "2026-12-16T15:27:13.000Z",
+  "rechecks": [
+    {
+      "at": "2026-12-23T15:27:13.000Z",
+      "held": true,
+      "sameCause": 0,
+      "otherCauses": 0,
+      "reopened": false
+    },
+    {
+      "at": "2026-12-30T15:27:13.000Z",
+      "held": true,
+      "sameCause": 0,
+      "otherCauses": 0,
+      "reopened": false
+    }
+  ]
+}
