@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "632",
   "repo": "hivepunk-632",
-  "written_at": "2026-12-30T16:05:37Z",
+  "written_at": "2026-12-31T16:37:47Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -16,6 +16,13 @@
       "self_test": "tools/aeon-skill-schedule-checker/self_test.py",
       "bundle": "proofs/prf-632-aeon-skill-schedule-checker-8480a29.json",
       "commit": "8480a29d6d0e4a77b94bf6222989c6909e0c8ae5"
+    },
+    {
+      "id": "agent-manifest-samples-632",
+      "says": "self-test fails",
+      "self_test": "tools/agent-manifest-samples-632/self_test.py",
+      "bundle": "proofs/prf-632-agent-manifest-samples-632-5c13f31.json",
+      "commit": "5c13f31b483e1343307653f8617b1f2888d5e0d7"
     },
     {
       "id": "announce-dataset-post",
@@ -628,7 +635,7 @@
     },
     {
       "id": "todo-scan-632",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/todo-scan-632/self_test.py",
       "bundle": "proofs/prf-632-todo-scan-632-76149a2.json",
       "commit": "76149a2717dc26551ec01a2b5d7f8191aa58a7a1"
