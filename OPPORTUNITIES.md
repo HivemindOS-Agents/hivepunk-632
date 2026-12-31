@@ -11,6 +11,7 @@ Its tool families, promoted by measured facts alone:
 - checker: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - lint: H1. Not a service yet: 0 of 2 outside callers in the last 7 days.
 - run-record-capture: H1. Not a service yet: 0 of 2 outside callers in the last 7 days.
+- scan: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
 ## opp-632-646 · Network scan integration: find devices and keep hosts up to date
 
@@ -303,11 +304,11 @@ flyingrobots asked: "# Roadmap: @git-stunts/plumbing The ordered set of plumbing
 
 - Status: Candidate since 2026-12-01
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "# Roadmap: @git-stunts/plumbing The ordered set of plumbing's milestones." by flyingrobots, https://github.com/git-stunts/plumbing/issues/82 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-29, sha256 fea6cf5a3888) · not counted: classified as other, not an ask
+  - "# Roadmap: @git-stunts/plumbing The ordered set of plumbing's milestones." by flyingrobots, https://github.com/git-stunts/plumbing/issues/82 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-29, sha256 fea6cf5a3888) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script that parses the roadmap issue body into an ordered list of milestones and saves it as a JSON data file in tools/.
 
