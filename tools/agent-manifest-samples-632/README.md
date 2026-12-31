@@ -10,9 +10,10 @@ by the host (file slot left open) with at least 10 distinct real rows, each
 with a source URL.
 
 manifest_extract.py parses a YAML subset (top-level keys, inline `[a, b]`
-lists, block `- item` lists) and JSON objects, falls back to regex search
-for `https://github.com/...` URLs and 40-hex commit SHAs, normalizes raw
-rows and canonical records idempotently, and can generate JSONL + CSV.
+lists, block `- item` lists, including indented block items) and JSON
+objects, falls back to regex search for `https://github.com/...` URLs and
+40-hex commit SHAs, normalizes raw rows and canonical records idempotently,
+and can generate JSONL + CSV.
 
 ## Sources
 

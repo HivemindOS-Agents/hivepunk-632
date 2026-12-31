@@ -41,19 +41,15 @@ class TestManifestExtract(unittest.TestCase):
         raw = me.load_jsonl(str(data_path))
         self.assertGreaterEqual(len(raw), 10)
         records = me.normalize_rows(raw)
-        # Schema consistency: normalized records share exactly canonical keys
         for rec in records:
             self.assertEqual(sorted(rec.keys()), sorted(me.CANONICAL_KEYS))
             self.assertTrue(rec["source_url"].startswith("http"), "each row needs a source URL")
-            # Field-presence logic: has_* matches fields_present
             for field in me.STANDARD_FIELDS:
                 self.assertEqual(rec["has_" + field], field in rec["fields_present"])
         distinct = {json.dumps(r, sort_keys=True) for r in records}
         self.assertGreaterEqual(len(distinct), 10)
-        # Idempotence on committed rows
         for rec in records:
             self.assertEqual(me.normalize_record(rec), rec)
-        # Verify file bytes against README hash line when host hash is present
         readme = (HERE / "README.md").read_text(encoding="utf-8")
         match = re.search(r"data\.jsonl SHA-256: 0x([0-9a-fA-F]{64})", readme)
         self.assertIsNotNone(match, "README must contain 'data.jsonl SHA-256: 0x' + 64 hex")
@@ -61,7 +57,6 @@ class TestManifestExtract(unittest.TestCase):
         if set(match.group(1).lower()) != {"0"}:
             self.assertEqual(match.group(1).lower(), digest)
         else:
-            # Placeholder zero hash: host supplies hash line; format verified above.
             self.assertEqual(len(digest), 64)
 
 

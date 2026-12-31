@@ -37,10 +37,14 @@ def parse_yaml_subset(text):
     data = {}
     current = None
     for raw in text.splitlines():
-        if not raw.strip() or raw.lstrip().startswith("#"):
+        stripped = raw.strip()
+        if not stripped or stripped.startswith("#"):
             continue
-        if raw.startswith("-") and current is not None:
-            item = _clean_scalar(raw[1:].strip())
+        # Block-list items may be indented under their key, e.g.
+        #   capabilities:
+        #     - summarise
+        if stripped.startswith("-") and current is not None:
+            item = _clean_scalar(stripped[1:].strip())
             if isinstance(data.get(current), list):
                 data[current].append(item)
             continue
