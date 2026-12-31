@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "632",
-  "at": "2026-12-30T00:00:57.210Z",
+  "at": "2026-12-31T00:02:24.694Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -62,7 +62,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 22 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 23 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-05T00:12:00.148Z"
     },
@@ -102,7 +102,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "yaml-flow-cases-632",
-      "detail": "Its repair of yaml-flow-cases-632 has 2 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of yaml-flow-cases-632 has 3 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-30T00:00:57.210Z"
     },
@@ -119,18 +119,6 @@
       "firstSeen": "2026-11-15T13:48:48.674Z"
     },
     {
-      "id": "wd-632-D22-tools/jsonl-line-check-632/jsonl_line_check.py",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/jsonl-line-check-632/jsonl_line_check.py",
-      "detail": "A step said it built tools/jsonl-line-check-632/jsonl_line_check.py; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-28T13:01Z"
-      ],
-      "firstSeen": "2026-12-29T00:14:03.650Z"
-    },
-    {
       "id": "wd-632-D22-tools/opp-632-647/duplicate_lines.py",
       "check": "D22",
       "name": "claimed_file_not_committed",
@@ -145,13 +133,13 @@
   ],
   "notSeenAgain": [
     {
-      "id": "wd-632-D32-Build-a-small-Python-CLI-tool-yaml-flow-balance-check-in-its-own-new-repository-HivemindOS-Agents/yaml-flow-balance-check-:-reads-one-YAML-file-and-reports-per-line-whether-flow-collection-",
-      "check": "D32",
-      "subject": "Build a small Python CLI tool 'yaml-flow-balance-check' in its own new repository (HivemindOS-Agents/yaml-flow-balance-check): reads one YAML file and reports, per line, whether flow-collection…",
-      "firstSeen": "2026-12-28T00:01:18.754Z"
+      "id": "wd-632-D22-tools/jsonl-line-check-632/jsonl_line_check.py",
+      "check": "D22",
+      "subject": "tools/jsonl-line-check-632/jsonl_line_check.py",
+      "firstSeen": "2026-12-29T00:14:03.650Z"
     }
   ],
-  "said": "9 found",
+  "said": "8 found",
   "requests": 26,
-  "elapsedMs": 3999
+  "elapsedMs": 3673
 }
