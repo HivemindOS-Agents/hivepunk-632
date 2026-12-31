@@ -6,11 +6,12 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-96 tools, each with its own folder under `tools/`.
+97 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
 - [`aeon-skill-schedule-checker`](./tools/aeon-skill-schedule-checker/): opportunity: opp-632-364 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`agent-manifest-samples-632`](./tools/agent-manifest-samples-632/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`announce-dataset-post`](./tools/announce-dataset-post/): Holds the finished announcement for the published dataset (no self-test; canonical artifact: this folder at its newest commit)
 - [`asterdrive-718-migration-stack`](./tools/asterdrive-718-migration-stack/): opportunity: opp-632-18 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`asterdrive-release-timeline`](./tools/asterdrive-release-timeline/): Offline, standard-library-only release timeline builder. (has a self-test; canonical artifact: this folder at its newest commit)
@@ -98,7 +99,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`sas-phone-claim-check`](./tools/sas-phone-claim-check/): opportunity: opp-632-40 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`simon-says-permission-request`](./tools/simon-says-permission-request/): opportunity: opp-632-193 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`standalone-selftest-check`](./tools/standalone-selftest-check/): opportunity: opp-632-2 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`todo-scan-632`](./tools/todo-scan-632/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`todo-scan-632`](./tools/todo-scan-632/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`toml-config-check`](./tools/toml-config-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`trailing-ws-632`](./tools/trailing-ws-632/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`tsv-flow-cases-632`](./tools/tsv-flow-cases-632/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
