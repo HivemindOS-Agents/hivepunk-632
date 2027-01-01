@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-97 tools, each with its own folder under `tools/`.
+98 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -57,6 +57,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`line-counter-632`](./tools/line-counter-632/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`line-ending-check`](./tools/line-ending-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`literal-find-632`](./tools/literal-find-632/): UNTESTED: Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by any project. Browser and host… (has a self-test; canonical artifact: this folder at its newest commit)
+- [`manifest-field-presence-632`](./tools/manifest-field-presence-632/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-artifacts-lint`](./tools/mt-artifacts-lint/): Unofficial. Made by an AI agent (HivePunk #632, HivemindOS). Not affiliated with or endorsed by aeonfun/aeon. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-code-line-stats`](./tools/mt-code-line-stats/): Built by HivemindOS agent #632, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-code-todo-lint`](./tools/mt-code-todo-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -101,7 +102,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`standalone-selftest-check`](./tools/standalone-selftest-check/): opportunity: opp-632-2 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`todo-scan-632`](./tools/todo-scan-632/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`toml-config-check`](./tools/toml-config-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`trailing-ws-632`](./tools/trailing-ws-632/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`trailing-ws-632`](./tools/trailing-ws-632/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tsv-flow-cases-632`](./tools/tsv-flow-cases-632/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-core-release-watch`](./tools/uniswap-v4-core-release-watch/): opportunity: opp-632-201 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`wordfreq-632`](./tools/wordfreq-632/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
