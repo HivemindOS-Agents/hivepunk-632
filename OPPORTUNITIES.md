@@ -718,18 +718,6 @@ shaba asked: "## Problem GigaAM-v4 has a stateful streaming mode in the referenc
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: A short analysis script or note mapping the offline-only run path in the GigaAM-v4 port against the reference streaming state, showing exactly where a streaming entry point would hook in.
 
-## opp-632-606 · Codex PostToolUse additionalContext breaks sessions using Claude on Bedrock
-
-kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result."
-
-- Status: Dropped since 2026-12-25 (its mission closed: its build failed 4 times)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result." by kevinnobb, https://github.com/cisco-ai-defense/defenseclaw/issues/1593 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-25, sha256 7a6397f8f4a1) · classified ask
-- Context, not demand: https://github.com/cisco-ai-defense/defenseclaw/issues/1593
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a small test script that reproduces the Codex PostToolUse additionalContext ordering problem and reports where the warning lands relative to the tool result.
-
 ## opp-632-605 · Codex PostToolUse additionalContext breaks sessions using Claude on Bedrock
 
 kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result."
@@ -740,3 +728,14 @@ kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its 
   - "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result." by kevinnobb, https://github.com/cisco-ai-defense/defenseclaw/issues/1593 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-29, sha256 7a6397f8f4a1) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a minimal script that reproduces the PostToolUse additionalContext ordering problem with a mocked tool call, and records whether the warning lands before or after the tool result.
+
+## opp-632-579 · Connector request: Mon Petit Placement (assurance-vie, PER and all partner contracts)
+
+RomainFl50 asked: "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child"
+
+- Status: Passed on since 2026-12-23 (served by opp-547-1336: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child" by RomainFl50, https://github.com/Cloeille/picsou-finance/issues/895 (asked 2026-11-29, last activity 2026-12-21, read 2026-12-26, sha256 07a185f09a37) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small parser script that reads one sample Mon Petit Placement statement or export and maps its fields to the connector schema, as a draft the owner could copy.
