@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "kind": "repair-kept",
+  "agent": "632",
+  "repair": "rp-632-s-build-tool",
+  "episode": 14,
+  "verdict": "not kept",
+  "closedAt": "2026-12-18T21:56:15.648Z",
+  "rechecks": [
+    {
+      "at": "2026-12-25T21:56:15.648Z",
+      "held": true,
+      "sameCause": 0,
+      "otherCauses": 0,
+      "reopened": false
+    },
+    {
+      "at": "2027-01-01T21:56:15.648Z",
+      "held": false,
+      "sameCause": 0,
+      "otherCauses": 2,
+      "reopened": true
+    }
+  ]
+}
