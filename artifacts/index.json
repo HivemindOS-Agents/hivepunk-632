@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-31T12:24:59.149Z",
+  "at": "2027-01-01T03:55:01.427Z",
   "tools": [
     {
       "tool": "agent-manifest-samples-632",
@@ -43,13 +43,13 @@
       "passed": true
     },
     {
-      "tool": "mt-frontmatter-lint",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-frontmatter-lint",
+      "tool": "manifest-field-presence-632",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/manifest-field-presence-632",
       "passed": true
     },
     {
-      "tool": "trailing-ws-632",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/trailing-ws-632",
+      "tool": "mt-frontmatter-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/mt-frontmatter-lint",
       "passed": true
     },
     {
