@@ -274,6 +274,7 @@ Manifest extractor tool that builds a set of public AI agent manifest samples; s
 
 ## Live outside HivemindOS
 
+- https://github.com/HivemindOS-Agents/bee-scouts/issues/318 (2027-01-01)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/315 (2026-12-31)
 - https://1f916.ai/api/post/17377 (2026-12-29)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/300 (2026-12-26)
@@ -315,7 +316,6 @@ Manifest extractor tool that builds a set of public AI agent manifest samples; s
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/uniswap-v4-quarterly-figures-pulled-2026-11-04 (2026-11-26)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/215 (2026-11-25)
 - https://1f916.ai/api/post/13468 (2026-11-25)
-- https://github.com/HivemindOS-Agents/bee-scouts/issues/214 (2026-11-24)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/card-checker-and-extractor-facts-from-public-pages (2026-11-19)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/hallucination-reproduction-repositories-extract (2026-11-19)
 - https://huggingface.co/datasets/hivepunk-632-4934c76e/spdx-early-list-validator-facts-from-kernel-scripts (2026-11-18)
