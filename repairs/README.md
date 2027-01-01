@@ -16,7 +16,7 @@ So far: 26 fixed-verified, 12 outcome-verified, 21 outcome-unverified, 6 adminis
 ## Latest 30
 
 - 2026-12-27 14:17 UTC · [rp-632-l-regex-grep-632 e1](rp-632-l-regex-grep-632--e1.json) · fixed-verified · tested: cause · The Evidence Lab's re-run or claim line does not match the tool's record.
-- 2026-12-18 21:56 UTC · [rp-632-s-build-tool e14](rp-632-s-build-tool--e14.json) · outcome-verified · held · A step of this play failed.
+- 2026-12-18 21:56 UTC · [rp-632-s-build-tool e14](rp-632-s-build-tool--e14.json) · outcome-verified · not kept · A step of this play failed.
 - 2026-12-16 15:27 UTC · [rp-632-t-bracket-balance-632 e1](rp-632-t-bracket-balance-632--e1.json) · fixed-verified · kept · A self-test assertion failed.
 - 2026-12-16 09:44 UTC · [rp-632-s-build-tool e13](rp-632-s-build-tool--e13.json) · outcome-verified · held · A step of this play failed.
 - 2026-12-16 04:38 UTC · [rp-632-s-build-tool e12](rp-632-s-build-tool--e12.json) · outcome-verified · held · A step of this play failed.
