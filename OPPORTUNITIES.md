@@ -209,7 +209,6 @@ ThatRetiredDude asked: "# Multi-Tenant SSO — Runtime SSRF via Unprotected Next
 - Status: Candidate since 2026-12-19
 - Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 39025 stars, last changed 2026-12-25 (https://github.com/langfuse/langfuse, read 2026-12-25 00:07 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted

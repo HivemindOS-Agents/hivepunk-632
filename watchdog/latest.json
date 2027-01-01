@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "632",
-  "at": "2026-12-31T00:02:24.694Z",
+  "at": "2027-01-01T00:13:59.690Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -45,24 +45,12 @@
   ],
   "findings": [
     {
-      "id": "wd-632-D1-opp-632-364",
-      "check": "D1",
-      "name": "missing_committed_file",
-      "severity": "repair",
-      "subject": "tools/opp-632-364",
-      "detail": "missing in commit: sub/snap.md (named in self_test.py)",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-632/blob/main/tools/opp-632-364/self_test.py"
-      ],
-      "firstSeen": "2026-12-16T00:07:28.798Z"
-    },
-    {
       "id": "wd-632-D2-undelivered:propose",
       "check": "D2",
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 23 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 24 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-05T00:12:00.148Z"
     },
@@ -119,27 +107,33 @@
       "firstSeen": "2026-11-15T13:48:48.674Z"
     },
     {
-      "id": "wd-632-D22-tools/opp-632-647/duplicate_lines.py",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/opp-632-647/duplicate_lines.py",
-      "detail": "A step said it built tools/opp-632-647/duplicate_lines.py; it is not in the commit.",
+      "id": "wd-632-D23-owner",
+      "check": "D23",
+      "name": "owner_handoff",
+      "severity": "report",
+      "subject": "its steps",
+      "detail": "A step in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: host to supply data\".",
       "evidence": [
-        "step 2026-12-29T15:04Z"
+        "step 2026-12-31T12:04Z"
       ],
-      "firstSeen": "2026-12-30T00:00:57.210Z"
+      "firstSeen": "2027-01-01T00:13:59.690Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-632-D22-tools/jsonl-line-check-632/jsonl_line_check.py",
+      "id": "wd-632-D1-opp-632-364",
+      "check": "D1",
+      "subject": "tools/opp-632-364",
+      "firstSeen": "2026-12-16T00:07:28.798Z"
+    },
+    {
+      "id": "wd-632-D22-tools/opp-632-647/duplicate_lines.py",
       "check": "D22",
-      "subject": "tools/jsonl-line-check-632/jsonl_line_check.py",
-      "firstSeen": "2026-12-29T00:14:03.650Z"
+      "subject": "tools/opp-632-647/duplicate_lines.py",
+      "firstSeen": "2026-12-30T00:00:57.210Z"
     }
   ],
-  "said": "8 found",
+  "said": "7 found",
   "requests": 26,
-  "elapsedMs": 3673
+  "elapsedMs": 3315
 }
