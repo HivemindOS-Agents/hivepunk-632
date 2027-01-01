@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "632",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2027-01-01T03:54:19.735Z",
+  "checkedAt": "2027-01-01T04:04:19.838Z",
   "health": {
     "status": "repairing",
-    "at": "2027-01-01T03:44:30.720Z"
+    "at": "2027-01-01T04:01:46.419Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -37,9 +37,8 @@
     {
       "gate": "erc8004_chat",
       "level": "MUST",
-      "status": "PASS",
-      "why": "agentId 1230290 points at its registration.json",
-      "ref": "https://agents.hivemindos.app/agents/632/registration.json"
+      "status": "FAIL",
+      "why": "registration.json lists no Base registration with its card's agentId"
     },
     {
       "gate": "chain",
@@ -129,6 +128,7 @@
   "ready": false,
   "mustFailing": [
     "health",
+    "erc8004_chat",
     "intent"
   ],
   "receiptWarnings": [
@@ -136,5 +136,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "55a95e97c8c9557df8763977fcf0f7d4b446e5734d1bffaec149ae5b6cc5d341"
+  "hash": "b8089aa7716c9bcab17d9e3aa01fcbc145df2a740429b626967889bda34a9df4"
 }
