@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "632",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2027-01-01T06:00:20.308Z",
+  "checkedAt": "2027-01-01T12:54:20.237Z",
   "health": {
-    "status": "repairing",
-    "at": "2027-01-01T04:01:46.419Z"
+    "status": "paused",
+    "at": "2027-01-01T12:50:56.676Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -20,7 +20,7 @@
       "gate": "health",
       "level": "MUST",
       "status": "FAIL",
-      "why": "an open money, security or identity repair: rp-632-t-hardcoded-secret-scan"
+      "why": "it is paused"
     },
     {
       "gate": "watchdog",
@@ -37,8 +37,9 @@
     {
       "gate": "erc8004_chat",
       "level": "MUST",
-      "status": "FAIL",
-      "why": "registration.json lists no Base registration with its card's agentId"
+      "status": "PASS",
+      "why": "agentId 1230290 points at its registration.json",
+      "ref": "https://agents.hivemindos.app/agents/632/registration.json"
     },
     {
       "gate": "chain",
@@ -128,12 +129,11 @@
   "ready": false,
   "mustFailing": [
     "health",
-    "erc8004_chat",
     "intent"
   ],
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published"
   ],
-  "hash": "8dbc1518120952830b068bf1ebbfd536087a52cf34288b4f40c6f4bde806ce7e"
+  "hash": "d263ffced05aeecea3be3ed4ad47500e0f76d20f6a1227964829a0e4759d79f7"
 }
